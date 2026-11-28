@@ -297,7 +297,8 @@ export function Account({ uiLang, name, onName }: {
           // superseded by a later push (立即同步, autoPush): neither its stale write nor its stale report
           const wanted = pushTicket();
           const push = pushProgress(uid, undefined, true, wanted);
-          push.then(r => { if (!alive || !wanted()) return; setCloudNewer(r.cloudHasMore); if (late) { setErr(""); setSyncedAt(stamp()); } }).catch(() => { /* the capped await reports it */ });
+          // ...and says what the on-time path says: a profile refusal kept above was dropped with the wait's error
+          push.then(r => { if (!alive || !wanted()) return; setCloudNewer(r.cloudHasMore); if (late) { setErr(nameErr !== null ? notSaved + humanError(nameErr, uiLang) : ""); setSyncedAt(stamp()); } }).catch(() => { /* the capped await reports it */ });
           try { await withinSyncWait(push); } catch (e3) { late = true; throw e3; }
           if (!alive || !wanted()) return;
         } else {
