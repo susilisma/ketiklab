@@ -416,20 +416,26 @@ export function Account({ uiLang, name, onName }: {
       let late = false;
       const wanted = pushTicket();
       const push = pushProgress(uid, blob, true, wanted);
-      push.then(r => { if (late && wanted() && signedInAs(uid) && linkedUid() === uid) { setErr(""); setCloudNewer(r.cloudHasMore); setSyncedAt(stamp()); } }).catch(() => { /* the capped await reports it */ });
+      // what a landed push completes, on time or late — the late path used to require a device already linked
+      // to this account, so a link-only device whose read answered after the wait had its blob in the account but
+      // stayed unlinked, kept the link note and 同步没有响应, and never started autoPush
+      const finish = async (merged: Record<string, unknown>, cloudHasMore: boolean) => {
+        // signed out in another tab while the read was in flight: the cloud already matched, so the
+        // push wrote nothing and ended here — and printed 已同步 under the sign-in form (the effect
+        // that re-runs on the sign-out had already cleared the card's messages)
+        // ...or superseded by a later push, which wrote and reports instead
+        if (!signedInAs(uid) || !wanted()) { setMsg(""); return; }
+        if (own) { onName(own); setProfName(own); }
+        else if (unknown) { const n = typeof merged["ketiklab-name"] === "string" ? merged["ketiklab-name"] : ""; onName(n); setProfName(n); }
+        else if (name.trim()) await withinSyncWait(saveName(uid, name.trim()));
+        linkDevice(uid); setLinkOnly(false);
+        setCloudNewer(cloudHasMore);
+        setSyncedAt(stamp());
+        setMsg(T("已同步。", "Tersinkron.", "Synced.", uiLang));
+      };
+      push.then(r => { if (late && wanted() && signedInAs(uid)) { setErr(""); finish(r.merged, r.cloudHasMore).catch((e4: unknown) => { setMsg(""); setErr(humanError(e4, uiLang)); }); } }).catch(() => { /* the capped await reports it */ });
       const { merged, cloudHasMore } = await withinSyncWait(push).catch((e3: unknown) => { late = true; throw e3; });
-      // signed out in another tab while the read was in flight: the cloud already matched, so the
-      // push wrote nothing and ended here — and printed 已同步 under the sign-in form (the effect
-      // that re-runs on the sign-out had already cleared the card's messages)
-      // ...or superseded by a later push, which wrote and reports instead
-      if (!signedInAs(uid) || !wanted()) { setMsg(""); return; }
-      if (own) { onName(own); setProfName(own); }
-      else if (unknown) { const n = typeof merged["ketiklab-name"] === "string" ? merged["ketiklab-name"] : ""; onName(n); setProfName(n); }
-      else if (name.trim()) await withinSyncWait(saveName(uid, name.trim()));
-      linkDevice(uid); setLinkOnly(false);
-      setCloudNewer(cloudHasMore);
-      setSyncedAt(stamp());
-      setMsg(T("已同步。", "Tersinkron.", "Synced.", uiLang));
+      await finish(merged, cloudHasMore);
     } catch (e2: unknown) { setMsg(""); setErr(humanError(e2, uiLang)); }
     finally { if (signedInAs(uid)) setBusy(false); } // signed out meanwhile: the reset above cleared it, and a sign-in typed since may own it now
   }
