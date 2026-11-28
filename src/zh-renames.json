@@ -20,7 +20,6 @@
  "田园": "bucolic",
  "官僚": "bureaucratic",
  "石灰质": "calcareous",
- "心脏": "cardiac",
  "天上": "celestial",
  "有魅力": "charismatic",
  "高潮": "climactic",
@@ -155,7 +154,6 @@
  "必需品": "necessity",
  "拳": "fist",
  "图": "diagram",
- "鼓掌": "applause",
  "名作": "masterpiece",
  "有声": "voiced",
  "同性质": "akin",
@@ -283,5 +281,12 @@
  "刺激措施": "stimulus",
  "质性方法": "qualitative method",
  "量化方法": "quantitative method",
- "聚合体": "polymer"
+ "聚合体": "polymer",
+ "唤拜声": "call to prayer",
+ "份量": "portion",
+ "心": "heart",
+ "洞": "cave",
+ "发射体": "emitter",
+ "代金券": "coupon",
+ "车辆登记证": "vehicle registration"
 }
