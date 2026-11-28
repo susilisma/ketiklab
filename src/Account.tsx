@@ -277,7 +277,13 @@ export function Account({ uiLang, name, onName }: {
         // here for good — no 同步中, no sync, no word of it
         // ...and the field's own comparison follows the write: profName kept the row's old "" after the save, so a
         // bare focus and blur re-saved the same name — and, refused, put that "" over the name the row already held
-        else if (!prof.name && name.trim() && !untrusted) await withinSyncWait(saveName(uid, name.trim())).then(() => { if (alive) { setProfName(name.trim()); nameEdited.current = false; } }).catch(e => { nameErr = e; /* an outage is reported by the sync below */ });
+        // ...hung off the write itself, not the capped wait: a save that lands after the 15 s wait used to leave
+        // profName "" for good (and the next unedited blur re-saved, and blanked the name when refused)
+        else if (!prof.name && name.trim() && !untrusted) {
+          const save = saveName(uid, name.trim());
+          save.then(() => { if (alive) { setProfName(name.trim()); nameEdited.current = false; setErr(e => e.startsWith(notSaved) ? "" : e); } }).catch(() => { /* the capped await below reports it */ });
+          await withinSyncWait(save).catch(e => { nameErr = e; /* an outage is reported by the sync below */ });
+        }
       }
       try {
         // a device linked to another account, reached by a session from a link: the note
