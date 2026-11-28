@@ -307,7 +307,9 @@ export function Account({ uiLang, name, onName }: {
           const wanted = pushTicket();
           const push = pushProgress(uid, undefined, true, wanted);
           // ...and says what the on-time path says: a profile refusal kept above was dropped with the wait's error
-          push.then(r => { if (!alive || !wanted()) return; setCloudNewer(r.cloudHasMore); if (late) { setErr(nameErr !== null ? notSaved + humanError(nameErr, uiLang) : ""); setSyncedAt(stamp()); } }).catch(() => { /* the capped await reports it */ });
+          // ...and when a 立即同步 pressed after the wait's error superseded this push, that press reports the sync
+          // (its message, not the error line) and the kept refusal would otherwise be dropped without a word
+          push.then(r => { if (!alive) return; if (!wanted()) { if (nameErr !== null) setErr(notSaved + humanError(nameErr, uiLang)); return; } setCloudNewer(r.cloudHasMore); if (late) { setErr(nameErr !== null ? notSaved + humanError(nameErr, uiLang) : ""); setSyncedAt(stamp()); } }).catch(() => { /* the capped await reports it */ });
           try { await withinSyncWait(push); } catch (e3) { late = true; throw e3; }
           if (!alive || !wanted()) return;
         } else {
