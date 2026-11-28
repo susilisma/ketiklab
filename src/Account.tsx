@@ -247,6 +247,9 @@ export function Account({ uiLang, name, onName }: {
     (async () => {
       const uid = session.user.id;
       const linked = linkedUid();
+      // the settings before the first round trip (see linkThisDevice): a setting changed while the
+      // profile read below was in flight was inside the link's own snapshot and so put back by the restore
+      const settingsBefore = collectLocal();
       // a session from a link (confirmation, reset — or a link someone else made with
       // their own tokens) may look at this account but does not take this device's
       // data with it until 立即同步 is pressed; a device linked to another account
@@ -303,7 +306,7 @@ export function Account({ uiLang, name, onName }: {
           if (!alive || !wanted()) return;
         } else {
           if (alive) { setErr(""); setMsg(syncingText(uiLang)); }
-          const done = await withinSyncWait(linkThisDevice(uid, "merge", prof?.name || "", () => alive));
+          const done = await withinSyncWait(linkThisDevice(uid, "merge", prof?.name || "", () => alive, settingsBefore));
           if (!alive || done === "reloading" || done === "deferred") return;
           setMsg(done === "uploaded"
             ? T("这台设备上的学习记录已上传到你的账号。",

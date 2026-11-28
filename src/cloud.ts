@@ -615,11 +615,13 @@ export function finishPendingRestore(): boolean {
   p.run(); return true;
 }
 // profileName null: the profile could not be read, so the name the account's row carries stands in
-export async function linkThisDevice(userId: string, how: "merge" | "replace", profileName: string | null = "", shown: () => boolean = () => true): Promise<"uploaded" | "same" | "reloading" | "deferred"> {
+export async function linkThisDevice(userId: string, how: "merge" | "replace", profileName: string | null = "", shown: () => boolean = () => true, before?: ProgressBlob): Promise<"uploaded" | "same" | "reloading" | "deferred"> {
   // the settings as they stood when the link began: `raw` below is read after the round trip, so a
   // setting changed during a slow read (the loop count, hide pronunciation) looked unchanged to the
-  // deferred restore's "changed" rule and was put back to the account's value
-  const settingsBefore = collectLocal();
+  // deferred restore's "changed" rule and was put back to the account's value. The first link's first
+  // round trip is the account panel's profile read, before this call: the panel hands in the snapshot
+  // it took ahead of that read, or a setting changed during it was put back the same way
+  const settingsBefore = before ?? collectLocal();
   const r = await loadProgress(userId);
   if (!r.ok) throw Object.assign(new Error("cloud read failed: " + r.error), { code: r.code });
   const cloud = await normalized(r.data ?? {});
