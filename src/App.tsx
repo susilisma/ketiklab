@@ -1542,12 +1542,32 @@ export default function Home() {
   // cannot hang; it only ever costs one round trip when the learner switches to Chinese.
   const ready = words.length > 0 && (lang !== "zh" || zhMapSettled);
 
+  // the first-visit dialog is drawn in both branches below: a ?lib=zh-core link opened by a visitor
+  // whose remembered learning language was not Chinese had the dialog open when the manifest flipped
+  // the language, the gate below replaced the whole tree with the loading screen until the level map
+  // landed, and the dialog came back fresh — every pick gone. Keyed, so that the two branches' different
+  // sibling lists reconcile to the one dialog instance (by index it still remounted). No hook here
+  // (saveLangSetup is a hoisted declaration), so the gate's hook count is unchanged
+  const langDialog = showLangSetup && <LangSetup key="lang-setup" initialUi={uiLang} initialLearn={lang} defByLearn={defByLearn} onSave={saveLangSetup} onClose={(settled) => {
+    // ketiklab-langs is written only on save, so a visitor who closed this dialog and then
+    // practised was shown it again over their own progress on every later visit. Closing it
+    // keeps whatever the dialog had already determined; the two ways to change it later stay
+    // where they are (设置 and the 选择释义语言 button under the word).
+    // Dismissing is not choosing: ketiklab-langs stays unwritten (the ?lib= flow and the
+    // restore both read it as a decision). This only records that the question was asked,
+    // so the dialog stops reappearing over the learner's own progress on every later visit
+    // — and only while the app can still show meanings without an answer.
+    try { if (settled) localStorage.setItem("ketiklab-langs-asked", "1"); } catch { /* ignore */ }
+    setShowLangSetup(false);
+  }} />;
+
   if (!ready) {
     return <div className={dark ? "app dark" : "app"}>
       <div className="loading-screen">
         <span className="loading-mark">KL</span>
         <p>{dataError ? TX("内容加载失败，请刷新页面重试。", "Gagal memuat konten. Muat ulang halaman untuk mencoba lagi.", "Couldn't load content. Please reload the page to try again.", uiLang) : t.loading}</p>
       </div>
+      {langDialog}
     </div>;
   }
 
@@ -3310,18 +3330,7 @@ export default function Home() {
     {/* closing stores nothing: a first visit that never saved asks again on the next load */}
     {/* a first visit from a library page learns its language while the dialog is already open: the
         dialog follows it on the rows the learner has not touched (keyed on it, it remounted and lost every pick) */}
-    {showLangSetup && <LangSetup initialUi={uiLang} initialLearn={lang} defByLearn={defByLearn} onSave={saveLangSetup} onClose={(settled) => {
-      // ketiklab-langs is written only on save, so a visitor who closed this dialog and then
-      // practised was shown it again over their own progress on every later visit. Closing it
-      // keeps whatever the dialog had already determined; the two ways to change it later stay
-      // where they are (设置 and the 选择释义语言 button under the word).
-      // Dismissing is not choosing: ketiklab-langs stays unwritten (the ?lib= flow and the
-      // restore both read it as a decision). This only records that the question was asked,
-      // so the dialog stops reappearing over the learner's own progress on every later visit
-      // — and only while the app can still show meanings without an answer.
-      try { if (settled) localStorage.setItem("ketiklab-langs-asked", "1"); } catch { /* ignore */ }
-      setShowLangSetup(false);
-    }} />}
+    {langDialog}
   </div>;
 }
 
