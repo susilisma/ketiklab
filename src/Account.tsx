@@ -272,7 +272,9 @@ export function Account({ uiLang, name, onName }: {
         if (prof.name && !untrusted) onName(prof.name);
         // bounded like the profile read above it: a write that never answered held the mount
         // here for good — no 同步中, no sync, no word of it
-        else if (!prof.name && name.trim() && !untrusted) await withinSyncWait(saveName(uid, name.trim())).catch(e => { nameErr = e; /* an outage is reported by the sync below */ });
+        // ...and the field's own comparison follows the write: profName kept the row's old "" after the save, so a
+        // bare focus and blur re-saved the same name — and, refused, put that "" over the name the row already held
+        else if (!prof.name && name.trim() && !untrusted) await withinSyncWait(saveName(uid, name.trim())).then(() => { if (alive) { setProfName(name.trim()); nameEdited.current = false; } }).catch(e => { nameErr = e; /* an outage is reported by the sync below */ });
       }
       try {
         // a device linked to another account, reached by a session from a link: the note
