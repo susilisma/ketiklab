@@ -201,8 +201,10 @@ export async function restoreRecords(records: ReviewRecord[]): Promise<void> {
   // a number, or a string that spells one: Number() would also turn " ", true and [] into 0 or 1
   const num = (v: unknown, fallback: number) => ((typeof v === "number" || (typeof v === "string" && v.trim() !== "")) && Number.isFinite(Number(v)) ? Number(v) : fallback);
   // a keyed row must name a language the app has: "fr:achieve" from a hand-edited backup
-  // used to come back due and crash the review that tried to render it
-  const knownLang = (en: string) => !keyed(en) || /^(zh|id|en):/.test(en);
+  // used to come back due and crash the review that tried to render it — and a word: "zh:" or
+  // "en:trio:" (a key cut short by hand) used to be kept, come due and be retired by the review
+  // as a key no list resolves
+  const knownLang = (en: string) => !keyed(en) || /^(zh|id|en):(?!trio:$)(?:trio:)?\S/.test(en);
   // dueAt and step are read through the same coercion as the other numbers: a backup whose
   // rows carry them as numeric strings (a spreadsheet round-trip) used to be dropped in silence
   const clean = records.filter((r) => r && typeof r.en === "string" && knownLang(r.en))
@@ -211,7 +213,14 @@ export async function restoreRecords(records: ReviewRecord[]): Promise<void> {
     .map((r) => ({ ...r, step: Math.max(-1, Math.min(INTERVALS.length - 1, Math.trunc(r.step))), reps: num(r.reps, 0), lapses: num(r.lapses, 0), updatedAt: num(r.updatedAt, r.dueAt), lastResult: r.lastResult === "wrong" ? "wrong" as const : "correct" as const }))
     // a backup from before keys carried a language: hanzi keys are Chinese for sure
     .map((r) => (!keyed(r.en) && HANZI.test(r.en) ? { ...r, en: "zh:" + r.en } : r));
-  if (clean.length) await db.reviews.bulkPut(clean);
+  // two rows that land on one key (a backup holding both 影射 and zh:影射) are merged the way the
+  // version-2 upgrade and renameRecords merge them; bulkPut used to keep whichever came later
+  const byKey = new Map<string, ReviewRecord>();
+  for (const r of clean) {
+    const twin = byKey.get(r.en);
+    byKey.set(r.en, twin ? merged(r, twin, r.en) : r);
+  }
+  if (byKey.size) await db.reviews.bulkPut([...byKey.values()]);
 }
 
 export async function resetAll(): Promise<void> {
