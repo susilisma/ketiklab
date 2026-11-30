@@ -7,10 +7,29 @@ export const SUPABASE_KEY = "sb_publishable_tajFpjuBEdX13YwnR-k2nA_-IxP5R14";
 
 // detectSessionInUrl: the password-reset email links back here with the tokens in
 // the hash, and auth-js only turns them into a session when it is allowed to look.
+// A gateway's own error page (a 429 "Too Many Requests" or a 5xx HTML page in front of GoTrue) is
+// not JSON: auth-js failed to parse it and threw an AuthUnknownError with neither status nor code,
+// so the sign-in banner said "服务器出了点问题" without the number that the same page shows on a
+// refused progress write. The page is rewritten here into the JSON shape auth-js reads, keeping
+// the status, so a 5xx becomes a retryable error with its status and a 429 an API error coded "429".
+// Only /auth/v1/ answers: PostgREST writes already carry their status (saveProgress).
+async function fetchWithGatewayStatus(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  const res = await fetch(input, init);
+  if (res.ok || res.status < 400) return res;
+  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  if (!url.includes("/auth/v1/") || /json/i.test(res.headers.get("content-type") || "")) return res;
+  return new Response(JSON.stringify({ msg: "gateway error " + res.status, error_code: String(res.status) }), {
+    status: res.status,
+    statusText: res.statusText,
+    headers: { "content-type": "application/json" },
+  });
+}
+
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
   // offline, postgrest-js retries a read 3 times (1/2/4 s) before failing: the account page said nothing for 14 s
   db: { retry: false },
+  global: { fetch: fetchWithGatewayStatus },
 });
 
 // member_until / ref_code are no longer read (the membership page is unused): optional so nothing else has to change
