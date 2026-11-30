@@ -160,6 +160,10 @@ const kept = { key: "", typed: "", wrong: 0 };
 // replayed on the next word as the pinyin letters are — it used to be dropped, and the card did not move
 const spaceCarry = { current: false };
 export function dropPinyinCarry() { pinyinCarry.current = ""; kept.key = ""; spaceCarry.current = false; }
+// the letters in the 打拼音 box of the current word, for the App's status line: paused after the first
+// letter and before the first clock tick, the line said 开始 — it only knew the App's own box and the
+// seconds, and the rung's letters are kept here, not in App state
+export function keptPinyinLetters(): string { return kept.key.startsWith("pinyin\u0000") ? kept.typed : ""; }
 const foldPinyin = (s: string) => s.normalize("NFD").toLowerCase().split(UMLAUT_U).join("v").replace(/[^a-z]/g, "");
 
 // lüe/nüe are the one ü case every IME also takes as lue/nue (no other syllable
