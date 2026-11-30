@@ -96,6 +96,7 @@ function asZhMap(d: unknown): Record<string, string> {
   return out;
 }
 
+const ZH_MAP_WAIT_MS = 20000;
 export function useZhMap(base: string, needed = true) {
   const [map, setMap] = useState<Record<string, string>>({});
   // the ladder filters by level and every word is level 4 without the map: the caller waits
@@ -106,11 +107,17 @@ export function useZhMap(base: string, needed = true) {
     if (!needed) return;
     let alive = true;
     const wasUncontrolled = uncontrolled();
-    fetch(base + "zh-pinyin.json")
+    // a request that never answers (a stalled connection) kept a Chinese learner on the loading
+    // screen for good, words and all in hand: an error settles at once, a hang never did. After
+    // 20 s the request is given up and the ladder degrades as it does for a failed fetch
+    const ctl = new AbortController();
+    const giveUp = setTimeout(() => ctl.abort(), ZH_MAP_WAIT_MS);
+    fetch(base + "zh-pinyin.json", { signal: ctl.signal })
       .then(r => (r.ok ? r.json() : {}))
       .then(d => { if (alive) { setMap(asZhMap(d)); setSettled(true); } keepOffline(base + "zh-pinyin.json", wasUncontrolled); })
-      .catch(() => { if (alive) setSettled(true); });
-    return () => { alive = false; };
+      .catch(() => { if (alive) setSettled(true); })
+      .finally(() => clearTimeout(giveUp));
+    return () => { alive = false; clearTimeout(giveUp); };
   }, [base, needed]);
   return { map, settled: settled || !needed };
 }
