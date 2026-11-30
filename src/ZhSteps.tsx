@@ -170,6 +170,13 @@ export function dropPinyinCarry() { pinyinCarry.current = ""; kept.key = ""; spa
 // the letters in the 打拼音 box of the current word, for the App's status line: paused after the first
 // letter and before the first clock tick, the line said 开始 — it only knew the App's own box and the
 // seconds, and the rung's letters are kept here, not in App state
+// a blur whose focus went to one of these is a control being pressed, not a click away: pausing on
+// it reflowed the page (the sidebar back, the header wider) between mousedown and mouseup, and the
+// click landed on whatever had moved under the pointer — a rung pill or the header's word-list button
+// pressed while typing did nothing. The header is on screen in focus mode and the pills refocus their
+// box, so neither needs the pause; Safari never moves focus to a button and never blurs here at all
+export const FOCUS_CONTROLS = "header, .zh-ladder, .review-banner";
+export const leftForControl = (e: { relatedTarget: EventTarget | null }) => e.relatedTarget instanceof Element && !!e.relatedTarget.closest(FOCUS_CONTROLS);
 export function keptPinyinLetters(): string { return kept.key.startsWith("pinyin\u0000") ? kept.typed : ""; }
 const foldPinyin = (s: string) => s.normalize("NFD").toLowerCase().split(UMLAUT_U).join("v").replace(/[^a-z]/g, "");
 
@@ -502,7 +509,9 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
       // ...and a click or a tap away from the box is a pause, as Escape and Shift+TAB are: the clock
       // went on counting (the ladder has no veil to stop it) with the header saying 专注模式 / 暂停
       // while nothing was being typed, and the finish card's time and WPM carried those seconds
-      onBlur={() => { setPeek(false); if (isRunning?.() ?? true) onLeave(); }}
+      // ...not when the focus went to a header control or a rung pill (leftForControl), and not once
+      // the word has ended (over): a click elsewhere inside the done window paused the next card
+      onBlur={e => { setPeek(false); if ((isRunning?.() ?? true) && !over.current && !leftForControl(e)) onLeave(); }}
       autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
     />
     <p className={wrong >= 3 ? "zh-tip has-skip" : "zh-tip"}>
