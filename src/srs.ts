@@ -204,7 +204,9 @@ export async function restoreRecords(records: ReviewRecord[]): Promise<void> {
   // used to come back due and crash the review that tried to render it — and a word: "zh:" or
   // "en:trio:" (a key cut short by hand) used to be kept, come due and be retired by the review
   // as a key no list resolves
-  const knownLang = (en: string) => !keyed(en) || /^(zh|id|en):(?!trio:$)(?:trio:)?\S/.test(en);
+  // a topic key must carry a word after trio: — the optional group used to backtrack, so "zh:trio: "
+  // (a blank word) passed on the "t" of trio, came back due and was retired by the review
+  const knownLang = (en: string) => !keyed(en) || /^(zh|id|en):(?:trio:(?=[^\s:])|(?!trio:))[^\s:]/.test(en);
   // dueAt and step are read through the same coercion as the other numbers: a backup whose
   // rows carry them as numeric strings (a spreadsheet round-trip) used to be dropped in silence
   const clean = records.filter((r) => r && typeof r.en === "string" && knownLang(r.en))
