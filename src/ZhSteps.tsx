@@ -492,7 +492,10 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
       onMouseUp={e => { const el = e.currentTarget, n = el.value.length; if (el.selectionStart === el.selectionEnd && el.selectionStart !== n) el.setSelectionRange(n, n); }}
       // Escape or a tap elsewhere while TAB is held: the keyup lands outside the box,
       // so the peek must end with the focus or the whole answer stays on screen
-      onBlur={() => setPeek(false)}
+      // ...and a click or a tap away from the box is a pause, as Escape and Shift+TAB are: the clock
+      // went on counting (the ladder has no veil to stop it) with the header saying 专注模式 / 暂停
+      // while nothing was being typed, and the finish card's time and WPM carried those seconds
+      onBlur={() => { setPeek(false); if (isRunning?.() ?? true) onLeave(); }}
       autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false}
     />
     <p className={wrong >= 3 ? "zh-tip has-skip" : "zh-tip"}>
@@ -501,7 +504,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
           on the card said — "lu" for 律师 was graded a miss with no way to learn why. Not for lüe/nüe,
           where "lue" is taken as well */}
       {/v/.test(target) && " " + T(uiLang, "ü 用 v 打。", "ü diketik sebagai v.", "ü is typed as v.")}
-      {wrong >= 3 && <button className="zh-skip" onClick={() => end(onSkip)}>{T(uiLang, "跳过", "Lewati", "Skip")} →</button>}
+      {wrong >= 3 && <button className="zh-skip" onMouseDown={e => e.preventDefault()} onClick={() => end(onSkip)}>{T(uiLang, "跳过", "Lewati", "Skip")} →</button>}
     </p>
   </div>;
 }
