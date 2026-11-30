@@ -541,7 +541,10 @@ export function Account({ uiLang, name, onName }: {
             onBlur={() => { if (session && !untrustedView && linkedUid() === session.user.id && (profKnown.current ? name.trim() !== profName : nameEdited.current)) saveName(session.user.id, name.trim()).then(() => { nameEdited.current = false; setProfName(name.trim()); setErr(e => e.startsWith(notSaved) ? "" : e); })
               // not saved: the field, the header and storage go back to the account's name now and say so — kept, the new name
               // stood until the next visit to the panel, whose profile read put the old one back without a word
-              .catch(e2 => { if (profKnown.current) onName(profName); setErr(notSaved + humanError(e2, uiLang)); }); }}
+              // ...unless the account's row holds no name: the mount's save of the device's name was refused, profName
+              // kept the row's "", and a bare focus and blur (nothing typed) re-sent it — refused again, that "" was put
+              // over the device's own name and the next push carried the blank to the cloud. The device's name stands
+              .catch(e2 => { if (profKnown.current && profName) onName(profName); setErr(notSaved + humanError(e2, uiLang)); }); }}
             placeholder={T("你的名字", "Nama kamu", "Your name", uiLang)} />
         </label>
 
