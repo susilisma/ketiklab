@@ -195,7 +195,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "已确认只影响云端且下一次推送自愈；彻底修需 version 列（schema 变更，主人定） ｜ 11-04 复验仍在：D 代码 ｜ 11-05 复验仍在：D 代码 ｜ 11-06 复验仍在：D 代码 ｜ 11-09 复验仍在：D 代码 cloud.ts:474–488 ｜ 11-11 复验仍在：D s24 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D h11 ｜ 11-15 复验仍在：D：代码 + 手动推送场景（见 manual-push-no-generation-guard） ｜ 11-17 复验仍在：D ｜ 11-19 复验仍在：D s04：标签 A 过期读写掉 C 的收藏 ｜ 11-20 复验仍在：D s04 b 两设备 ｜ 11-22 复验仍在：D ｜ 11-24 复验仍在：D：代码未变 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在",
+   "reason": "已确认只影响云端且下一次推送自愈；彻底修需 version 列（schema 变更，主人定） ｜ 11-04 复验仍在：D 代码 ｜ 11-05 复验仍在：D 代码 ｜ 11-06 复验仍在：D 代码 ｜ 11-09 复验仍在：D 代码 cloud.ts:474–488 ｜ 11-11 复验仍在：D s24 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D h11 ｜ 11-15 复验仍在：D：代码 + 手动推送场景（见 manual-push-no-generation-guard） ｜ 11-17 复验仍在：D ｜ 11-19 复验仍在：D s04：标签 A 过期读写掉 C 的收藏 ｜ 11-20 复验仍在：D s04 b 两设备 ｜ 11-22 复验仍在：D ｜ 11-24 复验仍在：D：代码未变 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D autopush：B 设备在 A 读取期间写的星在 A upsert 后丢失",
    "date": "2026-11-25"
   },
   {
@@ -294,7 +294,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "无渲染影响，本次未动 ｜ 10-15 F2 复验仍在：member 导航字符串「会员 / Anggota / Membership」与 View 类型仍在 bundle 中（不渲染） ｜ 11-04 复验仍在：B ｜ 11-05 复验仍在：B：bundle 会员 / Anggota / Membership 各 1，不渲染 ｜ 11-06 复验仍在：B ｜ 11-09 复验仍在：B bundle 会员 / Anggota / Membership 各 1 不渲染 ｜ 11-11 复验仍在：B ｜ 11-14 复验仍在：B ｜ 11-15 复验仍在：B：bundle 会员 / Anggota / Membership 各 1 不渲染 ｜ 11-17 复验仍在：B ｜ 11-19 复验仍在：B/F：View 含 member，UI.member/prompt/chapter 无读取，bundle 各 1 处 ｜ 11-20 复验仍在：B 代码/复现 ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：B ｜ 11-23 复验仍在：F：member 三语仍在字典与 bundle，未渲染 ｜ 11-24 复验仍在：F：UI.member 仍打进 bundle，Membership.tsx 无引用 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：B/F 复验",
+   "reason": "无渲染影响，本次未动 ｜ 10-15 F2 复验仍在：member 导航字符串「会员 / Anggota / Membership」与 View 类型仍在 bundle 中（不渲染） ｜ 11-04 复验仍在：B ｜ 11-05 复验仍在：B：bundle 会员 / Anggota / Membership 各 1，不渲染 ｜ 11-06 复验仍在：B ｜ 11-09 复验仍在：B bundle 会员 / Anggota / Membership 各 1 不渲染 ｜ 11-11 复验仍在：B ｜ 11-14 复验仍在：B ｜ 11-15 复验仍在：B：bundle 会员 / Anggota / Membership 各 1 不渲染 ｜ 11-17 复验仍在：B ｜ 11-19 复验仍在：B/F：View 含 member，UI.member/prompt/chapter 无读取，bundle 各 1 处 ｜ 11-20 复验仍在：B 代码/复现 ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：B ｜ 11-23 复验仍在：F：member 三语仍在字典与 bundle，未渲染 ｜ 11-24 复验仍在：F：UI.member 仍打进 bundle，Membership.tsx 无引用 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：B/F 复验 ｜ 12-01 复验仍在：F bundle 含 UI.member 未渲染",
    "date": "2026-11-25"
   },
   {
@@ -590,7 +590,7 @@
    "title": "「按任意键开始」遮罩期间发音行/释义标签 55% 透明度，对比度 2.18–2.78:1",
    "priority": "P3",
    "status": "needs-owner",
-   "reason": "设计取舍 ｜ 11-14 复验仍在：E（2.23 / 2.78） ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F/L 复验 ｜ 11-29 复验已变：F：遮罩下释义 / 音标行 opacity .3（1.94 / 1.51 浅、2.55 / 1.66 深），语言标签 .55，比账本记的 55% 更暗",
+   "reason": "设计取舍 ｜ 11-14 复验仍在：E（2.23 / 2.78） ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F/L 复验 ｜ 11-29 复验已变：F：遮罩下释义 / 音标行 opacity .3（1.94 / 1.51 浅、2.55 / 1.66 深），语言标签 .55，比账本记的 55% 更暗 ｜ 12-01 复验仍在：F 2.23 / 2.78（与 11-29 同）",
    "date": "2026-09-15",
    "commit": ""
   },
@@ -626,7 +626,7 @@
    "title": "首页/og/manifest 的「开源」修饰整个网站，而数据（含托福表）非开放授权",
    "priority": "P3",
    "status": "needs-owner",
-   "reason": "许可措辞属主人；可改为「代码开源」 ｜ 11-05 复验仍在：B：「开源」仍修饰整站 ｜ 11-14 复验仍在：B ｜ 11-17 复验仍在：B ｜2026-11-21 复验仍在 ｜ 11-23 复验仍在：F：同上 ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F 复验 ｜ 11-29 复验仍在",
+   "reason": "许可措辞属主人；可改为「代码开源」 ｜ 11-05 复验仍在：B：「开源」仍修饰整站 ｜ 11-14 复验仍在：B ｜ 11-17 复验仍在：B ｜2026-11-21 复验仍在 ｜ 11-23 复验仍在：F：同上 ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：F index.html ×6 / manifest / README ×3 / SEO",
    "date": "2026-11-25",
    "commit": ""
   },
@@ -1167,7 +1167,7 @@
    "priority": "P3",
    "status": "needs-owner",
    "commit": "",
-   "reason": "「不给偷看计分」是设计原则，但打拼音档的 TAB 是看答案；是否例外由主人定；提示文字也未说明 ENTER 跳过与 TAB 计错 ｜ 11-14 复验仍在：C R2 ｜ 11-17 复验仍在：A ｜2026-11-21 复验仍在 ｜ 11-24 复验仍在：C：TAB 后 zh:trio:no step −1，卡片列为错误 ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：C 复验 ｜ 11-29 复验仍在",
+   "reason": "「不给偷看计分」是设计原则，但打拼音档的 TAB 是看答案；是否例外由主人定；提示文字也未说明 ENTER 跳过与 TAB 计错 ｜ 11-14 复验仍在：C R2 ｜ 11-17 复验仍在：A ｜2026-11-21 复验仍在 ｜ 11-24 复验仍在：C：TAB 后 zh:trio:no step −1，卡片列为错误 ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：C 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：C enter.cjs TAB 后 -1/1",
    "date": "2026-11-25"
   },
   {
@@ -1194,7 +1194,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "约 8 行：报错而非退化 ｜ 11-04 复验仍在：C：404 → 日常高频 82 章不过滤、无提示 ｜ 11-05 复验仍在：C：404 → 1626 词 / 82 章无提示 ｜ 11-06 复验仍在：C zhmap-404.js：404 / 500 / 网络错误 / 坏 JSON → 1625 词 82 章无提示；C 给出 7 行「报错屏」修法，但整应用报错会挡住不需要地图的词典 / 输入法档，横幅更合适——是否改为错误屏由主人定；1d237c5 已消除最常见触发（安装后离线） ｜ 11-09 复验仍在：C zhmap-404 30/30 断言静默退化（404/500/坏 JSON/null/数组）；打拼音 档位时卡片显输入法框（plainPy 空） ｜ 11-11 复验仍在：C 404 / 坏 JSON / 中断 → 1625 词无横幅，打拼音 daily 显输入法框｜11-12 C 复验仍在（主人项第 4） ｜ 11-14 复验仍在：C H3（404 → 1624 行无提示） ｜ 11-15 复验仍在：C：404 / 坏 JSON → 82 章 vs 12 无提示 ｜ 11-17 复验仍在：C；11-18 复验仍在，非琐碎 P3，留账 ｜ 11-19 复验仍在：C：404 → 认读 82 章无横幅，打拼音 显输入法框 ｜ 11-20 复验仍在：C s6：404 → 82 章无提示、打拼音显输入法框 ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：C ｜ 11-23 复验仍在：C：等级来自 zh-pinyin.json，缺文件退化照旧；11-26 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：B/C 复验",
+   "reason": "约 8 行：报错而非退化 ｜ 11-04 复验仍在：C：404 → 日常高频 82 章不过滤、无提示 ｜ 11-05 复验仍在：C：404 → 1626 词 / 82 章无提示 ｜ 11-06 复验仍在：C zhmap-404.js：404 / 500 / 网络错误 / 坏 JSON → 1625 词 82 章无提示；C 给出 7 行「报错屏」修法，但整应用报错会挡住不需要地图的词典 / 输入法档，横幅更合适——是否改为错误屏由主人定；1d237c5 已消除最常见触发（安装后离线） ｜ 11-09 复验仍在：C zhmap-404 30/30 断言静默退化（404/500/坏 JSON/null/数组）；打拼音 档位时卡片显输入法框（plainPy 空） ｜ 11-11 复验仍在：C 404 / 坏 JSON / 中断 → 1625 词无横幅，打拼音 daily 显输入法框｜11-12 C 复验仍在（主人项第 4） ｜ 11-14 复验仍在：C H3（404 → 1624 行无提示） ｜ 11-15 复验仍在：C：404 / 坏 JSON → 82 章 vs 12 无提示 ｜ 11-17 复验仍在：C；11-18 复验仍在，非琐碎 P3，留账 ｜ 11-19 复验仍在：C：404 → 认读 82 章无横幅，打拼音 显输入法框 ｜ 11-20 复验仍在：C s6：404 → 82 章无提示、打拼音显输入法框 ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：C ｜ 11-23 复验仍在：C：等级来自 zh-pinyin.json，缺文件退化照旧；11-26 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：B/C 复验 ｜ 12-01 复验仍在：C nomap.cjs：500 / 非表 200 → daily 打拼音 82 章无横幅；今日 476184f 的 20 s 放弃亦走此降级",
    "date": "2026-11-23"
   },
   {
@@ -1743,7 +1743,7 @@
    "priority": "P3",
    "status": "needs-owner",
    "commit": "",
-   "reason": "与 pinyin-tab-peek-scored 同属「偷看是否计分」，由主人定 ｜ 11-25 复验仍在 ｜ 11-28 复验仍在：A 复验",
+   "reason": "与 pinyin-tab-peek-scored 同属「偷看是否计分」，由主人定 ｜ 11-25 复验仍在 ｜ 11-28 复验仍在：A 复验 ｜ 12-01 复验仍在：A t5",
    "date": "2026-11-25"
   },
   {
@@ -1770,7 +1770,7 @@
    "priority": "P3",
    "status": "needs-owner",
    "commit": "",
-   "reason": "与应用内「考试词库」栏目名一致，非虚假计数；改措辞由主人定 ｜ 10-15 F5 复验仍在；「考试词库」是全站对词典集合的既定名称（UI 同名），改名属主人措辞决定｜11-12 B 复验仍在 ｜11-13 B 复验仍在 ｜ 11-14 复验仍在：B ｜ 11-17 复验仍在：B ｜ 11-24 复验仍在：F：10 个考试词库 仍含两张词频表 ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：E/F 复验",
+   "reason": "与应用内「考试词库」栏目名一致，非虚假计数；改措辞由主人定 ｜ 10-15 F5 复验仍在；「考试词库」是全站对词典集合的既定名称（UI 同名），改名属主人措辞决定｜11-12 B 复验仍在 ｜11-13 B 复验仍在 ｜ 11-14 复验仍在：B ｜ 11-17 复验仍在：B ｜ 11-24 复验仍在：F：10 个考试词库 仍含两张词频表 ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：E/F 复验 ｜ 12-01 复验仍在：F 10 个考试词库",
    "date": "2026-11-25"
   },
   {
@@ -2778,7 +2778,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "无用户影响；重建脚本或手动清理 ｜ 11-04 复验仍在：E：无引用汉字键 45（昨 43）+ 仅次义 22（昨 19） ｜ 11-05 复验仍在：E：无引用 45 + 仅次义 22；今日改义后再钉 6 个旧首义（常见 侦查 诉讼案件 招待 装潢 拐带） ｜ 11-06 复验仍在：E：45 + 22 ｜ 11-09 复验已变：E 无引用汉字键 46（+编织布），仅次义 23（+公用事业账单）；今日改义后 体温计 / 太 成为仅次义 / 无引用键 ｜ 11-11 复验已变：E / C 无引用汉字键 47 + 仅次义 26（今日改义再钉 7 个旧首义 褶皱 巴迪衫 困境 肚子 直流发电机 紧身内衣 丹宁酸；腹部 转为活首义）｜11-12 E 复验仍在 ｜ 11-15 复验仍在：C：无首义/词典引用汉字键 74、完全无引用 47、仅次义 221（今日 +懒惰、令人痛苦 两个旧首义） ｜ 11-17 复验仍在：C/E ｜ 11-19 复验仍在：C/E：78 汉字键无首义/词典引用，49 无任何引用 ｜ 11-20 复验仍在：E/C：无引用汉字键 49（今日改义后 服务抵扣 / 轮胎没气 / 结果是 再成孤键） ｜ 11-22 复验已变（增）：E 无引用汉字键 52（28 为 zh-renames 键）+ 仅次义 30 + 非汉字 13 = 95；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：已变，E 复验 ｜ 11-29 复验仍在：E：108 → 112（唤拜声 / 份量 / 车辆登记证 / 心 退场）",
+   "reason": "无用户影响；重建脚本或手动清理 ｜ 11-04 复验仍在：E：无引用汉字键 45（昨 43）+ 仅次义 22（昨 19） ｜ 11-05 复验仍在：E：无引用 45 + 仅次义 22；今日改义后再钉 6 个旧首义（常见 侦查 诉讼案件 招待 装潢 拐带） ｜ 11-06 复验仍在：E：45 + 22 ｜ 11-09 复验已变：E 无引用汉字键 46（+编织布），仅次义 23（+公用事业账单）；今日改义后 体温计 / 太 成为仅次义 / 无引用键 ｜ 11-11 复验已变：E / C 无引用汉字键 47 + 仅次义 26（今日改义再钉 7 个旧首义 褶皱 巴迪衫 困境 肚子 直流发电机 紧身内衣 丹宁酸；腹部 转为活首义）｜11-12 E 复验仍在 ｜ 11-15 复验仍在：C：无首义/词典引用汉字键 74、完全无引用 47、仅次义 221（今日 +懒惰、令人痛苦 两个旧首义） ｜ 11-17 复验仍在：C/E ｜ 11-19 复验仍在：C/E：78 汉字键无首义/词典引用，49 无任何引用 ｜ 11-20 复验仍在：E/C：无引用汉字键 49（今日改义后 服务抵扣 / 轮胎没气 / 结果是 再成孤键） ｜ 11-22 复验已变（增）：E 无引用汉字键 52（28 为 zh-renames 键）+ 仅次义 30 + 非汉字 13 = 95；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：已变，E 复验 ｜ 11-29 复验仍在：E：108 → 112（唤拜声 / 份量 / 车辆登记证 / 心 退场） ｜ 12-01 复验仍在：E 4f 112 不变（13 非汉字）",
    "date": "2026-11-22"
   },
   {
@@ -3975,7 +3975,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D 10-06；需 append-batch / build-trio-queue 写 toned|plain|level 并一次回填 ｜ 10-16 D：1,267 首义无条目（App.tsx 注释仍 975），全部有行内 pinyin ｜ 10-29 E 复验：1286 首义无 zh-pinyin 键，全部有内联 pinyin ｜ 11-05 复验仍在：C：1264（昨 1286） ｜ 11-06 复验仍在：C/E：1264 不变 ｜ 11-09 复验：C/E 1261 行 / 1253 首义无等级（昨 1264），全部有行内拼音，0 不可打 ｜ 11-11 复验：C 1256 行 / 1248 首义无等级（daily 536 / study 516 / business 160 / indonesia 44），全部有内联 pinyin，0 个打拼音不可打｜11-12 C/E 复验仍在：1248 / 1256，无新增 ｜11-13 C 复验 1245 个主题首义无条目 ｜ 11-14 复验仍在：C/E（1251 行 / 1243 首义） ｜ 11-15 复验仍在：C：1251 行 / 1243 首义无表项，0 行无行内拼音 ｜ 11-17 复验仍在：C/E ｜ 11-19 复验仍在：C/E：1237 行 / 1229 首义无条目（14010e6 后），全部有行内 pinyin ｜ 11-20 复验仍在：C：1237 行 / 1229 首义无条目（今日 +6 条目后待复算） ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：E/C 1223 个不同首义无条目（昨 1225）；今日 769d9fa 加 怀孕 后 1221 ｜ 11-23 复验仍在：E C6：1221 → 今日 1220（敲、流入 入表，近 ×；首义集变化） ｜ 11-24 复验仍在：E：1220 → 今日改义后 1216 ｜ 11-25 复验仍在 ｜ 11-25 复验：今 1212 个首义无等级（新增 12 条 zh-pinyin 使 1216 → 1212）；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：已变，E 复验 ｜ 11-29 复验仍在：E：1187（口径略窄于昨日 1200）",
+   "reason": "D 10-06；需 append-batch / build-trio-queue 写 toned|plain|level 并一次回填 ｜ 10-16 D：1,267 首义无条目（App.tsx 注释仍 975），全部有行内 pinyin ｜ 10-29 E 复验：1286 首义无 zh-pinyin 键，全部有内联 pinyin ｜ 11-05 复验仍在：C：1264（昨 1286） ｜ 11-06 复验仍在：C/E：1264 不变 ｜ 11-09 复验：C/E 1261 行 / 1253 首义无等级（昨 1264），全部有行内拼音，0 不可打 ｜ 11-11 复验：C 1256 行 / 1248 首义无等级（daily 536 / study 516 / business 160 / indonesia 44），全部有内联 pinyin，0 个打拼音不可打｜11-12 C/E 复验仍在：1248 / 1256，无新增 ｜11-13 C 复验 1245 个主题首义无条目 ｜ 11-14 复验仍在：C/E（1251 行 / 1243 首义） ｜ 11-15 复验仍在：C：1251 行 / 1243 首义无表项，0 行无行内拼音 ｜ 11-17 复验仍在：C/E ｜ 11-19 复验仍在：C/E：1237 行 / 1229 首义无条目（14010e6 后），全部有行内 pinyin ｜ 11-20 复验仍在：C：1237 行 / 1229 首义无条目（今日 +6 条目后待复算） ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：E/C 1223 个不同首义无条目（昨 1225）；今日 769d9fa 加 怀孕 后 1221 ｜ 11-23 复验仍在：E C6：1221 → 今日 1220（敲、流入 入表，近 ×；首义集变化） ｜ 11-24 复验仍在：E：1220 → 今日改义后 1216 ｜ 11-25 复验仍在 ｜ 11-25 复验：今 1212 个首义无等级（新增 12 条 zh-pinyin 使 1216 → 1212）；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：已变，E 复验 ｜ 11-29 复验仍在：E：1187（口径略窄于昨日 1200） ｜ 12-01 复验仍在：E 4d 1191 → 套用后 1188（三条新增），全部有行内 pinyin",
    "date": "2026-11-25"
   },
   {
@@ -5091,7 +5091,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "V4：currentSession 3s 回退返回 pending 或读存储显示「仍在登录」提示 ｜ 10-15 F4 复验仍在：0.5–9 s 显示登录表单，期间 6 次 refresh 重试 ｜ 10-16 F4 复验仍在（12 s 内 7 次 refresh） ｜ 11-04 复验仍在：D s4.js：3.4 s 显示登录表单，20 s 内 7 次 refresh ｜ 11-05 复验仍在：D h3：3.6 s 显示登录表单 ｜ 11-06 复验仍在：D：3.07 s ｜ 11-09 复验仍在：D s4 3.39 s 5 次 refresh ｜ 11-11 复验仍在：D s06 3.39 s｜11-12 D 复验仍在 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D h6b ｜ 11-15 复验仍在：D：3.70 s 显示登录表单，12 s 内 5 次 refresh ｜ 11-17 复验仍在：D ｜ 11-19 复验仍在：D s11 a：3.49 s 后登录表单，会话仍在，7 次刷新退避 ｜ 11-20 复验仍在：D 代码/复现 ｜ 11-22 复验仍在：D s4，沙箱里 refresh 立即失败故 5 ms 即显登录表单（账上 3.3 s），症状同 ｜ 11-24 复验仍在：D s5/s8：缓存刷新失败后 currentSession null，登录表单显示而 token 仍在存储 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在",
+   "reason": "V4：currentSession 3s 回退返回 pending 或读存储显示「仍在登录」提示 ｜ 10-15 F4 复验仍在：0.5–9 s 显示登录表单，期间 6 次 refresh 重试 ｜ 10-16 F4 复验仍在（12 s 内 7 次 refresh） ｜ 11-04 复验仍在：D s4.js：3.4 s 显示登录表单，20 s 内 7 次 refresh ｜ 11-05 复验仍在：D h3：3.6 s 显示登录表单 ｜ 11-06 复验仍在：D：3.07 s ｜ 11-09 复验仍在：D s4 3.39 s 5 次 refresh ｜ 11-11 复验仍在：D s06 3.39 s｜11-12 D 复验仍在 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D h6b ｜ 11-15 复验仍在：D：3.70 s 显示登录表单，12 s 内 5 次 refresh ｜ 11-17 复验仍在：D ｜ 11-19 复验仍在：D s11 a：3.49 s 后登录表单，会话仍在，7 次刷新退避 ｜ 11-20 复验仍在：D 代码/复现 ｜ 11-22 复验仍在：D s4，沙箱里 refresh 立即失败故 5 ms 即显登录表单（账上 3.3 s），症状同 ｜ 11-24 复验仍在：D s5/s8：缓存刷新失败后 currentSession null，登录表单显示而 token 仍在存储 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D silent_refresh：4.3 s 出登录表单",
    "date": "2026-11-25"
   },
   {
@@ -5559,7 +5559,7 @@
    "priority": "P3",
    "status": "needs-owner",
    "commit": "",
-   "reason": "10-15 D-1 integrity FAIL；规则取舍属主人（保留专名大写还是改规则） ｜ 10-16 D 复验仍在（恰 30，全为专名/缩写）｜11-12 E/V2/VG 复验仍在（30 行，主人项） ｜11-13 E 复验仍在（恰 30，无新增）；R1/R2 都标 2101 BPJS Kesehatan，VG 判 OWNER ｜ 11-14 E/C 复验仍在（恰 30）；R1/R2 本轮都标 1862 SPT masa / 1880 UMP / 1203 subsidi BBM / 1144 Hari Kemerdekaan（R2 另标 791 surat pengantar RT），展开形见 gloss-changes-2026-11-14.md，VG 判 OWNER ｜ 11-15 复验仍在：R1/R2：1881 UMK 标 OWNER-CAPS ｜ 11-17 复验仍在：E ｜2026-11-21 复验仍在 ｜ 11-25 复验仍在 ｜ 11-28 复验仍在：E 复验",
+   "reason": "10-15 D-1 integrity FAIL；规则取舍属主人（保留专名大写还是改规则） ｜ 10-16 D 复验仍在（恰 30，全为专名/缩写）｜11-12 E/V2/VG 复验仍在（30 行，主人项） ｜11-13 E 复验仍在（恰 30，无新增）；R1/R2 都标 2101 BPJS Kesehatan，VG 判 OWNER ｜ 11-14 E/C 复验仍在（恰 30）；R1/R2 本轮都标 1862 SPT masa / 1880 UMP / 1203 subsidi BBM / 1144 Hari Kemerdekaan（R2 另标 791 surat pengantar RT），展开形见 gloss-changes-2026-11-14.md，VG 判 OWNER ｜ 11-15 复验仍在：R1/R2：1881 UMK 标 OWNER-CAPS ｜ 11-17 复验仍在：E ｜2026-11-21 复验仍在 ｜ 11-25 复验仍在 ｜ 11-28 复验仍在：E 复验 ｜ 12-01 复验仍在：E 2h 30",
    "date": "2026-11-25"
   },
   {
@@ -5811,7 +5811,7 @@
    "priority": "P3",
    "status": "needs-owner",
    "commit": "",
-   "reason": "10-16 D INFO（清单 run-b5dd199.txt words.zh-secondary-vs-first）；是否追溯适用由主人定 ｜11-13 E 复验 58 行 ｜ 11-28 复验仍在：已变，E 复验 ｜ 11-29 复验仍在：E：60 → 61（6f5d565 后）",
+   "reason": "10-16 D INFO（清单 run-b5dd199.txt words.zh-secondary-vs-first）；是否追溯适用由主人定 ｜11-13 E 复验 58 行 ｜ 11-28 复验仍在：已变，E 复验 ｜ 11-29 复验仍在：E：60 → 61（6f5d565 后） ｜ 12-01 复验仍在：E 2p 61 不变",
    "date": "2026-10-16"
   },
   {
@@ -6063,7 +6063,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "10-23 F3 量测（t4c-fast.cjs）；疑为红闪设计，快打者会丢键；是否缩短闪烁或缓冲按键由主人定 ｜ 10-24 F1 复验仍在（if (wrongFlash) return） ｜ 11-04 复验仍在：A ｜ 11-05 复验仍在：A：x 后 60 ms 的 hello 被丢 ｜ 11-06 复验仍在：A：x 后 60 ms 打 hello 全丢 ｜ 11-09 复验仍在：A x 后 60 ms 打 hello 框空 ｜ 11-11 复验仍在：A｜11-12 A 复验仍在 ｜ 11-15 复验仍在：A：x 后 60 ms 的 hello 被丢（01/20 框空） ｜ 11-17 复验仍在：A/C ｜ 11-19 复验仍在：A audit.log：错键后 30 ms 整词被丢 ｜ 11-20 复验仍在：A D1 ｜ 11-22 复验仍在：A；11-26 复验仍在 ｜ 11-27 复验仍在：A ｜ 11-28 复验仍在：A 复验",
+   "reason": "10-23 F3 量测（t4c-fast.cjs）；疑为红闪设计，快打者会丢键；是否缩短闪烁或缓冲按键由主人定 ｜ 10-24 F1 复验仍在（if (wrongFlash) return） ｜ 11-04 复验仍在：A ｜ 11-05 复验仍在：A：x 后 60 ms 的 hello 被丢 ｜ 11-06 复验仍在：A：x 后 60 ms 打 hello 全丢 ｜ 11-09 复验仍在：A x 后 60 ms 打 hello 框空 ｜ 11-11 复验仍在：A｜11-12 A 复验仍在 ｜ 11-15 复验仍在：A：x 后 60 ms 的 hello 被丢（01/20 框空） ｜ 11-17 复验仍在：A/C ｜ 11-19 复验仍在：A audit.log：错键后 30 ms 整词被丢 ｜ 11-20 复验仍在：A D1 ｜ 11-22 复验仍在：A；11-26 复验仍在 ｜ 11-27 复验仍在：A ｜ 11-28 复验仍在：A 复验 ｜ 12-01 复验仍在：A t14",
    "date": "2026-11-22"
   },
   {
@@ -7368,7 +7368,7 @@
    "priority": "P3",
    "status": "needs-owner",
    "commit": "",
-   "reason": "B 普查；与既有「横幅 role=status」主人项同组 ｜11-13 B 复验仍在 ｜ 11-14 复验仍在：B ｜ 11-17 复验仍在：B ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：已变，F 复验 ｜ 11-29 复验仍在",
+   "reason": "B 普查；与既有「横幅 role=status」主人项同组 ｜11-13 B 复验仍在 ｜ 11-14 复验仍在：B ｜ 11-17 复验仍在：B ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：已变，F 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：F live=0 除账号页",
    "date": "2026-11-25"
   },
   {
@@ -7377,7 +7377,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "A 追踪；非最小改动 ｜ 11-04 复验仍在：A ｜ 11-05 复验仍在：A：zh-pinyin.json 延迟 1.5 s，页眉 en → zh 整应用换加载屏 ｜ 11-06 复验仍在：A：zh-pinyin.json 延迟 1.5 s，页眉 en → zh 整应用换加载屏 ｜ 11-09 复验仍在：A ｜ 11-11 复验仍在：A｜11-12 C 复验仍在 ｜ 11-15 复验仍在：A：en→zh 拼音表延迟 1.5 s 整应用换加载屏 ｜ 11-19 复验仍在：A/B：id→zh 出现一次 .loading-screen ｜ 11-20 复验仍在：A D3：15 × 100 ms 加载屏 ｜ 11-22 复验仍在：B ｜ 11-28 复验仍在：B 复验 ｜ 11-29 复验仍在",
+   "reason": "A 追踪；非最小改动 ｜ 11-04 复验仍在：A ｜ 11-05 复验仍在：A：zh-pinyin.json 延迟 1.5 s，页眉 en → zh 整应用换加载屏 ｜ 11-06 复验仍在：A：zh-pinyin.json 延迟 1.5 s，页眉 en → zh 整应用换加载屏 ｜ 11-09 复验仍在：A ｜ 11-11 复验仍在：A｜11-12 C 复验仍在 ｜ 11-15 复验仍在：A：en→zh 拼音表延迟 1.5 s 整应用换加载屏 ｜ 11-19 复验仍在：A/B：id→zh 出现一次 .loading-screen ｜ 11-20 复验仍在：A D3：15 × 100 ms 加载屏 ｜ 11-22 复验仍在：B ｜ 11-28 复验仍在：B 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：B ready-gate.js：快网 30–50 ms 闪现，zh-pinyin 延迟 2.5 s 则整轮往返（设置页亦消失）；第二次切换无",
    "date": "2026-11-22"
   },
   {
@@ -7386,7 +7386,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "A 追踪；按打字文本去重需同步 wordValue 的用处 ｜ 11-04 复验仍在：A；A 的补丁（typedValue 去重）会让 full / very / because 的平行行退出练习（en 3879 → 3876），改为需主人决定 ｜ 11-05 复验仍在：A：full / full (after eating) 仍两张卡，需主人 ｜ 11-06 复验仍在：A：en 格仍列 full 与 full (after eating) ｜ 11-09 复验仍在：A full / full (after eating) 两卡同打 ｜ 11-11 复验仍在：A 3 对｜11-12 A 复验仍在 ｜11-13 生成器侧已堵（e44d7d4）；practisedOnce 侧照旧 ｜ 11-15 复验仍在：A：full / full (after eating)、very、because 三对仍按原值去重 ｜ 11-19 复验仍在：A：full / full (after eating) 等 3 对复习各服一次 ｜ 11-20 复验仍在：A 代码/复现 ｜ 11-22 复验仍在：A ｜ 11-23 复验仍在：E：去注后重复 3 对（full/very/because） ｜ 11-24 复验仍在：E：because / full / very 3 对 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：A ｜ 11-28 复验仍在：A/B/E 复验 ｜ 11-29 复验仍在",
+   "reason": "A 追踪；按打字文本去重需同步 wordValue 的用处 ｜ 11-04 复验仍在：A；A 的补丁（typedValue 去重）会让 full / very / because 的平行行退出练习（en 3879 → 3876），改为需主人决定 ｜ 11-05 复验仍在：A：full / full (after eating) 仍两张卡，需主人 ｜ 11-06 复验仍在：A：en 格仍列 full 与 full (after eating) ｜ 11-09 复验仍在：A full / full (after eating) 两卡同打 ｜ 11-11 复验仍在：A 3 对｜11-12 A 复验仍在 ｜11-13 生成器侧已堵（e44d7d4）；practisedOnce 侧照旧 ｜ 11-15 复验仍在：A：full / full (after eating)、very、because 三对仍按原值去重 ｜ 11-19 复验仍在：A：full / full (after eating) 等 3 对复习各服一次 ｜ 11-20 复验仍在：A 代码/复现 ｜ 11-22 复验仍在：A ｜ 11-23 复验仍在：E：去注后重复 3 对（full/very/because） ｜ 11-24 复验仍在：E：because / full / very 3 对 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：A ｜ 11-28 复验仍在：A/B/E 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：E 2d 三对不变",
    "date": "2026-11-25"
   },
   {
@@ -7845,7 +7845,7 @@
    "priority": "P3",
    "status": "needs-owner",
    "commit": "",
-   "reason": "C hunt2.cjs 复现；卡片诚实不承诺；改法 1 行 existing.step >= 0 会改变完成卡承诺——设计项｜11-12 C 复验仍在（主人项） ｜ 11-14 复验仍在：C srs-unit ｜ 11-17 复验仍在：A ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：C ｜ 11-23 复验仍在：A Z16b / C：10 分钟内重做保持 step −1 ｜ 11-24 复验仍在：A/C：复习两 lapsed 词答对后仍 step −1 due +10 min，卡片不称明天 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：A/C 复验 ｜ 11-29 复验仍在",
+   "reason": "C hunt2.cjs 复现；卡片诚实不承诺；改法 1 行 existing.step >= 0 会改变完成卡承诺——设计项｜11-12 C 复验仍在（主人项） ｜ 11-14 复验仍在：C srs-unit ｜ 11-17 复验仍在：A ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：C ｜ 11-23 复验仍在：A Z16b / C：10 分钟内重做保持 step −1 ｜ 11-24 复验仍在：A/C：复习两 lapsed 词答对后仍 step −1 due +10 min，卡片不称明天 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：A/C 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：C srstest / finish.cjs",
    "date": "2026-11-25"
   },
   {
@@ -8367,7 +8367,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D s2b 复现；修法需面板推送期间让 autoPush 让路且不能因挂起读取永久阻塞 autoPush，留账；11-18 复验仍在，非琐碎 P3，留账 ｜ 11-19 复验仍在：D s03 c：立即同步 被 autoPush 取代后只剩旧「上次同步」 ｜ 11-20 复验仍在：D s04 a ｜ 11-22 复验仍在：D ｜ 11-24 复验仍在：D：未复跑，照旧 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在",
+   "reason": "D s2b 复现；修法需面板推送期间让 autoPush 让路且不能因挂起读取永久阻塞 autoPush，留账；11-18 复验仍在，非琐碎 P3，留账 ｜ 11-19 复验仍在：D s03 c：立即同步 被 autoPush 取代后只剩旧「上次同步」 ｜ 11-20 复验仍在：D s04 a ｜ 11-22 复验仍在：D ｜ 11-24 复验仍在：D：未复跑，照旧 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D superseded：5.6 s 卡片无新文案",
    "date": "2026-11-25"
   },
   {
@@ -8376,7 +8376,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D s5 两构建同；可经 localStorage 共享代计数，彻底修需 version 列（主人项）；11-18 复验仍在，非琐碎 P3，留账 ｜ 11-19 复验仍在：D s04 同一运行 ｜ 11-20 复验仍在：D s04 b ｜ 11-22 复验仍在：D ｜ 11-24 复验仍在：D：未复跑；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在",
+   "reason": "D s5 两构建同；可经 localStorage 共享代计数，彻底修需 version 列（主人项）；11-18 复验仍在，非琐碎 P3，留账 ｜ 11-19 复验仍在：D s04 同一运行 ｜ 11-20 复验仍在：D s04 b ｜ 11-22 复验仍在：D ｜ 11-24 复验仍在：D：未复跑；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D twotab：同机两页签共享 localStorage 故无丢失",
    "date": "2026-11-24"
   },
   {
@@ -8511,7 +8511,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D-2；修法需在 upsert 上要 count=exact（或 status===201）并在 count≠1 时抛错——沙箱无法对真实 Supabase/PostgREST 核对 POST 的 Content-Range 形状，判断错了会拒绝线上每一次写入（P1 回归）；dbf8d9d 的读取侧同样仍未线上核对，等主人线上确认后一并处理；下次真实数据变化即自愈 ｜ 11-19 复验仍在：D s05 e：无体 200 → 「上次同步」置位、行未写；仍不修（需线上 PostgREST） ｜ 11-20 复验仍在：D s03：POST 无体 200 → 已同步，云端 0 写入，照旧需线上核对 ｜ 11-22 复验仍在：D ｜ 11-23 复验仍在：D：无体 200 读取侧已防，写入侧照旧 ｜ 11-24 复验仍在：D：写入侧未动；读取侧今日 5f849f6 加会话守卫（见 fixed 项） ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在",
+   "reason": "D-2；修法需在 upsert 上要 count=exact（或 status===201）并在 count≠1 时抛错——沙箱无法对真实 Supabase/PostgREST 核对 POST 的 Content-Range 形状，判断错了会拒绝线上每一次写入（P1 回归）；dbf8d9d 的读取侧同样仍未线上核对，等主人线上确认后一并处理；下次真实数据变化即自愈 ｜ 11-19 复验仍在：D s05 e：无体 200 → 「上次同步」置位、行未写；仍不修（需线上 PostgREST） ｜ 11-20 复验仍在：D s03：POST 无体 200 → 已同步，云端 0 写入，照旧需线上核对 ｜ 11-22 复验仍在：D ｜ 11-23 复验仍在：D：无体 200 读取侧已防，写入侧照旧 ｜ 11-24 复验仍在：D：写入侧未动；读取侧今日 5f849f6 加会话守卫（见 fixed 项） ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D push_errors 200-empty：已同步、不重试",
    "date": "2026-11-25"
   },
   {
@@ -8655,7 +8655,7 @@
    "priority": "P3",
    "status": "needs-owner",
    "commit": "",
-   "reason": "A 观察：代码有意（每日目标 = 打出的词，与累计打词一致）；跳过是否该计入由主人定 ｜ 11-23 复验仍在：A：跳过不计入 ketiklab-days ｜ 11-24 复验仍在：A：2 次跳过 → 今日目标 18/20，attempts 20 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：A 复验",
+   "reason": "A 观察：代码有意（每日目标 = 打出的词，与累计打词一致）；跳过是否该计入由主人定 ｜ 11-23 复验仍在：A：跳过不计入 ketiklab-days ｜ 11-24 复验仍在：A：2 次跳过 → 今日目标 18/20，attempts 20 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：A 复验 ｜ 12-01 复验仍在：A t3 / t11：19/20",
    "date": "2026-11-25"
   },
   {
@@ -8817,7 +8817,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "E check.py WARN；非授权缺口，仅当主人希望 SOURCES.md 为完整目录清单时补 ｜ 11-22 复验仍在：E ｜ 11-24 复验仍在：E：仍未列 history / manifest / pay ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验",
+   "reason": "E check.py WARN；非授权缺口，仅当主人希望 SOURCES.md 为完整目录清单时补 ｜ 11-22 复验仍在：E ｜ 11-24 复验仍在：E：仍未列 history / manifest / pay ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验 ｜ 12-01 复验仍在：E 6c",
    "date": "2026-11-25"
   },
   {
@@ -8988,7 +8988,7 @@
    "priority": "P3",
    "status": "needs-owner",
    "commit": "",
-   "reason": "E 发现；grandma / grandmother 在英语里是两个词（口语 / 正式），合并需删一行并失去 trio:grandma 进度键；由主人定：合并、或 grandma id 改回 oma / zh 改 外婆 以区分、或保留 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：A/E 复验 ｜ 11-29 复验仍在",
+   "reason": "E 发现；grandma / grandmother 在英语里是两个词（口语 / 正式），合并需删一行并失去 trio:grandma 进度键；由主人定：合并、或 grandma id 改回 oma / zh 改 外婆 以区分、或保留 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：A/E 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：E 2r 仍 grandma",
    "date": "2026-11-25"
   },
   {
@@ -9024,7 +9024,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D s12 观察，两构建相同；留账 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在",
+   "reason": "D s12 观察，两构建相同；留账 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D silent30：34.4 s 才报 同步没有响应",
    "date": "2026-11-25"
   },
   {
@@ -9096,7 +9096,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "F dom.cjs；通用缩写，可接受；若要改 TX(\"每分钟词数\",\"KPM\",\"WPM\")；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F/L 复验 ｜ 11-29 复验仍在",
+   "reason": "F dom.cjs；通用缩写，可接受；若要改 TX(\"每分钟词数\",\"KPM\",\"WPM\")；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F/L 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：F keys.mjs 唯一单语标签",
    "date": "2026-11-25"
   },
   {
@@ -9202,9 +9202,9 @@
    "fingerprint": "pinyin-rung-paused-in-first-second-status-says-start",
    "title": "打拼音 档：打第一个字母后在首个时钟 tick 前暂停（页眉 暂停 / Escape），状态行与页眉按钮说 开始 而非 继续（App.tsx 状态行只看 seconds>0 || typed.length，typed 是 App 框的）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": null,
-   "reason": "仅会话首秒；需把拼音框字母暴露给 App（如导出 ref）；C t6 S 复现 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：C 复验 ｜ 11-29 复验仍在",
+   "status": "fixed",
+   "commit": "e78e879",
+   "reason": "ZhSteps 导出 keptPinyinLetters()（kept.typed，仅 pinyin 键），App 状态行计入；M/t_pystatus.js 基线 按任意键开始 → 补丁 按任意键继续，新卡仍 开始；C paused-status.cjs 补丁 Escape / 暂停 两路 continue",
    "date": "2026-11-26"
   },
   {
@@ -9249,7 +9249,7 @@
    "priority": "释义",
    "status": "needs-owner",
    "commit": null,
-   "reason": "见 vg-2026-11-26.md",
+   "reason": "见 vg-2026-11-26.md ｜ 12-01 复验仍在：765 saucepan 今日两读者同串 炖锅；深平底锅，VG 驳（炖锅 为煲）",
    "date": "2026-11-26"
   },
   {
@@ -9465,7 +9465,7 @@
    "priority": "P3",
    "status": "needs-owner",
    "commit": "",
-   "reason": "C t_tomorrow_count.js 运行 C 观察；是否把 tm 一并写入 ketiklab-position 由主人定（少报不违反「只报 SRS 实写」） ｜ 11-29 复验仍在",
+   "reason": "C t_tomorrow_count.js 运行 C 观察；是否把 tm 一并写入 ketiklab-position 由主人定（少报不违反「只报 SRS 实写」） ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：A t11：卡 15 / 库 18",
    "date": "2026-11-28"
   },
   {
@@ -9571,9 +9571,9 @@
    "fingerprint": "auth-429-html-page-banner-without-status",
    "title": "auth 请求（登录 / 忘记密码）收到网关 429 HTML 页时 auth-js 抛 AuthUnknownError 无 status，横幅无「(429)」；503 页与进度写入 429 都有状态",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "D probes autherrors:zh 复现；修法需给 createClient 包一层 global.fetch 把非 JSON 的 /auth/v1/ 错误页改写为带 code 的 JSON，影响面较大，今日未动",
+   "status": "fixed",
+   "commit": "9bfa4fc",
+   "reason": "createClient global.fetch 包装：/auth/v1/ 非 JSON 错误页改写为 {msg, error_code: status} 的 JSON 并保留状态；M/t_auth429.js 基线 429 无码 → 补丁 (429)，503 (503) 不变；M/t_auth_json.js JSON 错误三例文案不变；D signin_errors / push_errors 复跑一致",
    "date": "2026-11-29"
   },
   {
@@ -9600,7 +9600,7 @@
    "priority": "P3",
    "status": "needs-owner",
    "commit": "",
-   "reason": "F probe.mjs 观察；是否随主题改写 meta（或加 media=(prefers-color-scheme: dark) 第二条）属设计，归主人",
+   "reason": "F probe.mjs 观察；是否随主题改写 meta（或加 media=(prefers-color-scheme: dark) 第二条）属设计，归主人 ｜ 12-01 复验仍在：L 92 深色格 #7165eb vs rgb(17,18,24)",
    "date": "2026-11-29"
   },
   {
@@ -9627,7 +9627,7 @@
    "priority": "释义",
    "status": "needs-owner",
    "commit": "",
-   "reason": "vg-2026-11-29.md §4；两读者同标但领首不同，由主人定",
+   "reason": "SPLIT 4：665 population administration zh（VG 倾向 人口管理；户籍管理）、954 first-level health facility zh、1823 three-wheeler zh、3561 barracuda zh ｜ 12-01：665 / 1823 第 2 轮仍 SPLIT（并入 gloss-owner-split-2026-12-01）；954 降为单读者 ☆；3561 两读者 OK 消退",
    "date": "2026-11-29"
   },
   {
@@ -9636,7 +9636,7 @@
    "priority": "释义",
    "status": "needs-owner",
    "commit": "",
-   "reason": "vg-2026-11-29.md §3",
+   "reason": "vg-2026-11-29.md §3 ｜ 12-01 复验仍在：1752 / 2890 / 1618 / 2170 / 2888 / 3517 / 3748 今日不在样本或两读者 OK",
    "date": "2026-11-29"
   },
   {
@@ -9683,6 +9683,105 @@
    "commit": "",
    "reason": "V t_favlegacy.cjs；收藏按 moves 而非词典豁免的 keyed 迁移，若钉 拍手 → applaud 可只移星不动豁免的 SRS 行，由主人定",
    "date": "2026-11-29"
+  },
+  {
+   "fingerprint": "learn-click-away-leaves-focus-mode-veiled",
+   "title": "打字中点卡片外（指标条 / 空白处）：App 框失焦，时钟停、遮罩出，但 running 仍为 true：页面留在 .app.focused（侧栏隐藏、章节导航 / 模式行消失、状态行 专注模式、页眉 暂停），与 Escape / 切视图已修的两例同根（点击路径）",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "5e1b1ad",
+   "reason": "A t14_flash / t6_clock；框 onBlur 与 Escape 同：leftByKey + setRunning(false)；页眉 开始/暂停 按钮 onMouseDown preventDefault 保焦（第一版无此项时 暂停 点击先失焦暂停再被 click 重启，A t6 抓到后补）",
+   "date": "2026-12-01"
+  },
+  {
+   "fingerprint": "pinyin-box-click-away-clock-runs-on-in-focus-mode",
+   "title": "打拼音 档：点击 / 轻触框外任意处失焦后时钟继续走、状态 专注模式、页眉 暂停（阶梯无遮罩，veiledRef 为 false；Escape 11 月已修而失焦未修）；完成卡用时 / WPM 含未打字秒数",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "d4298f1",
+   "reason": "C clickaway.cjs / blur.cjs；框 onBlur 在 isRunning 时调 onLeave；zh-skip 按钮 onMouseDown preventDefault 免得跳过后下一卡暂停",
+   "date": "2026-12-01"
+  },
+  {
+   "fingerprint": "ladder-rungs-status-promises-any-key-or-tap-but-only-space-or-pick-starts",
+   "title": "认读 / 选汉字 新卡状态行说 按任意键开始（触屏 点击开始 / 点击卡片开始）但字母 / 方向键 / 点词皆无反应：认读 只认 SPACE / ENTER / 按钮，选汉字 只认选项或 1–4",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "58cda09",
+   "reason": "C anykey.cjs / touch2.cjs（后者 mk() 写死 4180，补丁以 M/t_tablet.js 复验）；状态行按档位改文案：认读 按空格开始 / 点击按钮开始、选汉字 选汉字开始，暂停态为 继续 形式；抽为 startHint 助手（无 hook）",
+   "date": "2026-12-01"
+  },
+  {
+   "fingerprint": "restore-knownlang-regex-accepts-trio-key-with-blank-word",
+   "title": "srs.ts restoreRecords 的 knownLang 正则 (?:trio:)? 可回溯，\"zh:trio: \"（空白词）靠 trio 的 t 通过守卫，回来即到期并被复习退休",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "23b80e7",
+   "reason": "C srstest.cjs；改为 ^(zh|id|en):(?:trio:(?=[^\\s:])|(?!trio:))[^\\s:]；补丁 bundle 丢 \"zh:trio: \"，其余 24 种键形不变",
+   "date": "2026-12-01"
+  },
+  {
+   "fingerprint": "mount-name-refused-then-bare-blur-wipes-device-name",
+   "title": "账号 profile 行无名、挂载保存设备名被拒（429 / 42501）后 profName 留 \"\"：未编辑的 focus+blur 再发保存，再被拒时 onName(profName) = onName(\"\") 抹掉设备名（页眉 学习者、ketiklab-name 空），下次 autoPush 把空名推上云",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "ff93f30",
+   "reason": "D scen.js refusedblur:zh/:en；被拒时只在账号有名字（profName 非空）时回退，空行则设备名不动，横幅照旧报 名字没有保存",
+   "date": "2026-12-01"
+  },
+  {
+   "fingerprint": "zh-pinyin-hang-holds-loading-screen-indefinitely",
+   "title": "中文学习者 zh-pinyin.json 请求永不应答（lie-fi）时整应用停在 正在加载词库 不设时限（words / readings / manifest 已到）；500 / 404 即刻 settle 并降级，只有挂起无覆盖",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "476184f",
+   "reason": "B final2.js (g)；useZhMap 加 AbortController 20 s 放弃后 settle（降级同失败抓取，known ladder-degrades-when-zh-pinyin-missing）；M/t_hang.js 基线 22 s 仍加载屏、补丁 22 s 出卡 你好 82 章",
+   "date": "2026-12-01"
+  },
+  {
+   "fingerprint": "header-language-select-enters-focus-mode-and-starts-clock",
+   "title": "页眉学习语言 select 一改（未打字）即进专注模式：changeLanguage 30 ms 后 refocus 输入框，onFocus setRunning(true)，侧栏 / 底栏消失、页眉 暂停、时钟开走；375 触屏同（底栏只能靠 暂停 找回）",
+   "priority": "P3",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "B select-focus.js；refocus 为代码有意（注释 this tab's own change refocuses），属设计：select 改动是否该算开始手势由主人定",
+   "date": "2026-12-01"
+  },
+  {
+   "fingerprint": "gloss-keep-star-2026-12-01",
+   "title": "释义 KEEP ★ 2（两读者同替换、VG 驳回）：1037 souvenir 伴手礼（id oleh-oleh 正是伴手礼）、3341 guidebook panduan（精确性）；☆ 7（单读者 / 携带轮次，点头即改）：954、1465 小吃摊、2070 执行差距；执行落差（第 2 轮）、3202 ordner（第 2 轮）、3563 删蛴、3640 侵占（第 2 轮）、3804（第 2 轮）",
+   "priority": "释义",
+   "status": "deferred",
+   "commit": "",
+   "reason": "vg-2026-12-01.md；明日优先复读",
+   "date": "2026-12-01"
+  },
+  {
+   "fingerprint": "gloss-owner-split-2026-12-01",
+   "title": "释义 OWNER 6：765 saucepan 炖锅；深平底锅（今日两读者同串，VG 注 炖锅 为煲）、820 masa pemeliharaan（六读）、3295 ekuatorial / 3531 beraroma lemon（形容词词头组）、3538 situate 安置、3624 cubby bilik（偏马来 ms 5.72 > id 4.01）；SPLIT 3：349 boarding house 出租屋 / 寄宿公寓（VG 倾向 R1，#392 寄宿房租 应同步）、665（第 2 轮，VG 倾向 人口管理；户籍管理）、1823（第 2 轮，VG 倾向 三轮摩托车；机动三轮车）",
+   "priority": "释义",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "vg-2026-12-01.md；按规则不改",
+   "date": "2026-12-01"
+  },
+  {
+   "fingerprint": "rung-pill-click-swallowed-by-blur-pause-layout-shift",
+   "title": "V 对 5e1b1ad / d4298f1 的攻击（今日引入，合入前修）：时钟运行中按档位药丸或页眉词库 / 主题按钮，mousedown 失焦 → 暂停 → 退出专注模式重排 33–98 px，mouseup 落在别处，click 不触发：打字中无法换档、词库页打不开（桌面 / Pixel 7 / 1024 触屏）",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "1ff7cef",
+   "reason": "V t3_shift.js；两框 onBlur 以 relatedTarget.closest('header, .zh-ladder, .review-banner') 判定为按控件则不暂停（leftForControl）；打拼音 框在 over.current 后亦不暂停（V 注 2 done 窗口点击令下一卡暂停）；补丁复跑 t3_shift 12 格全部命中、t1_blur / t2_zh P 段、A t6 / t14、C clickaway 一致",
+   "date": "2026-12-01"
+  },
+  {
+   "fingerprint": "first-card-miss-then-pause-says-start",
+   "title": "首卡（时钟 00:00）打拼音 打错一字（框回滚为空）或 选汉字 选错后、首个 tick 前暂停：状态行仍为新卡文案 按任意键开始 / 选汉字开始，而 lapse 已写入",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "V t10_firstcard.js / t2c_review.js，两构建皆有（既有）；e78e879 只覆盖留有字母的框；需把本卡已记失误暴露给状态行（如 wrongCountWord / ZhSteps wrong），今日未动",
+   "date": "2026-12-01"
   }
  ]
 }
