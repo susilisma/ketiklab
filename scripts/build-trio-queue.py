@@ -261,7 +261,9 @@ def main():
 
     picked, seen_scan = [], 0
     per_cat = {"daily": 0, "business": 0, "study": 0}
-    cap = max(1, WORDS // 3 + WORDS // 10)
+    # three categories together must be able to hold WORDS: with floor division a run asking for
+    # 4, 5, 7 or 8 words admitted only 3, 3, 6 or 6 and then blamed an exhausted pool
+    cap = max(1, -(-WORDS // 3) + WORDS // 10)
 
     for w in top_n_list("en", 80000):
         if len(picked) >= WORDS:
