@@ -1567,6 +1567,15 @@ export default function Home() {
     setShowLangSetup(false);
   }} />;
 
+  // the typing box unmounts with the chapter's last word and nothing took the focus: a keyboard user
+  // had to Tab from the top of the document to reach 下一章. The card's primary button takes it when
+  // the card appears and the focus is loose on <body> (a pointer's focus moves with its next click)
+  useEffect(() => {
+    if (!chapterFinished || view !== "learn") return;
+    const el = document.querySelector<HTMLButtonElement>(".chapter-actions .go");
+    if (el && (!document.activeElement || document.activeElement === document.body)) el.focus();
+  }, [chapterFinished, view]);
+
   if (!ready) {
     return <div className={dark ? "app dark" : "app"}>
       <div className="loading-screen">
