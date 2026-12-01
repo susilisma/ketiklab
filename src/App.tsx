@@ -3026,7 +3026,9 @@ export default function Home() {
       <nav>{NAV.map(item => <button key={item.id} className={view === item.id ? "nav active" : "nav"} aria-current={view === item.id ? "page" : undefined} title={t[item.id]} aria-label={item.id === "mistakes" && srs.due > 0 ? `${t[item.id]} · ${t.due} ${srs.due}` : t[item.id]} onClick={() => setView(item.id)}><i>{item.icon}</i><span>{t[item.id]}</span>{item.id === "mistakes" && srs.due > 0 && <em className="nav-badge" aria-hidden="true">{srs.due}</em>}</button>)}</nav>
       <div className="sidebar-bottom">
         <div className="mini-progress"><span>{t.daily}<b>{Math.min(todayCount, DAILY_GOAL)}/{DAILY_GOAL}</b></span><div><i style={{width:`${Math.min(todayCount / DAILY_GOAL * 100, 100)}%`}} /></div></div>
-        <button className="profile" onClick={() => setView("account")} title={TX("账号", "Akun", "Account", uiLang)}>
+        {/* named for the reader: under 640 px the name and 账号与同步 are display:none and the button's
+            content is the avatar initial alone, so a screen reader announced "?" or one letter */}
+        <button className="profile" onClick={() => setView("account")} title={TX("账号", "Akun", "Account", uiLang)} aria-label={`${profileName.trim() || TX("学习者", "Pelajar", "Learner", uiLang)} · ${TX("账号与同步", "Akun & sinkron", "Account & sync", uiLang)}`}>
           <span>{(Array.from(profileName.trim())[0] || "?").toUpperCase()}</span>
           <div><b>{profileName.trim() || TX("学习者", "Pelajar", "Learner", uiLang)}</b><small>{TX("账号与同步", "Akun & sinkron", "Account & sync", uiLang)}</small></div>
           <i>›</i>
