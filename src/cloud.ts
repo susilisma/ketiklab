@@ -35,7 +35,7 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
 // member_until / ref_code are no longer read (the membership page is unused): optional so nothing else has to change
 export type Profile = { id: string; name: string; member_until?: string | null; ref_code?: string | null };
 export type ProgressBlob = Record<string, unknown>;
-export type SyncNote = "restored" | "merged" | "switched" | "";
+export type SyncNote = "restored" | "merged" | "switched" | "signedout" | "";
 
 const ss = {
   get(k: string) { try { return sessionStorage.getItem(k) || ""; } catch { return ""; } },
@@ -230,7 +230,9 @@ export async function signOut() {
     failed = !!res.error;
   } catch { failed = true; }
   const key = `sb-${new URL(SUPABASE_URL).hostname.split(".")[0]}-auth-token`;
-  try { if (failed && localStorage.getItem(key)) { localStorage.removeItem(key); location.reload(); } } catch { /* ignore */ }
+  // ...and the reload comes back to the account panel, where the sign-in form says what happened: it used
+  // to land on the learn view, and nothing told the learner that the sign-out they waited 15 s for took
+  try { if (failed && localStorage.getItem(key)) { localStorage.removeItem(key); ss.set(NOTE_KEY, "signedout"); location.reload(); } } catch { /* ignore */ }
 }
 
 export async function resetPassword(email: string) {
@@ -278,7 +280,7 @@ export async function loadProgress(userId: string): Promise<{ ok: true; data: Pr
   // one it cannot (GoTrue down past the expiry) is "could not ask"
   const live = await supabase.auth.getSession().then(({ data }) => withUser(data.session ?? null), () => null);
   if (live?.user.id !== userId) return { ok: false, error: "session missing" };
-  const { data, error, count } = await supabase
+  const { data, error, count, status } = await supabase
     .from("progress").select("data", { count: "exact" }).eq("user_id", userId).maybeSingle();
   // a gateway's HTML page arrives whole in error.message (as on a write, saveProgress): the
   // panel's keyword matching read "offline for maintenance" or "JWT" out of it and told the
@@ -286,7 +288,9 @@ export async function loadProgress(userId: string): Promise<{ ok: true; data: Pr
   // ...with PostgREST's code: a token refused after a signing-key rotation comes back as PGRST301
   // with a message that does not say "JWT" (JWSError …), and without the code the panel told the
   // learner to try again later, when only signing in again helps — as a refused write already says
-  if (error) return { ok: false, error: /<[a-z!/]/i.test(error.message) ? "html body" : error.message, code: error.code };
+  // ...and, when PostgREST gave none, the HTTP status: a gateway's 429 or 5xx on the read showed no
+  // number while the same answer on the write showed "(429)" (saveProgress)
+  if (error) return { ok: false, error: /<[a-z!/]/i.test(error.message) ? "html body" : error.message, code: error.code || (status >= 400 ? String(status) : undefined) };
   // a 200 with an empty body or a bare `null` (a gateway's or a captive portal's, never
   // PostgREST's) parses to no row at all, and "no row yet" let linkThisDevice upload this
   // device's copy over the account's row. PostgREST's own answer carries Content-Range, so

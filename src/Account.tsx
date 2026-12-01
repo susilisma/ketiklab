@@ -83,10 +83,11 @@ function humanError(e: unknown, l: Lang): string {
   if ((ae.code === "42501" || m.includes("row-level security")) && !m.includes("cloud read failed"))
     return T("服务器拒绝了这次写入。退出后重新登录再试。", "Server menolak penulisan ini. Keluar, masuk lagi, lalu coba lagi.", "The server refused this write. Sign out, sign in again and retry.", l);
   if (m.includes("cloud write failed")) return serverTrouble(ae.code);
+  // with the code the read carried, as the write line shows it (a gateway's 429, PostgREST's own code)
   if (m.includes("cloud read failed"))
     return T("暂时读不到云端记录，没有改动任何数据，请稍后再试。",
              "Data cloud belum bisa dibaca. Tidak ada yang diubah — coba lagi nanti.",
-             "Could not read the cloud copy; nothing was changed. Try again later.", l);
+             "Could not read the cloud copy; nothing was changed. Try again later.", l) + (ae.code && /^[A-Za-z0-9_]{2,24}$/.test(String(ae.code)) ? ` (${ae.code})` : "");
   if (m.includes("email not confirmed"))
     return T("这个邮箱还没确认。去收件箱（含垃圾邮件）点确认链接后再登录。",
              "Email ini belum dikonfirmasi. Cek inbox (dan folder spam), klik tautannya, lalu masuk lagi.",
@@ -500,6 +501,10 @@ export function Account({ uiLang, name, onName }: {
     ? T("已把云端的记录合并到这台设备。", "Data dari cloud sudah digabung ke perangkat ini.", "The cloud's progress was merged into this device.", uiLang)
     : note === "switched"
     ? T("这台设备已换成这个账号的记录。", "Perangkat ini sekarang memakai data akun ini.", "This device now holds this account's progress.", uiLang)
+    // a sign-out whose revocation never answered (cloud.ts signOut, 15 s): the session is gone from this
+    // device either way, and the panel says so instead of a silent landing on the learn view
+    : note === "signedout"
+    ? T("已在这台设备上退出登录。服务器没有响应，记录仍在本机。", "Sudah keluar dari perangkat ini. Server tidak merespons; datamu masih di perangkat ini.", "Signed out on this device. The server did not respond; your progress is still here.", uiLang)
     : "";
 
   if (!ready) return <p className="acct-note">{T("加载中…", "Memuat…", "Loading…", uiLang)}</p>;
