@@ -553,6 +553,11 @@ export default function Home() {
   const skipRef = useRef<() => void>(() => {});
   // the window key handler is bound once per view, so it reads these through refs
   const runningRef = useRef(false);
+  // the box a control press left behind, focused again once the press is done (20 ms, after the click
+  // lands): a rung pill, the header's theme button and the review banner's 退出复习 are exempt from the
+  // blur-is-a-pause rule (leftForControl), so with the clock running they otherwise leave a veiled card
+  // inside focus mode, the header still saying 暂停 and nothing focused — the state 5e1b1ad removed
+  const refocusBox = () => { if (runningRef.current) setTimeout(() => (input.current ?? document.querySelector<HTMLInputElement>(".zh-typebox"))?.focus(), 20); };
   const veiledRef = useRef(false);
   const targetRef = useRef("");
   const readingInput = useRef<HTMLTextAreaElement>(null);
@@ -2944,6 +2949,9 @@ export default function Home() {
     chapterStart.current = secondsRef.current - (mid?.el ?? 0);
     // same as startReview: the slip noted inside the review must not grade the list's word
     setIndex(pos); setTyped(""); resetWordRun(); slipOn.current = ""; autoSpokenWord.current = null;
+    // the banner's button took the focus without pausing (leftForControl): the list's card gets it back,
+    // as a rung pill gives it back — the clock ran on behind a veiled card in focus mode
+    if (!restore) refocusBox();
   }
   function practiceWord(w: Word, lg: Lang = lang) {
     setReviewKeys(null);
@@ -3030,7 +3038,7 @@ export default function Home() {
         {/* a review session is its own list: the button names it, not the category or the rung's narrowed total it would otherwise print ("Business & Work · 2 / 614") */}
         <button className="chapter" onClick={() => setView("library")}><small>{t.choose}</small><b><span>{reviewKeys ? t.reviewing : dictInfo ? dictName(dictInfo) : source === "fav" ? TX("我的收藏", "Favorit saya", "My favorites", uiLang) : ladder.broad ? TX("入门阶梯", "Tangga dasar", "Starter ladder", uiLang) : (category === "all" ? t.all : CATEGORY_META[category][uiLang])}</span>{/* no-break spaces inside the count: on a phone the span wraps as a whole, so a line never ends "53 /" or clips the last digit (the space before the dot is the one break the line is allowed) */}<span>{` ·\u00a0${reviewKeys ? learnItems.length : activeItems.length}${ladderNarrowed && !reviewKeys ? `\u00a0/\u00a0${activeWords.length}` : ""}`}</span></b></button>
         <div className="header-actions">
-          <button className="round" onClick={() => setDark(v => !v)} aria-label={dark ? TX("浅色模式", "Mode terang", "Light mode", uiLang) : TX("深色模式", "Mode gelap", "Dark mode", uiLang)}>{dark ? "☀" : "☾"}</button>
+          <button className="round" onClick={() => { setDark(v => !v); refocusBox(); }} aria-label={dark ? TX("浅色模式", "Mode terang", "Light mode", uiLang) : TX("深色模式", "Mode gelap", "Dark mode", uiLang)}>{dark ? "☀" : "☾"}</button>
           <label className="language"><span aria-hidden="true">文</span><select key={narrowRow ? "narrow" : "wide"} value={lang} onChange={e => changeLanguage(e.target.value as Lang)} aria-label={t.language}><option value="zh" lang="zh-CN">中文</option><option value="id" lang="id">{/* a select is as wide as its longest option: on a phone the long name took 154px and squeezed the word-list button to 16–27px; the key remounts the select when the row narrows, since Chromium keeps the width it measured from the long option when only the option text changes (landscape → portrait) */}{narrowRow ? "Indonesia" : "Bahasa Indonesia"}</option><option value="en" lang="en">English</option></select></label>
           <button className={running ? "primary running" : "primary"} onMouseDown={e => e.preventDefault()} onClick={start} disabled={view === "learn" && chapterFinished && !running}>{running ? t.pause : t.start}<span>→</span></button>
         </div>
@@ -3108,7 +3116,7 @@ export default function Home() {
               // the 打拼音 box focuses itself on mount; the 输入法 box did not, so a pill pressed with
               // the clock running left a veiled card ("press any key to continue") inside focus mode
               // with the header still saying 暂停 — the box is focused as 开始 focuses it
-              if (runningRef.current) setTimeout(() => (input.current ?? document.querySelector<HTMLInputElement>(".zh-typebox"))?.focus(), 20); }}>
+              refocusBox(); }}>
               <i>{st.num}</i>{uiLang === "zh" ? st.zh : uiLang === "id" ? st.idn : st.en}
             </button>)}
           </div>}
