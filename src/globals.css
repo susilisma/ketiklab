@@ -546,7 +546,9 @@ html.dark{color-scheme:dark}.dark .language option,.dark .setting option,.dark .
 /* a phone keyboard leaves the 44px reading box one line tall for a line that wraps to three */
 @media(max-width:640px){.reading-input-wrap textarea{height:auto;min-height:70px;overflow:auto}}
 /* print: the fixed sidebar and the sticky header were repeated on every sheet of a 27-page Word Lists printout and the content sat 220px to the right; on paper there is nothing to navigate */
-@media print{.sidebar,.main>header{display:none}.main{margin-left:0;padding-bottom:0;transition:none}}
+@media print{.sidebar,.main>header{display:none}.main{margin-left:0;padding-bottom:0;transition:none}.app{transition:none}
+/* paper is white and browsers skip backgrounds: the dark theme's near-white text printed invisible */
+html.dark,.app.dark{--bg:#fff;--surface:#fff;--text:#171822;--muted:#62657a;--line:#e7e8ee;--purple:#7165eb;--purple-soft:#eeecff;--danger:#c4394b;--sidebar:#fff;--shadow:none}}
 
 /* The finish card earns the right to say two things: what comes back tomorrow, and where to
    find it. Both are one line; the install line can be dismissed and never returns. */
