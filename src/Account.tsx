@@ -101,10 +101,15 @@ function humanError(e: unknown, l: Lang): string {
     return T("这个网络的尝试次数太多，请等几分钟再试。",
              "Terlalu banyak percobaan dari jaringan ini. Tunggu beberapa menit, lalu coba lagi.",
              "Too many attempts from this network. Wait a few minutes and try again.", l);
-  if (m.includes("rate limit"))
+  // only the mail limit GoTrue names as such: the gateway's own throttle is JSON too ("API rate limit
+  // exceeded", status 429, no code), passes fetchWithGatewayStatus untouched and used to be reported
+  // here as the email limit — on a password sign-in, where no mail is involved, telling the learner to
+  // wait an hour. It takes the server line with its status, as the same 429 on a progress write does
+  if (ae.code === "over_email_send_rate_limit" || m.includes("email rate limit"))
     return T("发信次数达到上限，请等一小时再试。",
              "Batas pengiriman email tercapai. Coba lagi dalam satu jam.",
              "Email sending limit reached. Try again in an hour.", l);
+  if (m.includes("rate limit")) return serverTrouble(typeof ae.status === "number" ? ae.status : ae.code);
   if (m.includes("already registered") || m.includes("already exists"))
     return T("这个邮箱已经注册过了，直接登录即可。",
              "Email ini sudah terdaftar. Silakan masuk saja.",
