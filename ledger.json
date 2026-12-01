@@ -195,7 +195,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "已确认只影响云端且下一次推送自愈；彻底修需 version 列（schema 变更，主人定） ｜ 11-04 复验仍在：D 代码 ｜ 11-05 复验仍在：D 代码 ｜ 11-06 复验仍在：D 代码 ｜ 11-09 复验仍在：D 代码 cloud.ts:474–488 ｜ 11-11 复验仍在：D s24 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D h11 ｜ 11-15 复验仍在：D：代码 + 手动推送场景（见 manual-push-no-generation-guard） ｜ 11-17 复验仍在：D ｜ 11-19 复验仍在：D s04：标签 A 过期读写掉 C 的收藏 ｜ 11-20 复验仍在：D s04 b 两设备 ｜ 11-22 复验仍在：D ｜ 11-24 复验仍在：D：代码未变 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D autopush：B 设备在 A 读取期间写的星在 A upsert 后丢失",
+   "reason": "已确认只影响云端且下一次推送自愈；彻底修需 version 列（schema 变更，主人定） ｜ 11-04 复验仍在：D 代码 ｜ 11-05 复验仍在：D 代码 ｜ 11-06 复验仍在：D 代码 ｜ 11-09 复验仍在：D 代码 cloud.ts:474–488 ｜ 11-11 复验仍在：D s24 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D h11 ｜ 11-15 复验仍在：D：代码 + 手动推送场景（见 manual-push-no-generation-guard） ｜ 11-17 复验仍在：D ｜ 11-19 复验仍在：D s04：标签 A 过期读写掉 C 的收藏 ｜ 11-20 复验仍在：D s04 b 两设备 ｜ 11-22 复验仍在：D ｜ 11-24 复验仍在：D：代码未变 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D autopush：B 设备在 A 读取期间写的星在 A upsert 后丢失 ｜ 12-02 复验：D 代码读，未变",
    "date": "2026-11-25"
   },
   {
@@ -1194,7 +1194,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "约 8 行：报错而非退化 ｜ 11-04 复验仍在：C：404 → 日常高频 82 章不过滤、无提示 ｜ 11-05 复验仍在：C：404 → 1626 词 / 82 章无提示 ｜ 11-06 复验仍在：C zhmap-404.js：404 / 500 / 网络错误 / 坏 JSON → 1625 词 82 章无提示；C 给出 7 行「报错屏」修法，但整应用报错会挡住不需要地图的词典 / 输入法档，横幅更合适——是否改为错误屏由主人定；1d237c5 已消除最常见触发（安装后离线） ｜ 11-09 复验仍在：C zhmap-404 30/30 断言静默退化（404/500/坏 JSON/null/数组）；打拼音 档位时卡片显输入法框（plainPy 空） ｜ 11-11 复验仍在：C 404 / 坏 JSON / 中断 → 1625 词无横幅，打拼音 daily 显输入法框｜11-12 C 复验仍在（主人项第 4） ｜ 11-14 复验仍在：C H3（404 → 1624 行无提示） ｜ 11-15 复验仍在：C：404 / 坏 JSON → 82 章 vs 12 无提示 ｜ 11-17 复验仍在：C；11-18 复验仍在，非琐碎 P3，留账 ｜ 11-19 复验仍在：C：404 → 认读 82 章无横幅，打拼音 显输入法框 ｜ 11-20 复验仍在：C s6：404 → 82 章无提示、打拼音显输入法框 ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：C ｜ 11-23 复验仍在：C：等级来自 zh-pinyin.json，缺文件退化照旧；11-26 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：B/C 复验 ｜ 12-01 复验仍在：C nomap.cjs：500 / 非表 200 → daily 打拼音 82 章无横幅；今日 476184f 的 20 s 放弃亦走此降级",
+   "reason": "约 8 行：报错而非退化 ｜ 11-04 复验仍在：C：404 → 日常高频 82 章不过滤、无提示 ｜ 11-05 复验仍在：C：404 → 1626 词 / 82 章无提示 ｜ 11-06 复验仍在：C zhmap-404.js：404 / 500 / 网络错误 / 坏 JSON → 1625 词 82 章无提示；C 给出 7 行「报错屏」修法，但整应用报错会挡住不需要地图的词典 / 输入法档，横幅更合适——是否改为错误屏由主人定；1d237c5 已消除最常见触发（安装后离线） ｜ 11-09 复验仍在：C zhmap-404 30/30 断言静默退化（404/500/坏 JSON/null/数组）；打拼音 档位时卡片显输入法框（plainPy 空） ｜ 11-11 复验仍在：C 404 / 坏 JSON / 中断 → 1625 词无横幅，打拼音 daily 显输入法框｜11-12 C 复验仍在（主人项第 4） ｜ 11-14 复验仍在：C H3（404 → 1624 行无提示） ｜ 11-15 复验仍在：C：404 / 坏 JSON → 82 章 vs 12 无提示 ｜ 11-17 复验仍在：C；11-18 复验仍在，非琐碎 P3，留账 ｜ 11-19 复验仍在：C：404 → 认读 82 章无横幅，打拼音 显输入法框 ｜ 11-20 复验仍在：C s6：404 → 82 章无提示、打拼音显输入法框 ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：C ｜ 11-23 复验仍在：C：等级来自 zh-pinyin.json，缺文件退化照旧；11-26 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：B/C 复验 ｜ 12-01 复验仍在：C nomap.cjs：500 / 非表 200 → daily 打拼音 82 章无横幅；今日 476184f 的 20 s 放弃亦走此降级 ｜ 12-02 复验：C：zh-pinyin 永不应答 20.5 s 出卡、82 章退化阶梯，仍在",
    "date": "2026-11-23"
   },
   {
@@ -2652,7 +2652,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "2575ff6 + 471dcc3",
-   "reason": "已修好并验证（作者脚本 + 独立校验者 before/after）：VX1：新步只在非 push 且未 promote 时跑；两次运行幂等；gate/promote/build/deploy 步字节不变；补丁 471dcc3：坏 history.json → 警告 exit 0；在分支 claude/daily-2026-10-01（Build check #41–#48 成功、0 注解），受每次 12 项上限未合入 main，下次合入 ｜ 10-16 F5 复验仍在（history.json 停在 09-15） ｜ 10-29 E 代码复验仍在，history.json 无漂移 ｜ 11-05 复验仍在：E：无漂移；10-01 分支补丁未合 ｜ 11-06 复验仍在：E：history 停在 09-15，计数未变 ｜ 11-11 复验仍在：E site.yml:70-78 无偏差｜11-12 E 复验仍在（history.json 末行 3879 = 现值，尚未漂移） ｜11-13 E 复验仍在 ｜ 11-14 复验仍在：E（无漂移） ｜ 11-15 复验仍在：E：site.yml:78 仅在 push 步内；无偏差 3879=3879 ｜ 11-17 复验仍在：E ｜ 11-19 复验仍在：E：site.yml:78 唯一调用点，history.json 停在 09-15 / 3879 ｜ 11-20 复验仍在：E：site.yml:78 仅 promote 时跑；history 末行 3879 未偏差 ｜ 11-22 复验仍在：E ｜ 11-24 复验仍在：E：history.json 停在 09-15 = 3879；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验",
+   "reason": "已修好并验证（作者脚本 + 独立校验者 before/after）：VX1：新步只在非 push 且未 promote 时跑；两次运行幂等；gate/promote/build/deploy 步字节不变；补丁 471dcc3：坏 history.json → 警告 exit 0；在分支 claude/daily-2026-10-01（Build check #41–#48 成功、0 注解），受每次 12 项上限未合入 main，下次合入 ｜ 10-16 F5 复验仍在（history.json 停在 09-15） ｜ 10-29 E 代码复验仍在，history.json 无漂移 ｜ 11-05 复验仍在：E：无漂移；10-01 分支补丁未合 ｜ 11-06 复验仍在：E：history 停在 09-15，计数未变 ｜ 11-11 复验仍在：E site.yml:70-78 无偏差｜11-12 E 复验仍在（history.json 末行 3879 = 现值，尚未漂移） ｜11-13 E 复验仍在 ｜ 11-14 复验仍在：E（无漂移） ｜ 11-15 复验仍在：E：site.yml:78 仅在 push 步内；无偏差 3879=3879 ｜ 11-17 复验仍在：E ｜ 11-19 复验仍在：E：site.yml:78 唯一调用点，history.json 停在 09-15 / 3879 ｜ 11-20 复验仍在：E：site.yml:78 仅 promote 时跑；history 末行 3879 未偏差 ｜ 11-22 复验仍在：E ｜ 11-24 复验仍在：E：history.json 停在 09-15 = 3879；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验 ｜ 12-02 复验：E：history 停 09-15 = 3879，无偏差",
    "date": "2026-11-24"
   },
   {
@@ -3786,7 +3786,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "F2 发现，当前不触发 ｜ 11-04 复验仍在：D 代码 ｜ 11-05 复验仍在：D：Account.tsx:487/606 ｜ 11-06 复验仍在：D：Account.tsx:487/606 ｜ 11-09 复验仍在：D Account.tsx:487/489/608/611 ｜ 11-11 复验仍在：D Account.tsx:487/489/608/611｜11-12 D 复验仍在 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D h9 ｜ 11-15 复验仍在：D：Account.tsx:490/492/611/614 ｜ 11-17 复验仍在：B/D ｜ 11-19 复验仍在：D/F：Account.tsx:494/496/615/618 ｜ 11-20 复验仍在：D 代码/复现 ｜ 11-22 复验仍在：D；11-26 复验仍在 ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在",
+   "reason": "F2 发现，当前不触发 ｜ 11-04 复验仍在：D 代码 ｜ 11-05 复验仍在：D：Account.tsx:487/606 ｜ 11-06 复验仍在：D：Account.tsx:487/606 ｜ 11-09 复验仍在：D Account.tsx:487/489/608/611 ｜ 11-11 复验仍在：D Account.tsx:487/489/608/611｜11-12 D 复验仍在 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D h9 ｜ 11-15 复验仍在：D：Account.tsx:490/492/611/614 ｜ 11-17 复验仍在：B/D ｜ 11-19 复验仍在：D/F：Account.tsx:494/496/615/618 ｜ 11-20 复验仍在：D 代码/复现 ｜ 11-22 复验仍在：D；11-26 复验仍在 ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-02 复验：D 仍在（服务端 422 说 8）",
    "date": "2026-11-22"
   },
   {
@@ -3975,7 +3975,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D 10-06；需 append-batch / build-trio-queue 写 toned|plain|level 并一次回填 ｜ 10-16 D：1,267 首义无条目（App.tsx 注释仍 975），全部有行内 pinyin ｜ 10-29 E 复验：1286 首义无 zh-pinyin 键，全部有内联 pinyin ｜ 11-05 复验仍在：C：1264（昨 1286） ｜ 11-06 复验仍在：C/E：1264 不变 ｜ 11-09 复验：C/E 1261 行 / 1253 首义无等级（昨 1264），全部有行内拼音，0 不可打 ｜ 11-11 复验：C 1256 行 / 1248 首义无等级（daily 536 / study 516 / business 160 / indonesia 44），全部有内联 pinyin，0 个打拼音不可打｜11-12 C/E 复验仍在：1248 / 1256，无新增 ｜11-13 C 复验 1245 个主题首义无条目 ｜ 11-14 复验仍在：C/E（1251 行 / 1243 首义） ｜ 11-15 复验仍在：C：1251 行 / 1243 首义无表项，0 行无行内拼音 ｜ 11-17 复验仍在：C/E ｜ 11-19 复验仍在：C/E：1237 行 / 1229 首义无条目（14010e6 后），全部有行内 pinyin ｜ 11-20 复验仍在：C：1237 行 / 1229 首义无条目（今日 +6 条目后待复算） ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：E/C 1223 个不同首义无条目（昨 1225）；今日 769d9fa 加 怀孕 后 1221 ｜ 11-23 复验仍在：E C6：1221 → 今日 1220（敲、流入 入表，近 ×；首义集变化） ｜ 11-24 复验仍在：E：1220 → 今日改义后 1216 ｜ 11-25 复验仍在 ｜ 11-25 复验：今 1212 个首义无等级（新增 12 条 zh-pinyin 使 1216 → 1212）；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：已变，E 复验 ｜ 11-29 复验仍在：E：1187（口径略窄于昨日 1200） ｜ 12-01 复验仍在：E 4d 1191 → 套用后 1188（三条新增），全部有行内 pinyin",
+   "reason": "D 10-06；需 append-batch / build-trio-queue 写 toned|plain|level 并一次回填 ｜ 10-16 D：1,267 首义无条目（App.tsx 注释仍 975），全部有行内 pinyin ｜ 10-29 E 复验：1286 首义无 zh-pinyin 键，全部有内联 pinyin ｜ 11-05 复验仍在：C：1264（昨 1286） ｜ 11-06 复验仍在：C/E：1264 不变 ｜ 11-09 复验：C/E 1261 行 / 1253 首义无等级（昨 1264），全部有行内拼音，0 不可打 ｜ 11-11 复验：C 1256 行 / 1248 首义无等级（daily 536 / study 516 / business 160 / indonesia 44），全部有内联 pinyin，0 个打拼音不可打｜11-12 C/E 复验仍在：1248 / 1256，无新增 ｜11-13 C 复验 1245 个主题首义无条目 ｜ 11-14 复验仍在：C/E（1251 行 / 1243 首义） ｜ 11-15 复验仍在：C：1251 行 / 1243 首义无表项，0 行无行内拼音 ｜ 11-17 复验仍在：C/E ｜ 11-19 复验仍在：C/E：1237 行 / 1229 首义无条目（14010e6 后），全部有行内 pinyin ｜ 11-20 复验仍在：C：1237 行 / 1229 首义无条目（今日 +6 条目后待复算） ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：E/C 1223 个不同首义无条目（昨 1225）；今日 769d9fa 加 怀孕 后 1221 ｜ 11-23 复验仍在：E C6：1221 → 今日 1220（敲、流入 入表，近 ×；首义集变化） ｜ 11-24 复验仍在：E：1220 → 今日改义后 1216 ｜ 11-25 复验仍在 ｜ 11-25 复验：今 1212 个首义无等级（新增 12 条 zh-pinyin 使 1216 → 1212）；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：已变，E 复验 ｜ 11-29 复验仍在：E：1187（口径略窄于昨日 1200） ｜ 12-01 复验仍在：E 4d 1191 → 套用后 1188（三条新增），全部有行内 pinyin ｜ 12-02 复验：E 1180 → 今日改义后 1179",
    "date": "2026-11-25"
   },
   {
@@ -4227,7 +4227,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D/VD；应用当假值，无害；build-en-dicts.py 可改为省略键 ｜ 10-23：ee36449 合入后下次重建 23 行可得音标，27 行仍空 ｜ 11-04 复验仍在：E：50 行不变 ｜ 11-05 复验仍在：E：50 不变 ｜ 11-06 复验仍在：E：50 ｜ 11-09 复验仍在：E 50 ｜ 11-11 复验仍在：E 50 不变｜11-12 E 复验仍在（50 行） ｜ 11-15 复验仍在：E：50 行不变 ｜ 11-17 复验仍在：E ｜ 11-19 复验仍在：E：50 行 ｜ 11-20 复验仍在：E：50 不变 ｜ 11-22 复验仍在：E；11-26 复验仍在 ｜ 11-27 复验仍在：E",
+   "reason": "D/VD；应用当假值，无害；build-en-dicts.py 可改为省略键 ｜ 10-23：ee36449 合入后下次重建 23 行可得音标，27 行仍空 ｜ 11-04 复验仍在：E：50 行不变 ｜ 11-05 复验仍在：E：50 不变 ｜ 11-06 复验仍在：E：50 ｜ 11-09 复验仍在：E 50 ｜ 11-11 复验仍在：E 50 不变｜11-12 E 复验仍在（50 行） ｜ 11-15 复验仍在：E：50 行不变 ｜ 11-17 复验仍在：E ｜ 11-19 复验仍在：E：50 行 ｜ 11-20 复验仍在：E：50 不变 ｜ 11-22 复验仍在：E；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 12-02 复验：E 50 行仍在",
    "date": "2026-11-22"
   },
   {
@@ -5091,7 +5091,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "V4：currentSession 3s 回退返回 pending 或读存储显示「仍在登录」提示 ｜ 10-15 F4 复验仍在：0.5–9 s 显示登录表单，期间 6 次 refresh 重试 ｜ 10-16 F4 复验仍在（12 s 内 7 次 refresh） ｜ 11-04 复验仍在：D s4.js：3.4 s 显示登录表单，20 s 内 7 次 refresh ｜ 11-05 复验仍在：D h3：3.6 s 显示登录表单 ｜ 11-06 复验仍在：D：3.07 s ｜ 11-09 复验仍在：D s4 3.39 s 5 次 refresh ｜ 11-11 复验仍在：D s06 3.39 s｜11-12 D 复验仍在 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D h6b ｜ 11-15 复验仍在：D：3.70 s 显示登录表单，12 s 内 5 次 refresh ｜ 11-17 复验仍在：D ｜ 11-19 复验仍在：D s11 a：3.49 s 后登录表单，会话仍在，7 次刷新退避 ｜ 11-20 复验仍在：D 代码/复现 ｜ 11-22 复验仍在：D s4，沙箱里 refresh 立即失败故 5 ms 即显登录表单（账上 3.3 s），症状同 ｜ 11-24 复验仍在：D s5/s8：缓存刷新失败后 currentSession null，登录表单显示而 token 仍在存储 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D silent_refresh：4.3 s 出登录表单",
+   "reason": "V4：currentSession 3s 回退返回 pending 或读存储显示「仍在登录」提示 ｜ 10-15 F4 复验仍在：0.5–9 s 显示登录表单，期间 6 次 refresh 重试 ｜ 10-16 F4 复验仍在（12 s 内 7 次 refresh） ｜ 11-04 复验仍在：D s4.js：3.4 s 显示登录表单，20 s 内 7 次 refresh ｜ 11-05 复验仍在：D h3：3.6 s 显示登录表单 ｜ 11-06 复验仍在：D：3.07 s ｜ 11-09 复验仍在：D s4 3.39 s 5 次 refresh ｜ 11-11 复验仍在：D s06 3.39 s｜11-12 D 复验仍在 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D h6b ｜ 11-15 复验仍在：D：3.70 s 显示登录表单，12 s 内 5 次 refresh ｜ 11-17 复验仍在：D ｜ 11-19 复验仍在：D s11 a：3.49 s 后登录表单，会话仍在，7 次刷新退避 ｜ 11-20 复验仍在：D 代码/复现 ｜ 11-22 复验仍在：D s4，沙箱里 refresh 立即失败故 5 ms 即显登录表单（账上 3.3 s），症状同 ｜ 11-24 复验仍在：D s5/s8：缓存刷新失败后 currentSession null，登录表单显示而 token 仍在存储 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D silent_refresh：4.3 s 出登录表单 ｜ 12-02 复验：D s3-hang 仍在；新变体 valid-token-inside-90s-margin-hanging-refresh-shows-form",
    "date": "2026-11-25"
   },
   {
@@ -5946,7 +5946,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "10-20 F3 观察，未计入；可接受 ｜ 11-05 复验仍在：C：3 次选错无跳过 ｜ 11-06 复验仍在：C：3 次选错无跳过 ｜ 11-09 复验仍在：C 3 次选错无跳过 ｜ 11-11 复验仍在：C 3 次选错无跳过｜11-12 C 复验仍在 ｜ 11-14 复验仍在：C R3 ｜ 11-15 复验仍在：C：3 次选错无跳过 ｜ 11-17 复验仍在：A/C ｜ 11-19 复验仍在：A/C：三次错选无 .skip-btn，仅 1 lapse ｜ 11-20 复验仍在：C 代码/复现 ｜ 11-22 复验仍在：C；11-26 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：C 复验 ｜ 11-29 复验仍在",
+   "reason": "10-20 F3 观察，未计入；可接受 ｜ 11-05 复验仍在：C：3 次选错无跳过 ｜ 11-06 复验仍在：C：3 次选错无跳过 ｜ 11-09 复验仍在：C 3 次选错无跳过 ｜ 11-11 复验仍在：C 3 次选错无跳过｜11-12 C 复验仍在 ｜ 11-14 复验仍在：C R3 ｜ 11-15 复验仍在：C：3 次选错无跳过 ｜ 11-17 复验仍在：A/C ｜ 11-19 复验仍在：A/C：三次错选无 .skip-btn，仅 1 lapse ｜ 11-20 复验仍在：C 代码/复现 ｜ 11-22 复验仍在：C；11-26 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：C 复验 ｜ 11-29 复验仍在 ｜ 12-02 复验：C 仍在",
    "date": "2026-11-22"
   },
   {
@@ -6576,7 +6576,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "与 account-messages-not-announced 同类；是否加 role=status 由主人定 ｜ 11-05 复验仍在：B ｜ 11-06 复验仍在：B：8 处 .review-banner 无 role / aria-live（主人项 role=status） ｜ 11-09 复验仍在：B 8 处 .review-banner ｜ 11-11 复验仍在：B 8 处 .review-banner 无 role / aria-live｜11-12 B 复验仍在 ｜11-13 B 复验仍在 ｜ 11-14 复验仍在：B 8 处 ｜ 11-15 复验仍在：B：8 处 .review-banner 无 role（2852/2853/2854/2857/3005/3006/3018/3040） ｜ 11-17 复验仍在：B ｜ 11-19 复验仍在：A：.review-banner 4 处无 role/aria-live ｜ 11-20 复验仍在：B 代码/复现 ｜ 11-22 复验仍在：F ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F 复验 ｜ 11-29 复验仍在",
+   "reason": "与 account-messages-not-announced 同类；是否加 role=status 由主人定 ｜ 11-05 复验仍在：B ｜ 11-06 复验仍在：B：8 处 .review-banner 无 role / aria-live（主人项 role=status） ｜ 11-09 复验仍在：B 8 处 .review-banner ｜ 11-11 复验仍在：B 8 处 .review-banner 无 role / aria-live｜11-12 B 复验仍在 ｜11-13 B 复验仍在 ｜ 11-14 复验仍在：B 8 处 ｜ 11-15 复验仍在：B：8 处 .review-banner 无 role（2852/2853/2854/2857/3005/3006/3018/3040） ｜ 11-17 复验仍在：B ｜ 11-19 复验仍在：A：.review-banner 4 处无 role/aria-live ｜ 11-20 复验仍在：B 代码/复现 ｜ 11-22 复验仍在：F ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F 复验 ｜ 11-29 复验仍在 ｜ 12-02 复验：F 仍在",
    "date": "2026-11-25"
   },
   {
@@ -7350,7 +7350,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "L 观察；可考虑 60 卡首页 + 显示更多 ｜ 11-04 复验仍在：L：375 宽 300 卡单列，文档高 55.7–56.6 k px ｜ 11-05 复验仍在：L：375 宽文档高 56.5 k px ｜ 11-06 复验仍在：L：375 宽 300 卡单列，文档高 56.5 k px ｜ 11-09 复验仍在：L 375 宽 300 卡 56.5 k px ｜ 11-11 复验仍在：L｜11-12 L 复验仍在（56 466 px） ｜11-13 L 复验仍在（56 466 px） ｜ 11-14 复验仍在：L ｜ 11-15 复验仍在：L：375 宽 300 卡单列，文档高 56 466 px ｜ 11-17 复验仍在：L ｜ 11-19 复验仍在：B/L：375 宽 300 卡单列，高 56 466–56 598 px ｜ 11-20 复验仍在：L：375 宽文档高 56 466–56 634 px ｜ 11-22 复验仍在：L ｜ 11-23 复验仍在：L：未重报，账上 ｜ 11-24 复验仍在：B/L：375 宽 300 卡，文档 56.5 k px ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：L ｜ 11-28 复验仍在：B/L 复验 ｜ 11-29 复验仍在",
+   "reason": "L 观察；可考虑 60 卡首页 + 显示更多 ｜ 11-04 复验仍在：L：375 宽 300 卡单列，文档高 55.7–56.6 k px ｜ 11-05 复验仍在：L：375 宽文档高 56.5 k px ｜ 11-06 复验仍在：L：375 宽 300 卡单列，文档高 56.5 k px ｜ 11-09 复验仍在：L 375 宽 300 卡 56.5 k px ｜ 11-11 复验仍在：L｜11-12 L 复验仍在（56 466 px） ｜11-13 L 复验仍在（56 466 px） ｜ 11-14 复验仍在：L ｜ 11-15 复验仍在：L：375 宽 300 卡单列，文档高 56 466 px ｜ 11-17 复验仍在：L ｜ 11-19 复验仍在：B/L：375 宽 300 卡单列，高 56 466–56 598 px ｜ 11-20 复验仍在：L：375 宽文档高 56 466–56 634 px ｜ 11-22 复验仍在：L ｜ 11-23 复验仍在：L：未重报，账上 ｜ 11-24 复验仍在：B/L：375 宽 300 卡，文档 56.5 k px ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：L ｜ 11-28 复验仍在：B/L 复验 ｜ 11-29 复验仍在 ｜ 12-02 复验：L 仍在（375 文档高 55.6–56.6 k px）",
    "date": "2026-11-25"
   },
   {
@@ -7377,7 +7377,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "A 追踪；非最小改动 ｜ 11-04 复验仍在：A ｜ 11-05 复验仍在：A：zh-pinyin.json 延迟 1.5 s，页眉 en → zh 整应用换加载屏 ｜ 11-06 复验仍在：A：zh-pinyin.json 延迟 1.5 s，页眉 en → zh 整应用换加载屏 ｜ 11-09 复验仍在：A ｜ 11-11 复验仍在：A｜11-12 C 复验仍在 ｜ 11-15 复验仍在：A：en→zh 拼音表延迟 1.5 s 整应用换加载屏 ｜ 11-19 复验仍在：A/B：id→zh 出现一次 .loading-screen ｜ 11-20 复验仍在：A D3：15 × 100 ms 加载屏 ｜ 11-22 复验仍在：B ｜ 11-28 复验仍在：B 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：B ready-gate.js：快网 30–50 ms 闪现，zh-pinyin 延迟 2.5 s 则整轮往返（设置页亦消失）；第二次切换无",
+   "reason": "A 追踪；非最小改动 ｜ 11-04 复验仍在：A ｜ 11-05 复验仍在：A：zh-pinyin.json 延迟 1.5 s，页眉 en → zh 整应用换加载屏 ｜ 11-06 复验仍在：A：zh-pinyin.json 延迟 1.5 s，页眉 en → zh 整应用换加载屏 ｜ 11-09 复验仍在：A ｜ 11-11 复验仍在：A｜11-12 C 复验仍在 ｜ 11-15 复验仍在：A：en→zh 拼音表延迟 1.5 s 整应用换加载屏 ｜ 11-19 复验仍在：A/B：id→zh 出现一次 .loading-screen ｜ 11-20 复验仍在：A D3：15 × 100 ms 加载屏 ｜ 11-22 复验仍在：B ｜ 11-28 复验仍在：B 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：B ready-gate.js：快网 30–50 ms 闪现，zh-pinyin 延迟 2.5 s 则整轮往返（设置页亦消失）；第二次切换无 ｜ 12-02 复验：B 60 ms 采样在本地未抓到加载帧（localhost 太快），代码路径未变，仍留账",
    "date": "2026-11-22"
   },
   {
@@ -8394,7 +8394,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "B 发现（App.tsx:3007）；文案诚实，是否改为「按类计」或加注由主人定 ｜ 11-19 复验仍在：A/E：zh 3842 vs 3853（14010e6 后 保护 共享） ｜ 11-20 复验仍在：B：3841 vs 3853 ｜ 11-22 复验仍在，数字变：B 3840 vs 3852（12 个跨类首义；id 学习者 3859 vs 3871） ｜ 11-23 复验仍在：F：id 学习者 3859 / en 3879；C：zh 3839 ｜ 11-24 复验仍在：B/F：zh 3839 vs 3851，id 3859 vs 3871 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-28 复验仍在：B 复验",
+   "reason": "B 发现（App.tsx:3007）；文案诚实，是否改为「按类计」或加注由主人定 ｜ 11-19 复验仍在：A/E：zh 3842 vs 3853（14010e6 后 保护 共享） ｜ 11-20 复验仍在：B：3841 vs 3853 ｜ 11-22 复验仍在，数字变：B 3840 vs 3852（12 个跨类首义；id 学习者 3859 vs 3871） ｜ 11-23 复验仍在：F：id 学习者 3859 / en 3879；C：zh 3839 ｜ 11-24 复验仍在：B/F：zh 3839 vs 3851，id 3859 vs 3871 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-28 复验仍在：B 复验 ｜ 12-02 复验：A / F：id 学习者 3855 vs 3867、zh 3834 vs 3849，皆诚实不相加",
    "date": "2026-11-25"
   },
   {
@@ -8421,7 +8421,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "E 发现；只影响手动 / 暂停的工作流，钉版本需先确认各包当前版本，留账 ｜ 11-19 复验仍在：E：daily-words.yml:43、rebuild-en-dicts.yml:30、rebuild-zh-dicts.yml:86 ｜ 11-20 复验仍在：E：三处不变 ｜ 11-22 复验仍在：E ｜ 11-24 复验仍在：E：3 行未钉 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验 ｜ 11-29 复验仍在",
+   "reason": "E 发现；只影响手动 / 暂停的工作流，钉版本需先确认各包当前版本，留账 ｜ 11-19 复验仍在：E：daily-words.yml:43、rebuild-en-dicts.yml:30、rebuild-zh-dicts.yml:86 ｜ 11-20 复验仍在：E：三处不变 ｜ 11-22 复验仍在：E ｜ 11-24 复验仍在：E：3 行未钉 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验 ｜ 11-29 复验仍在 ｜ 12-02 复验：E 3 处仍在",
    "date": "2026-11-25"
   },
   {
@@ -8637,7 +8637,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "E 发现，潜伏（仓库无含 ( 或 , 的路径）；留账 ｜ 11-20 复验仍在：E ci/run.sh paren-path fixture：计数不注解 ｜ 11-22 复验仍在：E；11-26 复验仍在",
+   "reason": "E 发现，潜伏（仓库无含 ( 或 , 的路径）；留账 ｜ 11-20 复验仍在：E ci/run.sh paren-path fixture：计数不注解 ｜ 11-22 复验仍在：E；11-26 复验仍在 ｜ 12-02 复验：E 模拟仍在",
    "date": "2026-11-22"
   },
   {
@@ -8718,7 +8718,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "L 观察，疑为设计（SEO 页只链 view=articles）；若要支持约 3 行 App.tsx:184；留账 ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：B ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：B ｜ 11-28 复验仍在：B 复验",
+   "reason": "L 观察，疑为设计（SEO 页只链 view=articles）；若要支持约 3 行 App.tsx:184；留账 ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：B ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：B ｜ 11-28 复验仍在：B 复验 ｜ 12-02 复验：B s4 仍在",
    "date": "2026-11-25"
   },
   {
@@ -8817,7 +8817,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "E check.py WARN；非授权缺口，仅当主人希望 SOURCES.md 为完整目录清单时补 ｜ 11-22 复验仍在：E ｜ 11-24 复验仍在：E：仍未列 history / manifest / pay ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验 ｜ 12-01 复验仍在：E 6c",
+   "reason": "E check.py WARN；非授权缺口，仅当主人希望 SOURCES.md 为完整目录清单时补 ｜ 11-22 复验仍在：E ｜ 11-24 复验仍在：E：仍未列 history / manifest / pay ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验 ｜ 12-01 复验仍在：E 6c ｜ 12-02 复验：E 仍在（history / manifest / pay）",
    "date": "2026-11-25"
   },
   {
@@ -8862,7 +8862,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "E/C 各自发现；无运行影响，保留反而在 位置 回归首义时保护轻声读法，不清理 ｜ 11-23 复验仍在：E J7 / C：位置 仍无引用 ｜ 11-24 复验仍在：E：位置 仍无引用 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验 ｜ 11-29 复验仍在",
+   "reason": "E/C 各自发现；无运行影响，保留反而在 位置 回归首义时保护轻声读法，不清理 ｜ 11-23 复验仍在：E J7 / C：位置 仍无引用 ｜ 11-24 复验仍在：E：位置 仍无引用 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验 ｜ 11-29 复验仍在 ｜ 12-02 复验：E：位置 仍无引用；无薪假 自 2439a68 起只为次义，同类惰性钉",
    "date": "2026-11-25"
   },
   {
@@ -9024,7 +9024,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D s12 观察，两构建相同；留账 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D silent30：34.4 s 才报 同步没有响应",
+   "reason": "D s12 观察，两构建相同；留账 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D silent30：34.4 s 才报 同步没有响应 ｜ 12-02 复验：D 仍在（~30 s 后 同步没有响应）",
    "date": "2026-11-25"
   },
   {
@@ -9096,7 +9096,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "F dom.cjs；通用缩写，可接受；若要改 TX(\"每分钟词数\",\"KPM\",\"WPM\")；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F/L 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：F keys.mjs 唯一单语标签",
+   "reason": "F dom.cjs；通用缩写，可接受；若要改 TX(\"每分钟词数\",\"KPM\",\"WPM\")；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F/L 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：F keys.mjs 唯一单语标签 ｜ 12-02 复验：F 仍在（App.tsx label=WPM）",
    "date": "2026-11-25"
   },
   {
@@ -9483,7 +9483,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "F sw-test.mjs 注记；设计为静默更新（无 updatefound 监听）；仅当引入代码分割时需改为等所有客户端关闭再清旧缓存 ｜ 11-29 复验仍在",
+   "reason": "F sw-test.mjs 注记；设计为静默更新（无 updatefound 监听）；仅当引入代码分割时需改为等所有客户端关闭再清旧缓存 ｜ 11-29 复验仍在 ｜ 12-02 复验：F upd.test 仍在，单块无害",
    "date": "2026-11-28"
   },
   {
@@ -9627,7 +9627,7 @@
    "priority": "释义",
    "status": "needs-owner",
    "commit": "",
-   "reason": "SPLIT 4：665 population administration zh（VG 倾向 人口管理；户籍管理）、954 first-level health facility zh、1823 three-wheeler zh、3561 barracuda zh ｜ 12-01：665 / 1823 第 2 轮仍 SPLIT（并入 gloss-owner-split-2026-12-01）；954 降为单读者 ☆；3561 两读者 OK 消退",
+   "reason": "（原注）｜ 12-02：665 已改 户籍管理；人口行政（04df4a0）；1823 今日两读者皆 OK，旗标消退",
    "date": "2026-11-29"
   },
   {
@@ -9753,7 +9753,7 @@
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "vg-2026-12-01.md；明日优先复读",
+   "reason": "（原注）｜ 12-02：★ 1037 → 两读者再度同串 → AGREE 已改 纪念品；伴手礼；☆ 3202 / 3640 → 两读者同值 → 已改；★ 3341 → 单读者 ☆；☆ 954 / 1465 / 3563 / 3804 今日两读者皆 OK，消退；☆ 2070 第 3 轮（04df4a0 / gloss-keep-flags-2026-12-02）",
    "date": "2026-12-01"
   },
   {
@@ -9762,7 +9762,7 @@
    "priority": "释义",
    "status": "needs-owner",
    "commit": "",
-   "reason": "vg-2026-12-01.md；按规则不改",
+   "reason": "vg-2026-12-01.md；按规则不改 ｜ 12-02：665 两读者同领首 户籍管理（第 11 读）→ AGREE 已改（04df4a0）；349 SPLIT 第 2 轮、其余 OWNER 携带至 gloss-owner-split-2026-12-02",
    "date": "2026-12-01"
   },
   {
@@ -9778,10 +9778,172 @@
    "fingerprint": "first-card-miss-then-pause-says-start",
    "title": "首卡（时钟 00:00）打拼音 打错一字（框回滚为空）或 选汉字 选错后、首个 tick 前暂停：状态行仍为新卡文案 按任意键开始 / 选汉字开始，而 lapse 已写入",
    "priority": "P3",
+   "status": "fixed",
+   "commit": "e80771f",
+   "reason": "C zh-fixcheck.cjs 六变体基线复现（含 输入法 遮罩与拉丁学习者，范围大于账本描述）；startHint 与 type-veil 的 resume 加 wrongCountWord > 0；C 复跑 ALL OK、V s1 / s1b 五变体 继续、新卡（首卡 / 下一章 / 上一章 / 换档 / 换表 / loop=2 第二遍 / 复习首卡）仍 开始",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "node-modules-symlink-tracked-in-repo",
+   "title": "昨日 9bfa4fc 把第二工作树的 node_modules 软链（→ /home/user/ketiklab/node_modules，120000 模式）提交进了 main：.gitignore 的 node_modules/ 带斜杠只匹配目录；新克隆得到一条指向沙箱绝对路径的坏链",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "a4769aa",
+   "reason": "主代理开场 git status 发现（D node_modules）；git rm --cached + .gitignore 加裸 node_modules 行；V 复核 ls-files 为空、status 干净、软链仍在盘上供构建",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "gateway-json-429-on-signin-reported-as-email-limit",
+   "title": "Kong 的 JSON 429（API rate limit exceeded，无 GoTrue code）在登录 / 注册 / 找回密码上被 humanError 的 rate limit 匹配说成 发信次数达到上限，请等一小时再试（Account.tsx:104）",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "705da7b",
+   "reason": "D s2 / s10 三语复现；邮件上限行改为只认 over_email_send_rate_limit / email rate limit，其余 rate limit 走 serverTrouble(status)；D 复跑 + V s3(1) 三语 (429)，GoTrue 邮件限流仍为邮件行",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "rename-blur-save-unbounded-silent",
+   "title": "显示名字 失焦保存 saveName 无 15 s 上限：profiles POST 挂起时新名字停留在字段 / 页眉 / ketiklab-name 无任何提示，下次进面板 profile 读取静默还原旧名（Account.tsx:541）",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "e601eae",
+   "reason": "D s7(d) 复现；包进 withinSyncWait(…, AUTH_TIMED_OUT)；D 复跑 17 s 后 名字没有保存：服务器没有响应 并还原账号名；V s3(2) 一致",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "signout-timeout-reload-lands-on-learn-view-silently",
+   "title": "退出登录 的撤销请求挂起 15 s 后 signOut 删会话并 reload，落到学习页无面板无提示（cloud.ts:233）",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "ec98a7c",
+   "reason": "D s6 复现；reload 前经 NOTE_KEY 写一次性 signedout 注记，面板打开登录表单并说 已在这台设备上退出登录。服务器没有响应，记录仍在本机；D 复跑 15.4 s 出表单 + 注记；V s3(3) 注记只显示一次、sessionStorage 消费",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "cloud-read-refused-without-status-code",
+   "title": "loadProgress 被拒时只返回 PostgREST code，网关 429 / 5xx 的读取显示 暂时读不到云端记录 无数字，而同一答复在写入上显示 (429)（cloud.ts:289）",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "ec98a7c",
+   "reason": "D s10 复现；code 回落到 HTTP status，读取行按写入行格式附码；D 复跑 (429)；V s3(4) JSON 429 → (429)、PostgREST 体 → (PGRST002)",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "review-exit-and-theme-press-leave-focus-mode-unfocused",
+   "title": "1ff7cef 把 退出复习 按钮与页眉 ☾ 排除在失焦即暂停之外但未回焦：时钟运行中按下后 running 仍为 true、框无焦点——专注模式 + 遮罩 按任意键继续 + 页眉 暂停 + 侧栏隐藏（5e1b1ad 描述的那种状态），按一次页眉只是暂停，第二次才继续",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "c6afaf5",
+   "reason": "A a11 / a2 / a8 复现（昨日引入）；药丸的回焦抽为 refocusBox（仅 running 时），exitReview 落到卡片时与主题按钮切换后调用；A 复跑 4 脚本、V s2 基线 / 补丁对照：补丁 activeElement INPUT、时钟续走；暂停中按 ☾ 不开钟；完成卡上的退出保持停表",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "print-dark-mode-near-white-text-on-paper",
+   "title": "@media print 只隐藏侧栏页眉未重置 html.dark / .app.dark 令牌：深色模式打印 --text #f2f2f6 落在白纸上（globals.css:549）",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "3f0bdde",
+   "reason": "F print.js 复现；print 块把深色令牌重置为浅色并取消 .app 的 .25 s 过渡；F 复跑 bodyColor rgb(23,24,34) / bodyBg #fff；V s5 一致",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "profile-button-accessible-name-lost-under-640",
+   "title": "≤640 px 时 .profile 按钮内 名字 / 账号与同步 的 div 为 display:none，可访问名只剩头像首字母（? 或一个字母），title 不作名字（App.tsx:3028）",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "d027e13",
+   "reason": "F focus.js 复现（getByRole /Account/ 0 命中）；加 aria-label 名字 · 账号与同步；F 复跑 1 命中、V s5 aria 快照 Li · 账号与同步",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "finish-card-focus-drops-to-body",
+   "title": "本章最后一词打完输入框随卡片卸载，焦点落到 body，键盘用户须从文档头 Tab 到 下一章",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "567622a",
+   "reason": "F finish.js 复现；门前新增 useEffect（139 个 hook 前 / 0 后）在 chapterFinished 且焦点在 body 时聚焦 .chapter-actions .go；F 复跑 focus BUTTON.go；V s5：点击后不夺焦、设置页 / 词库搜索框不被抢",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "trio-queue-per-category-cap-unreachable-small-counts",
+   "title": "build-trio-queue.py cap = WORDS//3 + WORDS//10：WORDS 为 4 / 5 / 7 / 8 时三类合计 3·cap < WORDS，提前停止并误报 候选池将尽（:264）",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "2779602",
+   "reason": "E check.py §6 算术复现；改为向上取整三分之一；1..200 全部 3·cap ≥ WORDS，默认 100 的 cap 43→44；批次仍暂停",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "entry-ui-link-comment-promises-per-visit-language",
+   "title": "ENTRY 注释称保存选择后链接的 ?ui= 语言 对本次访问有效，实际 initialUi 先读保存值、恢复效应再设一次，/?ui=en 对已保存 zh 的设备一帧也不显示英文（App.tsx:176）",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "f963f53",
+   "reason": "B s4 行为确认（设计为 saved wins，needs-owner learn-param-ignored-on-returning-device）；只改注释；V s8 逐帧 zh-CN",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "gloss-changes-2026-12-02",
+   "title": "释义修正 6 字段 / 6 行（zh 3 + id 3）：665 人口行政 → 户籍管理；人口行政、1037 伴手礼 → 纪念品；伴手礼、2910 kurungan → kandang、3202 map → ordner、3640 侵害；侵犯 → 侵占；蚕食；侵犯、3688 nikah → pernikahan；zh-renames 293 → 296（v4.296），zh-pinyin + 户籍管理 / 侵占",
+   "priority": "释义",
+   "status": "fixed",
+   "commit": "04df4a0",
+   "reason": "332 行盲双读（seed 20261202 + 12 携带行）→ 并集 25 字段 → VG AGREE 6 / KEEP 9 / OWNER 9 / SPLIT 1（vg-2026-12-02.md）；G/apply.py 套用，3202 idSyllables 手改 ord·ner；E check_work 仅基线差（dup_id 26、zh_pinyin 5129、orphan 114、renames 296、4d 1179）；V s4 实测迁移 v4.293 → v4.296 三键归位、纪念品 卡片 jì niàn pǐn、kandang / pernikahan / ordner 各练一次",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "gloss-owner-split-2026-12-02",
+   "title": "释义 OWNER 新 2：1799 past due zh（两读者同领首 逾期；形容词词头组 + 与 #1055 overdue 首义共享 + id tunggakan 为名词，可选 R2 串 逾期；逾期未付；逾期欠款 或改词头 arrears）、3419 catwalk zh（两读者同 T台，字符规则；纯汉字最小改法 伸展台 单义）；SPLIT 349 boarding house 第 2 轮（寄宿公寓 vs 出租房 领首互换，VG 倾向 出租房；#392 寄宿房租 同步）；既有 OWNER 读数：820 masa pemeliharaan 第 7 读、1533 hotspot 第 4 读、1752 X光 第 3 次两读者 WRONG、2522 gigi 第 5 读、3552 gulungan 第 2 读、3691 id 新候选 sore（与 #2266 afternoon 共享）",
+   "priority": "释义",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "vg-2026-12-02.md；按规则不改",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "gloss-keep-flags-2026-12-02",
+   "title": "释义 KEEP ☆ 3（单读者，点头即改）：1121 chili paste 辣椒酱；参巴酱（indonesian.json sambal = 辣椒酱）、2070 implementation gap 执行差距；执行落差（第 3 轮）、3341 guidebook buku panduan（★ 降 ☆）；KEEP 其余 6：392、786、795、2590、3233、3704",
+   "priority": "释义",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "vg-2026-12-02.md；单读者或风格差异",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "first-card-miss-then-rung-or-list-change-says-start",
+   "title": "e80771f 之后：00:00 失误过的卡换档 / 换学习语言 / 退出复习回到它时又说 开始（resetWordRun 清零 wrongCountWord），lapse 已写",
+   "priority": "P3",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "V s1 B0 / C0 / s1b；换档换表后是否算新卡属设计（提交说明已声明），若要 继续 需把失误记在词键上而非卡上",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "print-dark-accent-literals-not-reset",
+   "title": "print 块重置了令牌但 .dark 下字面色（.dark .line-meta b #5fd39c、.dark .acct-ok #6ddba5、.dark .fav-source #e9ae4e、.dark .res-src.*）未重置，打印时为浅色点缀",
+   "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "V t10_firstcard.js / t2c_review.js，两构建皆有（既有）；e78e879 只覆盖留有字母的框；需把本卡已记失误暴露给状态行（如 wrongCountWord / ZhSteps wrong），今日未动",
-   "date": "2026-12-01"
+   "reason": "V 对 3f0bdde 的残留；仅点缀色，白纸上偏淡不至不可见",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "signin-form-keeps-restored-note-after-signout",
+   "title": "正常退出登录后 已从云端恢复你的学习记录。 注记仍留在登录表单上（两构建皆有）",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "V s3(5)；非今日引入，退出时应清 note 状态",
+   "date": "2026-12-02"
+  },
+  {
+   "fingerprint": "valid-token-inside-90s-margin-hanging-refresh-shows-form",
+   "title": "offline-expired-token-shows-signin-form 的变体：令牌尚有 60 s 有效（在 auth-js 90 s EXPIRY_MARGIN 内）时 getSession 主动刷新挂起，currentSession 回落到从未由 INITIAL_SESSION 设置的模块 session，3 s 后显示登录表单，autoPush 在令牌仍有效时也停",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "D s3-hang.js；与既有留账同根",
+   "date": "2026-12-02"
   }
  ]
 }
