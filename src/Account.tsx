@@ -543,12 +543,14 @@ export function Account({ uiLang, name, onName }: {
             // with the profile unreadable (offline) profName is "", not the account's name: a bare focus and blur used to
             // try a save against it, fail, and put that "" over the name the device held — the header said 学习者 and the
             // next push carried the blank name to the cloud. Then only an edit is saved, and a failure keeps the edit
-            onBlur={() => { if (session && !untrustedView && linkedUid() === session.user.id && (profKnown.current ? name.trim() !== profName : nameEdited.current)) saveName(session.user.id, name.trim()).then(() => { nameEdited.current = false; setProfName(name.trim()); setErr(e => e.startsWith(notSaved) ? "" : e); })
+            onBlur={() => { if (session && !untrustedView && linkedUid() === session.user.id && (profKnown.current ? name.trim() !== profName : nameEdited.current)) withinSyncWait(saveName(session.user.id, name.trim()), AUTH_TIMED_OUT).then(() => { nameEdited.current = false; setProfName(name.trim()); setErr(e => e.startsWith(notSaved) ? "" : e); })
               // not saved: the field, the header and storage go back to the account's name now and say so — kept, the new name
               // stood until the next visit to the panel, whose profile read put the old one back without a word
               // ...unless the account's row holds no name: the mount's save of the device's name was refused, profName
               // kept the row's "", and a bare focus and blur (nothing typed) re-sent it — refused again, that "" was put
               // over the device's own name and the next push carried the blank to the cloud. The device's name stands
+              // ...and bounded (15 s) like the mount's save and the push: a write that never answered reached neither
+              // branch, the new name stood on screen without a word and the next visit's profile read put the old one back
               .catch(e2 => { if (profKnown.current && profName) onName(profName); setErr(notSaved + humanError(e2, uiLang)); }); }}
             placeholder={T("你的名字", "Nama kamu", "Your name", uiLang)} />
         </label>
