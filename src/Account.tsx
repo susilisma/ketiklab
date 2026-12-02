@@ -242,6 +242,12 @@ export function Account({ uiLang, name, onName }: {
   useEffect(() => {
     const cur = session?.user.id;
     if (lastUid.current !== cur) {
+      // the restore / merge / switched note belongs to the session the reload carried it for: a sign-out
+      // (uid → none) and an account switch drop it, or the sign-in form kept saying 已从云端恢复你的学习记录
+      // under its fields after 退出登录. The mount's own transition (none → uid) keeps it, and so does the
+      // "signedout" reload, which never changes the uid — not cleared on SIGNED_OUT, which that reload
+      // also fires (cloud.ts finishes the pending sign-out at module load) in a race with this mount
+      if (lastUid.current !== undefined) setNote("");
       lastUid.current = cur;
       // busy too: a sync still running when another tab signed out kept the sign-in form's button on 处理中… and disabled
       setProfName(""); setSyncedAt(""); setMsg(""); setErr(""); setForeign(false); setLinkOnly(false); setCloudNewer(false); setBusy(false);
@@ -372,6 +378,9 @@ export function Account({ uiLang, name, onName }: {
         // signed-in card after a password sign-in that followed it. (Not on a uid change: on a
         // shared computer the link's failure is still news to whoever signs in next.)
         setUrlErr("");
+        // ...and a note from before this sign-in is not about it either: on a device that stays linked
+        // (no restore, no reload) the "signedout" line stood under the signed-in account's name
+        setNote("");
       }
       setPassword("");
     } catch (e2: unknown) {
