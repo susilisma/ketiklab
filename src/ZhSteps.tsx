@@ -103,6 +103,10 @@ export function useZhMap(base: string, needed = true) {
   // for `settled` before building a Chinese list, so a switch to Chinese cannot flash the
   // whole library. A failed fetch settles too — the app degrades as it did before.
   const [settled, setSettled] = useState(false);
+  // ...and says so when it did: a 404, a corrupt file, a network error or the 20 s give-up all
+  // settled in silence, and the 打拼音 rung offered every word of the category (82 chapters for
+  // 22) with nothing to tell the learner why. The caller shows a notice; the degrade itself stays
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (!needed) return;
     let alive = true;
@@ -114,12 +118,12 @@ export function useZhMap(base: string, needed = true) {
     const giveUp = setTimeout(() => ctl.abort(), ZH_MAP_WAIT_MS);
     fetch(base + "zh-pinyin.json", { signal: ctl.signal })
       .then(r => (r.ok ? r.json() : {}))
-      .then(d => { if (alive) { setMap(asZhMap(d)); setSettled(true); } keepOffline(base + "zh-pinyin.json", wasUncontrolled); })
-      .catch(() => { if (alive) setSettled(true); })
+      .then(d => { if (alive) { const m = asZhMap(d); setMap(m); setFailed(!Object.keys(m).length); setSettled(true); } keepOffline(base + "zh-pinyin.json", wasUncontrolled); })
+      .catch(() => { if (alive) { setFailed(true); setSettled(true); } })
       .finally(() => clearTimeout(giveUp));
     return () => { alive = false; clearTimeout(giveUp); };
   }, [base, needed]);
-  return { map, settled: settled || !needed };
+  return { map, settled: settled || !needed, failed: needed && failed };
 }
 
 // a map value is "toned|plain|level"; anything else (a number in a hand-edited or corrupt file)

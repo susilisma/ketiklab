@@ -719,7 +719,7 @@ export default function Home() {
   useEffect(() => {
     if (lang === "zh" || favorites.some(f => f.lang === "zh") || (reviewKeys ?? []).some(k => k.startsWith("zh:"))) setZhNeeded(true);
   }, [lang, favorites, reviewKeys]);
-  const { map: zhMap, settled: zhMapSettled } = useZhMap(DATA, zhNeeded);
+  const { map: zhMap, settled: zhMapSettled, failed: zhMapFailed } = useZhMap(DATA, zhNeeded);
   useEffect(() => { try { localStorage.setItem("ketiklab-zh-step", zhStep); } catch { /* ignore */ } }, [zhStep]);
   useEffect(() => {
     // how the focused control got its focus (as ZhSteps does): a button the learner tabbed
@@ -3066,6 +3066,10 @@ export default function Home() {
         {zhWaiting ? <div className="empty"><b aria-hidden="true">⏳</b><h2>{t.loading}</h2></div> : <>
         {dictsError && <div className="review-banner"><span><span aria-hidden="true">⚠ </span>{TX("考试词库加载失败", "Kamus ujian gagal dimuat", "Exam libraries failed to load", uiLang)}</span><button onClick={loadManifest}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
         {dictLoadError && <div className="review-banner"><span><span aria-hidden="true">⚠ </span>{TX(`${dictName(dictLoadError)} 加载失败`, `${dictName(dictLoadError)} gagal dimuat`, `${dictName(dictLoadError)} failed to load`, uiLang)}</span><button onClick={() => selectDict(dictLoadError)}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
+        {/* the level map that sorts the Chinese ladder failed to load (useZhMap): the rung offers every word of
+            the category meanwhile, which used to happen in silence. Only the topic ladder is sorted by level:
+            a dictionary, the favourites and a review session list the same words either way, and 输入法 never filters */}
+        {practiceLang === "zh" && zhMapFailed && rung !== "hanzi" && source === "trio" && !reviewKeys && <div className="review-banner"><span><span aria-hidden="true">⚠ </span>{TX("拼音等级表加载失败：阶梯暂未按难度筛选，显示全部词", "Peta tingkat pinyin gagal dimuat: tangga belum disaring menurut tingkat, semua kata ditampilkan", "The pinyin level map failed to load: the ladder is not filtered by level, every word is shown", uiLang)}</span><button onClick={() => location.reload()}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
         {linkedMissing && <div className="review-banner"><span><span aria-hidden="true">⚠ </span>{linkedMissing.saved
           ? TX(`上次练习的词库已下架：${linkedMissing.id}`, `Daftar kata yang terakhir dilatih sudah tidak tersedia: ${linkedMissing.id}`, `The word list you last practised is no longer available: ${linkedMissing.id}`, uiLang)
           : TX(`链接的词库不存在：${linkedMissing.id}`, `Daftar kata di tautan tidak ada: ${linkedMissing.id}`, `The linked word list does not exist: ${linkedMissing.id}`, uiLang)}</span><button onClick={() => { setLinkedMissing(null); setView("library"); }}>{t.library}</button></div>}
