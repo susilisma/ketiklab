@@ -1543,10 +1543,16 @@ export default function Home() {
 
   // only the words gate the app: the reading view renders its own waiting state, so a
   // slow or failed readings.json no longer holds the first practice word
-  // and the Chinese ladder waits for its level map: without it every word is level 4, so the
-  // 认读 rung would briefly offer the whole library. A failed fetch settles too, so this
-  // cannot hang; it only ever costs one round trip when the learner switches to Chinese.
-  const ready = words.length > 0 && (lang !== "zh" || zhMapSettled);
+  const ready = words.length > 0;
+  // ...and the Chinese level map no longer gates it either. Without the map every word is level 4
+  // and the 认读 rung would offer the whole library, so the learn view waits for it — but only the
+  // learn view: with the map in `ready`, an id / en learner who switched to Chinese (header select,
+  // settings page, a ?lib=zh-core link) saw the whole app, settings page included, replaced by the
+  // loading screen for a round trip. A failed fetch settles too (useZhMap), so this cannot hang.
+  // The lists below are built from the unsettled map meanwhile: they are not shown, and not handed
+  // to the restore / clamp effects (activeItemsRef) until the map lands — exactly what the early
+  // return used to do, since the ref assignment sits after it
+  const zhWaiting = lang === "zh" && !zhMapSettled;
 
   // the first-visit dialog is drawn in both branches below: a ?lib=zh-core link opened by a visitor
   // whose remembered learning language was not Chinese had the dialog open when the manifest flipped
@@ -1743,7 +1749,7 @@ export default function Home() {
   const libMatches = dictInfo || favList
     ? activeItems.filter(it => `${it.text} ${it.meaning}`.toLowerCase().includes(search.toLowerCase())).length
     : filtered.length;
-  activeItemsRef.current = activeItems;
+  if (!zhWaiting) activeItemsRef.current = activeItems;
   const chapterCount = Math.max(1, Math.ceil(activeItems.length / 20));
   const chapterSafe = Math.min(chapter, chapterCount - 1);
   const chapterItems = activeItems.slice(chapterSafe * 20, chapterSafe * 20 + 20);
@@ -3048,7 +3054,7 @@ export default function Home() {
     <main className="main" inert={showLangSetup}>
       <header>
         {/* a review session is its own list: the button names it, not the category or the rung's narrowed total it would otherwise print ("Business & Work · 2 / 614") */}
-        <button className="chapter" onClick={() => setView("library")}><small>{t.choose}</small><b><span>{reviewKeys ? t.reviewing : dictInfo ? dictName(dictInfo) : source === "fav" ? TX("我的收藏", "Favorit saya", "My favorites", uiLang) : ladder.broad ? TX("入门阶梯", "Tangga dasar", "Starter ladder", uiLang) : (category === "all" ? t.all : CATEGORY_META[category][uiLang])}</span>{/* no-break spaces inside the count: on a phone the span wraps as a whole, so a line never ends "53 /" or clips the last digit (the space before the dot is the one break the line is allowed) */}<span>{` ·\u00a0${reviewKeys ? learnItems.length : activeItems.length}${ladderNarrowed && !reviewKeys ? `\u00a0/\u00a0${activeWords.length}` : ""}`}</span></b></button>
+        <button className="chapter" onClick={() => setView("library")}><small>{t.choose}</small><b><span>{reviewKeys ? t.reviewing : dictInfo ? dictName(dictInfo) : source === "fav" ? TX("我的收藏", "Favorit saya", "My favorites", uiLang) : ladder.broad ? TX("入门阶梯", "Tangga dasar", "Starter ladder", uiLang) : (category === "all" ? t.all : CATEGORY_META[category][uiLang])}</span>{/* no-break spaces inside the count: on a phone the span wraps as a whole, so a line never ends "53 /" or clips the last digit (the space before the dot is the one break the line is allowed) */}<span>{zhWaiting ? " ·\u00a0…" : ` ·\u00a0${reviewKeys ? learnItems.length : activeItems.length}${ladderNarrowed && !reviewKeys ? `\u00a0/\u00a0${activeWords.length}` : ""}`}</span></b></button>
         <div className="header-actions">
           <button className="round" onClick={() => { setDark(v => !v); refocusBox(); }} aria-label={dark ? TX("浅色模式", "Mode terang", "Light mode", uiLang) : TX("深色模式", "Mode gelap", "Dark mode", uiLang)}>{dark ? "☀" : "☾"}</button>
           <label className="language"><span aria-hidden="true">文</span><select key={narrowRow ? "narrow" : "wide"} value={lang} onChange={e => changeLanguage(e.target.value as Lang)} aria-label={t.language}><option value="zh" lang="zh-CN">中文</option><option value="id" lang="id">{/* a select is as wide as its longest option: on a phone the long name took 154px and squeezed the word-list button to 16–27px; the key remounts the select when the row narrows, since Chromium keeps the width it measured from the long option when only the option text changes (landscape → portrait) */}{narrowRow ? "Indonesia" : "Bahasa Indonesia"}</option><option value="en" lang="en">English</option></select></label>
@@ -3057,6 +3063,7 @@ export default function Home() {
       </header>
 
       {view === "learn" && <section className="learn-view">
+        {zhWaiting ? <div className="empty"><b aria-hidden="true">⏳</b><h2>{t.loading}</h2></div> : <>
         {dictsError && <div className="review-banner"><span><span aria-hidden="true">⚠ </span>{TX("考试词库加载失败", "Kamus ujian gagal dimuat", "Exam libraries failed to load", uiLang)}</span><button onClick={loadManifest}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
         {dictLoadError && <div className="review-banner"><span><span aria-hidden="true">⚠ </span>{TX(`${dictName(dictLoadError)} 加载失败`, `${dictName(dictLoadError)} gagal dimuat`, `${dictName(dictLoadError)} failed to load`, uiLang)}</span><button onClick={() => selectDict(dictLoadError)}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
         {linkedMissing && <div className="review-banner"><span><span aria-hidden="true">⚠ </span>{linkedMissing.saved
@@ -3216,6 +3223,7 @@ export default function Home() {
           <Metric value={sessionWords && seconds ? Math.round(sessionWords / seconds * 60) : 0} label="WPM" accent="amber" />
           <Metric value={`${streakDays} ${enOne(streakDays, "day", t.day)}`} label={t.streak} accent="blue" />
         </div>
+        </>}
       </section>}
 
       {view === "library" && <Panel title={t.library} eyebrow={EYEBROW.library[uiLang]}>
