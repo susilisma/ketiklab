@@ -3419,7 +3419,18 @@ function LangSetup({ initialUi, initialLearn, defByLearn, onSave, onClose }: { i
     // def is read in the handler: a choice made while the dialog is open has to reach it, or
     // Escape would report the state the dialog opened in
   }, [onClose, def]);
-  return <div className="lang-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title">
+  // ...and Tab wraps inside it: the page behind is inert, so Tab from 保存 left the document for the
+  // browser's own chrome and came back one Tab later at ✕ — a first-time keyboard visitor fell out of
+  // the page once per cycle. The modal dialog pattern keeps the focus between its first and last control
+  const wrapTab = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== "Tab") return;
+    const all = Array.from(e.currentTarget.querySelectorAll<HTMLElement>("button:not(:disabled),select,input,a[href]")).filter(el => el.offsetParent !== null);
+    if (!all.length) return;
+    const head = all[0], tail = all[all.length - 1];
+    if (!e.shiftKey && document.activeElement === tail) { head.focus(); e.preventDefault(); }
+    else if (e.shiftKey && document.activeElement === head) { tail.focus(); e.preventDefault(); }
+  };
+  return <div className="lang-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title" onKeyDown={wrapTab}>
     {/* the dialog redraws in the draft interface language before 保存, while <html lang> follows the
         committed one: tagged, a screen reader voices 语言设置 / Pengaturan Bahasa in that language */}
     <div className="lang-modal" lang={htmlLang(ui)}>
