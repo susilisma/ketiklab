@@ -548,7 +548,9 @@ html.dark{color-scheme:dark}.dark .language option,.dark .setting option,.dark .
 /* print: the fixed sidebar and the sticky header were repeated on every sheet of a 27-page Word Lists printout and the content sat 220px to the right; on paper there is nothing to navigate */
 @media print{.sidebar,.main>header{display:none}.main{margin-left:0;padding-bottom:0;transition:none}.app{transition:none}
 /* paper is white and browsers skip backgrounds: the dark theme's near-white text printed invisible */
-html.dark,.app.dark{--bg:#fff;--surface:#fff;--text:#171822;--muted:#62657a;--line:#e7e8ee;--purple:#7165eb;--purple-soft:#eeecff;--danger:#c4394b;--sidebar:#fff;--shadow:none}}
+html.dark,.app.dark{--bg:#fff;--surface:#fff;--text:#171822;--muted:#62657a;--line:#e7e8ee;--purple:#7165eb;--purple-soft:#eeecff;--danger:#c4394b;--sidebar:#fff;--shadow:none}
+/* ...and the dark theme's literal accents (the amber favourites, the green ok / complete marks, the red error lines, the list-language badges) are not tokens: left alone they printed as pale tints on the white sheet */
+.dark .fav-btn.on,.dark .fav-source{color:#7a5410}.dark .res-src.id,.dark .piece-language.id{color:#1b6b4e}.dark .res-src.zh,.dark .piece-language.zh{color:#8a5a0e}.dark .piece-language{color:#5449c8}.dark .acct-err{color:#d03b3b}.dark .typing-help{color:#c4394b}.dark .acct-ok{color:#1d7d1d}.dark .reading-complete>small,.dark .passage-preview p.complete>span,.dark .line-meta b,.dark .reading-complete>span{color:#23815f}.dark .empty>b{color:#278360}.dark .target-line span.wrong{color:#c4394b}.dark .zh-options button.ok{color:#12603f}.dark .zh-options button.no{color:#8d1f31}.dark .acct-typo{color:#8a5a00}}
 
 /* The finish card earns the right to say two things: what comes back tomorrow, and where to
    find it. Both are one line; the install line can be dismissed and never returns. */
