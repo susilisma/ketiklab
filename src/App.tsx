@@ -1552,7 +1552,10 @@ export default function Home() {
   // The lists below are built from the unsettled map meanwhile: they are not shown, and not handed
   // to the restore / clamp effects (activeItemsRef) until the map lands — exactly what the early
   // return used to do, since the ref assignment sits after it
-  const zhWaiting = lang === "zh" && !zhMapSettled;
+  // ...and the frame before the zhNeeded latch flips counts as waiting too: `settled` is true
+  // while the map is not needed, so the first render after a switch to Chinese built the ladder
+  // from an empty map (every word level 4, 82 chapters) and handed that list to the effects
+  const zhWaiting = lang === "zh" && (!zhNeeded || !zhMapSettled);
 
   // the first-visit dialog is drawn in both branches below: a ?lib=zh-core link opened by a visitor
   // whose remembered learning language was not Chinese had the dialog open when the manifest flipped
@@ -1749,7 +1752,12 @@ export default function Home() {
   const libMatches = dictInfo || favList
     ? activeItems.filter(it => `${it.text} ${it.meaning}`.toLowerCase().includes(search.toLowerCase())).length
     : filtered.length;
-  if (!zhWaiting) activeItemsRef.current = activeItems;
+  // ...and not the previous language's list either: an id learner who picked 中文 in the header
+  // kept 1626 words / 82 chapters in the ref while the level map was on its way, so the restore
+  // effect found 20 words in a stale chapter 40 and accepted it, and the clamp that a cold Chinese
+  // start applies (chapter 12, last word) never ran — the card opened on 04 / 5 of the last
+  // chapter with words 1–3 never served. An empty list leaves the clamp pending, as on a cold start
+  activeItemsRef.current = zhWaiting ? [] : activeItems;
   const chapterCount = Math.max(1, Math.ceil(activeItems.length / 20));
   const chapterSafe = Math.min(chapter, chapterCount - 1);
   const chapterItems = activeItems.slice(chapterSafe * 20, chapterSafe * 20 + 20);
