@@ -293,7 +293,9 @@ export function Account({ uiLang, name, onName }: {
         // profName "" for good (and the next unedited blur re-saved, and blanked the name when refused)
         else if (!prof.name && name.trim() && !untrusted) {
           const save = saveName(uid, name.trim());
-          save.then(() => { if (alive) { setProfName(name.trim()); nameEdited.current = false; setErr(e => e.startsWith(notSaved) ? "" : e); } }).catch(() => { /* the capped await below reports it */ });
+          // ...and a save that lands after the wait withdraws the refusal the wait recorded: the sync
+          // landing later (or a superseding push) re-reported 名字没有保存 over a row that held the name
+          save.then(() => { nameErr = null; if (alive) { setProfName(name.trim()); nameEdited.current = false; setErr(e => e.startsWith(notSaved) ? "" : e); } }).catch(() => { /* the capped await below reports it */ });
           await withinSyncWait(save).catch(e => { nameErr = e; /* an outage is reported by the sync below */ });
         }
       }
