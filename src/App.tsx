@@ -3101,11 +3101,12 @@ export default function Home() {
             return uiLang === "zh" ? (resume ? "按任意键继续" : "按任意键开始") : uiLang === "id" ? (resume ? "Tekan tombol apa saja untuk lanjut" : "Tekan tombol apa saja untuk mulai") : (resume ? "Press any key to continue" : "Press any key to start");
           })()}</b></div>}
           <div className="word-count">{String((index % learnItems.length) + 1).padStart(2,"0")} <span>/ {learnItems.length}</span></div>
+          {/* ★ before ▶ in the DOM as on the card (the ★ sits 48 px left of the ▶): Tab used to reach the ▶ first and then jump back left */}
+          <button className={isFav ? "fav-btn on" : "fav-btn"} onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); toggleFav(); }} aria-label={isFav ? TX("取消收藏", "Hapus dari favorit", "Remove from favorites", uiLang) : TX("收藏", "Tambah ke favorit", "Add to favorites", uiLang)}>{isFav ? "★" : "☆"}</button>
           <button className={speakingWord === targetWord ? "sound speaking" : "sound"} onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); speak(); }} aria-label={TX("播放发音", "Putar pelafalan", "Play pronunciation", uiLang)}>▶</button>
           {speechBlocked && <button className="speech-unlock" onClick={e => { e.stopPropagation(); speechPrimed.current = false; setSpeechBlocked(false); speak(); }}>
             {uiLang === "zh" ? "点此启用发音" : uiLang === "id" ? "Ketuk untuk mengaktifkan suara" : "Tap to enable sound"}
           </button>}
-          <button className={isFav ? "fav-btn on" : "fav-btn"} onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); toggleFav(); }} aria-label={isFav ? TX("取消收藏", "Hapus dari favorit", "Remove from favorites", uiLang) : TX("收藏", "Tambah ke favorit", "Add to favorites", uiLang)}>{isFav ? "★" : "☆"}</button>
           {loopTimes > 1 && <div className="loop-dots">{Array.from({ length: loopTimes }, (_, li) => <i key={li} className={li <= loopIx ? "on" : ""} />)}</div>}
           {/* on 选汉字 the hanzi stay out of the DOM (they are the answer), so the pinyin line is the
               card's heading there: without one the learn view had no h1 at that rung */}
