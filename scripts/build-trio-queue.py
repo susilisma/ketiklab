@@ -232,7 +232,9 @@ def index(rows):
             e, i, z = r.get("en", ""), r.get("id", ""), r.get("zh", "")
         # without a trailing "(note)": the App types the text before it, so a row that differs
         # from a live one only by its note would give two cards the same word (append-batch.mjs)
-        en.add(NOTE.sub("", str(e)).lower()); idn.add(NOTE.sub("", str(i)).lower())
+        # and with whitespace runs collapsed, as append-batch.mjs compares: "uang  muka" is the
+        # live "uang muka", not a new word
+        en.add(" ".join(NOTE.sub("", str(e)).split()).lower()); idn.add(" ".join(NOTE.sub("", str(i)).split()).lower())
         for part in str(z).split("；"):
             if part.strip():
                 zh.add(part.strip())

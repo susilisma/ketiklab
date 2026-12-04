@@ -47,8 +47,10 @@ const readings = JSON.parse(readFileSync(READINGS_JSON, "utf8"));
 // existing keys — compared without a trailing "(note)": the App types the text before the note
 // ("full (after eating)" asks for "full"), so a row whose id or en differs from a live one only by
 // its note gives two cards the same word to type
+// and with runs of whitespace collapsed: "uang  muka" differs from the live "uang muka" only by a
+// doubled space, so it passed the key check and would have made a card asking for two spaces
 const noteless = (s) => s.replace(/\s*\([^)]*\)\s*$/, "");
-const typedKey = (s) => noteless(String(s)).toLowerCase();
+const typedKey = (s) => noteless(String(s)).replace(/\s+/g, " ").toLowerCase();
 const enSet = new Set(words.map((w) => typedKey(w.en)));
 const idSet = new Set(words.map((w) => typedKey(w.id)));
 // every Chinese sense, not the whole field: the practice word is the first sense, and
@@ -74,8 +76,9 @@ const readTA = new Set(readings.map((r) => (r.title + "|" + r.author).toLowerCas
 function materializeWord(w) {
   // tuple form -> full object
   // a hand-edited row may carry stray whitespace (" achieve"); untrimmed it slipped past the
-  // duplicate check and was stored as typed, so every string field is trimmed first
-  const t = (x) => (typeof x === "string" ? x.trim() : x);
+  // duplicate check and was stored as typed, so every string field is trimmed first, and inner
+  // runs of whitespace collapse to one space ("uang  muka" is the live "uang muka", not a new word)
+  const t = (x) => (typeof x === "string" ? x.trim().replace(/\s+/g, " ") : x);
   if (Array.isArray(w)) {
     const [en, id, zh, category, level = "A1"] = w.map(t);
     if (![en, id, zh, category].every((x) => typeof x === "string" && x)) return { err: "empty-field" };
