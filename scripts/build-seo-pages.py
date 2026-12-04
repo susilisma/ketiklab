@@ -359,7 +359,9 @@ def lib_page(lang, row, entries, lib_rows, n_readings):
         for e in shown)
     body = (
         f"<h1>{esc(name)}</h1>\n<p class=\"lead\">{esc(desc)}<br>{esc(coverage)}</p>\n"
-        f'<a class="cta" href="/?ui={lang}&amp;lib={row["id"]}">{esc(T["practice"][lang])} →</a>\n'
+        # ...and names the list's language: without ?learn= a first visit started on the default
+        # Chinese card (and fetched the pinyin map) until the manifest named the list's language
+        f'<a class="cta" href="/?ui={lang}&amp;learn={row["lang"]}&amp;lib={row["id"]}">{esc(T["practice"][lang])} →</a>\n'
         f"<p>{esc(fmt('showing', lang, n=num(n, lang), k=len(shown)))}</p>\n"
         f'<div class="wrap"><table><thead><tr>' + "".join(f"<th>{esc(c)}</th>" for c in cols) + f"</tr></thead>\n<tbody>\n{rows}\n</tbody></table></div>\n"
     )
