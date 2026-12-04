@@ -2914,6 +2914,14 @@ export default function Home() {
       if (due.length) deleteRecords(report.unresolved).then(refreshSrs).catch(() => {});
       setMistakes(m => m.filter(k => !gone.has(k)));
       retire(report.unresolved);
+      // the session took its REVIEW_CAP keys before the retirement, so a retired key's slot stayed
+      // empty (59 of 61 due in a session of 60): the words waiting behind the cap fill it. The
+      // retired rows may still be in the store (deleteRecords above is not awaited), so they are
+      // skipped by name
+      if (due.length >= REVIEW_CAP) {
+        const more = (await getDueKeys(Date.now(), REVIEW_CAP + gone.size).catch(() => [] as string[])).filter(k => !gone.has(k)).slice(0, REVIEW_CAP);
+        if (more.length > keys.length) { keys = more; refs = await resolveReviewRefs(keys); }
+      }
       if (!refs.length && due.length && mistakes.length) { keys = mistakes.filter(k => !gone.has(k)); refs = await resolveReviewRefs(keys); }
     }
     // the total is set after the retirement, or the banner kept printing "4 / 5" for a
