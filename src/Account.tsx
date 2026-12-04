@@ -82,7 +82,9 @@ function humanError(e: unknown, l: Lang): string {
   // sign-out remedy: it takes the read line below, as every other refused read does
   if ((ae.code === "42501" || m.includes("row-level security")) && !m.includes("cloud read failed"))
     return T("服务器拒绝了这次写入。退出后重新登录再试。", "Server menolak penulisan ini. Keluar, masuk lagi, lalu coba lagi.", "The server refused this write. Sign out, sign in again and retry.", l);
-  if (m.includes("cloud write failed")) return serverTrouble(ae.code);
+  // with the code filtered as the read line and the fallback filter theirs: the write's code is the
+  // server's string too, and an unfiltered one was printed in the banner as it came
+  if (m.includes("cloud write failed")) return serverTrouble(ae.code && /^[A-Za-z0-9_]{2,24}$/.test(String(ae.code)) ? ae.code : undefined);
   // with the code the read carried, as the write line shows it (a gateway's 429, PostgREST's own code)
   if (m.includes("cloud read failed"))
     return T("暂时读不到云端记录，没有改动任何数据，请稍后再试。",
@@ -296,7 +298,9 @@ export function Account({ uiLang, name, onName }: {
           // ...and a save that lands after the wait withdraws the refusal the wait recorded: the sync
           // landing later (or a superseding push) re-reported 名字没有保存 over a row that held the name
           save.then(() => { nameErr = null; if (alive) { setProfName(name.trim()); nameEdited.current = false; setErr(e => e.startsWith(notSaved) ? "" : e); } }).catch(() => { /* the capped await below reports it */ });
-          await withinSyncWait(save).catch(e => { nameErr = e; /* an outage is reported by the sync below */ });
+          // ...worded as the blur's save is: a profile write that stalls is no sync, and "the sync did not
+          // respond" stood next to a fresh 上次同步 from a sync that had responded
+          await withinSyncWait(save, AUTH_TIMED_OUT).catch(e => { nameErr = e; /* an outage is reported by the sync below */ });
         }
       }
       try {
