@@ -176,6 +176,9 @@ function withinSyncWait<T>(p: Promise<T>, reason = "sync timed out"): Promise<T>
 }
 const syncingText = (l: Lang) => T("同步中…", "Menyinkronkan…", "Syncing…", l);
 
+// a reset link opened here whose session was revoked before 保存新密码 (a sign-out of every device from
+// another one): GoTrue answers session_not_found, the dead session leaves this device, and this says why
+const revokedLinkText = (l: Lang) => T("这条重置链接已失效：账号已在别处退出登录。请重新申请一条重置链接。", "Tautan reset ini tidak berlaku lagi: akun sudah keluar di tempat lain. Minta tautan reset yang baru.", "This reset link is no longer valid: the account was signed out elsewhere. Request a new reset link.", l);
 export function Account({ uiLang, name, onName }: {
   uiLang: Lang;
   name: string;
@@ -195,6 +198,7 @@ export function Account({ uiLang, name, onName }: {
   const [typo, setTypo] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState("");
   const [recovering, setRecovering] = useState(recoveryPending);
+  const linkRevoked = useRef(false);
   const [newPw, setNewPw] = useState("");
   // the data on this device belongs to a different account than the one signed in
   const [foreign, setForeign] = useState(false);
@@ -252,7 +256,9 @@ export function Account({ uiLang, name, onName }: {
       if (lastUid.current !== undefined) setNote("");
       lastUid.current = cur;
       // busy too: a sync still running when another tab signed out kept the sign-in form's button on 处理中… and disabled
-      setProfName(""); setSyncedAt(""); setMsg(""); setErr(""); setForeign(false); setLinkOnly(false); setCloudNewer(false); setBusy(false);
+      // ...except the line that explains this very sign-out: a reset link whose session was revoked
+      // (setNewPassword) drops the dead session, and the sign-in form that follows says why
+      setProfName(""); setSyncedAt(""); setMsg(""); setErr(linkRevoked.current ? revokedLinkText(uiLang) : ""); linkRevoked.current = false; setForeign(false); setLinkOnly(false); setCloudNewer(false); setBusy(false);
       // unknown until the read below answers: a blur during a stalled read used to compare with the reset "" and blank the name
       profKnown.current = false;
     }
@@ -419,7 +425,19 @@ export function Account({ uiLang, name, onName }: {
       await withinSyncWait(updatePassword(newPw), AUTH_TIMED_OUT);
       finishRecovery(); setRecovering(false); setNewPw("");
       setMsg(T("密码已更新。", "Kata sandi sudah diperbarui.", "Password updated.", uiLang));
-    } catch (e2: unknown) { setErr(humanError(e2, uiLang)); }
+    } catch (e2: unknown) {
+      // the link's session was revoked before the save (a sign-out of every device from elsewhere):
+      // GoTrue answers session_not_found and auth-js reports the session missing. The generic line
+      // said nothing was synced and left the form up to say it again on every press; the recovery
+      // ends, the dead session leaves this device (the sign-in form shows) and the line names the remedy
+      const ae = e2 as { name?: string; code?: string; message?: string };
+      if (ae?.name === "AuthSessionMissingError" || ae?.code === "session_not_found" || String(ae?.message ?? "").toLowerCase().includes("session missing")) {
+        finishRecovery(); setRecovering(false); setNewPw("");
+        // the session effect clears every line when the uid goes: the flag carries this one across
+        linkRevoked.current = true; setErr(revokedLinkText(uiLang));
+        await supabase.auth.signOut({ scope: "local" }).catch(() => { /* the session is already gone */ });
+      } else setErr(humanError(e2, uiLang));
+    }
     finally { setBusy(false); }
   }
 
