@@ -1555,7 +1555,10 @@ export default function Home() {
   // ...and the frame before the zhNeeded latch flips counts as waiting too: `settled` is true
   // while the map is not needed, so the first render after a switch to Chinese built the ladder
   // from an empty map (every word level 4, 82 chapters) and handed that list to the effects
-  const zhWaiting = lang === "zh" && (!zhNeeded || !zhMapSettled);
+  // ...and a review holding a Chinese row for a learner of another language: the map is fetched only
+  // once 开始复习 sets reviewKeys, and the frames before it landed drew the 打拼音 word as an IME box
+  // (no pinyin known yet) that stripped the letters typed into it
+  const zhWaiting = (lang === "zh" || (reviewKeys ?? []).some(k => k.startsWith("zh:"))) && (!zhNeeded || !zhMapSettled);
 
   // the first-visit dialog is drawn in both branches below: a ?lib=zh-core link opened by a visitor
   // whose remembered learning language was not Chinese had the dialog open when the manifest flipped
