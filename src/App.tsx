@@ -1655,7 +1655,12 @@ export default function Home() {
     if (r) return { text: r.text, note: false, label: r.def ? r.label : undefined, lang: r.def ? "en" : r.lang };
     if (!it.glosses) return { text: it.meaning, note: false };
     const ml = meaningFor(it.lang);
-    return ml && ml !== "none" ? { text: missingNote(it, ml), note: true, lang: ml } : { text: "", note: false };
+    if (ml === "none") return { text: "", note: false };
+    // nothing chosen for this language and no default (an English-interface learner of Chinese
+    // opening an English list): the card offers the picker, and the grid and the 错词本 used to
+    // print an empty cell beside it — the cell now says what the card says
+    if (!ml) return { text: TX("选择释义语言", "Pilih bahasa arti", "Choose a meaning language", uiLang), note: true };
+    return { text: missingNote(it, ml), note: true, lang: ml };
   };
   const defTag = (label?: string) => label ? <i className="meaning-def">{label} · </i> : null;
   const langAttr = (l?: Lang) => l ? htmlLang(l) : undefined;
