@@ -141,6 +141,10 @@ def toned(zh):
 VOWELS = set("aeiou")
 DIGRAPHS = ("ng", "ny", "kh", "sy")
 FINAL_DIPHTHONGS = ("ai", "au", "ei", "oi")
+# consonant clusters that can open a syllable (KBBI: in·stru·men, ab·strak, per·sne·ling,
+# rit·sle·ting, des·krip·tif, an·jlok; ph for the foreign del·phi); sf, sm, tg, db, skl, spl cannot
+ONSETS = {"pr", "br", "tr", "dr", "kr", "gr", "fr", "pl", "bl", "kl", "gl", "fl",
+          "sp", "st", "sk", "sl", "sn", "sw", "kw", "dw", "jl", "ph", "str", "spr", "skr"}
 
 def _syllabify(word):
     w = word.lower()
@@ -168,7 +172,16 @@ def _syllabify(word):
         elif cons == 1:
             cuts.add(k + 1)
         else:
-            cuts.add(k + 2)
+            # the first consonant closes the syllable; the rest opens the next one only if it
+            # can start an Indonesian syllable. Cutting after the first consonant regardless
+            # gave onsets no syllable has (tran·sfer, ron·tgen, om·bud·sman, ek·sklu·sif):
+            # in a cluster of three or more the cut moves right until the onset is possible
+            # (trans·fer, ront·gen, om·buds·man, eks·klu·sif). Two-consonant clusters keep
+            # the old cut (an·tre, kon·trak, ang·klung).
+            m = 1
+            while cons > 2 and m < cons - 1 and "".join(units[k + 1 + m:j]) not in ONSETS:
+                m += 1
+            cuts.add(k + 1 + m)
     if not cuts:
         return ""
     out, pos, cur = [], 0, ""
