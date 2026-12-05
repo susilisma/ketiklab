@@ -1673,7 +1673,14 @@ export default function Home() {
     if (!ml) return LANGS.filter(l => l !== d.lang && cov[l] > 0).map(l => MEANING_NAME[uiLang][l]).join(" / ");
     if (!cov[ml]) return onlyNote(d, uiLang);
     if (cov[ml] >= d.length) return MEANING_NAME[uiLang][ml];
-    return `${MEANING_NAME[uiLang][ml]} · ${Math.floor(cov[ml] / d.length * 100)}% · ${d.lang === "en" && cov.def >= d.length ? TX("其余为英文释义", "sisanya definisi Inggris", "the rest show the English definition", uiLang) : TX("其余暂无释义", "sisanya tanpa arti", "the rest have none", uiLang)}`;
+    // the rest of a partly covered list: the English definition where the list has one, else the
+    // other language the card offers behind a tap — "none" used to be said of 697 TOEFL words
+    // whose Chinese gloss is one tap away
+    const other = LANGS.filter(l => l !== d.lang && l !== ml && cov[l] > 0).map(l => LANG_NAME[uiLang][l]);
+    const rest = d.lang === "en" && cov.def >= d.length ? TX("其余为英文释义", "sisanya definisi Inggris", "the rest show the English definition", uiLang)
+      : other.length ? TX(`其余只有${other.join(" / ")}释义`, `sisanya hanya arti ${other.join(" / ")}`, `the rest have ${other.join(" / ")} only`, uiLang)
+      : TX("其余暂无释义", "sisanya tanpa arti", "the rest have none", uiLang);
+    return `${MEANING_NAME[uiLang][ml]} · ${Math.floor(cov[ml] / d.length * 100)}% · ${rest}`;
   };
   // lists with nothing in this learner's meaning language go to the end of the grid
   const lacksMeaning = (d: DictInfo) => { const ml = meaningFor(d.lang); return !!d.coverage && ml !== null && ml !== "none" && !d.coverage[ml]; };
