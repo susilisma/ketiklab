@@ -154,7 +154,7 @@ const unretire = (key: string) => { const r = readRetired(); if (r.includes(key)
 // The generated landing pages link into the app with ?ui=<lang>, ?lib=<id> and
 // ?view=articles. They are read once here and dropped from the address bar, so a
 // bookmark or a reload does not replay them; the values apply on the first render.
-const ENTRY: { ui: Lang | null; learn: Lang | null; lib: string | null; step: ZhStep | null; articles: boolean } = (() => {
+const ENTRY: { ui: Lang | null; learn: Lang | null; lib: string | null; libLang: Lang | null; step: ZhStep | null; articles: boolean } = (() => {
   try {
     const p = new URLSearchParams(location.search);
     const ui = p.get("ui"), learn = p.get("learn"), lib = p.get("lib"), view = p.get("view"), step = p.get("step");
@@ -185,14 +185,21 @@ const ENTRY: { ui: Lang | null; learn: Lang | null; lib: string | null; step: Zh
     // ?learn= and ?step= let one link open the language and the rung a post is about: a post
     // about typing pinyin landed its readers on the rung that has nothing to type, and every
     // visitor arrived set to learn Chinese whichever landing page they came from
+    // the list a ?lib= link names tells its language before the manifest does: a cold /?lib=en-core
+    // (the site's own links carry learn= since d198fd1, older shared or indexed ones do not) started
+    // learning Chinese for the frames until the manifest answered, and that first render latched the
+    // 78 kB pinyin map, which an English list never needs. Only the first render reads this; the
+    // manifest handler still names the list's language and remembers it on the device as before
+    const libLang: Lang | null = lib ? (/^zh-/.test(lib) ? "zh" : /^en-/.test(lib) ? "en" : lib === "indonesian" ? "id" : null) : null;
     return {
       ui: entryUi,
       learn: isLang(learn) ? learn : null,
       lib,
+      libLang,
       step: ZH_STEPS.some(st => st.id === step) ? step as ZhStep : null,
       articles: view === "articles",
     };
-  } catch { return { ui: null, learn: null, lib: null, step: null, articles: false }; }
+  } catch { return { ui: null, learn: null, lib: null, libLang: null, step: null, articles: false }; }
 })();
 // a phone has no "any key"; the veil and the status line say what the gesture really is
 const COARSE = (() => { try { return matchMedia("(hover: none) and (pointer: coarse)").matches; } catch { return false; } })();
@@ -439,7 +446,7 @@ export default function Home() {
   });
 
   const [view, setView] = useState<View>(ENTRY.articles ? "articles" : "learn");
-  const [lang, setLang] = useState<Lang>(savedLearn() ?? ENTRY.learn ?? rememberedLearn() ?? "zh");
+  const [lang, setLang] = useState<Lang>(savedLearn() ?? ENTRY.learn ?? ENTRY.libLang ?? rememberedLearn() ?? "zh");
   // for the storage listener, which is registered once
   const langRef = useRef(lang); langRef.current = lang;
   const sourceRef = useRef(source); sourceRef.current = source;
