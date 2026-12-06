@@ -1558,7 +1558,9 @@ export default function Home() {
   // ...and a review holding a Chinese row for a learner of another language: the map is fetched only
   // once 开始复习 sets reviewKeys, and the frames before it landed drew the 打拼音 word as an IME box
   // (no pinyin known yet) that stripped the letters typed into it
-  const zhWaiting = (lang === "zh" || (reviewKeys ?? []).some(k => k.startsWith("zh:"))) && (!zhNeeded || !zhMapSettled);
+  // ...and the favourites list of such a learner when a Chinese word is starred: the same frames,
+  // the same IME box, the same lost letters — the latch above already names this third path
+  const zhWaiting = (lang === "zh" || (reviewKeys ?? []).some(k => k.startsWith("zh:")) || (source === "fav" && favorites.some(f => f.lang === "zh"))) && (!zhNeeded || !zhMapSettled);
 
   // the first-visit dialog is drawn in both branches below: a ?lib=zh-core link opened by a visitor
   // whose remembered learning language was not Chinese had the dialog open when the manifest flipped
