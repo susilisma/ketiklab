@@ -242,6 +242,8 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
   // the card's own focus on mount is no gesture: the clock waits for the first letter, as it
   // always did, while a focus the learner gives the box (a click, ENTER on a paused card) resumes
   const autoFocus = useRef(false);
+  // a Chinese input method composing in the pinyin box (see onChange below)
+  const composing = useRef(false);
   useEffect(() => { if (step === "pinyin" && active) setTimeout(() => { if (canFocus?.() ?? true) { autoFocus.current = true; box.current?.focus(); autoFocus.current = false; } }, 20); }, [step, word, active]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const grade = (value: string) => {
@@ -468,8 +470,16 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
       onChange={e => {
         onResume();
         if (target.length > 0 && typed.length >= target.length) { pinyinCarry.current += e.target.value.slice(typed.length); return; }
+        // an IME left on: the letters it composes are graded as they come ("wo" accepted), but the
+        // hanzi it then commits fold to nothing, and grading that "" reset `typed` — the next
+        // syllable was measured from zero against "women", buzzed, and a correctly spelled 我们
+        // was written as a lapse and filed in the 错词本. What a commit replaces the letters with
+        // is never graded; the accepted letters stay, and compositionend puts them back in the box
+        if (composing.current && foldPinyin(e.target.value).length < typed.length) return;
         grade(e.target.value);
       }}
+      onCompositionStart={() => { composing.current = true; }}
+      onCompositionEnd={e => { composing.current = false; if (e.currentTarget.value !== typed) e.currentTarget.value = typed; }}
       onKeyDown={e => {
         // a key that reaches the box while an IME is composing (isComposing, or the "Process" key
         // with code 229 that Chromium sends in its place) belongs to the IME: a learner who left
