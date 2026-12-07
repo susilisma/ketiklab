@@ -48,13 +48,11 @@
  },
  "全部": {
   "trans": [
-   "all",
    "whole",
    "entire"
   ],
-  "def": "all of something; the whole",
+  "def": "the whole of something",
   "idtrans": [
-   "semua",
    "seluruh",
    "seluruhnya"
   ]
@@ -2264,10 +2262,10 @@
    "melewati"
   ],
   "trans": [
-   "pass through",
-   "via",
-   "process"
-  ]
+   "go through",
+   "undergo"
+  ],
+  "def": "pass through a process or period"
  },
  "图片": {
   "idtrans": [
@@ -2363,7 +2361,12 @@
   "idtrans": [
    "mengira",
    "menyangka"
-  ]
+  ],
+  "trans": [
+   "assume",
+   "think mistakenly"
+  ],
+  "def": "think something that turns out to be wrong"
  },
  "功能": {
   "idtrans": [
@@ -2388,9 +2391,14 @@
  },
  "变成": {
   "idtrans": [
-   "menjadi",
-   "berubah menjadi"
-  ]
+   "berubah menjadi",
+   "menjadi"
+  ],
+  "trans": [
+   "turn into",
+   "change into"
+  ],
+  "def": "change into something else"
  },
  "女儿": {
   "idtrans": [
@@ -2666,15 +2674,16 @@
  },
  "实在": {
   "idtrans": [
-   "benar-benar",
    "sungguh",
-   "memang"
+   "memang",
+   "benar-benar"
   ],
   "trans": [
-   "really",
-   "indeed",
-   "honest"
-  ]
+   "honestly",
+   "in truth",
+   "solid"
+  ],
+  "def": "truly and not merely in appearance"
  },
  "年轻": {
   "idtrans": [
@@ -3934,9 +3943,10 @@
    "keadaan"
   ],
   "trans": [
-   "situation",
-   "state of affairs"
-  ]
+   "state of play",
+   "aspect"
+  ],
+  "def": "the aspect a situation presents"
  },
  "条款": {
   "idtrans": [
@@ -6781,8 +6791,10 @@
  },
  "全体": {
   "trans": [
-   "all"
-  ]
+   "whole body",
+   "everybody"
+  ],
+  "def": "the whole body of people in a group"
  },
  "同一": {
   "trans": [
@@ -17745,5 +17757,46 @@
  },
  "破裂": {
   "def": "to rupture; to break apart; (of talks or a relationship) to break down"
+ },
+ "事态": {
+  "trans": [
+   "state of affairs",
+   "how things stand"
+  ],
+  "def": "how a state of affairs stands"
+ },
+ "境况": {
+  "trans": [
+   "circumstances",
+   "lot"
+  ],
+  "idtrans": [
+   "perihal",
+   "keadaan"
+  ],
+  "def": "the circumstances someone lives in"
+ },
+ "一切": {
+  "trans": [
+   "everything"
+  ],
+  "idtrans": [
+   "segala",
+   "semua"
+  ],
+  "def": "every single thing"
+ },
+ "世人": {
+  "idtrans": [
+   "massa",
+   "khalayak"
+  ]
+ },
+ "优先": {
+  "idtrans": [
+   "prioritas",
+   "utama",
+   "keutamaan"
+  ]
  }
 }
