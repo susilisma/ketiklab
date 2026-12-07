@@ -2258,8 +2258,8 @@
  },
  "经过": {
   "idtrans": [
-   "melalui",
-   "melewati"
+   "melewati",
+   "melalui"
   ],
   "trans": [
    "go through",
@@ -6791,10 +6791,10 @@
  },
  "全体": {
   "trans": [
-   "whole body",
+   "all members",
    "everybody"
   ],
-  "def": "the whole body of people in a group"
+  "def": "all the members of a group"
  },
  "同一": {
   "trans": [
@@ -7906,8 +7906,8 @@
    "go over"
   ],
   "idtrans": [
-   "melewati",
-   "melintasi"
+   "melintasi",
+   "melewati"
   ],
   "def": "to cross or go over"
  },
@@ -17788,8 +17788,8 @@
  },
  "世人": {
   "idtrans": [
-   "massa",
-   "khalayak"
+   "khalayak",
+   "massa"
   ]
  },
  "优先": {
@@ -17798,5 +17798,13 @@
    "utama",
    "keutamaan"
   ]
+ },
+ "思索": {
+  "trans": [
+   "ponder",
+   "think deeply",
+   "cogitate"
+  ],
+  "def": "think something over deeply"
  }
 }
