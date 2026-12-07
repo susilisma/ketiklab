@@ -94,6 +94,24 @@ def clean_lemmas(raw):
         out.append(g)
     return list(dict.fromkeys(out))
 
+def load_rows(path):
+    """The committed rows of one list, [] when the file does not exist yet."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            rows = json.load(f)
+        return rows if isinstance(rows, list) else []
+    except (OSError, ValueError):
+        return []
+
+def carry_hand_rows(existing, generated):
+    """The rows of a committed list whose headword the wordnet pass did not produce, in their
+    committed order: hand-written and topic-sourced words are kept where they are instead of
+    being dropped by a rebuild. A headword the pass now generates is left to the generated row."""
+    hand = [r for r in existing if isinstance(r, dict) and r.get("name") and r["name"] not in generated]
+    if hand:
+        print(f"carried {len(hand)} hand-sourced rows that the wordnets do not produce")
+    return hand
+
 def main():
     cmn = wn.Wordnet("omw-cmn:1.4")
     eng = wn.Wordnet("oewn:2024")
@@ -167,11 +185,15 @@ def main():
     except Exception:
         pinmap = {}
 
+    generated = {r["name"] for r in kept}
     for dict_id, name, blurb, name_id, name_en, blurb_id, blurb_en, lo, hi in BANDS:
-        rows = kept[lo:hi]
+        path = os.path.join(DATA, dict_id + ".json")
+        # rows the wordnets never produced (since 2026-12-07: 739 words taken from the topic
+        # collection or written by hand, see public/data/SOURCES.md) live only in the committed
+        # file; a rebuild used to write the wordnet rows alone and would have deleted them
+        rows = kept[lo:hi] + carry_hand_rows(load_rows(path), generated)
         if not rows:
             continue
-        path = os.path.join(DATA, dict_id + ".json")
         with open(path, "w", encoding="utf-8") as f:
             json.dump(rows, f, ensure_ascii=False, separators=(",", ":"))
         manifest.append({
