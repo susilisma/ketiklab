@@ -3658,10 +3658,10 @@
    "fingerprint": "pinyin-tone-sandhi-inconsistent",
    "title": "一/不 变调标注在 words.json 与 zh-pinyin.json 中不一致（一致 yí zhì vs 不一致 bù yī zhì；一些 yī xiē vs 一定 yí dìng）；电子烟复合词未用 电子 钉住读音",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "只影响显示不影响判分；统一用本调（现代汉语词典）还是标变调，属主人定；之后在生成器 toned() 里统一并让钉住对复合词生效 ｜11-13 C 复验仍在（词与词之间，非文件之间） ｜ 11-17 复验仍在：E ｜ 11-23 复验仍在：E J2：电子烟产品 diàn zǐ vs pypinyin diàn zi，build-zh-dicts 只在 FIXES 内重写，无漂移 ｜ 11-28 复验仍在：E 复验 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-11-23"
+   "status": "fixed",
+   "commit": "3f6439e",
+   "reason": "主人 12-07 决定：一 / 不 全部用本调 yī / bù（与 pinyin-fixes.json 一致）。今日把 23 个 pypinyin 短语表给出变调的词（含已正确的 一直 / 不会 / 不是 / 不要）钉入 pinyin-fixes.json，经脚本自身 toned()/plain() 重算 27 个值：words.json 5 行 pinyin、zh-pinyin.json 14 键、zh-* usphone 8 行；plain 不变，判分不受影响。E check.py 复验 0 FAIL",
+   "date": "2026-12-08"
   },
   {
    "fingerprint": "en-toefl-idtrans-from-pool-wrong",
@@ -4803,7 +4803,7 @@
    "priority": "P3",
    "status": "needs-owner",
    "commit": "",
-   "reason": "F3 10-11 CDP 复现；修法 onChange 忽略 nativeEvent.isComposing，compositionend 判分 ｜ 10-15 F1：修法（忽略 composing onChange、compositionend 判分）会让开着中文输入法的人永远过不了打拼音（compositionend 送来汉字被折叠为空）；今日行为宽松但不算错判；改为需要主人（保持 / 或检测 compositionstart 提示关闭输入法） ｜11-13 C 代码复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：C 复验",
+   "reason": "F3 10-11 CDP 复现；修法 onChange 忽略 nativeEvent.isComposing，compositionend 判分 ｜ 10-15 F1：修法会让开着中文输入法的人永远过不了打拼音；改为需要主人（保持 / 或检测 compositionstart 提示关闭输入法） ｜ 12-08：其中「逐音节提交把正确词记为 lapse」的误判部分已由 5fc380b 修掉（见 pinyin-box-ime-commit-files-false-lapse）；整词组合中途即通过的宽松行为保留，是否加「请关闭输入法」提示仍由主人定",
    "date": "2026-10-15"
   },
   {
@@ -8439,7 +8439,7 @@
    "priority": "P3",
    "status": "needs-owner",
    "commit": "",
-   "reason": "E 发现；是否补 idSyllables（需人工核对切分）由主人定 ｜ 11-20 复验仍在：E：113 缺 / 53 可分 ｜2026-11-21 复验仍在 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-28 复验仍在：E 复验 ｜ 11-29 复验仍在 ｜ 12-06 复验仍在（53 行；701 / 737 含 eksklusif 的两行今日分音器输出已变但未补） ｜ 12-07 复验仍在：E check.py 441 检查",
+   "reason": "E 12-08 复验：无 idSyllables 的行为 64（非 53），全部为分音器返回空的单音节 / 缩写（migrain / steik / sains 会被误切，空值正确）；主人项照旧",
    "date": "2026-11-25"
   },
   {
@@ -10322,6 +10322,159 @@
    "commit": "",
    "reason": "明日样本带上复读；2R 项第二次两读者同串即改；见 reports/vg-2026-12-07.md §KEEP☆",
    "date": "2026-12-07"
+  },
+  {
+   "fingerprint": "def-repeated-sense-twice-in-one-def",
+   "title": "zh-core 网站 与 en-core location 的 def 把同一义项写了两遍（a point or extent in space; a point or extent in space）",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "8bb8c98",
+   "reason": "去重为单义并钉入 zh-/en-gloss-fixes.json（a321963）；七个带 def 的词库仅此两行",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "manifest-coverage-zh-core-stale-1585",
+   "title": "manifest.json zh-core length 1584 但 coverage.id / en = 1585（d37b877 撤掉 看到 后只改了 length）",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "7d3bfa0",
+   "reason": "scripts/manifest-coverage.py 重算；E check.py 复验 manifest 全部一致",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "gloss-stray-double-quotes-538838c",
+   "title": "538838c 回填留下的 CSV 引号：en-core mind 头脑\" / \"脑海、complete / slowly / hitting idtrans，en-upper limb / billing / descend / tighten，en-academic enigma，共 9 行 20 项",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "e3bed98",
+   "reason": "剥去引号，义项不变；E check.py 全库再无引号",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "indonesian-yang-split-on-comma",
+   "title": "indonesian.json 第 0 行 yang 的首义 ……的（关系助词，引导修饰语） 在全角逗号处被切成两项，卡片显示未闭合的 （关系助词",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "0aadfaf",
+   "reason": "两半重新合并；全表唯一括号不配对的行",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "toefl-inner-space-halfwidth-paren-artefacts",
+   "title": "en-toefl 57 个中文义项带 PDF 提取残留：词内空格（联 想 / 手工业 者 / 易 相处的）、英文残片（由...组成 (of)）、半角括号与前置空格（营养 (的)）、... 省略号",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "b222aec",
+   "reason": "合并空格、删英文残片、... → …、括号全角；en-toefl 中文项再无拉丁字母 / 空格 / 半角括号（E check.py）。注意 build-toefl-dict.py 重跑仍会产出半角括号与词性标记（12-07 房屋格式未钉），见 needs-owner toefl-builder-out-of-sync-with-house-format",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "toefl-builder-out-of-sync-with-house-format",
+   "title": "scripts/build-toefl-dict.py 重跑会重新产出 538838c 删掉的 3,004 个词性标记、逗号分义与半角括号（en-gloss-fixes.json en-toefl 仅钉 141 行）",
+   "priority": "P3",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "是让构建脚本学会房屋格式（去标记、；分义、全角括号）还是把 en-toefl.json 视为手工维护文件，由主人定；今日未动脚本",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "zh-pinyin-missing-325-new-headwords",
+   "title": "538838c 手工加入的 739 个 zh-* 词头中 325 个（我们 / 什么 / 知道 / 自己 …）不在 zh-pinyin.json，违反 build-zh-dicts.py 注明的「每个练习词都需要地图条目」；阶梯回落到 usphone，判分不受影响，收藏声调行与 zhLevel 读地图",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "5aaf80d",
+   "reason": "按脚本写法 toned|plain|4 补入 325 条（toned 与各行 usphone 逐条断言相等）；地图 5147 → 5472（+驱虫剂 5473）",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "pinyin-box-ime-commit-files-false-lapse",
+   "title": "打拼音 盒子开着中文输入法时：组合中的 wo 被接受，提交的汉字 我 折叠为空并把 typed 清零，接着的 men 从零对 women 判错 → 拼写正确的 我们 被写入 SRS lapse 与错词本（ZhSteps.tsx onChange 不知组合进行中）",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "5fc380b",
+   "reason": "盒子记录 compositionstart/end；组合中折叠后短于已接受字母的输入（= 汉字提交）不判分，compositionend 把已接受字母放回盒子。CDP Input.imeSetComposition 复现：基线提交 我 后盒子空、men 记 zh:我们 错词；修后盒子保留 wo、men 完成 correct 1 / mistakes 0。普通键盘路径不变（K2 zhsteps 11 项、C ladder 全过）。与 needs-owner pinyin-box-ime-composition-passes-mid-compose（是否提示关输入法）不冲突，组合中整词仍可通过",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "settings-language-open-button-ambiguous-name",
+   "title": "设置页 语言设置 卡的按钮无障碍名只有 打开设置 / Buka / Open，Setting() 只给 select 加 aria-labelledby，读屏按钮列表读出孤零零的 Open",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "5c33a23",
+   "reason": "按钮加 aria-label「可见文字 · 设置标题」（Open · Language Settings）；M/aria.js 三语核验",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "rebuild-zh-dicts-would-drop-739-rows",
+   "title": "build-zh-dicts.py 只从词网生成 kept 并整体覆写 zh-*.json / manifest / zh-pinyin.json，538838c 的 739 个无词网来源的行在一次手动 dispatch rebuild-zh-dicts.yml 后会被删掉并推到 main",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "f1eb19f",
+   "reason": "每个分档追加已提交文件中词网未生成的行（原顺序，打印数量；词网已生成的词头以生成行为准，不重复）。以提交版 zh-core 模拟 1200 行词网产出做单测：384 行按序保留、无重复、文件缺失返回空。沙箱无词网，脚本端到端未跑；SOURCES.md 同步改写（ae1c0ac）",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "sources-md-toefl-phonetic-count-stale",
+   "title": "SOURCES.md 称 en-toefl 2100 词中 1463 词有音标，实际 1979（12-07 另从 CMUdict 直接补 516）；并仍称 zh-* 「可完整复现」",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "ae1c0ac",
+   "reason": "改为 1979 并说明 CMUdict 单读音直接补入；zh 段改为「生成部分可复现，739 人工行由重建原样保留」；E check.py sources-counts PASS",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "gloss-corrections-2026-12-08",
+   "title": "释义修正 412 字段（zh-* def 87 / trans 20 / idtrans 14；en-core idtrans 287；words.json zh 3 / id 1）：两位盲读者 + VG 一致；来源为 zh-def 机械筛（1009 候选）、en-core 印尼列对照 words.json（479 候选）、178 组同释义对、320 行日样本、KEEP☆ 9",
+   "priority": "释义",
+   "status": "fixed",
+   "commit": "a321963",
+   "reason": "见 reports/gloss-changes-2026-12-08.md 与 vg-2026-12-08.md；全部钉入 zh-/en-gloss-fixes.json；zh-renames 317 → 320（愉快 / 成果 / 驱蚊剂）；三条 donor def（交通 / 地震 / 篮球）尾带 … 为 en-* 既有截断（en-dicts-rebuild-for-def-clip）",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "gloss-keep-star-2026-12-08",
+   "title": "释义 KEEP☆ 72：单读者 69（Z 27 / I 37 / P 2 / S 2 / A 1：2193 although so → even so）+ VG 否决 3（大概 def 需按领首义 probably 另写；同一 def 需另写；adulteration pengoplosan 为 cak 口语不改）；另 611 insect repellent id obat nyamuk 两读者皆注偏窄（非一致字段）",
+   "priority": "释义",
+   "status": "deferred",
+   "commit": "",
+   "reason": "明日样本带上复读；两读者同串即改；见 vg-2026-12-08.md §KEEP☆ / §VETO",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "gloss-split-and-x-2026-12-08",
+   "title": "释义 SPLIT 23（两读者皆判错但替换不同：I 9 如 signal isyarat/sinyal、dad papa/ayah；P 5 如 人才 / 定位 / 联想 / 回乡 / 邂逅 的尾义不同；Z 8；S 1 puff count）+ Task Z 两读者皆 X 29 行（def 错且无 donor：经过 / 部门 / 形式 / 学会 / 收到 / 导演 / 季节 / 凶手 …需另写英文定义）；另 感情 / 喜爱 无 def，指明 idtrans 含 bertengkar",
+   "priority": "释义",
+   "status": "deferred",
+   "commit": "",
+   "reason": "X 行走「两人独立撰写 + 第三人同意才保留」的授权路线；SPLIT 项明日复读取齐；见 vg-2026-12-08.md §SPLIT",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "en-core-idtrans-unread-1894-rows",
+   "title": "en-core 2373 个带印尼释义的行中，今日只读了与 words.json 同词头的 479 行（64% 领首错），其余 1894 行未读；en-plus / en-upper / en-academic / en-toefl 的印尼列亦未系统读过",
+   "priority": "释义",
+   "status": "deferred",
+   "commit": "",
+   "reason": "按今日错率估计 en-core 剩余行约有 1,000+ 个错领首；明日按 300–500 行一批双盲读",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "zh-def-no-donor-1000-rows",
+   "title": "zh-* 带 def 的 3301 行中 1000 行无任何 en-* 行给出同一中文词的定义（无 donor），其 def 今日未读",
+   "priority": "释义",
+   "status": "deferred",
+   "commit": "",
+   "reason": "读出错的也无现成替换，需按授权路线另写；先消化 X 29 行",
+   "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "long-def-on-card-311-chars",
+   "title": "zh-core 气体 的 def 311 字符，手机上释义块 7 行（L 观察）；布局不破，内容长度问题",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "L 观察；是否截短 def 显示由内容侧决定",
+   "date": "2026-12-08"
   }
  ]
 }
