@@ -955,7 +955,8 @@
   "trans": [
    "reward",
    "award"
-  ]
+  ],
+  "def": "something given in recognition of merit or good service; a reward; reward someone"
  },
  "发酵": {
   "trans": [
@@ -1028,7 +1029,8 @@
   "idtrans": [
    "dasbor",
    "panel instrumen"
-  ]
+  ],
+  "def": "the panel in front of a vehicle or aircraft driver holding dials, gauges and controls; a dashboard"
  },
  "农场主": {
   "trans": [
@@ -2281,7 +2283,8 @@
    "pass through",
    "via",
    "process"
-  ]
+  ],
+  "def": "pass through or by a place; go through a process or period; the course of events"
  },
  "图片": {
   "idtrans": [
@@ -2319,7 +2322,8 @@
   "trans": [
    "department",
    "sector"
-  ]
+  ],
+  "def": "a division or section of an organization, company or government; a department"
  },
  "系列": {
   "idtrans": [
@@ -2471,7 +2475,8 @@
   "trans": [
    "form",
    "format"
-  ]
+  ],
+  "def": "the form or format in which something is arranged or presented, as opposed to its content"
  },
  "欢迎": {
   "idtrans": [
@@ -2692,7 +2697,8 @@
    "really",
    "indeed",
    "honest"
-  ]
+  ],
+  "def": "really, truly, indeed; used to stress that something is genuinely so; also honest and down-to-earth"
  },
  "年轻": {
   "idtrans": [
@@ -2844,13 +2850,14 @@
  },
  "人才": {
   "idtrans": [
-   "bakat",
    "orang berbakat",
-   "tenaga ahli"
+   "tenaga ahli",
+   "tenaga terampil"
   ],
   "trans": [
+   "talented person",
    "talent",
-   "talented person"
+   "qualified personnel"
   ]
  },
  "机器": {
@@ -2946,7 +2953,8 @@
   "trans": [
    "probably",
    "roughly"
-  ]
+  ],
+  "def": "probably; most likely; also roughly or approximately"
  },
  "费用": {
   "idtrans": [
@@ -2988,7 +2996,8 @@
   ],
   "trans": [
    "director"
-  ]
+  ],
+  "def": "the person who directs a film, play or television programme; direct one"
  },
  "一份": {
   "idtrans": [
@@ -3059,7 +3068,8 @@
   "idtrans": [
    "referensi",
    "rujukan"
-  ]
+  ],
+  "def": "consult or refer to a source for information or guidance; reference"
  },
  "恐怖": {
   "idtrans": [
@@ -3135,7 +3145,8 @@
   "trans": [
    "handle",
    "process"
-  ]
+  ],
+  "def": "handle or process an official matter or formalities; deal with"
  },
  "启动": {
   "idtrans": [
@@ -3223,7 +3234,8 @@
    "fight",
    "combat",
    "do battle"
-  ]
+  ],
+  "def": "fight a battle; engage in combat or military operations"
  },
  "表明": {
   "idtrans": [
@@ -3327,7 +3339,8 @@
   "trans": [
    "explore",
    "exploration"
-  ]
+  ],
+  "def": "explore or investigate an unknown area or question in search of answers; exploration"
  },
  "接着": {
   "idtrans": [
@@ -3573,7 +3586,8 @@
   "idtrans": [
    "memimpin",
    "membawa"
-  ]
+  ],
+  "def": "lead or guide a group of people, going ahead of them; take along"
  },
  "拯救": {
   "idtrans": [
@@ -3963,12 +3977,14 @@
  },
  "定位": {
   "idtrans": [
-   "posisi"
+   "penentuan posisi",
+   "pemosisian",
+   "memosisikan"
   ],
   "trans": [
-   "position",
    "positioning",
-   "locate"
+   "locate",
+   "position"
   ]
  },
  "局面": {
@@ -4025,7 +4041,8 @@
    "kaitan",
    "hubungan",
    "keterkaitan"
-  ]
+  ],
+  "def": "a connection or relationship between things; be related or linked"
  },
  "制裁": {
   "idtrans": [
@@ -4672,7 +4689,8 @@
   "idtrans": [
    "menyangkal",
    "menolak"
-  ]
+  ],
+  "def": "deny or negate something, saying it is not true or valid; negative"
  },
  "尊敬": {
   "idtrans": [
@@ -4690,7 +4708,8 @@
   "idtrans": [
    "prosedur",
    "formalitas"
-  ]
+  ],
+  "def": "formalities; the official steps or paperwork needed to complete a process"
  },
  "税收": {
   "idtrans": [
@@ -4960,7 +4979,8 @@
    "malfunction",
    "breakdown",
    "fault"
-  ]
+  ],
+  "def": "a fault or breakdown that stops a machine or system from working properly; a malfunction"
  },
  "极度": {
   "idtrans": [
@@ -5023,7 +5043,8 @@
   "idtrans": [
    "memaafkan",
    "mengampuni"
-  ]
+  ],
+  "def": "stop being angry with someone for something they did wrong; forgive"
  },
  "提倡": {
   "idtrans": [
@@ -5055,7 +5076,8 @@
   "trans": [
    "stage",
    "perform"
-  ]
+  ],
+  "def": "put on or perform a play, film or show for an audience; be staged"
  },
  "乐趣": {
   "idtrans": [
@@ -5098,7 +5120,8 @@
    "excavate",
    "unearth",
    "discover"
-  ]
+  ],
+  "def": "dig out from the ground; excavate; also discover and bring out hidden talent or potential"
  },
  "启发": {
   "idtrans": [
@@ -5109,7 +5132,8 @@
    "enlighten",
    "inspire",
    "inspiration"
-  ]
+  ],
+  "def": "enlighten or inspire someone, giving them new ideas or understanding; inspiration"
  },
  "娃娃": {
   "idtrans": [
@@ -5196,7 +5220,8 @@
   "trans": [
    "cover up",
    "conceal"
-  ]
+  ],
+  "def": "cover up or conceal a fact, mistake or object so it cannot be seen or known"
  },
  "期限": {
   "idtrans": [
@@ -5300,7 +5325,8 @@
   "trans": [
    "donation",
    "contribution"
-  ]
+  ],
+  "def": "money given to help a cause or people in need; donate money"
  },
  "教导": {
   "idtrans": [
@@ -5420,7 +5446,8 @@
   "trans": [
    "compress",
    "compression"
-  ]
+  ],
+  "def": "press or squeeze something into a smaller space or size; compress, reduce; compression"
  },
  "孤立": {
   "idtrans": [
@@ -5523,7 +5550,8 @@
   "trans": [
    "exchange",
    "convert"
-  ]
+  ],
+  "def": "exchange or convert money from one currency or form to another"
  },
  "勇士": {
   "idtrans": [
@@ -5730,7 +5758,8 @@
    "persediaan",
    "stok",
    "inventaris"
-  ]
+  ],
+  "def": "goods kept on hand in a warehouse or store; stock, inventory"
  },
  "感激": {
   "idtrans": [
@@ -6090,7 +6119,8 @@
    "forge",
    "counterfeit",
    "fabricate"
-  ]
+  ],
+  "def": "make a false copy of a document, signature or money in order to deceive; forge, counterfeit"
  },
  "吸引力": {
   "idtrans": [
@@ -6146,7 +6176,8 @@
   "idtrans": [
    "menyerahkan",
    "mengirimkan"
-  ]
+  ],
+  "def": "hand over or deliver goods, a product or payment to the person who should receive it"
  },
  "借款": {
   "idtrans": [
@@ -6162,7 +6193,8 @@
   "trans": [
    "waver",
    "shake"
-  ]
+  ],
+  "def": "waver or be shaken in one's resolve or belief; shake or undermine"
  },
  "听众": {
   "idtrans": [
@@ -6225,7 +6257,8 @@
   "trans": [
    "listen",
    "listen attentively"
-  ]
+  ],
+  "def": "listen carefully and attentively to what someone is saying"
  },
  "再现": {
   "idtrans": [
@@ -6311,7 +6344,8 @@
    "belong to",
    "affiliation",
    "ownership"
-  ]
+  ],
+  "def": "belong to or come under a person, group or category; belonging, affiliation"
  },
  "求助": {
   "idtrans": [
@@ -6790,7 +6824,8 @@
    "belajar",
    "menguasai",
    "perhimpunan"
-  ]
+  ],
+  "def": "succeed in learning something so that one can do it; master a skill; also a learned society"
  },
  "审查": {
   "trans": [
@@ -6854,7 +6889,8 @@
   "trans": [
    "same",
    "identical"
-  ]
+  ],
+  "def": "being one and the same; the same one, not a different one (of a person, time or place)"
  },
  "睡觉": {
   "trans": [
@@ -7013,12 +7049,14 @@
   "trans": [
    "murderer",
    "killer"
-  ]
+  ],
+  "def": "a person who kills someone; a murderer"
  },
  "舰队": {
   "trans": [
    "fleet"
-  ]
+  ],
+  "def": "a group of warships under one command; a naval fleet"
  },
  "光明": {
   "trans": [
@@ -7182,7 +7220,8 @@
    "grafik",
    "bagan",
    "diagram"
-  ]
+  ],
+  "def": "a drawing, diagram or table that shows information or data visually; a chart"
  },
  "圆满": {
   "trans": [
@@ -8331,7 +8370,8 @@
  "品尝": {
   "idtrans": [
    "mencicipi"
-  ]
+  ],
+  "def": "taste food or drink carefully to enjoy or judge its flavour; savour"
  },
  "固有": {
   "trans": [
@@ -8804,7 +8844,8 @@
    "neat",
    "tidy",
    "orderly"
-  ]
+  ],
+  "def": "neat and tidy; arranged in good order"
  },
  "款式": {
   "trans": [
@@ -8997,7 +9038,8 @@
    "murni",
    "bersih",
    "jernih"
-  ]
+  ],
+  "def": "pure and clean, not mixed with anything else"
  },
  "驻守": {
   "trans": [
@@ -9136,7 +9178,8 @@
    "biji-bijian",
    "serealia",
    "padi-padian"
-  ]
+  ],
+  "def": "grain; the edible seeds of cereal plants such as rice, wheat and corn"
  },
  "上岸": {
   "idtrans": [
@@ -9654,7 +9697,8 @@
    "air transport",
    "air freight",
    "airlift"
-  ]
+  ],
+  "def": "transport people or goods by aircraft; air transport, air freight"
  },
  "罚金": {
   "trans": [
@@ -10740,7 +10784,8 @@
    "mengurangi",
    "memperkecil",
    "berkurang"
-  ]
+  ],
+  "def": "make or become smaller in size, amount or degree; reduce, decrease"
  },
  "喂养": {
   "idtrans": [
@@ -11098,7 +11143,8 @@
    "collide",
    "bump into",
    "offend"
-  ]
+  ],
+  "def": "crash or bump violently into something; collide; also offend someone with rude words"
  },
  "判决书": {
   "idtrans": [
@@ -15789,7 +15835,8 @@
   "idtrans": [
    "membudidayakan",
    "menanam"
-  ]
+  ],
+  "def": "grow and tend plants or crops; cultivate; also train and foster a person"
  },
  "巡视": {
   "idtrans": [
@@ -15839,7 +15886,8 @@
    "obese",
    "fat",
    "obesity"
-  ]
+  ],
+  "def": "(of a person) very fat; obese, overweight"
  },
  "射杀": {
   "trans": [
@@ -15945,7 +15993,8 @@
   "idtrans": [
    "lemah",
    "lemas"
-  ]
+  ],
+  "def": "(of a person or body) weak and lacking strength; frail"
  },
  "遗嘱": {
   "idtrans": [
@@ -16148,7 +16197,12 @@
    "indicate",
    "specify"
   ],
-  "def": "to state clearly and in detail"
+  "def": "to state clearly and in detail",
+  "idtrans": [
+   "menunjukkan",
+   "menegaskan",
+   "menyebutkan dengan jelas"
+  ]
  },
  "研究会": {
   "trans": [
@@ -16201,7 +16255,8 @@
   "idtrans": [
    "mulia",
    "terhormat"
-  ]
+  ],
+  "def": "honourable and distinguished; of high rank or worthy of great respect; noble"
  },
  "定额": {
   "idtrans": [
@@ -16607,7 +16662,8 @@
   "trans": [
    "get angry",
    "fly into a rage"
-  ]
+  ],
+  "def": "become angry; lose one's temper; fly into a rage"
  },
  "拉屎": {
   "trans": [
@@ -16860,7 +16916,8 @@
   "idtrans": [
    "riang gembira",
    "bersukacita"
-  ]
+  ],
+  "def": "in high spirits; very happy and excited; jubilant"
  },
  "羚羊": {
   "idtrans": [
@@ -16883,7 +16940,8 @@
    "miskin",
    "melarat",
    "papa"
-  ]
+  ],
+  "def": "very poor, living in poverty and hardship; poverty-stricken, destitute"
  },
  "涉猎": {
   "def": "to read or study widely but superficially; to dabble in",
@@ -17467,7 +17525,8 @@
    "tidak bersih",
    "kotor",
    "najis"
-  ]
+  ],
+  "def": "not clean; dirty or unhygienic; unclean"
  },
  "传家宝": {
   "idtrans": [
@@ -17917,7 +17976,8 @@
    "perasaan",
    "emosi",
    "kasih sayang"
-  ]
+  ],
+  "def": "feelings or emotions; also affection or love between people"
  },
  "基地": {
   "trans": [
@@ -18024,7 +18084,8 @@
    "menyukai",
    "menggemari",
    "kesukaan"
-  ]
+  ],
+  "def": "like or be fond of someone or something; fondness"
  },
  "抉择": {
   "trans": [
@@ -18060,5 +18121,84 @@
  },
  "网站": {
   "def": "a computer connected to the internet that maintains a series of web pages on the World Wide Web"
+ },
+ "联想": {
+  "idtrans": [
+   "asosiasi",
+   "pertalian",
+   "kaitan"
+  ]
+ },
+ "回乡": {
+  "trans": [
+   "return to one's hometown",
+   "homecoming",
+   "return home"
+  ],
+  "idtrans": [
+   "pulang kampung",
+   "mudik",
+   "kepulangan"
+  ]
+ },
+ "邂逅": {
+  "trans": [
+   "chance encounter",
+   "encounter",
+   "meet by chance"
+  ],
+  "idtrans": [
+   "perjumpaan tak sengaja",
+   "pertemuan tak terduga",
+   "perjumpaan"
+  ]
+ },
+ "收到": {
+  "def": "get or be given something that has been sent or delivered; receive"
+ },
+ "梦想": {
+  "def": "a cherished hope or ambition that one longs to fulfil; dream of"
+ },
+ "场合": {
+  "def": "a particular occasion, setting or situation in which something happens"
+ },
+ "季节": {
+  "def": "one of the four periods of the year (spring, summer, autumn, winter); a season"
+ },
+ "阶梯": {
+  "def": "a flight of steps or stairs; also a series of stages leading upward, a ladder"
+ },
+ "叶片": {
+  "def": "the flat broad part of a leaf; also the flat blade of a fan, turbine or propeller"
+ },
+ "金刚石": {
+  "idtrans": [
+   "intan",
+   "berlian"
+  ]
+ },
+ "回避": {
+  "def": "avoid or keep away from a person, question or problem; evade, dodge"
+ },
+ "规则": {
+  "def": "a rule or regulation stating what is or is not allowed; the rules of a game or activity"
+ },
+ "中心": {
+  "def": "the middle point or part of something; a central place or hub of activity"
+ },
+ "修道院": {
+  "def": "a building where monks or nuns live as a religious community; a monastery or convent"
+ },
+ "修补": {
+  "def": "repair something broken, torn or damaged, especially by patching it; mend"
+ },
+ "孵化": {
+  "def": "(of eggs) develop and hatch, or cause to hatch by keeping warm; incubate"
+ },
+ "几率": {
+  "def": "the chance that something will happen, expressed as a number; probability, odds"
+ },
+ "积聚": {
+  "def": "gather together and build up gradually over time; accumulate"
  }
 }
