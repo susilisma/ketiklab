@@ -55,10 +55,10 @@ examination trademark.
 | 印尼语释义 Indonesian glosses | 本站 en-* 词库 / this site's en-* libraries ([Wordnet Bahasa](https://github.com/omwn)) | MIT |
 
 提取时已排除该来源的助记内容（【词根】【拓展】【词源】【辨析】【形近】）及其音标转写；
-音标与印尼语释义改由开放数据补齐：音标取自本站 en-* 词库，2026-12-07 起另从 CMUdict 直接补入只有一种读音的词头，2100 词中覆盖 1979 词；印尼语释义覆盖 1403 词。
+音标与印尼语释义改由开放数据补齐：音标取自本站 en-* 词库，2026-12-07 起另从 CMUdict 直接补入只有一种读音的词头，2100 词中覆盖 1979 词；印尼语释义覆盖 1413 词。
 The source's mnemonics and its own phonetic transcriptions are excluded. Pronunciations come
 from this site's en-* libraries and, since 2026-12-07, directly from CMUdict for headwords with a
-single reading, covering 1979 of the 2100 entries; Indonesian glosses cover 1403.
+single reading, covering 1979 of the 2100 entries; Indonesian glosses cover 1413.
 
 ## 中文与印尼语词库 / Chinese and Indonesian libraries
 
