@@ -2652,7 +2652,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "2575ff6 + 471dcc3",
-   "reason": "已修好并验证（作者脚本 + 独立校验者 before/after）：VX1：新步只在非 push 且未 promote 时跑；两次运行幂等；gate/promote/build/deploy 步字节不变；补丁 471dcc3：坏 history.json → 警告 exit 0；在分支 claude/daily-2026-10-01（Build check #41–#48 成功、0 注解），受每次 12 项上限未合入 main，下次合入 ｜ 10-16 F5 复验仍在（history.json 停在 09-15） ｜ 10-29 E 代码复验仍在，history.json 无漂移 ｜ 11-05 复验仍在：E：无漂移；10-01 分支补丁未合 ｜ 11-06 复验仍在：E：history 停在 09-15，计数未变 ｜ 11-11 复验仍在：E site.yml:70-78 无偏差｜11-12 E 复验仍在（history.json 末行 3879 = 现值，尚未漂移） ｜11-13 E 复验仍在 ｜ 11-14 复验仍在：E（无漂移） ｜ 11-15 复验仍在：E：site.yml:78 仅在 push 步内；无偏差 3879=3879 ｜ 11-17 复验仍在：E ｜ 11-19 复验仍在：E：site.yml:78 唯一调用点，history.json 停在 09-15 / 3879 ｜ 11-20 复验仍在：E：site.yml:78 仅 promote 时跑；history 末行 3879 未偏差 ｜ 11-22 复验仍在：E ｜ 11-24 复验仍在：E：history.json 停在 09-15 = 3879；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验 ｜ 12-02 复验：E：history 停 09-15 = 3879，无偏差；2026-12-04 复验仍在 ｜ 12-05 复验仍在：E：site.yml:78 仅在 push promoted 步内；history 最后 09-15 = 3879 无漂移 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：E check.py 441 检查",
+   "reason": "已修好并验证（作者脚本 + 独立校验者 before/after）：VX1：新步只在非 push 且未 promote 时跑；两次运行幂等；gate/promote/build/deploy 步字节不变；补丁 471dcc3：坏 history.json → 警告 exit 0；在分支 claude/daily-2026-10-01（Build check #41–#48 成功、0 注解），受每次 12 项上限未合入 main，下次合入 ｜ 10-16 F5 复验仍在（history.json 停在 09-15） ｜ 10-29 E 代码复验仍在，history.json 无漂移 ｜ 11-05 复验仍在：E：无漂移；10-01 分支补丁未合 ｜ 11-06 复验仍在：E：history 停在 09-15，计数未变 ｜ 11-11 复验仍在：E site.yml:70-78 无偏差｜11-12 E 复验仍在（history.json 末行 3879 = 现值，尚未漂移） ｜11-13 E 复验仍在 ｜ 11-14 复验仍在：E（无漂移） ｜ 11-15 复验仍在：E：site.yml:78 仅在 push 步内；无偏差 3879=3879 ｜ 11-17 复验仍在：E ｜ 11-19 复验仍在：E：site.yml:78 唯一调用点，history.json 停在 09-15 / 3879 ｜ 11-20 复验仍在：E：site.yml:78 仅 promote 时跑；history 末行 3879 未偏差 ｜ 11-22 复验仍在：E ｜ 11-24 复验仍在：E：history.json 停在 09-15 = 3879；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验 ｜ 12-02 复验：E：history 停 09-15 = 3879，无偏差；2026-12-04 复验仍在 ｜ 12-05 复验仍在：E：site.yml:78 仅在 push promoted 步内；history 最后 09-15 = 3879 无漂移 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：E check.py 441 检查 ｜ 12-09 E 复验仍在：site.yml:78 只在 promote 步跑；history.json 停在 09-15 = 现值，无漂移",
    "date": "2026-11-24"
   },
   {
@@ -7386,7 +7386,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "A 追踪；按打字文本去重需同步 wordValue 的用处 ｜ 11-04 复验仍在：A；A 的补丁（typedValue 去重）会让 full / very / because 的平行行退出练习（en 3879 → 3876），改为需主人决定 ｜ 11-05 复验仍在：A：full / full (after eating) 仍两张卡，需主人 ｜ 11-06 复验仍在：A：en 格仍列 full 与 full (after eating) ｜ 11-09 复验仍在：A full / full (after eating) 两卡同打 ｜ 11-11 复验仍在：A 3 对｜11-12 A 复验仍在 ｜11-13 生成器侧已堵（e44d7d4）；practisedOnce 侧照旧 ｜ 11-15 复验仍在：A：full / full (after eating)、very、because 三对仍按原值去重 ｜ 11-19 复验仍在：A：full / full (after eating) 等 3 对复习各服一次 ｜ 11-20 复验仍在：A 代码/复现 ｜ 11-22 复验仍在：A ｜ 11-23 复验仍在：E：去注后重复 3 对（full/very/because） ｜ 11-24 复验仍在：E：because / full / very 3 对 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：A ｜ 11-28 复验仍在：A/B/E 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：E 2d 三对不变 ｜ 12-03 复验仍在：E/A full / very / because 三对；2026-12-04 复验仍在 ｜ 12-05 复验仍在：A / E：full / very / because 三对 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：A（9 脚本 173 检查）",
+   "reason": "A 追踪；按打字文本去重需同步 wordValue 的用处 ｜ 11-04 复验仍在：A；A 的补丁（typedValue 去重）会让 full / very / because 的平行行退出练习（en 3879 → 3876），改为需主人决定 ｜ 11-05 复验仍在：A：full / full (after eating) 仍两张卡，需主人 ｜ 11-06 复验仍在：A：en 格仍列 full 与 full (after eating) ｜ 11-09 复验仍在：A full / full (after eating) 两卡同打 ｜ 11-11 复验仍在：A 3 对｜11-12 A 复验仍在 ｜11-13 生成器侧已堵（e44d7d4）；practisedOnce 侧照旧 ｜ 11-15 复验仍在：A：full / full (after eating)、very、because 三对仍按原值去重 ｜ 11-19 复验仍在：A：full / full (after eating) 等 3 对复习各服一次 ｜ 11-20 复验仍在：A 代码/复现 ｜ 11-22 复验仍在：A ｜ 11-23 复验仍在：E：去注后重复 3 对（full/very/because） ｜ 11-24 复验仍在：E：because / full / very 3 对 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：A ｜ 11-28 复验仍在：A/B/E 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：E 2d 三对不变 ｜ 12-03 复验仍在：E/A full / very / because 三对；2026-12-04 复验仍在 ｜ 12-05 复验仍在：A / E：full / very / because 三对 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：A（9 脚本 173 检查） ｜ 12-09 K1：id 列 0 对（消去）；en 仍 3 对 full / very / because",
    "date": "2026-11-25"
   },
   {
@@ -7852,9 +7852,9 @@
    "fingerprint": "phone-tap-away-keeps-focus-mode-nav-hidden",
    "title": "375 触屏点卡片外空白后 .app.focused 不退，底部导航一直隐藏，只有 暂停 能召回（globals.css:396、App.tsx:2866 onBlur）",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "L probe-tap.cjs 复现（信心 0.6，可能是有意的专注模式）；改法：指针 blur 视同 Escape，或 .app.focused:has(input:focus) .sidebar｜11-12 未重测（主人项） ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：L ｜ 11-28 复验仍在：F/L 复验 ｜ 12-06 复验仍在",
+   "status": "fixed",
+   "commit": "5e1b1ad(推测)",
+   "reason": "L probe-tap.cjs 复现（信心 0.6，可能是有意的专注模式）；改法：指针 blur 视同 Escape，或 .app.focused:has(input:focus) .sidebar｜11-12 未重测（主人项） ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：L ｜ 11-28 复验仍在：F/L 复验 ｜ 12-06 复验仍在 ｜ 12-09 L probe4.cjs：375 触屏 / 鼠标点卡片外 6/6 处 .app.focused 退出、底栏 display:flex、veil 出现 → 不再复现（仅页眉语言 select 保持专注模式，为其自身主人项）",
    "date": "2026-11-25"
   },
   {
@@ -10455,7 +10455,7 @@
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "按今日错率估计 en-core 剩余行约有 1,000+ 个错领首；明日按 300–500 行一批双盲读",
+   "reason": "按今日错率估计 en-core 剩余行约有 1,000+ 个错领首；明日按 300–500 行一批双盲读 ｜ 12-09 读 940 行（行 0–1449 中非主题同词头者，错率 56%，506 改）；余 800 行（1450–2589）未读；en-plus / en-upper / en-academic 印尼列未读；en-toefl 经 79daf17 刷新继承池",
    "date": "2026-12-08"
   },
   {
@@ -10473,8 +10473,71 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "L 观察；是否截短 def 显示由内容侧决定",
+   "reason": "L 观察；是否截短 def 显示由内容侧决定 ｜ 12-09 L 量化：主释义行全站最长 2 行；zh def 作附加行（更多释义=全部）115 行 >3 行、30 行 ≥5 行把 输入法 输入框推到 375×667 折下、5 行 ≥7 行（行星 351 字符 9 行）；默认设置 36/36 PASS",
    "date": "2026-12-08"
+  },
+  {
+   "fingerprint": "toefl-idtrans-stale-after-pool-fixes-a321963",
+   "title": "en-toefl 印尼列是构建期从 en-* 池复制的，a321963 改池后未 --refresh，线上 141 行仍为 majlis / kelian / hantar / adab / siri 等马来西亚语或他义释义",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "79daf17",
+   "reason": "E 发现、主代理独立复核；先修钉入（5623621）再 build-toefl-dict.py --refresh；29 行 TOEFL 中文义与池行不同义者逐行人读，impact 钉 benturan；dampak；manifest coverage.id 1403 → 1413、SOURCES 同步；E check.py toefl-idtrans-matches-pool PASS，K1 recheck en-toefl 卡 35/35",
+   "date": "2026-12-09"
+  },
+  {
+   "fingerprint": "en-gloss-fixes-toefl-pins-pre-house-format",
+   "title": "scripts/en-gloss-fixes.json 的 141 条 en-toefl 钉入中 72 条仍为 538838c 之前的词性标记 / 逗号 / 半角括号值，pin() 最后套用，下次 --refresh（Rebuild English 会跑）写回旧格式并部署",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "5623621",
+   "reason": "钉入改为线上房屋格式值；新钉 archaeological arkeologis、impact benturan；dampak；E en-gloss-fixes-applied / toefl-refresh-idempotent PASS（第二次 --refresh 0 行）",
+   "date": "2026-12-09"
+  },
+  {
+   "fingerprint": "gloss-fixes-2026-12-09",
+   "title": "释义 587 字段：en-core idtrans 506（未读 940 行错率 56%，79 空字段补齐）、zh-* def 67（29 行无 donor 两人独立撰写 + 核验者）+ idtrans 7 + trans 4、words.json 3（puff count 抽吸次数、exhaustion 疲惫、attract menarik）",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "43c8965",
+   "reason": "I1–I4 / A1–A2 盲读 + VG1 / VG2 核验（否决 4）；全部钉入 gloss-fixes；zh-renames 322（口数 / 疲劳）；zh-pinyin +抽吸次数；pinyin / idSyllables 重算；manifest coverage 重算；K1 migrate 29/29 + today-renames 3/3；详见 reports/gloss-changes-2026-12-09.md、vg-2026-12-09.md",
+   "date": "2026-12-09"
+  },
+  {
+   "fingerprint": "en-core-sense-flag-def-zh-marginal-43-rows",
+   "title": "en-core 43 行（VG1 ↻ 30 + VG2 SENSE-FLAG 13）的 def / zh 教 WordNet 边缘义（fall=秋、match=火柴、interest=利息、china=瓷器、trump=吹喇叭、net=互联网、transport=分子跨膜…），印尼列今日已改领首义，三列不一致",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "需 def + trans 两读者 + 核验者一并改；是否授权列入 12-09 需要主人决定 #5；名单见 vg-2026-12-09.md",
+   "date": "2026-12-09"
+  },
+  {
+   "fingerprint": "restore-keeps-second-colon-key",
+   "title": "srs.ts:209 knownLang 只查前缀后第一个字符，手改备份中 en:trio:a:b 被保留，到期由复习淘汰（优雅路径）",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "K2 发现；K2 建议的 [^\\s:]+$ 会误删含空格词头的合法键（en:trio:insect repellent），正确写法 [^\\s:][^:]*$；收益为零，未改",
+   "date": "2026-12-09"
+  },
+  {
+   "fingerprint": "gloss-split-keep-2026-12-09",
+   "title": "释义待取齐：SPLIT 45（第 1 批 25 + 第 2 批 20，多为空字段两读者各选正确同义词：sent mengirim / dikirim、state negara / negara bagian、watch…）+ KEEP☆ 31 + 续 SPLIT 4（public、multiple、hard、insect repellent）",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "按规则不改；明日第三读者取齐；名单见 vg-2026-12-09.md",
+   "date": "2026-12-09"
+  },
+  {
+   "fingerprint": "words-although-so-en-headword",
+   "title": "words:2193 英文词头 although so 不是英语，两读者皆判应为 even so；en 是进度键 <lang>:trio:<en>，改词头需英文键迁移路线（现只有 zh-renames 的中文首义路线）",
+   "priority": "P2",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "VG1 OWNER；连带 en-core 专名词头 trump / tom / christian / harry / bob / republican / jersey 去留、en-core:822 gay 行、en-core:692 posted 标准形（diunggah / dipasang）一并待主人",
+   "date": "2026-12-09"
   }
  ]
 }
