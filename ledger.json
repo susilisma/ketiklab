@@ -760,10 +760,10 @@
    "fingerprint": "topic-page-cta-lands-on-saved-dictionary",
    "title": "主题词 SEO 页 CTA 无 lib 参数，保存过词典的人落到词典而非主题词",
    "priority": "P3",
-   "status": "deferred",
-   "reason": "约 3 行 ｜ 10-24 F2 复验仍在，归入需要主人项 learn-param-ignored-on-returning-device ｜ 11-09 复验仍在：A /zh/lib/trio/ CTA 落到已存 en-core ｜ 11-11 复验仍在：A CTA /?ui=zh&learn=id → Core English｜11-12 B 复验仍在 ｜ 11-14 复验仍在：B ｜ 11-15 复验仍在：A：dist/zh/lib/trio CTA 仍无 lib= ｜ 11-17 复验仍在：B ｜ 11-19 复验仍在：B S14：CTA 无 lib=，落到保存的 en-core ｜ 11-20 复验仍在：A 代码/复现 ｜ 11-22 复验仍在：B ｜ 11-25 复验仍在 ｜ 11-28 复验仍在：B 复验；2026-12-04 复验仍在 ｜ 12-05 复验仍在：B：/zh/lib/trio/ CTA /?ui=zh&learn=id 无 lib=（今日 d198fd1 只给词典页加 learn=，主题页 CTA 未动） ｜ 12-07 复验仍在：L / B（124 格；320 宽与横屏不在今日格内，代码未变）",
+   "status": "fixed",
+   "reason": "2026-12-10：trio_page CTA 加 lib=trio（App.tsx 已识别 ENTRY.lib === \"trio\"）；F cta.cjs 316 / 0（原 3 条 INFO 转 PASS）",
    "date": "2026-11-25",
-   "commit": ""
+   "commit": "549c12c"
   },
   {
    "fingerprint": "dialog-remount-discards-picks",
@@ -3975,7 +3975,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D 10-06；需 append-batch / build-trio-queue 写 toned|plain|level 并一次回填 ｜ 10-16 D：1,267 首义无条目（App.tsx 注释仍 975），全部有行内 pinyin ｜ 10-29 E 复验：1286 首义无 zh-pinyin 键，全部有内联 pinyin ｜ 11-05 复验仍在：C：1264（昨 1286） ｜ 11-06 复验仍在：C/E：1264 不变 ｜ 11-09 复验：C/E 1261 行 / 1253 首义无等级（昨 1264），全部有行内拼音，0 不可打 ｜ 11-11 复验：C 1256 行 / 1248 首义无等级（daily 536 / study 516 / business 160 / indonesia 44），全部有内联 pinyin，0 个打拼音不可打｜11-12 C/E 复验仍在：1248 / 1256，无新增 ｜11-13 C 复验 1245 个主题首义无条目 ｜ 11-14 复验仍在：C/E（1251 行 / 1243 首义） ｜ 11-15 复验仍在：C：1251 行 / 1243 首义无表项，0 行无行内拼音 ｜ 11-17 复验仍在：C/E ｜ 11-19 复验仍在：C/E：1237 行 / 1229 首义无条目（14010e6 后），全部有行内 pinyin ｜ 11-20 复验仍在：C：1237 行 / 1229 首义无条目（今日 +6 条目后待复算） ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：E/C 1223 个不同首义无条目（昨 1225）；今日 769d9fa 加 怀孕 后 1221 ｜ 11-23 复验仍在：E C6：1221 → 今日 1220（敲、流入 入表，近 ×；首义集变化） ｜ 11-24 复验仍在：E：1220 → 今日改义后 1216 ｜ 11-25 复验仍在 ｜ 11-25 复验：今 1212 个首义无等级（新增 12 条 zh-pinyin 使 1216 → 1212）；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：已变，E 复验 ｜ 11-29 复验仍在：E：1187（口径略窄于昨日 1200） ｜ 12-01 复验仍在：E 4d 1191 → 套用后 1188（三条新增），全部有行内 pinyin ｜ 12-02 复验：E 1180 → 今日改义后 1179 ｜ 12-03 复验：E/C 1179 个首义无条目（10-29 为 1286），均有行内 pinyin；2026-12-04 复验仍在 ｜ 12-05 复验仍在：C 1182 / E 1174（口径不同：C 含次义键）首义无 zh-pinyin 键，全部有行内 pinyin；今日 5668863 +3 键 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：E check.py 441 检查",
+   "reason": "2026-12-10 E 复验：缺等级的主题首义 930 / 3829（11-25 为 1233），回落到行内 pinyin；zh-* 词头 3951 全在地图",
    "date": "2026-11-25"
   },
   {
@@ -4234,9 +4234,9 @@
    "fingerprint": "en-toefl-pos-label-spacing",
    "title": "en-toefl 12 项 POS 标签后无空格、spite 无标签、29 处 ... / … 混用",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "D 体例项 ｜ 11-09 复验已变：E 无空格 10（原 12）、spite 仍无标签、... 5 / … 26 ｜ 11-11 复验仍在：E 10 / spite 无标签 / ... 5 vs … 26｜11-12 E 复验仍在（粘连 10 项，非 12） ｜ 11-15 复验仍在：E：粘连 11（正则）/ 10（去 worship）、spite 无标签、... 5 vs … 26 ｜ 11-17 复验仍在：E ｜ 11-19 复验仍在：E：粘连 10、无标签 spite/buck、... 5 vs … 26 ｜ 11-20 复验仍在：E：粘连 11、spite/buck 无标签、... 5 / … 26 ｜ 11-22 复验已变：E 粘连 10、spite 仍无标签、... 5 / … 26；11-26 复验仍在 ｜ 12-05 复验仍在：E：粘连 POS 10、无 POS 标签 spite / buck、... 5 vs … 26",
+   "status": "fixed",
+   "commit": "538838c",
+   "reason": "2026-12-10 E / F 复验：en-toefl 中文行 0 拉丁 / 0 词性标记 / 0 半角 ...（31 行用 …），房屋格式起已不复现",
    "date": "2026-11-22"
   },
   {
@@ -10280,11 +10280,11 @@
   },
   {
    "fingerprint": "map-failed-pinyin-rungs-fall-to-ime-and-lose-pinyin",
-   "title": "zh-pinyin.json 404 / 损坏 / 挂起 20 s 放弃后：1957 / 3831 个首义只有地图里有拼音（words.json 仅 1916 行带 pinyin），认读 注音 —、打拼音 在亮着的 Type pinyin 药丸下画成 IME 卡（普通键盘只能 ENTER 跳过 = lapse + 错词本）、选汉字 无拼音提示；:3103 横幅只说 不按等级过滤，复习无横幅",
+   "title": "zh-pinyin.json 404 / 损坏 / 挂起 20 s 放弃后：三档等级过滤失效（横幅已说明）；原 IME 回退与拼音丢失自 12-07 回填后不再复现",
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "C mapfail-rungs.mjs 复现；修法 a）给 ≈1960 行回填 pinyin（地图值，~30 kB）属批量数据改动需主人；b）仅改横幅文案并在复习也显示。仅在地图拉取失败的降级路径出现（11-06 决定）",
+   "reason": "2026-12-10 K2 复验：words.json 3879 行全带 pinyin（12-07 回填）后，地图 404 时 打拼音 仍是拼音框、认读 注音取自 words.json，IME 回退部分不再复现；余下的只是横幅已说明的等级过滤丢失（设计）。保留 deferred 仅为等级部分",
    "date": "2026-12-07"
   },
   {
@@ -10453,18 +10453,18 @@
    "fingerprint": "en-core-idtrans-unread-1894-rows",
    "title": "en-core 2373 个带印尼释义的行中，今日只读了与 words.json 同词头的 479 行（64% 领首错），其余 1894 行未读；en-plus / en-upper / en-academic / en-toefl 的印尼列亦未系统读过",
    "priority": "释义",
-   "status": "deferred",
-   "commit": "",
-   "reason": "按今日错率估计 en-core 剩余行约有 1,000+ 个错领首；明日按 300–500 行一批双盲读 ｜ 12-09 读 940 行（行 0–1449 中非主题同词头者，错率 56%，506 改）；余 800 行（1450–2589）未读；en-plus / en-upper / en-academic 印尼列未读；en-toefl 经 79daf17 刷新继承池",
+   "status": "fixed",
+   "commit": "a593a9b",
+   "reason": "2026-12-10：余 805 行（1440–2589 非主题词头）I1 / I2 双盲读完，376 行改（VG1）；en-core 印尼列全列已系统读过。en-plus / en-upper / en-academic 印尼列仍未读（新账 en-upper-idtrans-unread）",
    "date": "2026-12-08"
   },
   {
    "fingerprint": "zh-def-no-donor-1000-rows",
-   "title": "zh-* 带 def 的 3301 行中 1000 行无任何 en-* 行给出同一中文词的定义（无 donor），其 def 今日未读",
+   "title": "zh-* 无 donor 的 def：zh-upper 441 行未读（zh-core / zh-plus 431 行 12-10 已读）",
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "读出错的也无现成替换，需按授权路线另写；先消化 X 29 行",
+   "reason": "2026-12-10：无 donor 行实为 872（zh-core 195 / zh-plus 236 / zh-upper 441）；今日 Z1 / Z2 读完 zh-core + zh-plus 431 行，78 行两读者皆错、73 行改（zh-core 错率 ~37%，zh-plus ~12%）；zh-upper 441 行明日",
    "date": "2026-12-08"
   },
   {
@@ -10516,18 +10516,18 @@
    "fingerprint": "restore-keeps-second-colon-key",
    "title": "srs.ts:209 knownLang 只查前缀后第一个字符，手改备份中 en:trio:a:b 被保留，到期由复习淘汰（优雅路径）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "K2 发现；K2 建议的 [^\\s:]+$ 会误删含空格词头的合法键（en:trio:insect repellent），正确写法 [^\\s:][^:]*$；收益为零，未改",
+   "status": "fixed",
+   "commit": "0ddf3ff",
+   "reason": "2026-12-10：knownLang 改为 [^\\s:][^:]*$（词尾不得再含冒号，词头允许空格）；K2 srs.test 48 / 0：en:trio:a:b 丢弃、en:trio:insect repellent 保留；全库无含冒号词头",
    "date": "2026-12-09"
   },
   {
    "fingerprint": "gloss-split-keep-2026-12-09",
    "title": "释义待取齐：SPLIT 45（第 1 批 25 + 第 2 批 20，多为空字段两读者各选正确同义词：sent mengirim / dikirim、state negara / negara bagian、watch…）+ KEEP☆ 31 + 续 SPLIT 4（public、multiple、hard、insect repellent）",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "按规则不改；明日第三读者取齐；名单见 vg-2026-12-09.md",
+   "status": "fixed",
+   "commit": "a593a9b",
+   "reason": "2026-12-10：79 项由 A1 / A2 第三读：39 项取齐即改（含 6 空字段 AGREE-FILL）、17 项两读者皆 OK 消去、SPLIT 续 14、KEEP☆ 续 5、OWNER 3（headphone / bob / harry）；续项并入 gloss-split-keep-2026-12-10",
    "date": "2026-12-09"
   },
   {
@@ -10538,6 +10538,87 @@
    "commit": "",
    "reason": "VG1 OWNER；连带 en-core 专名词头 trump / tom / christian / harry / bob / republican / jersey 去留、en-core:822 gay 行、en-core:692 posted 标准形（diunggah / dipasang）一并待主人",
    "date": "2026-12-09"
+  },
+  {
+   "fingerprint": "gloss-fixes-2026-12-10",
+   "title": "释义修正 488 字段（en-core idtrans 376 + 36 携带；zh-core def 59 / zh-plus def 15 / zh-plus trans 1 外公；words.json id 2）：两位盲读者 + VG 一致；来源 en-core 印尼列余 805 行、zh 无 donor def 431 行、SPLIT / KEEP☆ 79 项第三读、日样本 320 行",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "a593a9b",
+   "reason": "I1 418 / I2 428 WRONG（805 行，两者皆错 412、同领首 357、VG1 应用 376 含 20 AGREE-FILL、否决 1 violent）；Z1 96 / Z2 82（431 行，皆错 78、应用 73、否决 5 bare-label）；A1 / A2 日样本 320 行一致错 1（PKWT）；全部钉入 gloss-fixes；见 reports/gloss-changes-2026-12-10.md、vg-2026-12-10.md",
+   "date": "2026-12-10"
+  },
+  {
+   "fingerprint": "toefl-idtrans-stale-after-pool-fixes-a593a9b",
+   "title": "en-core 池改 412 字段后 en-toefl 89 行印尼列仍为旧池值 + 16 行空（essential asas、origin zuriat、conduct adab、gender jantina、champion johan…）",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "d5fa805",
+   "reason": "同 12-09 根因（构建期复制，仅 --refresh 刷新）；本次与池修正同一轮 --refresh 89 行（第二次 0 行）；manifest en-toefl id 1413 → 1429，SOURCES.md 两处同步；E toefl-idtrans-matches-pool PASS",
+   "date": "2026-12-10"
+  },
+  {
+   "fingerprint": "seo-static-pages-no-dark-theme",
+   "title": "build-seo-pages.py 生成的 /<ui>/lib/<id>/ 与 /<ui>/readings/ 无 ketiklab-dark 引导与深色调色板：深色模式学习者从站内链接进入得到白页（36 格 dark-bg-not-dark）",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "549c12c",
+   "reason": "L 发现；CSS 改为与 globals.css 同名变量 + html.dark 调色板，head 加 index.html 同款一行引导；L 全格 1,080 / 72（基线 1,044 / 108，恰好 36 格 seo-lib / seo-readings 转 PASS，无新 FAIL）；M/darkseo.cjs 四页 bg rgb(17,18,24)",
+   "date": "2026-12-10"
+  },
+  {
+   "fingerprint": "reduced-motion-keeps-sidebar-slide-and-app-transitions",
+   "title": "prefers-reduced-motion 块只停关键帧动画：.app / .main / .sidebar 250 ms 与梯级药丸 150 ms 过渡仍跑（进入专注模式侧栏仍滑出）",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "5e6ae52",
+   "reason": "K2 发现；块内加 .app,.app .main,.app .sidebar,.app .zh-ladder button{transition:none}（两类选择器以胜过 :395 的 .sidebar）；K2 css.js reduced-motion 0 / 128 元素仍动",
+   "date": "2026-12-10"
+  },
+  {
+   "fingerprint": "zh-hanzi-ime-input-under-bottom-bar-320",
+   "title": "320×568：输入法 档 .ime-input（y 505–557）整个落在固定底栏（504 起）之下，静止时不可见；375×667 / 360×640 正常",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "L 发现（6 格）；修法需改 ≤344 px 的 --word-top / --strip-h 或挂载时 scrollIntoView，影响折线布局，今日未改；同根因 zh-choose-options-under-bottom-bar-320（选项第 2 行下 16 px 被底栏盖住，仍可点）",
+   "date": "2026-12-10"
+  },
+  {
+   "fingerprint": "gloss-split-keep-2026-12-10",
+   "title": "释义待取齐：en-core SPLIT 35（false salah / palsu、mode、stream、info、affect、motion、kiss、plot、understood…，线上值仍错）+ 携带 SPLIT 14（while、sure、top、inside、officer、kept、multiple、联想、complex、learned、opened、proper、remove、turning）+ KEEP☆ en-core 22 / zhdef 22 / 携带 5 / 样本 2 + VETO 重读 violent（线上 angkara 亦错）",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "按规则不改；明日第三读者取齐（VG2 建议直接复查：learned → terpelajar、remove → menyingkirkan、turning 去 pusing / giliran）；见 vg-2026-12-10.md",
+   "date": "2026-12-10"
+  },
+  {
+   "fingerprint": "en-core-sense-flag-def-zh-marginal-batch2",
+   "title": "en-core 1440–2589 另 21 行 def / zh 教 WordNet 边缘义而印尼列今日改领首义（charged 电、defined、attached、bound、tons / scores、trail、handed、bother、shell 炮弹、consent、gaming 赌、regard、fancy、fighter 战机、underground 地铁、relation、nuts、instant、blues、baseball、sec）",
+   "priority": "P2",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "与 en-core-sense-flag-def-zh-marginal-43-rows 同一主人项：是否授权按两读者 + 核验者路线改 def / trans",
+   "date": "2026-12-10"
+  },
+  {
+   "fingerprint": "zh-side-issues-from-def-readers-2026-12-10",
+   "title": "zh def 读者顺带标出的他列错误：zh-core:162 一场 trans scene；zh-plus:173 发誓 idtrans memecat；menguman、trans depose；zh-plus:414 在世 idtrans menarik；menghirup；zh-plus:511 诺言 idtrans istilah；zh-plus:51 目睹 trans find；戏曲 def 为西方歌剧",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "VG2 NOTES；单路读者发现，需两读者 + 核验者路线，明日列入 zh trans / idtrans 读单",
+   "date": "2026-12-10"
+  },
+  {
+   "fingerprint": "en-upper-idtrans-unread",
+   "title": "en-plus 2095 / en-upper 1703 / en-academic 2309 行印尼列从未系统读过（en-core 今日读完，错率 51%；en-toefl 经刷新继承池）",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "按主人测得错率 en-upper 33% / en-academic 30% 先读 en-upper；每批 ≤ 800 行双盲读",
+   "date": "2026-12-10"
   }
  ]
 }
