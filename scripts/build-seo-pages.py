@@ -307,18 +307,22 @@ def meaning_column(lang, row, entries):
     return header, cell, (fmt("only", lang, label=header) + " " + sentence) if only else sentence
 
 
+# the same palette and dark switch as the app (index.html reads ketiklab-dark before paint, globals.css
+# defines html.dark): a dark-mode learner following the in-app library links used to get a white page
 CSS = (
-    "*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#1c1d26;font:16px/1.65 Inter,'PingFang SC','Microsoft YaHei',sans-serif}"
-    "header{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid #e6e6ef;background:#fff}"
-    "header a{color:inherit;text-decoration:none;font-weight:800;padding:3px 0}header i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#7165eb;color:#fff;font:700 13px Inter,sans-serif;font-style:normal}"
-    "main{max-width:960px;margin:0 auto;padding:36px 24px 64px}h1{font-size:30px;margin:0 0 10px;line-height:1.25}.lead{color:#62657a;margin:0 0 22px}"
-    ".cta{display:inline-block;background:#7165eb;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px;margin:6px 0 28px}"
-    ".wrap{overflow-x:auto;background:#fff;border:1px solid #e6e6ef;border-radius:14px}table{border-collapse:collapse;width:100%;min-width:560px}"
-    "th,td{padding:9px 14px;border-bottom:1px solid #f0f0f5;text-align:left;vertical-align:top}th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#62657a;background:#fafafd}"
-    "td.w{font-weight:700;white-space:nowrap}td.p{color:#7165eb;white-space:nowrap}"
-    "td .tag{display:inline-block;margin-right:4px;padding:0 6px;border-radius:6px;background:#f0effd;color:#5b52c9;font-size:12px}td .none{color:#62657a;font-size:14px}"
-    "nav.more{margin-top:34px;color:#62657a;font-size:14px;line-height:2}nav.more a{color:#7165eb;text-decoration:none;display:inline-block;min-width:40px;padding:6px 6px;margin:0 -6px}"
-    "footer{color:#62657a;font-size:13px;padding:24px;text-align:center}footer a{color:#7165eb;text-decoration:none;display:inline-block;min-width:40px;padding:10px 2px}"
+    ":root{--bg:#f6f7fb;--surface:#fff;--text:#1c1d26;--muted:#62657a;--line:#e6e6ef;--row:#f0f0f5;--head:#fafafd;--purple:#7165eb;--tag-bg:#f0effd;--tag:#5b52c9}"
+    "html.dark{--bg:#111218;--surface:#1b1c24;--text:#f2f2f6;--muted:#9697a4;--line:#2a2c37;--row:#2a2c37;--head:#15161d;--purple:#8a7dff;--tag-bg:#2b284c;--tag:#c9c3ff}"
+    "*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,'PingFang SC','Microsoft YaHei',sans-serif}"
+    "header{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line);background:var(--surface)}"
+    "header a{color:inherit;text-decoration:none;font-weight:800;padding:3px 0}header i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--purple);color:#fff;font:700 13px Inter,sans-serif;font-style:normal}"
+    "main{max-width:960px;margin:0 auto;padding:36px 24px 64px}h1{font-size:30px;margin:0 0 10px;line-height:1.25}.lead{color:var(--muted);margin:0 0 22px}"
+    ".cta{display:inline-block;background:var(--purple);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px;margin:6px 0 28px}"
+    ".wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:560px}"
+    "th,td{padding:9px 14px;border-bottom:1px solid var(--row);text-align:left;vertical-align:top}th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--head)}"
+    "td.w{font-weight:700;white-space:nowrap}td.p{color:var(--purple);white-space:nowrap}"
+    "td .tag{display:inline-block;margin-right:4px;padding:0 6px;border-radius:6px;background:var(--tag-bg);color:var(--tag);font-size:12px}td .none{color:var(--muted);font-size:14px}"
+    "nav.more{margin-top:34px;color:var(--muted);font-size:14px;line-height:2}nav.more a{color:var(--purple);text-decoration:none;display:inline-block;min-width:40px;padding:6px 6px;margin:0 -6px}"
+    "footer{color:var(--muted);font-size:13px;padding:24px;text-align:center}footer a{color:var(--purple);text-decoration:none;display:inline-block;min-width:40px;padding:10px 2px}"
     "@media(max-width:640px){main{padding:24px 14px 48px}h1{font-size:24px}th,td{padding:8px 10px}}"
 )
 
@@ -334,7 +338,9 @@ def static_page(lang, title, desc, path, body, alt_path_for, lib_rows, n_reading
         f'<meta property="og:title" content="{esc(title, quote=True)}" /><meta property="og:description" content="{esc(desc, quote=True)}" />\n'
         f'<meta property="og:url" content="{url}" /><meta property="og:image" content="{SITE}/og.png" /><meta property="og:locale" content="{OG_LOCALE[lang]}" />\n'
         f'<meta name="twitter:card" content="summary_large_image" />\n'
-        + hreflang_links(alt_path_for).replace("    <", "<") + f"\n<style>{CSS}</style>\n</head>\n"
+        + hreflang_links(alt_path_for).replace("    <", "<")
+        + '\n<script>try{if(localStorage.getItem("ketiklab-dark")==="1")document.documentElement.classList.add("dark")}catch(e){}</script>'
+        + f"\n<style>{CSS}</style>\n</head>\n"
     )
     libs_nav = lib_list(lang, lib_rows)
     langs_nav = " · ".join(f'<a href="/{l}/" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}">{T["lang_names"][l]}</a>' for l in LANGS)
@@ -392,7 +398,9 @@ def trio_page(lang, words, lib_rows, n_readings, zh_pinyin):
         f"<h1>{esc(name)}</h1>\n<p class=\"lead\">{esc(desc)}</p>\n"
         # the page lists one learning language (Indonesian words on /zh/, Chinese on /id/ and /en/), so
         # its button names that language: without ?learn= the Chinese page opened a Chinese card
-        f'<a class="cta" href="/?ui={lang}&amp;learn={"id" if lang == "zh" else "zh"}">{esc(T["practice"][lang])} →</a>\n'
+        # lib=trio names the topic collection itself: without it a reader who had saved a
+        # dictionary landed on that dictionary (App.tsx reads ENTRY.lib === "trio")
+        f'<a class="cta" href="/?ui={lang}&amp;learn={"id" if lang == "zh" else "zh"}&amp;lib=trio">{esc(T["practice"][lang])} →</a>\n'
         f"<p>{esc(fmt('showing', lang, n=num(n, lang), k=len(shown)))}</p>\n"
         f'<div class="wrap"><table><thead><tr>' + "".join(f"<th>{esc(c)}</th>" for c in cols) + f"</tr></thead>\n<tbody>\n{rows}\n</tbody></table></div>\n"
     )
