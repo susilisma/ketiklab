@@ -399,7 +399,8 @@
   ],
   "trans": [
    "public office"
-  ]
+  ],
+  "def": "a public office; a government post"
  },
  "剧团": {
   "idtrans": [
@@ -450,7 +451,8 @@
   "idtrans": [
    "gemetar",
    "menggigil"
-  ]
+  ],
+  "def": "to tremble or shiver"
  },
  "奶油": {
   "trans": [
@@ -899,7 +901,8 @@
   "trans": [
    "pitch-black",
    "pitch-dark"
-  ]
+  ],
+  "def": "pitch-black; completely dark"
  },
  "酗酒": {
   "trans": [
@@ -2027,7 +2030,8 @@
   "idtrans": [
    "mengemudi",
    "menyetir"
-  ]
+  ],
+  "def": "to drive a car or vehicle"
  },
  "邮件": {
   "idtrans": [
@@ -2105,7 +2109,8 @@
    "as",
    "act as",
    "conduct"
-  ]
+  ],
+  "def": "as; in the role or capacity of"
  },
  "学生": {
   "idtrans": [
@@ -2236,7 +2241,8 @@
   "idtrans": [
    "seni",
    "kesenian"
-  ]
+  ],
+  "def": "the creation of beautiful works such as painting, music or literature"
  },
  "行为": {
   "idtrans": [
@@ -2458,7 +2464,8 @@
   "trans": [
    "come down",
    "descend"
-  ]
+  ],
+  "def": "to come down; to descend"
  },
  "内部": {
   "idtrans": [
@@ -2483,7 +2490,8 @@
    "selamat datang",
    "menyambut",
    "sambutan"
-  ]
+  ],
+  "def": "to welcome; to greet gladly"
  },
  "错误": {
   "idtrans": [
@@ -2521,7 +2529,8 @@
    "announce",
    "publish",
    "make public"
-  ]
+  ],
+  "def": "to announce or make public officially"
  },
  "创造": {
   "idtrans": [
@@ -2631,7 +2640,8 @@
    "about",
    "left and right",
    "control"
-  ]
+  ],
+  "def": "about; approximately (after a number); left and right"
  },
  "现实": {
   "idtrans": [
@@ -2662,7 +2672,8 @@
  "平均": {
   "idtrans": [
    "rata-rata"
-  ]
+  ],
+  "def": "average; evenly distributed or equal"
  },
  "文件": {
   "idtrans": [
@@ -2903,7 +2914,8 @@
    "launch",
    "start",
    "mobilize"
-  ]
+  ],
+  "def": "to launch or start (a war, movement); to mobilize"
  },
  "出发": {
   "idtrans": [
@@ -3037,7 +3049,8 @@
   "idtrans": [
    "umur",
    "usia"
-  ]
+  ],
+  "def": "age; how old a person or thing is"
  },
  "成就": {
   "idtrans": [
@@ -3322,7 +3335,8 @@
   "trans": [
    "remain",
    "be left over"
-  ]
+  ],
+  "def": "to be left over; to remain"
  },
  "发明": {
   "idtrans": [
@@ -3351,7 +3365,8 @@
   "trans": [
    "then",
    "next"
-  ]
+  ],
+  "def": "then; next; right after that"
  },
  "股票": {
   "idtrans": [
@@ -3580,7 +3595,8 @@
   ],
   "trans": [
    "building"
-  ]
+  ],
+  "def": "a large multi-storey building"
  },
  "带领": {
   "idtrans": [
@@ -3623,7 +3639,8 @@
   "trans": [
    "lesson",
    "teach a lesson"
-  ]
+  ],
+  "def": "a lesson learned from a mistake; to teach someone a lesson"
  },
  "人群": {
   "idtrans": [
@@ -3713,7 +3730,8 @@
    "pay",
    "expend",
    "give"
-  ]
+  ],
+  "def": "to pay out or expend (effort, money, a price)"
  },
  "否认": {
   "idtrans": [
@@ -3963,7 +3981,8 @@
   ],
   "trans": [
    "husband and wife"
-  ]
+  ],
+  "def": "husband and wife; a married couple"
  },
  "如同": {
   "idtrans": [
@@ -3973,7 +3992,8 @@
   "trans": [
    "like",
    "as if"
-  ]
+  ],
+  "def": "like; just as; as if"
  },
  "定位": {
   "idtrans": [
@@ -4111,7 +4131,8 @@
   "idtrans": [
    "alur cerita",
    "plot"
-  ]
+  ],
+  "def": "the plot or storyline of a novel, play or film"
  },
  "富有": {
   "idtrans": [
@@ -4196,7 +4217,8 @@
   "trans": [
    "youth",
    "youthfulness"
-  ]
+  ],
+  "def": "youth; the period of being young"
  },
  "信用": {
   "idtrans": [
@@ -4294,7 +4316,8 @@
   "idtrans": [
    "buruk",
    "tidak baik"
-  ]
+  ],
+  "def": "bad; harmful or unhealthy"
  },
  "伤心": {
   "idtrans": [
@@ -4324,7 +4347,8 @@
   "trans": [
    "inform",
    "notify"
-  ]
+  ],
+  "def": "to inform; to notify"
  },
  "潜力": {
   "idtrans": [
@@ -4448,7 +4472,8 @@
    "test",
    "trial",
    "ordeal"
-  ]
+  ],
+  "def": "a test or trial of someone's ability or character"
  },
  "节奏": {
   "idtrans": [
@@ -4620,7 +4645,8 @@
   "trans": [
    "joy",
    "joyful"
-  ]
+  ],
+  "def": "joy; happiness and delight"
  },
  "波动": {
   "idtrans": [
@@ -4683,7 +4709,8 @@
   "trans": [
    "repeatedly",
    "repeated"
-  ]
+  ],
+  "def": "repeatedly; over and over again"
  },
  "否定": {
   "idtrans": [
@@ -4780,7 +4807,8 @@
   "trans": [
    "earth",
    "land"
-  ]
+  ],
+  "def": "the earth; the land"
  },
  "大气": {
   "idtrans": [
@@ -4873,7 +4901,8 @@
    "divide into",
    "split into",
    "share"
-  ]
+  ],
+  "def": "to divide into (parts or groups)"
  },
  "含义": {
   "idtrans": [
@@ -4941,7 +4970,8 @@
   "idtrans": [
    "memperbesar",
    "meningkatkan"
-  ]
+  ],
+  "def": "to increase or enlarge; to step up"
  },
  "复兴": {
   "idtrans": [
@@ -5020,7 +5050,8 @@
   ],
   "trans": [
    "simplify"
-  ]
+  ],
+  "def": "to simplify; to make simpler"
  },
  "交谈": {
   "idtrans": [
@@ -5054,7 +5085,8 @@
   "trans": [
    "advocate",
    "promote"
-  ]
+  ],
+  "def": "to advocate or promote (a practice or idea)"
  },
  "纠正": {
   "idtrans": [
@@ -5267,7 +5299,8 @@
    "initiate",
    "pioneer",
    "start"
-  ]
+  ],
+  "def": "to start or pioneer (a new era, enterprise)"
  },
  "有助于": {
   "idtrans": [
@@ -5430,7 +5463,8 @@
    "arrive",
    "approach",
    "come"
-  ]
+  ],
+  "def": "to arrive; to approach (of a time or event)"
  },
  "起床": {
   "idtrans": [
@@ -5540,7 +5574,8 @@
   "trans": [
    "telegram",
    "telegraph"
-  ]
+  ],
+  "def": "a telegram; a message sent by telegraph"
  },
  "兑换": {
   "idtrans": [
@@ -5586,7 +5621,8 @@
    "mock",
    "ridicule",
    "laugh at"
-  ]
+  ],
+  "def": "to mock; to ridicule or laugh at"
  },
  "奉献": {
   "idtrans": [
@@ -5848,7 +5884,8 @@
    "transfer",
    "mobilize",
    "deploy"
-  ]
+  ],
+  "def": "to transfer (personnel) or mobilize (resources)"
  },
  "还原": {
   "idtrans": [
@@ -5859,7 +5896,8 @@
    "restore",
    "revert",
    "reduction"
-  ]
+  ],
+  "def": "to restore to the original state; (chemistry) reduction"
  },
  "使馆": {
   "idtrans": [
@@ -5867,7 +5905,8 @@
   ],
   "trans": [
    "embassy"
-  ]
+  ],
+  "def": "an embassy; the office of an ambassador"
  },
  "典礼": {
   "idtrans": [
@@ -6008,7 +6047,8 @@
   "trans": [
    "honest",
    "honesty"
-  ]
+  ],
+  "def": "honest; truthful and sincere"
  },
  "充电": {
   "idtrans": [
@@ -6031,7 +6071,8 @@
   "trans": [
    "interrogate",
    "interrogation"
-  ]
+  ],
+  "def": "to interrogate a suspect; interrogation"
  },
  "持久": {
   "idtrans": [
@@ -6164,7 +6205,8 @@
    "collapse",
    "disintegrate",
    "fall apart"
-  ]
+  ],
+  "def": "to collapse or disintegrate; to fall apart"
  },
  "电流": {
   "idtrans": [
@@ -6334,7 +6376,8 @@
    "detonate",
    "set off",
    "trigger"
-  ]
+  ],
+  "def": "to detonate or set off (an explosive)"
  },
  "归属": {
   "idtrans": [
@@ -6385,7 +6428,8 @@
   "trans": [
    "tone",
    "tone of voice"
-  ]
+  ],
+  "def": "tone of voice; the manner of speaking"
  },
  "不适": {
   "idtrans": [
@@ -6409,7 +6453,8 @@
   ],
   "trans": [
    "concrete"
-  ]
+  ],
+  "def": "concrete; building material of cement, sand, gravel and water"
  },
  "猴子": {
   "idtrans": [
@@ -6426,7 +6471,8 @@
    "be called",
    "be known as",
    "call"
-  ]
+  ],
+  "def": "to be called or known as"
  },
  "雕像": {
   "idtrans": [
@@ -6464,7 +6510,8 @@
    "keterbatasan",
    "batasan",
    "terbatas pada"
-  ]
+  ],
+  "def": "to be limited or confined to; a limitation"
  },
  "引领": {
   "idtrans": [
@@ -6474,7 +6521,8 @@
   "trans": [
    "lead",
    "guide"
-  ]
+  ],
+  "def": "to lead or guide"
  },
  "投机": {
   "idtrans": [
@@ -6956,7 +7004,8 @@
    "picture",
    "image",
    "screen"
-  ]
+  ],
+  "def": "the picture or image shown on a screen"
  },
  "尸体": {
   "trans": [
@@ -7100,7 +7149,8 @@
   "trans": [
    "headed by",
    "led by"
-  ]
+  ],
+  "def": "to be the leader of; headed by"
  },
  "指望": {
   "trans": [
@@ -7138,7 +7188,8 @@
   "trans": [
    "young man",
    "lad"
-  ]
+  ],
+  "def": "a young man; a lad"
  },
  "列举": {
   "trans": [
@@ -8061,7 +8112,8 @@
   "idtrans": [
    "wadah",
    "tempat"
-  ]
+  ],
+  "def": "a container or vessel for holding things"
  },
  "宽度": {
   "idtrans": [
@@ -9553,7 +9605,8 @@
    "bare",
    "exposed",
    "naked"
-  ]
+  ],
+  "def": "bare; exposed and uncovered"
  },
  "佣金": {
   "trans": [
@@ -9902,7 +9955,8 @@
    "menyelamatkan diri",
    "lolos",
    "melarikan diri"
-  ]
+  ],
+  "def": "to escape from danger with one's life"
  },
  "零钱": {
   "idtrans": [
@@ -9986,7 +10040,8 @@
   "trans": [
    "show understanding for",
    "make allowances for"
-  ]
+  ],
+  "def": "to show understanding for; to make allowances for"
  },
  "决斗": {
   "idtrans": [
@@ -10067,7 +10122,8 @@
   "trans": [
    "fill the air",
    "pervade"
-  ]
+  ],
+  "def": "to fill the air; to pervade (of smoke, mist)"
  },
  "必需品": {
   "idtrans": [
@@ -10125,7 +10181,12 @@
    "kakek",
    "kakek dari pihak ibu"
   ],
-  "def": "maternal grandfather; one's mother's father"
+  "def": "maternal grandfather; one's mother's father",
+  "trans": [
+   "maternal grandfather",
+   "grandfather",
+   "grandpa"
+  ]
  },
  "扑灭": {
   "idtrans": [
@@ -10926,7 +10987,8 @@
   "trans": [
    "ID document",
    "credentials"
-  ]
+  ],
+  "def": "an identity document or official credential"
  },
  "比较": {
   "trans": [
@@ -15708,7 +15770,8 @@
   "idtrans": [
    "padat",
    "sesak"
-  ]
+  ],
+  "def": "crowded; packed with people"
  },
  "放映": {
   "trans": [
@@ -15937,7 +16000,8 @@
   "idtrans": [
    "beristirahat dengan tenang",
    "berpulang"
-  ]
+  ],
+  "def": "to rest in peace; to rest quietly"
  },
  "鼓掌": {
   "trans": [
@@ -16619,7 +16683,8 @@
   ],
   "idtrans": [
    "mengisi"
-  ]
+  ],
+  "def": "to fill or fill in; to pad"
  },
  "射门": {
   "idtrans": [
@@ -17877,7 +17942,8 @@
   "idtrans": [
    "satu pertandingan",
    "satu pertunjukan"
-  ]
+  ],
+  "def": "one occurrence of an event (a match, show, battle, rain)"
  },
  "破裂": {
   "def": "to rupture; to break apart; (of talks or a relationship) to break down"
@@ -18200,5 +18266,44 @@
  },
  "积聚": {
   "def": "gather together and build up gradually over time; accumulate"
+ },
+ "时间": {
+  "def": "time; the passing of hours, days and years"
+ },
+ "时候": {
+  "def": "the time or moment when something happens"
+ },
+ "受到": {
+  "def": "to receive or be subjected to (an effect, treatment or influence)"
+ },
+ "一天": {
+  "def": "one day; a period of twenty-four hours"
+ },
+ "西方": {
+  "def": "the West; the western direction or Western countries"
+ },
+ "一代": {
+  "def": "a generation; all people born around the same time"
+ },
+ "次数": {
+  "def": "the number of times something happens"
+ },
+ "注意力": {
+  "def": "attention; the ability to concentrate on something"
+ },
+ "归来": {
+  "def": "to return; to come back"
+ },
+ "发誓": {
+  "def": "to swear an oath; to vow"
+ },
+ "余地": {
+  "def": "room for manoeuvre; leeway"
+ },
+ "市集": {
+  "def": "a market or fair"
+ },
+ "水池": {
+  "def": "a pool, pond or water basin"
  }
 }
