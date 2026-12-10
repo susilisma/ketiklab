@@ -1432,6 +1432,13 @@ export default function Home() {
     // exempt in the same way an "id:" one is when a Chinese dictionary holds that headword,
     // and the three Chinese dictionaries are fetched for the check only when one exists
     let hanzi = false;
+    // the hanzi of a first sense re-glossed since (zh:直走 for 笔直的, straight) goes to the
+    // word it was practised as, before the current first senses are matched: 疲惫 was tired's
+    // first sense when such keys were written and is exhaustion's now, and the pin names tired
+    for (const [old, en] of Object.entries(ZH_RENAMES)) {
+      const w = wordByEn.get(en); if (!w) continue;
+      for (const from of [`zh:${old}`, old]) if (held.has(from) && !moves.has(from)) { moves.set(from, `zh:${TRIO}${w.en}`); hanzi = true; }
+    }
     for (const w of words) {
       const hz = wordValue(w, "zh");
       const from = `zh:${hz}`;
@@ -1439,11 +1446,6 @@ export default function Home() {
       // older still: the 错词本 of that time kept the hanzi with no language at all ("实现"),
       // which no lookup resolved — the entry was never listed and 开始复习 dropped it in silence
       if (held.has(hz) && !moves.has(hz)) { moves.set(hz, `zh:${TRIO}${w.en}`); hanzi = true; }
-    }
-    // and the hanzi of a first sense re-glossed since: zh:直走 for 笔直的 (straight)
-    for (const [old, en] of Object.entries(ZH_RENAMES)) {
-      const w = wordByEn.get(en); if (!w) continue;
-      for (const from of [`zh:${old}`, old]) if (held.has(from) && !moves.has(from)) { moves.set(from, `zh:${TRIO}${w.en}`); hanzi = true; }
     }
     // the same era's bare key that is no topic word's first sense (一些: a dictionary
     // headword, or a sense re-glossed and not renamed) stayed bare, so 开始复习 wrote the
