@@ -3446,8 +3446,16 @@ function LangSetup({ initialUi, initialLearn, defByLearn, onSave, onClose }: { i
   // the card already selected, so the focus ring and the 已选 mark sit on the same card (the
   // ring used to be drawn on 中文 while an Indonesian or English visit had its own card chosen)
   // and gives it back on close: after Escape or ✕ the focus sat on <body>, so the next Tab
-  // started over from the top of the page instead of from the button that opened the dialog
-  useEffect(() => { const opener = document.activeElement as HTMLElement | null; first.current?.focus(); return () => { if (opener && opener.isConnected && typeof opener.focus === "function") opener.focus(); }; }, []);
+  // started over from the top of the page instead of from the button that opened the dialog.
+  // A first visit has no opener (the dialog mounts with the focus on <body>): the chapter
+  // button in the header takes it then, not the typing box, whose focus starts the clock
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null; first.current?.focus();
+    return () => {
+      const target = opener && opener !== document.body && opener.isConnected && typeof opener.focus === "function" ? opener : document.querySelector<HTMLElement>(".main>header .chapter");
+      target?.focus();
+    };
+  }, []);
   // Save starts disabled when the interface language and the learning language are the same and
   // the browser's own language is no help; the row that unlocks it is the third one, below the
   // fold on a phone. Focus its first option — that scrolls it into view and puts the keyboard
