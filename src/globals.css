@@ -12,7 +12,7 @@
 @media(max-width:640px){.app{--sidebar-idle:0px;--bar-h:calc(64px + env(safe-area-inset-bottom,0px));--header-h:56px;--page-x:16px;--word-top:34vh;--word-top-zh:30vh;--strip-h:145px;--stats-gap:12px;--word:clamp(32px,4.6vh,44px);--word-zh:clamp(30px,4.3vh,40px);--word-zh-ladder:clamp(28px,4.1vh,38px)}}
 @media(pointer:coarse) and (min-width:641px){.app{--strip-h:99px}}
 @media(min-width:641px) and (max-height:800px){.app{--header-h:56px;--word-top:35vh;--word-top-zh:30vh;--word:clamp(36px,5.3vh,72px);--word-zh:clamp(34px,5vh,68px);--stats-gap:clamp(12px,6vh,60px)}}
-@media(max-height:560px){.app{--header-h:56px;--word-top:26vh;--word-top-zh:22vh;--air-min:8px;--word:clamp(30px,5vh,44px);--word-zh:clamp(28px,4.7vh,42px);--word-zh-ladder:clamp(26px,4.4vh,40px);--stats-gap:12px}}
+@media(max-height:560px){.app{--header-h:56px;--word-top:26vh;--word-top-zh:22vh;--air-min:8px;--word:clamp(30px,5vh,44px);--word-zh:clamp(28px,4.7vh,42px);--word-zh-ladder:clamp(28px,4.4vh,40px);--stats-gap:12px}}
 .app.focused{--sidebar-w:0px;--bar-h:0px;--strip-h:28px}
 /* tokens hold vh; svh only inside @supports — a var() with an unsupported unit collapses the margin to 0 */
 @supports(height:1svh){@media(max-width:640px){.app{--word-top:34svh;--word-top-zh:30svh}}}
@@ -441,6 +441,8 @@ button.profile:hover>i{color:var(--purple)}
 .word-card.zh-compact .meanings{margin-top:8px;gap:4px}
 .word-card.zh-compact .meanings>span{padding:0 12px}
 .word-card.zh-compact .zh-ladder{margin:16px 0 2px}
+/* 320×568 with the 输入法 mode-row (93 px) above the card (rules after the zh-compact margins they override): the 选汉字 second row sat 16 px under the fixed bottom bar (452–520 vs 504) and the idle 输入法 box 53 px under it (505–557); 48 px card padding and tighter rungs put both option rows above the bar (418–478) and lift the box to 471 */
+@media(max-width:344px){.word-card.zh-compact{--card-pad-t:48px}.word-card.zh-compact .zh-ladder{margin-top:8px}.word-card.zh-compact .zh-options button{padding:10px 4px}.word-card.zh-compact .ime-input{margin-top:8px}.word-card.zh-compact h1.target-word.zh{margin:2px 0 0}.word-card.zh-compact .meanings{margin-top:4px}}
 .word-card .meanings>span.meaning-extra{font-size:clamp(12px,1.3vh,16px);font-weight:500;color:var(--muted);line-height:1.45}
 .meaning-extra small{display:inline;margin:0 8px 0 0}.meaning-extra.example{font-style:italic}
 .word-card .meanings>span.meaning-missing{font-size:clamp(13px,1.4vh,17px);font-weight:500;color:var(--muted)}
