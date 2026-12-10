@@ -318,7 +318,8 @@
 @keyframes veil-breathe{0%,100%{opacity:.7}50%{opacity:1}}
 .word-card:has(.type-veil) .target-word,.word-card:has(.type-veil) .phonetic,
 .word-card:has(.type-veil) .meanings>span{opacity:.55;transition:opacity .25s}
-@media(prefers-reduced-motion:reduce){.type-veil b{animation:none;opacity:.8}.sound.speaking,.loading-mark,.target-word.shake,.zh-options button.no,.target-line span.cursor{animation:none}.loading-mark{opacity:1}.app,.app .main,.app .sidebar,.app .zh-ladder button{transition:none}}
+/* reduced motion: every transition goes, not a named list — 13 rules (.zh-options button, .zh-pinbox .syl, .ime-input, .dict-card, .vocab-card, .reading-list button …) kept a 150 ms transition after the 2026-12-10 list; !important because the rule sits above the later per-element declarations and nothing listens for transitionend */
+@media(prefers-reduced-motion:reduce){.type-veil b{animation:none;opacity:.8}.sound.speaking,.loading-mark,.target-word.shake,.zh-options button.no,.target-line span.cursor{animation:none}.loading-mark{opacity:1}*,*::before,*::after{transition:none!important}}
 .word-card:has(.type-veil) .hint{visibility:hidden}
 /* ---- per-browser profile name (no accounts yet) ---- */
 button.profile{width:100%;text-align:left;cursor:pointer;font:inherit;color:inherit}
