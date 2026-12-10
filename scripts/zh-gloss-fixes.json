@@ -603,7 +603,8 @@
    "memutarbalikkan",
    "mendistorsi",
    "menyelewengkan"
-  ]
+  ],
+  "def": "to distort or misrepresent facts, words or meaning"
  },
  "年鉴": {
   "idtrans": [
@@ -636,6 +637,11 @@
  "总线": {
   "idtrans": [
    "bus"
+  ],
+  "def": "a shared pathway carrying data between computer components",
+  "trans": [
+   "bus",
+   "data bus"
   ]
  },
  "劳改": {
@@ -645,7 +651,8 @@
   "idtrans": [
    "reformasi melalui kerja",
    "kerja paksa"
-  ]
+  ],
+  "def": "reform of convicts through forced labor"
  },
  "条子": {
   "idtrans": [
@@ -1056,7 +1063,8 @@
    "macet",
    "tersangkut",
    "terjepit"
-  ]
+  ],
+  "def": "to get stuck or jammed and be unable to move"
  },
  "独木舟": {
   "trans": [
@@ -1782,7 +1790,8 @@
    "venue",
    "site",
    "ground"
-  ]
+  ],
+  "def": "a site or venue for an activity or event"
  },
  "彷徨": {
   "trans": [
@@ -1909,7 +1918,8 @@
   "trans": [
    "should",
    "ought to"
-  ]
+  ],
+  "def": "should; ought to; to be supposed to"
  },
  "气流": {
   "trans": [
@@ -3020,7 +3030,8 @@
    "a copy",
    "a share",
    "a portion"
-  ]
+  ],
+  "def": "one portion, share or copy of something"
  },
  "动作": {
   "idtrans": [
@@ -3754,7 +3765,8 @@
   "idtrans": [
    "mulai sekarang",
    "selanjutnya"
-  ]
+  ],
+  "def": "from now on; in the future"
  },
  "奖励": {
   "idtrans": [
@@ -3945,7 +3957,8 @@
   "trans": [
    "lead",
    "leading"
-  ]
+  ],
+  "def": "to lead or dominate; leading, dominant"
  },
  "代替": {
   "idtrans": [
@@ -4527,7 +4540,8 @@
   ],
   "trans": [
    "hold a meeting"
-  ]
+  ],
+  "def": "to hold or attend a meeting"
  },
  "标签": {
   "idtrans": [
@@ -5195,7 +5209,8 @@
   ],
   "trans": [
    "please"
-  ]
+  ],
+  "def": "please (when asking a favour); to entrust someone with a task"
  },
  "某人": {
   "idtrans": [
@@ -5992,7 +6007,8 @@
   "trans": [
    "meet",
    "meeting"
-  ]
+  ],
+  "def": "to meet formally; a formal meeting"
  },
  "元首": {
   "idtrans": [
@@ -7200,7 +7216,8 @@
    "menyebutkan satu per satu",
    "mendaftar",
    "merinci"
-  ]
+  ],
+  "def": "to list or enumerate one by one"
  },
  "反感": {
   "trans": [
@@ -7217,7 +7234,8 @@
   "trans": [
    "cuttlefish",
    "squid"
-  ]
+  ],
+  "def": "the cuttlefish, an ink-squirting cephalopod with a broad body"
  },
  "侦查": {
   "trans": [
@@ -7472,7 +7490,13 @@
   "idtrans": [
    "menyaksikan",
    "melihat dengan mata kepala sendiri"
-  ]
+  ],
+  "trans": [
+   "witness",
+   "see with one's own eyes",
+   "see"
+  ],
+  "def": "to see or witness with one's own eyes"
  },
  "论点": {
   "idtrans": [
@@ -8518,7 +8542,8 @@
   ],
   "trans": [
    "electric shock"
-  ]
+  ],
+  "def": "an electric shock; to shock with electric current"
  },
  "驱逐舰": {
   "idtrans": [
@@ -8790,7 +8815,12 @@
  "在世": {
   "trans": [
    "be alive"
-  ]
+  ],
+  "idtrans": [
+   "hidup",
+   "masih hidup"
+  ],
+  "def": "to be alive; to be living"
  },
  "对准": {
   "idtrans": [
@@ -8872,7 +8902,8 @@
   ],
   "trans": [
    "oral sex"
-  ]
+  ],
+  "def": "oral sex; sexual activity using the mouth"
  },
  "妖怪": {
   "trans": [
@@ -9223,6 +9254,10 @@
   "trans": [
    "promise",
    "pledge"
+  ],
+  "idtrans": [
+   "janji",
+   "ikrar"
   ]
  },
  "谷物": {
@@ -10515,7 +10550,8 @@
    "pay in advance",
    "prepay",
    "advance payment"
-  ]
+  ],
+  "def": "to pay in advance; to prepay"
  },
  "下毒": {
   "idtrans": [
@@ -11317,7 +11353,8 @@
   "idtrans": [
    "menjejali",
    "memenuhi"
-  ]
+  ],
+  "def": "to stuff or fill something completely full"
  },
  "格子": {
   "trans": [
@@ -11528,7 +11565,8 @@
    "careful consideration",
    "deliberate",
    "well thought out"
-  ]
+  ],
+  "def": "careful and thorough consideration before acting or deciding"
  },
  "压榨": {
   "trans": [
@@ -11574,7 +11612,8 @@
   "idtrans": [
    "kaset",
    "pita rekaman"
-  ]
+  ],
+  "def": "a magnetic tape or cassette for recording sound"
  },
  "手柄": {
   "idtrans": [
@@ -11649,7 +11688,8 @@
   ],
   "idtrans": [
    "menghanyutkan"
-  ]
+  ],
+  "def": "to wash or sweep something away by flowing water"
  },
  "嘲弄": {
   "trans": [
@@ -11816,7 +11856,8 @@
   "idtrans": [
    "melarikan diri",
    "kabur"
-  ]
+  ],
+  "def": "to flee secretly to escape arrest or punishment"
  },
  "红茶": {
   "trans": [
@@ -12128,7 +12169,8 @@
   "trans": [
    "rise up",
    "rouse oneself"
-  ]
+  ],
+  "def": "to rise up with vigor; to rouse oneself to action"
  },
  "微波炉": {
   "idtrans": [
@@ -12162,7 +12204,8 @@
  "水牛": {
   "idtrans": [
    "kerbau"
-  ]
+  ],
+  "def": "the water buffalo, a large domesticated Asian bovine"
  },
  "滚开": {
   "idtrans": [
@@ -12384,8 +12427,7 @@
    "linen"
   ],
   "idtrans": [
-   "linen",
-   "rami"
+   "linen"
   ],
   "def": "flax, a plant whose fibre is woven into linen; linen"
  },
@@ -12798,7 +12840,12 @@
    "take care of",
    "keep an eye on"
   ],
-  "def": "to look after or take care of someone or something"
+  "def": "to look after or take care of someone or something",
+  "idtrans": [
+   "menjaga",
+   "merawat",
+   "mengawasi"
+  ]
  },
  "熔化": {
   "trans": [
@@ -13769,7 +13816,8 @@
    "dry up",
    "wither",
    "dried-up"
-  ]
+  ],
+  "def": "to dry up and wither; dried-up and shriveled"
  },
  "底子": {
   "def": "a foundation or grounding, e.g. in a skill; a base coat; a rough draft",
@@ -13902,7 +13950,8 @@
   "idtrans": [
    "unggul",
    "mendominasi"
-  ]
+  ],
+  "def": "to have the upper hand; to gain the advantage"
  },
  "反光": {
   "trans": [
@@ -14150,7 +14199,8 @@
   "idtrans": [
    "kotak perkakas",
    "kotak alat"
-  ]
+  ],
+  "def": "a box for storing and carrying tools"
  },
  "拷打": {
   "trans": [
@@ -14260,7 +14310,8 @@
   "trans": [
    "make full use of",
    "take full advantage of"
-  ]
+  ],
+  "def": "to make full use of; to take full advantage of"
  },
  "册子": {
   "trans": [
@@ -14877,7 +14928,8 @@
   ],
   "trans": [
    "ticket seller"
-  ]
+  ],
+  "def": "a person who sells tickets, at a counter or on a bus"
  },
  "奇想": {
   "idtrans": [
@@ -15072,7 +15124,8 @@
    "cloud of suspicion",
    "doubts",
    "misgivings"
-  ]
+  ],
+  "def": "a cloud of suspicion; lingering doubts"
  },
  "势力范围": {
   "trans": [
@@ -15188,7 +15241,8 @@
   "trans": [
    "prerequisite",
    "precondition"
-  ]
+  ],
+  "def": "a condition that must be met beforehand; a prerequisite"
  },
  "单杠": {
   "trans": [
@@ -15562,6 +15616,11 @@
   "idtrans": [
    "menjebak",
    "memerangkap"
+  ],
+  "trans": [
+   "lure and capture",
+   "ensnare",
+   "entrap"
   ]
  },
  "风景画": {
@@ -15644,7 +15703,8 @@
   ],
   "idtrans": [
    "lalat buah"
-  ]
+  ],
+  "def": "a small fly that feeds on fruit; drosophila"
  },
  "传送带": {
   "idtrans": [
@@ -16847,7 +16907,8 @@
   "trans": [
    "extreme point",
    "pole"
-  ]
+  ],
+  "def": "the extreme point or utmost degree; a geographic pole"
  },
  "装潢": {
   "idtrans": [
@@ -16939,7 +17000,7 @@
   "idtrans": [
    "sepenuh mulut"
   ],
-  "def": "with the whole mouth: full of ; readily",
+  "def": "(of speech) full of; readily and unreservedly",
   "trans": [
    "nothing but",
    "full of",
@@ -17006,7 +17067,12 @@
    "melarat",
    "papa"
   ],
-  "def": "very poor, living in poverty and hardship; poverty-stricken, destitute"
+  "def": "very poor, living in poverty and hardship; poverty-stricken, destitute",
+  "trans": [
+   "poverty-stricken",
+   "destitute",
+   "impoverished"
+  ]
  },
  "涉猎": {
   "def": "to read or study widely but superficially; to dabble in",
@@ -17022,7 +17088,8 @@
   "trans": [
    "pressurize",
    "apply pressure"
-  ]
+  ],
+  "def": "to apply pressure; to pressurize"
  },
  "帐单": {
   "trans": [
@@ -17073,6 +17140,11 @@
    "forage grass",
    "pasture grass",
    "fodder"
+  ],
+  "def": "grass or fodder plants grown for grazing livestock",
+  "idtrans": [
+   "rumput pakan",
+   "hijauan"
   ]
  },
  "回溯": {
@@ -17243,6 +17315,12 @@
   "idtrans": [
    "hina",
    "rendah"
+  ],
+  "def": "lowly and humble in status; base, despicable",
+  "trans": [
+   "lowly",
+   "humble",
+   "base"
   ]
  },
  "失足": {
@@ -17494,6 +17572,11 @@
   "trans": [
    "go to bed",
    "retire for the night"
+  ],
+  "idtrans": [
+   "tidur",
+   "pergi tidur",
+   "beristirahat"
   ]
  },
  "不足之处": {
@@ -17508,7 +17591,7 @@
   "def": "a shortcoming or weak point"
  },
  "当归": {
-  "def": "Chinese angelica root , a traditional medicinal herb",
+  "def": "Chinese angelica root, a traditional medicinal herb",
   "idtrans": [
    "angelika",
    "dong quai"
@@ -17578,7 +17661,8 @@
    "proporsional",
    "seimbang",
    "simetris"
-  ]
+  ],
+  "def": "well-proportioned; symmetrical and balanced in shape"
  },
  "不洁": {
   "trans": [
@@ -17659,12 +17743,12 @@
  },
  "电子琴": {
   "trans": [
-   "electronic keyboard",
-   "electric organ"
+   "electronic keyboard"
   ],
   "idtrans": [
    "kibor"
-  ]
+  ],
+  "def": "an electronic keyboard instrument"
  },
  "亲善": {
   "trans": [
@@ -17915,6 +17999,11 @@
    "bend the knee",
    "kneel",
    "submit"
+  ],
+  "idtrans": [
+   "berlutut",
+   "bertekuk lutut",
+   "tunduk"
   ]
  },
  "公馆": {
@@ -17943,7 +18032,12 @@
    "satu pertandingan",
    "satu pertunjukan"
   ],
-  "def": "one occurrence of an event (a match, show, battle, rain)"
+  "def": "one occurrence of an event (a match, show, battle, rain)",
+  "trans": [
+   "one (match, show, rain)",
+   "a round",
+   "a bout"
+  ]
  },
  "破裂": {
   "def": "to rupture; to break apart; (of talks or a relationship) to break down"
@@ -18127,7 +18221,8 @@
    "syarat",
    "kondisi",
    "ketentuan"
-  ]
+  ],
+  "def": "a requirement or circumstance that must be met"
  },
  "准则": {
   "trans": [
@@ -18193,6 +18288,11 @@
    "asosiasi",
    "pertalian",
    "kaitan"
+  ],
+  "trans": [
+   "association",
+   "connection",
+   "associate"
   ]
  },
  "回乡": {
@@ -18295,7 +18395,12 @@
   "def": "to return; to come back"
  },
  "发誓": {
-  "def": "to swear an oath; to vow"
+  "def": "to swear an oath; to vow",
+  "idtrans": [
+   "bersumpah",
+   "berjanji",
+   "berikrar"
+  ]
  },
  "余地": {
   "def": "room for manoeuvre; leeway"
@@ -18305,5 +18410,69 @@
  },
  "水池": {
   "def": "a pool, pond or water basin"
+ },
+ "骏马": {
+  "def": "a fine, spirited horse; a steed"
+ },
+ "准确度": {
+  "def": "accuracy; the degree of correctness or exactness",
+  "trans": [
+   "accuracy"
+  ]
+ },
+ "癫狂": {
+  "def": "insane or frenzied; madness"
+ },
+ "透射": {
+  "def": "the passing of light or radiation through a medium",
+  "trans": [
+   "transmission"
+  ]
+ },
+ "劝阻": {
+  "idtrans": [
+   "mencegah",
+   "menghalangi"
+  ]
+ },
+ "火化": {
+  "idtrans": [
+   "kremasi",
+   "pengabuan"
+  ]
+ },
+ "考古学": {
+  "idtrans": [
+   "arkeologi"
+  ]
+ },
+ "公吨": {
+  "idtrans": [
+   "ton",
+   "ton metrik"
+  ]
+ },
+ "凉鞋": {
+  "idtrans": [
+   "sandal"
+  ]
+ },
+ "爆竹": {
+  "idtrans": [
+   "petasan",
+   "mercon"
+  ]
+ },
+ "戏曲": {
+  "def": "traditional Chinese opera; sung and acted drama"
+ },
+ "变换": {
+  "def": "to change or transform; a transformation"
+ },
+ "卢比": {
+  "def": "the rupee, currency of India, Pakistan and other countries"
+ },
+ "字形": {
+  "def": "the shape or form of a written character; a glyph"
  }
 }

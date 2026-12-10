@@ -1781,9 +1781,9 @@
   },
   "officer": {
    "idtrans": [
-    "mata-mata",
-    "pegawai",
-    "polisi"
+    "polisi",
+    "petugas",
+    "perwira"
    ]
   },
   "hurt": {
@@ -1998,9 +1998,9 @@
   },
   "cure": {
    "idtrans": [
+    "obat",
     "penawar",
-    "remedi",
-    "obat"
+    "penyembuhan"
    ]
   },
   "laboratory": {
@@ -2045,7 +2045,7 @@
   "act": {
    "idtrans": [
     "undang-undang",
-    "akta"
+    "peraturan"
    ]
   },
   "bedroom": {
@@ -2752,7 +2752,12 @@
     "移除",
     "去掉"
    ],
-   "def": "to take something away or off"
+   "def": "to take something away or off",
+   "idtrans": [
+    "menyingkirkan",
+    "menghilangkan",
+    "melepas"
+   ]
   },
   "supporting": {
    "trans": [
@@ -5331,6 +5336,10 @@
    "trans": [
     "总统的",
     "总统制的"
+   ],
+   "idtrans": [
+    "kepresidenan",
+    "presidensial"
    ]
   },
   "walker": {
@@ -5405,6 +5414,11 @@
     "保持",
     "保留",
     "维持"
+   ],
+   "idtrans": [
+    "menjaga",
+    "mempertahankan",
+    "menyimpan"
    ]
   },
   "maintain": {
@@ -12406,6 +12420,362 @@
     "jersi",
     "kain rajut",
     "kaus olahraga"
+   ]
+  },
+  "mode": {
+   "idtrans": [
+    "modus",
+    "cara",
+    "mode"
+   ]
+  },
+  "stream": {
+   "idtrans": [
+    "anak sungai",
+    "sungai kecil",
+    "aliran"
+   ]
+  },
+  "dealing": {
+   "idtrans": [
+    "transaksi",
+    "perdagangan",
+    "urusan"
+   ]
+  },
+  "info": {
+   "idtrans": [
+    "informasi",
+    "info",
+    "keterangan"
+   ]
+  },
+  "offering": {
+   "idtrans": [
+    "persembahan",
+    "sumbangan",
+    "sedekah",
+    "derma"
+   ]
+  },
+  "affect": {
+   "idtrans": [
+    "memengaruhi",
+    "mempengaruhi"
+   ]
+  },
+  "kiss": {
+   "idtrans": [
+    "mencium",
+    "mengecup",
+    "ciuman"
+   ]
+  },
+  "plot": {
+   "idtrans": [
+    "persekongkolan",
+    "konspirasi",
+    "muslihat"
+   ]
+  },
+  "understood": {
+   "idtrans": [
+    "mengerti",
+    "memahami",
+    "dipahami"
+   ]
+  },
+  "broad": {
+   "idtrans": [
+    "lebar",
+    "luas",
+    "lapang"
+   ]
+  },
+  "necessarily": {
+   "idtrans": [
+    "tentu",
+    "pasti",
+    "niscaya"
+   ]
+  },
+  "rush": {
+   "idtrans": [
+    "ketergesaan",
+    "terburu-buru",
+    "kesibukan"
+   ]
+  },
+  "chart": {
+   "idtrans": [
+    "bagan",
+    "grafik",
+    "diagram"
+   ]
+  },
+  "element": {
+   "idtrans": [
+    "unsur",
+    "elemen",
+    "komponen"
+   ]
+  },
+  "concrete": {
+   "idtrans": [
+    "konkret",
+    "nyata",
+    "berwujud"
+   ]
+  },
+  "abandoned": {
+   "idtrans": [
+    "telantar",
+    "ditinggalkan",
+    "terbengkalai"
+   ]
+  },
+  "reflect": {
+   "idtrans": [
+    "mencerminkan",
+    "memantulkan",
+    "merenungkan"
+   ]
+  },
+  "amendment": {
+   "idtrans": [
+    "amendemen",
+    "perubahan",
+    "perbaikan"
+   ]
+  },
+  "vital": {
+   "idtrans": [
+    "vital",
+    "penting",
+    "sangat penting"
+   ]
+  },
+  "daddy": {
+   "idtrans": [
+    "papa",
+    "ayah",
+    "abah"
+   ]
+  },
+  "preferred": {
+   "idtrans": [
+    "lebih menyukai",
+    "lebih memilih",
+    "mengutamakan"
+   ]
+  },
+  "boom": {
+   "idtrans": [
+    "lonjakan",
+    "ledakan",
+    "kemakmuran"
+   ]
+  },
+  "foster": {
+   "idtrans": [
+    "memupuk",
+    "mendorong",
+    "membina"
+   ]
+  },
+  "diversity": {
+   "idtrans": [
+    "keanekaragaman",
+    "keragaman",
+    "keberagaman"
+   ]
+  },
+  "submitted": {
+   "idtrans": [
+    "menyerahkan",
+    "mengajukan",
+    "diserahkan"
+   ]
+  },
+  "mask": {
+   "idtrans": [
+    "topeng",
+    "masker",
+    "kedok"
+   ]
+  },
+  "while": {
+   "idtrans": [
+    "sebentar",
+    "sesaat",
+    "sejenak"
+   ]
+  },
+  "top": {
+   "idtrans": [
+    "atas",
+    "teratas",
+    "puncak",
+    "utama"
+   ]
+  },
+  "inside": {
+   "idtrans": [
+    "dalam",
+    "bagian dalam",
+    "sebelah dalam"
+   ]
+  },
+  "complex": {
+   "idtrans": [
+    "kompleks",
+    "rumit",
+    "ruwet"
+   ]
+  },
+  "learned": {
+   "idtrans": [
+    "terpelajar",
+    "berilmu",
+    "cendekia"
+   ]
+  },
+  "opened": {
+   "idtrans": [
+    "terbuka",
+    "dibuka",
+    "membuka"
+   ]
+  },
+  "proper": {
+   "idtrans": [
+    "tepat",
+    "layak",
+    "pantas"
+   ]
+  },
+  "turning": {
+   "idtrans": [
+    "belokan",
+    "pembelokan",
+    "putaran"
+   ]
+  },
+  "dumb": {
+   "idtrans": [
+    "bodoh",
+    "dungu",
+    "tolol"
+   ]
+  },
+  "acid": {
+   "idtrans": [
+    "asam",
+    "zat asam"
+   ]
+  },
+  "administrative": {
+   "idtrans": [
+    "administratif",
+    "administrasi",
+    "ketatausahaan"
+   ]
+  },
+  "crack": {
+   "idtrans": [
+    "retakan",
+    "celah",
+    "retak",
+    "rekahan"
+   ]
+  },
+  "steady": {
+   "idtrans": [
+    "mantap",
+    "stabil",
+    "tetap",
+    "kukuh"
+   ]
+  },
+  "reserve": {
+   "idtrans": [
+    "cadangan",
+    "simpanan",
+    "persediaan"
+   ]
+  },
+  "aim": {
+   "idtrans": [
+    "tujuan",
+    "sasaran",
+    "maksud"
+   ]
+  },
+  "accused": {
+   "idtrans": [
+    "terdakwa",
+    "tertuduh"
+   ]
+  },
+  "ridiculous": {
+   "idtrans": [
+    "konyol",
+    "menggelikan",
+    "absurd"
+   ]
+  },
+  "shadow": {
+   "idtrans": [
+    "bayangan",
+    "bayang-bayang"
+   ]
+  },
+  "pot": {
+   "idtrans": [
+    "panci",
+    "periuk",
+    "belanga"
+   ]
+  },
+  "destruction": {
+   "idtrans": [
+    "kehancuran",
+    "penghancuran",
+    "pemusnahan"
+   ]
+  },
+  "composition": {
+   "idtrans": [
+    "komposisi",
+    "susunan",
+    "campuran"
+   ]
+  },
+  "crossing": {
+   "idtrans": [
+    "penyeberangan",
+    "tempat penyeberangan",
+    "perlintasan"
+   ]
+  },
+  "teen": {
+   "idtrans": [
+    "remaja",
+    "anak belasan tahun"
+   ]
+  },
+  "established": {
+   "idtrans": [
+    "didirikan",
+    "mapan",
+    "terbentuk"
+   ]
+  },
+  "showing": {
+   "idtrans": [
+    "pertunjukan",
+    "pameran",
+    "peragaan"
    ]
   }
  },
@@ -41097,8 +41467,9 @@
     "有同情心"
    ],
    "idtrans": [
-    "simpatik",
-    "penuh simpati"
+    "penuh simpati",
+    "bersimpati",
+    "penuh pengertian"
    ],
    "def": "showing understanding and care"
   },
@@ -42168,7 +42539,7 @@
    ],
    "idtrans": [
     "traksi",
-    "daya tarik"
+    "daya cengkeram"
    ]
   },
   "turnover": {
@@ -42196,8 +42567,9 @@
   },
   "chopped": {
    "idtrans": [
-    "mencincang",
-    "memotong"
+    "dicincang",
+    "dipotong-potong",
+    "dirajang"
    ]
   },
   "complement": {
@@ -42861,8 +43233,8 @@
   },
   "perceive": {
    "idtrans": [
-    "memahami",
     "merasakan",
+    "menyadari",
     "mempersepsi"
    ]
   },
@@ -44538,6 +44910,11 @@
    "trans": [
     "生动的",
     "鲜明的"
+   ],
+   "idtrans": [
+    "hidup",
+    "jelas",
+    "gamblang"
    ]
   },
   "disco": {
@@ -44552,6 +44929,9 @@
     "素食者",
     "素食主义者",
     "素食的"
+   ],
+   "idtrans": [
+    "vegetarian"
    ]
   },
   "bum": {
@@ -44559,6 +44939,12 @@
     "流浪汉",
     "屁股",
     "劣质的"
+   ],
+   "idtrans": [
+    "gelandangan",
+    "bokong",
+    "jelek",
+    "buruk"
    ]
   },
   "confrontation": {
@@ -44629,6 +45015,11 @@
     "刻痕",
     "凹口",
     "等级"
+   ],
+   "idtrans": [
+    "takik",
+    "lekukan",
+    "torehan"
    ]
   },
   "offender": {
@@ -44657,6 +45048,10 @@
     "拱廊",
     "游戏厅",
     "拱廊街"
+   ],
+   "idtrans": [
+    "arkade",
+    "lorong bertoko"
    ]
   },
   "paradox": {
@@ -44678,6 +45073,11 @@
     "无偿的",
     "未付的",
     "无薪的"
+   ],
+   "idtrans": [
+    "tidak dibayar",
+    "belum dibayar",
+    "tanpa bayaran"
    ]
   },
   "disclose": {
@@ -44685,6 +45085,11 @@
     "披露",
     "使曝光",
     "揭示"
+   ],
+   "idtrans": [
+    "mengungkapkan",
+    "membeberkan",
+    "menyingkapkan"
    ]
   },
   "spatial": {
@@ -44697,6 +45102,11 @@
    "trans": [
     "发起",
     "引入"
+   ],
+   "idtrans": [
+    "memulai",
+    "memprakarsai",
+    "mencetuskan"
    ]
   },
   "activate": {
@@ -44710,6 +45120,11 @@
     "做广告",
     "宣传",
     "宣扬"
+   ],
+   "idtrans": [
+    "mengiklankan",
+    "mempromosikan",
+    "memublikasikan"
    ]
   },
   "optic": {
@@ -44770,6 +45185,11 @@
    "trans": [
     "受损的",
     "受折磨"
+   ],
+   "idtrans": [
+    "terganggu",
+    "terhambat",
+    "cacat"
    ]
   },
   "hog": {
@@ -44780,6 +45200,9 @@
   "spokesman": {
    "trans": [
     "发言人"
+   ],
+   "idtrans": [
+    "juru bicara"
    ]
   },
   "announcer": {
@@ -44792,12 +45215,21 @@
     "简化的",
     "使简化",
     "使简单"
+   ],
+   "idtrans": [
+    "disederhanakan",
+    "dipermudah"
    ]
   },
   "updating": {
    "trans": [
     "更新",
     "使现代化"
+   ],
+   "idtrans": [
+    "pembaruan",
+    "pemutakhiran",
+    "memperbarui"
    ]
   },
   "bending": {
@@ -44805,6 +45237,11 @@
     "弯曲",
     "使弯曲",
     "使成弓形"
+   ],
+   "idtrans": [
+    "pembengkokan",
+    "menekuk",
+    "membengkokkan"
    ]
   },
   "tying": {
@@ -44812,6 +45249,11 @@
     "系",
     "接合",
     "联合"
+   ],
+   "idtrans": [
+    "mengikat",
+    "menyimpul",
+    "menalikan"
    ]
   },
   "upsetting": {
@@ -44826,16 +45268,31 @@
     "被迫的",
     "强制",
     "强迫"
+   ],
+   "idtrans": [
+    "dipaksa",
+    "terpaksa",
+    "terdorong"
    ]
   },
   "notified": {
    "trans": [
     "通知"
+   ],
+   "idtrans": [
+    "diberi tahu",
+    "diberitahukan",
+    "diinformasikan"
    ]
   },
   "aligned": {
    "trans": [
     "对齐"
+   ],
+   "idtrans": [
+    "sejajar",
+    "diselaraskan",
+    "berpihak"
    ]
   },
   "flipped": {
@@ -44876,6 +45333,1935 @@
    "trans": [
     "福音派的",
     "福音派信徒"
+   ]
+  },
+  "advertisement": {
+   "idtrans": [
+    "iklan",
+    "pariwara",
+    "reklame"
+   ]
+  },
+  "atmospheric": {
+   "idtrans": [
+    "atmosferis",
+    "berkaitan dengan atmosfer"
+   ]
+  },
+  "batting": {
+   "idtrans": [
+    "kapas pengisi",
+    "bahan pengisi",
+    "lapisan kapas"
+   ]
+  },
+  "bracket": {
+   "idtrans": [
+    "golongan",
+    "kelompok",
+    "kategori"
+   ]
+  },
+  "daylight": {
+   "idtrans": [
+    "cahaya siang",
+    "siang hari"
+   ]
+  },
+  "exile": {
+   "idtrans": [
+    "pengasingan",
+    "pembuangan",
+    "pengusiran"
+   ]
+  },
+  "nationally": {
+   "idtrans": [
+    "secara nasional",
+    "di seluruh negeri"
+   ]
+  },
+  "pains": {
+   "idtrans": [
+    "jerih payah",
+    "susah payah",
+    "upaya keras"
+   ]
+  },
+  "pitched": {
+   "idtrans": [
+    "dilempar",
+    "dilontarkan",
+    "bernada"
+   ]
+  },
+  "recovering": {
+   "idtrans": [
+    "dalam pemulihan",
+    "sedang pulih",
+    "pulih"
+   ]
+  },
+  "stripped": {
+   "idtrans": [
+    "dilucuti",
+    "dirampas",
+    "dicabut"
+   ]
+  },
+  "violet": {
+   "idtrans": [
+    "ungu",
+    "lembayung"
+   ]
+  },
+  "imply": {
+   "idtrans": [
+    "menyiratkan",
+    "mengimplikasikan",
+    "berarti"
+   ]
+  },
+  "innocence": {
+   "idtrans": [
+    "ketidakbersalahan",
+    "kepolosan",
+    "kesucian"
+   ]
+  },
+  "notorious": {
+   "idtrans": [
+    "terkenal buruk",
+    "bereputasi buruk"
+   ]
+  },
+  "popping": {
+   "idtrans": [
+    "menonjol",
+    "mencuat",
+    "menyembul"
+   ]
+  },
+  "rand": {
+   "idtrans": [
+    "rand"
+   ]
+  },
+  "refusal": {
+   "idtrans": [
+    "penolakan",
+    "keengganan"
+   ]
+  },
+  "sickness": {
+   "idtrans": [
+    "penyakit",
+    "sakit",
+    "kesakitan"
+   ]
+  },
+  "sorted": {
+   "idtrans": [
+    "dipilah",
+    "disortir",
+    "diurutkan"
+   ]
+  },
+  "staged": {
+   "idtrans": [
+    "dipentaskan",
+    "dipanggungkan"
+   ]
+  },
+  "utilized": {
+   "idtrans": [
+    "dimanfaatkan",
+    "digunakan"
+   ]
+  },
+  "consolidated": {
+   "idtrans": [
+    "digabungkan",
+    "dikonsolidasikan",
+    "disatukan"
+   ]
+  },
+  "coordinate": {
+   "idtrans": [
+    "mengoordinasikan",
+    "menyelaraskan",
+    "koordinat"
+   ]
+  },
+  "dragging": {
+   "idtrans": [
+    "menyeret",
+    "menarik",
+    "menghela"
+   ]
+  },
+  "inadequate": {
+   "idtrans": [
+    "tidak memadai",
+    "tidak cukup",
+    "kurang"
+   ]
+  },
+  "nickel": {
+   "idtrans": [
+    "koin lima sen",
+    "nikel"
+   ]
+  },
+  "premise": {
+   "idtrans": [
+    "premis",
+    "asumsi",
+    "anggapan",
+    "dasar pikiran"
+   ]
+  },
+  "slate": {
+   "idtrans": [
+    "batu sabak",
+    "batu tulis"
+   ]
+  },
+  "token": {
+   "idtrans": [
+    "tanda",
+    "lambang",
+    "simbol"
+   ]
+  },
+  "woody": {
+   "idtrans": [
+    "berkayu",
+    "seperti kayu"
+   ]
+  },
+  "worthless": {
+   "idtrans": [
+    "tidak berharga",
+    "tidak berguna"
+   ]
+  },
+  "absorb": {
+   "idtrans": [
+    "menyerap",
+    "mengisap"
+   ]
+  },
+  "dubbed": {
+   "idtrans": [
+    "dijuluki",
+    "digelari",
+    "dianugerahi gelar"
+   ]
+  },
+  "eighteen": {
+   "idtrans": [
+    "delapan belas"
+   ]
+  },
+  "exhaust": {
+   "idtrans": [
+    "gas buang",
+    "asap knalpot",
+    "knalpot"
+   ]
+  },
+  "glimpse": {
+   "idtrans": [
+    "pandangan sekilas",
+    "selayang pandang"
+   ]
+  },
+  "melody": {
+   "idtrans": [
+    "melodi",
+    "lagu"
+   ]
+  },
+  "pony": {
+   "idtrans": [
+    "kuda poni",
+    "kuda kecil"
+   ]
+  },
+  "posed": {
+   "idtrans": [
+    "berpose",
+    "diatur posenya"
+   ]
+  },
+  "prolonged": {
+   "idtrans": [
+    "berkepanjangan",
+    "diperpanjang",
+    "berlarut-larut"
+   ]
+  },
+  "reliance": {
+   "idtrans": [
+    "ketergantungan",
+    "kebergantungan",
+    "kepercayaan"
+   ]
+  },
+  "respiratory": {
+   "idtrans": [
+    "pernapasan",
+    "respirasi"
+   ]
+  },
+  "temper": {
+   "idtrans": [
+    "suasana hati",
+    "perangai",
+    "temperamen"
+   ]
+  },
+  "banning": {
+   "idtrans": [
+    "melarang",
+    "memberangus",
+    "pelarangan"
+   ]
+  },
+  "coffin": {
+   "idtrans": [
+    "peti mati",
+    "peti jenazah",
+    "keranda"
+   ]
+  },
+  "decisive": {
+   "idtrans": [
+    "menentukan",
+    "tegas"
+   ]
+  },
+  "decorative": {
+   "idtrans": [
+    "dekoratif",
+    "hias"
+   ]
+  },
+  "definitive": {
+   "idtrans": [
+    "definitif",
+    "pasti"
+   ]
+  },
+  "disclosed": {
+   "idtrans": [
+    "diungkapkan",
+    "dibeberkan",
+    "disingkapkan"
+   ]
+  },
+  "inheritance": {
+   "idtrans": [
+    "warisan",
+    "pusaka",
+    "harta warisan"
+   ]
+  },
+  "ounce": {
+   "idtrans": [
+    "ons"
+   ]
+  },
+  "primitive": {
+   "idtrans": [
+    "primitif",
+    "kuno",
+    "purba"
+   ]
+  },
+  "providence": {
+   "idtrans": [
+    "takdir",
+    "kehendak Tuhan",
+    "pemeliharaan Tuhan"
+   ]
+  },
+  "tick": {
+   "idtrans": [
+    "tanda centang",
+    "centang",
+    "contreng"
+   ]
+  },
+  "twentieth": {
+   "idtrans": [
+    "kedua puluh",
+    "ke-20"
+   ]
+  },
+  "unpleasant": {
+   "idtrans": [
+    "tidak menyenangkan",
+    "tidak enak",
+    "menjengkelkan"
+   ]
+  },
+  "unrelated": {
+   "idtrans": [
+    "tidak berkaitan",
+    "tidak berhubungan",
+    "tidak terkait"
+   ]
+  },
+  "wired": {
+   "idtrans": [
+    "berkabel",
+    "dipasangi kabel"
+   ]
+  },
+  "bred": {
+   "idtrans": [
+    "dibiakkan",
+    "diternakkan"
+   ]
+  },
+  "dong": {
+   "idtrans": [
+    "dong"
+   ]
+  },
+  "fascist": {
+   "idtrans": [
+    "fasis",
+    "fasistis"
+   ]
+  },
+  "flooded": {
+   "idtrans": [
+    "kebanjiran",
+    "terendam",
+    "tergenang"
+   ]
+  },
+  "gamble": {
+   "idtrans": [
+    "taruhan",
+    "pertaruhan",
+    "judi"
+   ]
+  },
+  "hesitate": {
+   "idtrans": [
+    "ragu-ragu",
+    "bimbang",
+    "ragu"
+   ]
+  },
+  "horny": {
+   "idtrans": [
+    "bertanduk",
+    "seperti tanduk"
+   ]
+  },
+  "inconsistent": {
+   "idtrans": [
+    "tidak konsisten",
+    "tidak sejalan",
+    "bertentangan"
+   ]
+  },
+  "loudly": {
+   "idtrans": [
+    "dengan keras",
+    "dengan nyaring",
+    "keras-keras"
+   ]
+  },
+  "pictured": {
+   "idtrans": [
+    "dibayangkan",
+    "digambarkan"
+   ]
+  },
+  "populated": {
+   "idtrans": [
+    "berpenduduk",
+    "berpenghuni",
+    "dihuni"
+   ]
+  },
+  "stained": {
+   "idtrans": [
+    "bernoda",
+    "ternoda",
+    "diwarnai"
+   ]
+  },
+  "starving": {
+   "idtrans": [
+    "kelaparan",
+    "sangat lapar"
+   ]
+  },
+  "surroundings": {
+   "idtrans": [
+    "lingkungan",
+    "sekitar",
+    "lingkungan sekitar"
+   ]
+  },
+  "sweeping": {
+   "idtrans": [
+    "menyeluruh",
+    "luas",
+    "besar-besaran"
+   ]
+  },
+  "swinging": {
+   "idtrans": [
+    "berayun",
+    "mengayun",
+    "ayunan"
+   ]
+  },
+  "tearing": {
+   "idtrans": [
+    "berair mata",
+    "mengeluarkan air mata",
+    "menangis"
+   ]
+  },
+  "trillion": {
+   "idtrans": [
+    "triliun"
+   ]
+  },
+  "alignment": {
+   "idtrans": [
+    "persekutuan",
+    "aliansi",
+    "koalisi",
+    "penyelarasan"
+   ]
+  },
+  "amended": {
+   "idtrans": [
+    "diamendemen",
+    "diubah",
+    "direvisi"
+   ]
+  },
+  "cosmic": {
+   "idtrans": [
+    "kosmis",
+    "kosmik"
+   ]
+  },
+  "developmental": {
+   "idtrans": [
+    "perkembangan",
+    "pembangunan"
+   ]
+  },
+  "lowering": {
+   "idtrans": [
+    "penurunan",
+    "pengurangan",
+    "menurunkan"
+   ]
+  },
+  "precedent": {
+   "idtrans": [
+    "preseden",
+    "contoh terdahulu"
+   ]
+  },
+  "render": {
+   "idtrans": [
+    "memberikan",
+    "menyediakan",
+    "menjadikan"
+   ]
+  },
+  "seventy": {
+   "idtrans": [
+    "tujuh puluh"
+   ]
+  },
+  "somerset": {
+   "idtrans": [
+    "salto",
+    "jungkir balik"
+   ]
+  },
+  "splitting": {
+   "idtrans": [
+    "membelah",
+    "memisahkan",
+    "memecah"
+   ]
+  },
+  "tortured": {
+   "idtrans": [
+    "tersiksa",
+    "disiksa"
+   ]
+  },
+  "trout": {
+   "idtrans": [
+    "ikan trout",
+    "ikan forel"
+   ]
+  },
+  "unwanted": {
+   "idtrans": [
+    "tidak diinginkan",
+    "tidak dikehendaki",
+    "tidak diperlukan"
+   ]
+  },
+  "variant": {
+   "idtrans": [
+    "varian"
+   ]
+  },
+  "attribute": {
+   "idtrans": [
+    "atribut",
+    "sifat",
+    "ciri"
+   ]
+  },
+  "audition": {
+   "idtrans": [
+    "audisi"
+   ]
+  },
+  "contested": {
+   "idtrans": [
+    "diperebutkan",
+    "dipersengketakan",
+    "disanggah"
+   ]
+  },
+  "embarrassment": {
+   "idtrans": [
+    "rasa malu",
+    "kecanggungan",
+    "kekikukan"
+   ]
+  },
+  "flats": {
+   "idtrans": [
+    "sepatu datar",
+    "sepatu tanpa hak"
+   ]
+  },
+  "fundamentally": {
+   "idtrans": [
+    "secara mendasar",
+    "pada dasarnya",
+    "secara fundamental"
+   ]
+  },
+  "grabbing": {
+   "idtrans": [
+    "menyambar",
+    "merenggut",
+    "mencengkeram"
+   ]
+  },
+  "herb": {
+   "idtrans": [
+    "herba",
+    "rempah daun",
+    "tanaman herba"
+   ]
+  },
+  "herd": {
+   "idtrans": [
+    "kawanan",
+    "gerombolan ternak"
+   ]
+  },
+  "jelly": {
+   "idtrans": [
+    "jeli",
+    "agar-agar",
+    "selai"
+   ]
+  },
+  "maternal": {
+   "idtrans": [
+    "keibuan",
+    "dari pihak ibu",
+    "maternal"
+   ]
+  },
+  "objection": {
+   "idtrans": [
+    "keberatan",
+    "bantahan",
+    "protes"
+   ]
+  },
+  "packet": {
+   "idtrans": [
+    "paket",
+    "bungkusan",
+    "pak"
+   ]
+  },
+  "proclaimed": {
+   "idtrans": [
+    "diproklamasikan",
+    "diumumkan",
+    "dinyatakan"
+   ]
+  },
+  "softly": {
+   "idtrans": [
+    "dengan lembut",
+    "lirih",
+    "perlahan"
+   ]
+  },
+  "textbook": {
+   "idtrans": [
+    "buku pelajaran",
+    "buku teks"
+   ]
+  },
+  "velvet": {
+   "idtrans": [
+    "beledu",
+    "beludru"
+   ]
+  },
+  "worm": {
+   "idtrans": [
+    "cacing",
+    "ulat"
+   ]
+  },
+  "amusing": {
+   "idtrans": [
+    "menghibur",
+    "lucu",
+    "menggelikan"
+   ]
+  },
+  "dementia": {
+   "idtrans": [
+    "demensia",
+    "pikun"
+   ]
+  },
+  "dice": {
+   "idtrans": [
+    "dadu"
+   ]
+  },
+  "heavenly": {
+   "idtrans": [
+    "surgawi",
+    "samawi"
+   ]
+  },
+  "mentality": {
+   "idtrans": [
+    "mentalitas",
+    "pola pikir",
+    "sikap"
+   ]
+  },
+  "nineteenth": {
+   "idtrans": [
+    "kesembilan belas",
+    "ke-19"
+   ]
+  },
+  "predictable": {
+   "idtrans": [
+    "dapat diprediksi",
+    "mudah ditebak",
+    "dapat diduga"
+   ]
+  },
+  "shelves": {
+   "idtrans": [
+    "rak",
+    "para-para"
+   ]
+  },
+  "slut": {
+   "idtrans": [
+    "perempuan jalang",
+    "sundal",
+    "perempuan murahan"
+   ]
+  },
+  "statutory": {
+   "idtrans": [
+    "menurut undang-undang",
+    "berdasarkan undang-undang",
+    "statuter"
+   ]
+  },
+  "unlocked": {
+   "idtrans": [
+    "tidak terkunci",
+    "terbuka",
+    "dibuka kuncinya"
+   ]
+  },
+  "accelerated": {
+   "idtrans": [
+    "dipercepat"
+   ]
+  },
+  "advertised": {
+   "idtrans": [
+    "diiklankan",
+    "dipromosikan"
+   ]
+  },
+  "ark": {
+   "idtrans": [
+    "bahtera",
+    "bahtera Nuh"
+   ]
+  },
+  "boiling": {
+   "idtrans": [
+    "mendidih",
+    "perebusan",
+    "pendidihan"
+   ]
+  },
+  "disciplinary": {
+   "idtrans": [
+    "disipliner",
+    "disiplin"
+   ]
+  },
+  "dreamed": {
+   "idtrans": [
+    "bermimpi",
+    "memimpikan",
+    "diimpikan"
+   ]
+  },
+  "eighty": {
+   "idtrans": [
+    "delapan puluh"
+   ]
+  },
+  "flagship": {
+   "idtrans": [
+    "andalan",
+    "unggulan",
+    "kapal bendera"
+   ]
+  },
+  "gallon": {
+   "idtrans": [
+    "galon"
+   ]
+  },
+  "halo": {
+   "idtrans": [
+    "lingkaran cahaya",
+    "halo",
+    "cincin"
+   ]
+  },
+  "infamous": {
+   "idtrans": [
+    "terkenal buruk",
+    "bereputasi buruk",
+    "tercela"
+   ]
+  },
+  "inspirational": {
+   "idtrans": [
+    "inspiratif",
+    "menginspirasi",
+    "memberi inspirasi"
+   ]
+  },
+  "lateral": {
+   "idtrans": [
+    "lateral",
+    "samping",
+    "ke samping"
+   ]
+  },
+  "mesh": {
+   "idtrans": [
+    "jaring",
+    "anyaman",
+    "jala"
+   ]
+  },
+  "noticeable": {
+   "idtrans": [
+    "mencolok",
+    "kentara",
+    "terlihat jelas"
+   ]
+  },
+  "relevance": {
+   "idtrans": [
+    "relevansi",
+    "kaitan",
+    "keterkaitan"
+   ]
+  },
+  "remotely": {
+   "idtrans": [
+    "dari jauh",
+    "secara jarak jauh",
+    "sedikit pun"
+   ]
+  },
+  "rigid": {
+   "idtrans": [
+    "kaku",
+    "keras",
+    "tidak fleksibel"
+   ]
+  },
+  "unreasonable": {
+   "idtrans": [
+    "tidak masuk akal",
+    "tidak wajar",
+    "tidak beralasan"
+   ]
+  },
+  "valuation": {
+   "idtrans": [
+    "penilaian",
+    "valuasi",
+    "taksiran nilai"
+   ]
+  },
+  "veterinary": {
+   "idtrans": [
+    "kedokteran hewan",
+    "veteriner"
+   ]
+  },
+  "violate": {
+   "idtrans": [
+    "melanggar",
+    "menyalahi"
+   ]
+  },
+  "accusing": {
+   "idtrans": [
+    "menuduh",
+    "menuding",
+    "penuh tuduhan"
+   ]
+  },
+  "aided": {
+   "idtrans": [
+    "dibantu",
+    "berbantuan"
+   ]
+  },
+  "cereal": {
+   "idtrans": [
+    "serealia",
+    "sereal",
+    "biji-bijian"
+   ]
+  },
+  "cured": {
+   "idtrans": [
+    "sembuh",
+    "disembuhkan",
+    "pulih"
+   ]
+  },
+  "erotic": {
+   "idtrans": [
+    "erotis",
+    "erotik",
+    "merangsang"
+   ]
+  },
+  "exchanged": {
+   "idtrans": [
+    "ditukar",
+    "dipertukarkan",
+    "bertukar"
+   ]
+  },
+  "expenditure": {
+   "idtrans": [
+    "pengeluaran",
+    "belanja",
+    "biaya"
+   ]
+  },
+  "groove": {
+   "idtrans": [
+    "alur",
+    "lekukan",
+    "galur"
+   ]
+  },
+  "ironically": {
+   "idtrans": [
+    "ironisnya",
+    "secara ironis"
+   ]
+  },
+  "notebook": {
+   "idtrans": [
+    "buku catatan",
+    "buku tulis"
+   ]
+  },
+  "phenomena": {
+   "idtrans": [
+    "fenomena",
+    "gejala"
+   ]
+  },
+  "potent": {
+   "idtrans": [
+    "kuat",
+    "ampuh",
+    "manjur"
+   ]
+  },
+  "rewarding": {
+   "idtrans": [
+    "memuaskan",
+    "bermanfaat",
+    "berfaedah"
+   ]
+  },
+  "skate": {
+   "idtrans": [
+    "berseluncur",
+    "bermain sepatu roda",
+    "meluncur"
+   ]
+  },
+  "stud": {
+   "idtrans": [
+    "kuda pejantan",
+    "pejantan"
+   ]
+  },
+  "torch": {
+   "idtrans": [
+    "obor",
+    "suluh",
+    "senter"
+   ]
+  },
+  "transferring": {
+   "idtrans": [
+    "memindahkan",
+    "mengalihkan",
+    "memutasikan"
+   ]
+  },
+  "uprising": {
+   "idtrans": [
+    "pemberontakan",
+    "perlawanan",
+    "pergolakan"
+   ]
+  },
+  "analog": {
+   "idtrans": [
+    "analog",
+    "padanan"
+   ]
+  },
+  "faded": {
+   "idtrans": [
+    "pudar",
+    "luntur",
+    "memudar"
+   ]
+  },
+  "flex": {
+   "idtrans": [
+    "pelenturan",
+    "melenturkan",
+    "menekuk"
+   ]
+  },
+  "inflammation": {
+   "idtrans": [
+    "radang",
+    "peradangan",
+    "inflamasi"
+   ]
+  },
+  "paramount": {
+   "idtrans": [
+    "terpenting",
+    "utama",
+    "tertinggi"
+   ]
+  },
+  "positioning": {
+   "idtrans": [
+    "penempatan",
+    "pemosisian",
+    "peletakan"
+   ]
+  },
+  "vine": {
+   "idtrans": [
+    "tanaman merambat",
+    "tanaman anggur",
+    "sulur"
+   ]
+  },
+  "weakened": {
+   "idtrans": [
+    "melemah",
+    "dilemahkan",
+    "diperlemah"
+   ]
+  },
+  "yen": {
+   "idtrans": [
+    "yen"
+   ]
+  },
+  "admired": {
+   "idtrans": [
+    "dikagumi",
+    "dipuja"
+   ]
+  },
+  "aisle": {
+   "idtrans": [
+    "lorong",
+    "gang"
+   ]
+  },
+  "almighty": {
+   "idtrans": [
+    "mahakuasa"
+   ]
+  },
+  "apparel": {
+   "idtrans": [
+    "pakaian",
+    "busana",
+    "sandang"
+   ]
+  },
+  "auburn": {
+   "idtrans": [
+    "cokelat kemerahan",
+    "merah kecokelatan"
+   ]
+  },
+  "brace": {
+   "idtrans": [
+    "penyangga",
+    "penopang",
+    "penguat"
+   ]
+  },
+  "condemn": {
+   "idtrans": [
+    "mengutuk",
+    "mengecam",
+    "menghukum"
+   ]
+  },
+  "downstairs": {
+   "idtrans": [
+    "di lantai bawah",
+    "lantai bawah",
+    "ke bawah"
+   ]
+  },
+  "grease": {
+   "idtrans": [
+    "gemuk",
+    "pelumas",
+    "minyak gemuk"
+   ]
+  },
+  "hulk": {
+   "idtrans": [
+    "bangkai kapal",
+    "kapal rongsokan"
+   ]
+  },
+  "incapable": {
+   "idtrans": [
+    "tidak mampu",
+    "tidak sanggup",
+    "tidak bisa"
+   ]
+  },
+  "insanity": {
+   "idtrans": [
+    "kegilaan",
+    "gangguan jiwa",
+    "hilang akal"
+   ]
+  },
+  "knot": {
+   "idtrans": [
+    "simpul",
+    "ikatan",
+    "buhul"
+   ]
+  },
+  "miniature": {
+   "idtrans": [
+    "miniatur",
+    "model mini"
+   ]
+  },
+  "philosopher": {
+   "idtrans": [
+    "filsuf",
+    "ahli filsafat"
+   ]
+  },
+  "raining": {
+   "idtrans": [
+    "hujan",
+    "turun hujan"
+   ]
+  },
+  "slogan": {
+   "idtrans": [
+    "slogan",
+    "semboyan",
+    "moto"
+   ]
+  },
+  "strive": {
+   "idtrans": [
+    "berusaha keras",
+    "berjuang",
+    "berupaya"
+   ]
+  },
+  "temptation": {
+   "idtrans": [
+    "godaan",
+    "bujukan",
+    "cobaan"
+   ]
+  },
+  "trusting": {
+   "idtrans": [
+    "mudah percaya",
+    "penuh kepercayaan"
+   ]
+  },
+  "unhealthy": {
+   "idtrans": [
+    "tidak sehat",
+    "merusak kesehatan"
+   ]
+  },
+  "abnormal": {
+   "idtrans": [
+    "abnormal",
+    "tidak normal",
+    "menyimpang",
+    "tidak wajar"
+   ]
+  },
+  "analogy": {
+   "idtrans": [
+    "analogi",
+    "kias",
+    "perbandingan"
+   ]
+  },
+  "barred": {
+   "idtrans": [
+    "dilarang masuk",
+    "dicegah",
+    "dihalangi"
+   ]
+  },
+  "convoy": {
+   "idtrans": [
+    "konvoi",
+    "iring-iringan",
+    "pengawalan"
+   ]
+  },
+  "detector": {
+   "idtrans": [
+    "detektor",
+    "pendeteksi",
+    "sensor"
+   ]
+  },
+  "downward": {
+   "idtrans": [
+    "ke bawah",
+    "menurun"
+   ]
+  },
+  "funk": {
+   "idtrans": [
+    "ketakutan",
+    "kemurungan",
+    "rasa takut"
+   ]
+  },
+  "hourly": {
+   "idtrans": [
+    "setiap jam",
+    "per jam",
+    "tiap jam"
+   ]
+  },
+  "infrared": {
+   "idtrans": [
+    "inframerah"
+   ]
+  },
+  "instability": {
+   "idtrans": [
+    "ketidakstabilan",
+    "kelabilan",
+    "instabilitas"
+   ]
+  },
+  "installing": {
+   "idtrans": [
+    "memasang",
+    "menginstal",
+    "pemasangan"
+   ]
+  },
+  "lump": {
+   "idtrans": [
+    "gumpalan",
+    "bongkah",
+    "benjolan"
+   ]
+  },
+  "marginal": {
+   "idtrans": [
+    "marginal",
+    "pas-pasan",
+    "di ambang batas"
+   ]
+  },
+  "ninety": {
+   "idtrans": [
+    "sembilan puluh"
+   ]
+  },
+  "observatory": {
+   "idtrans": [
+    "observatorium",
+    "menara pengamat"
+   ]
+  },
+  "posing": {
+   "idtrans": [
+    "berpose",
+    "bergaya",
+    "pose"
+   ]
+  },
+  "predator": {
+   "idtrans": [
+    "pemangsa",
+    "predator"
+   ]
+  },
+  "programmed": {
+   "idtrans": [
+    "diprogram",
+    "dijadwalkan",
+    "direncanakan"
+   ]
+  },
+  "slick": {
+   "idtrans": [
+    "licin",
+    "mengilap"
+   ]
+  },
+  "tactic": {
+   "idtrans": [
+    "taktik",
+    "siasat",
+    "strategi"
+   ]
+  },
+  "upward": {
+   "idtrans": [
+    "ke atas",
+    "menanjak",
+    "menaik"
+   ]
+  },
+  "winding": {
+   "idtrans": [
+    "penggulungan",
+    "pemutaran",
+    "berliku-liku"
+   ]
+  },
+  "accumulated": {
+   "idtrans": [
+    "terakumulasi",
+    "terkumpul",
+    "menumpuk"
+   ]
+  },
+  "dissertation": {
+   "idtrans": [
+    "disertasi",
+    "tesis"
+   ]
+  },
+  "gamma": {
+   "idtrans": [
+    "gama",
+    "sinar gama"
+   ]
+  },
+  "haircut": {
+   "idtrans": [
+    "potongan rambut",
+    "model rambut"
+   ]
+  },
+  "honoured": {
+   "idtrans": [
+    "terhormat",
+    "dihormati",
+    "dimuliakan"
+   ]
+  },
+  "insulting": {
+   "idtrans": [
+    "menghina",
+    "bersifat menghina",
+    "menyinggung"
+   ]
+  },
+  "irregular": {
+   "idtrans": [
+    "tidak teratur",
+    "tidak beraturan",
+    "menyimpang"
+   ]
+  },
+  "meaningless": {
+   "idtrans": [
+    "tidak berarti",
+    "tidak bermakna",
+    "sia-sia"
+   ]
+  },
+  "modelling": {
+   "idtrans": [
+    "pemodelan",
+    "pembuatan model",
+    "hasil cetakan"
+   ]
+  },
+  "pentagon": {
+   "idtrans": [
+    "segi lima",
+    "pentagon"
+   ]
+  },
+  "premature": {
+   "idtrans": [
+    "prematur",
+    "terlalu dini",
+    "sebelum waktunya"
+   ]
+  },
+  "stranded": {
+   "idtrans": [
+    "terdampar",
+    "terlantar",
+    "tertinggal"
+   ]
+  },
+  "unwilling": {
+   "idtrans": [
+    "tidak mau",
+    "enggan",
+    "tidak rela"
+   ]
+  },
+  "verification": {
+   "idtrans": [
+    "verifikasi",
+    "pembuktian",
+    "pemeriksaan"
+   ]
+  },
+  "yuan": {
+   "idtrans": [
+    "yuan"
+   ]
+  },
+  "beads": {
+   "idtrans": [
+    "manik-manik",
+    "untaian manik",
+    "tasbih"
+   ]
+  },
+  "blaze": {
+   "idtrans": [
+    "kobaran api",
+    "nyala api",
+    "kebakaran"
+   ]
+  },
+  "broadband": {
+   "idtrans": [
+    "pita lebar",
+    "jalur lebar"
+   ]
+  },
+  "coaster": {
+   "idtrans": [
+    "tatakan gelas",
+    "alas gelas"
+   ]
+  },
+  "drained": {
+   "idtrans": [
+    "kelelahan",
+    "sangat lelah",
+    "terkuras"
+   ]
+  },
+  "fallout": {
+   "idtrans": [
+    "debu radioaktif",
+    "jatuhan radioaktif",
+    "dampak"
+   ]
+  },
+  "ghetto": {
+   "idtrans": [
+    "geto",
+    "perkampungan minoritas"
+   ]
+  },
+  "helpless": {
+   "idtrans": [
+    "tidak berdaya",
+    "tak berdaya"
+   ]
+  },
+  "hemisphere": {
+   "idtrans": [
+    "belahan bumi",
+    "hemisfer"
+   ]
+  },
+  "insured": {
+   "idtrans": [
+    "diasuransikan",
+    "terasuransi",
+    "tertanggung"
+   ]
+  },
+  "manipulate": {
+   "idtrans": [
+    "memanipulasi",
+    "memperalat",
+    "mengendalikan"
+   ]
+  },
+  "negatively": {
+   "idtrans": [
+    "secara negatif",
+    "secara merugikan"
+   ]
+  },
+  "persona": {
+   "idtrans": [
+    "persona",
+    "peran",
+    "tokoh"
+   ]
+  },
+  "poetic": {
+   "idtrans": [
+    "puitis",
+    "bersifat puisi"
+   ]
+  },
+  "preaching": {
+   "idtrans": [
+    "khotbah",
+    "dakwah",
+    "ceramah agama"
+   ]
+  },
+  "purity": {
+   "idtrans": [
+    "kemurnian",
+    "kesucian",
+    "kebersihan"
+   ]
+  },
+  "scotch": {
+   "idtrans": [
+    "takik",
+    "torehan"
+   ]
+  },
+  "slipping": {
+   "idtrans": [
+    "tergelincir",
+    "terpeleset",
+    "selip"
+   ]
+  },
+  "takeover": {
+   "idtrans": [
+    "pengambilalihan",
+    "akuisisi"
+   ]
+  },
+  "willow": {
+   "idtrans": [
+    "dedalu",
+    "pohon dedalu"
+   ]
+  },
+  "bathing": {
+   "idtrans": [
+    "mandi",
+    "berenang",
+    "berjemur"
+   ]
+  },
+  "cardiovascular": {
+   "idtrans": [
+    "kardiovaskular",
+    "jantung dan pembuluh darah"
+   ]
+  },
+  "decreasing": {
+   "idtrans": [
+    "menurun",
+    "berkurang",
+    "semakin kecil"
+   ]
+  },
+  "exploited": {
+   "idtrans": [
+    "dieksploitasi",
+    "dimanfaatkan",
+    "diperalat"
+   ]
+  },
+  "ignition": {
+   "idtrans": [
+    "penyalaan",
+    "pengapian",
+    "pembakaran"
+   ]
+  },
+  "navigate": {
+   "idtrans": [
+    "menavigasi",
+    "memandu",
+    "mengemudikan"
+   ]
+  },
+  "outreach": {
+   "idtrans": [
+    "penjangkauan",
+    "jangkauan",
+    "uluran tangan"
+   ]
+  },
+  "pike": {
+   "idtrans": [
+    "jalan tol",
+    "jalan bebas hambatan",
+    "tombak"
+   ]
+  },
+  "pulp": {
+   "idtrans": [
+    "daging buah",
+    "bubur",
+    "pulpa"
+   ]
+  },
+  "ransom": {
+   "idtrans": [
+    "uang tebusan",
+    "tebusan"
+   ]
+  },
+  "reel": {
+   "idtrans": [
+    "gulungan",
+    "kumparan",
+    "kelos"
+   ]
+  },
+  "reinforce": {
+   "idtrans": [
+    "memperkuat",
+    "memperkokoh",
+    "memperteguh"
+   ]
+  },
+  "revive": {
+   "idtrans": [
+    "menghidupkan kembali",
+    "menyadarkan",
+    "memulihkan"
+   ]
+  },
+  "skeptical": {
+   "idtrans": [
+    "skeptis",
+    "ragu",
+    "tidak percaya"
+   ]
+  },
+  "staple": {
+   "idtrans": [
+    "bahan pokok",
+    "kebutuhan pokok",
+    "makanan pokok"
+   ]
+  },
+  "stirring": {
+   "idtrans": [
+    "menggugah",
+    "membangkitkan semangat",
+    "mengharukan"
+   ]
+  },
+  "strand": {
+   "idtrans": [
+    "untaian",
+    "untai",
+    "kalung manik"
+   ]
+  },
+  "suppression": {
+   "idtrans": [
+    "penekanan",
+    "pengekangan",
+    "penindasan"
+   ]
+  },
+  "terminology": {
+   "idtrans": [
+    "terminologi",
+    "peristilahan",
+    "istilah"
+   ]
+  },
+  "trustee": {
+   "idtrans": [
+    "wali amanat",
+    "pengurus",
+    "penerima amanah"
+   ]
+  },
+  "airborne": {
+   "idtrans": [
+    "di udara",
+    "lewat udara",
+    "mengudara"
+   ]
+  },
+  "bakery": {
+   "idtrans": [
+    "toko roti",
+    "pabrik roti"
+   ]
+  },
+  "borne": {
+   "idtrans": [
+    "ditanggung",
+    "dibawa",
+    "dipikul"
+   ]
+  },
+  "confuse": {
+   "idtrans": [
+    "membingungkan",
+    "mengacaukan",
+    "mengelirukan"
+   ]
+  },
+  "diminished": {
+   "idtrans": [
+    "berkurang",
+    "menyusut",
+    "mengecil"
+   ]
+  },
+  "garrison": {
+   "idtrans": [
+    "garnisun",
+    "pos militer",
+    "kubu"
+   ]
+  },
+  "gladly": {
+   "idtrans": [
+    "dengan senang hati",
+    "dengan gembira"
+   ]
+  },
+  "goodwill": {
+   "idtrans": [
+    "nama baik",
+    "niat baik",
+    "muhibah"
+   ]
+  },
+  "lag": {
+   "idtrans": [
+    "jeda",
+    "keterlambatan",
+    "selang waktu"
+   ]
+  },
+  "merged": {
+   "idtrans": [
+    "digabungkan",
+    "bergabung",
+    "menyatu"
+   ]
+  },
+  "partition": {
+   "idtrans": [
+    "partisi",
+    "sekat",
+    "pembagian"
+   ]
+  },
+  "proprietary": {
+   "idtrans": [
+    "hak milik",
+    "kepemilikan",
+    "berpemilik"
+   ]
+  },
+  "prostate": {
+   "idtrans": [
+    "prostat"
+   ]
+  },
+  "referenced": {
+   "idtrans": [
+    "dirujuk",
+    "diacu",
+    "disertai rujukan"
+   ]
+  },
+  "sac": {
+   "idtrans": [
+    "kantong",
+    "kantung"
+   ]
+  },
+  "sane": {
+   "idtrans": [
+    "waras",
+    "sehat akal",
+    "berakal sehat"
+   ]
+  },
+  "sip": {
+   "idtrans": [
+    "menyesap",
+    "menyeruput",
+    "menghirup"
+   ]
+  },
+  "stimulate": {
+   "idtrans": [
+    "merangsang",
+    "menstimulasi",
+    "menggugah"
+   ]
+  },
+  "strangely": {
+   "idtrans": [
+    "anehnya",
+    "dengan aneh",
+    "secara ganjil"
+   ]
+  },
+  "susceptible": {
+   "idtrans": [
+    "rentan",
+    "mudah terpengaruh",
+    "peka"
+   ]
+  },
+  "tipped": {
+   "idtrans": [
+    "berujung",
+    "berujung runcing"
+   ]
+  },
+  "tutor": {
+   "idtrans": [
+    "guru privat",
+    "tutor",
+    "pembimbing"
+   ]
+  },
+  "unsafe": {
+   "idtrans": [
+    "tidak aman",
+    "berbahaya",
+    "rawan"
+   ]
+  },
+  "assign": {
+   "idtrans": [
+    "menugaskan",
+    "membagikan",
+    "menetapkan"
+   ]
+  },
+  "brewery": {
+   "idtrans": [
+    "pabrik bir",
+    "tempat pembuatan bir"
+   ]
+  },
+  "crossover": {
+   "idtrans": [
+    "pindah silang",
+    "persilangan"
    ]
   }
  },
