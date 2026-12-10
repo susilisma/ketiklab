@@ -947,12 +947,12 @@
   },
   {
    "fingerprint": "en-dicts-rebuild-for-def-clip",
-   "title": "385 条英文定义仍在第 120 字符处截断（脚本已修，四个 en-* 库要重跑 Rebuild English word libraries 才更新）",
-   "priority": "P2",
-   "status": "needs-owner",
+   "title": "385 条英文定义在第 120 字符处截断",
+   "priority": "P3",
+   "status": "fixed",
    "commit": "",
-   "reason": "10-14 D 复核：en-* 现仅 50 条定义恰在 120 字符截断（en-core 15/plus 13/upper 11/academic 11），zh-* 5 条；账上「385」为旧计数 ｜ 12-06 复验仍在",
-   "date": "2026-10-14"
+   "reason": "2026-12-11 E 复验 GONE：四库 0 条 def 词中截断，49 条恰 120 字符以 … 收尾（现行 clip 规则），最长 120",
+   "date": "2026-12-11"
   },
   {
    "fingerprint": "chapters-max-merge-never-regresses",
@@ -1822,10 +1822,10 @@
    "fingerprint": "settings-data-note-contradicts-account",
    "title": "设置页「仅保存在本设备」与账户页「随账号同步」矛盾",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "fixed",
    "commit": "",
-   "reason": "与 reset-progress-never-reaches-cloud 同题，文案由主人定 ｜ 11-17 复验仍在：B",
-   "date": "2026-09-21"
+   "reason": "2026-12-11 F 复验 GONE：App.tsx:3416 学习数据 说明已为「保存在本浏览器；登录后会同步到账号」三语一致",
+   "date": "2026-12-11"
   },
   {
    "fingerprint": "gloss-candidates-unsure-0921",
@@ -1838,12 +1838,12 @@
   },
   {
    "fingerprint": "indonesian-json-uppercase-and-latin-glosses",
-   "title": "indonesian.json 3 个大写词头（Jakarta、Bandung、Philip）与 17 行含拉丁字母释义（今日改 9 行后剩 kkb/psi/kombes/irjen 等）",
+   "title": "indonesian.json 大写词头与含拉丁字母的释义",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "缩写行现值错、替换意见不一致，见 09-17 清单 ｜ 10-15 D 复验：Jakarta、Bandung、Philip 三个大写词头仍在；建议删 Philip（manifest 3003→3002），城市名由主人定 ｜ 10-16 D：3 个大写词头仍在（Jakarta/Bandung/Philip），拉丁释义已无 ｜ 12-06 复验部分仍在：Jakarta / Bandung / Philip 三个大写词头仍在，zh 释义含拉丁字母行已为 0 ｜ 12-07 复验部分仍在：E（Jakarta / Bandung / Philip 三大写词头；拉丁字母 zh 释义 0）",
-   "date": "2026-10-16"
+   "reason": "2026-12-11 E 复验 PARTLY GONE：释义含拉丁字母 0（原 17）；大写词头余 Jakarta / Bandung / Philip 3 个（专名，主人项）",
+   "date": "2026-12-11"
   },
   {
    "fingerprint": "words-json-uppercase-ids",
@@ -5474,12 +5474,12 @@
   },
   {
    "fingerprint": "idsyllables-57-ai-au-ks-rows",
-   "title": "57 个多音节印尼词头无 idSyllables（pakaian、audit、ekspor、klausul、kepulauan…），全是生成器会错分的 ai/au/ks 形",
+   "title": "57 个多音节印尼词头无 idSyllables",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "fixed",
    "commit": "",
-   "reason": "D-1 发现；手写 KBBI 分法或改 _syllabify 规则，与 idsyllables-monosyllables-and-loanwords 同属分音规则取舍｜11-12 E 复验仍在（53 行） ｜11-13 E 复验 53 行 ｜ 11-14 复验仍在：C 53 ｜ 11-28 复验仍在：E 复验 ｜ 12-06 复验仍在",
-   "date": "2026-10-14"
+   "reason": "2026-12-11 E 复验 GONE：pakaian / audit / klausul / kepulauan 等已有 idSyllables，3,816 值全等现行规则；仅余 ekspor / sains / steik / migrain 4 个外来词（见 idsyllables-monosyllables-and-loanwords）",
+   "date": "2026-12-11"
   },
   {
    "fingerprint": "words-thermal-zh-first-sense-collides",
@@ -8435,12 +8435,12 @@
   },
   {
    "fingerprint": "words-idsyllables-absent-on-53-splittable-rows",
-   "title": "53 行无 idSyllables 而分音器可分（saudara laki-laki、pakaian、ekspor、audit…）；但分音器对其中部分给出错误切分（pa·ka·i·an），空值可能是刻意",
+   "title": "53 行无 idSyllables 而分音器可分",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "fixed",
    "commit": "",
-   "reason": "E 12-08 复验：无 idSyllables 的行为 64（非 53），全部为分音器返回空的单音节 / 缩写（migrain / steik / sains 会被误切，空值正确）；主人项照旧",
-   "date": "2026-11-25"
+   "reason": "2026-12-11 E 复验 GONE（同 idsyllables-57-ai-au-ks-rows；余 4 外来词）",
+   "date": "2026-12-11"
   },
   {
    "fingerprint": "globals-css-identical-redeclarations",
@@ -8840,12 +8840,12 @@
   },
   {
    "fingerprint": "zh-choose-six-glyph-review-below-568-fold",
-   "title": "选汉字 复习模式 320×568：复习横幅（64 px）把六字选项第 3–4 项推到 591 px（折叠线 568 下），收藏路径 504 px 在折叠线上；选项本身一行",
+   "title": "选汉字 复习模式 320×568：六字选项第 3–4 项越过 568 折叠线（7b2cb5b 后 zh/en 565–567 入线内，id 横幅多一行仍 575：下 7 px，原 591/601）",
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "L layout.cjs zh-choose-options/six-review/320x568 复现、V1 t5 HOLDS：页面可滚、滚后末项 458 < 568、≥360 宽不受影响（360×640 底 594 < 640）；仅 320 宽 + 复习 + 四级六字词；昨日 V1 已否决单列方案，再缩字号会破 12 px 下限附近的可读性，留账 ｜ 11-23 复验仍在：L：未重报，账上 ｜ 11-24 复验仍在：L：320×568 第 4 项底 591 px ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-28 复验仍在：C/L 复验 ｜ 11-29 复验仍在：L：id 界面横幅 74 px，选项底 601 px（比 zh 远 10 px） ｜ 12-03 复验仍在：L 320×568 选项 534–591，折叠线 568；2026-12-04 复验仍在 ｜ 12-05 复验仍在：C layout.cjs：320×568 复习 选汉字 选项 3–4 底 591 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：L / B（124 格；320 宽与横屏不在今日格内，代码未变）",
-   "date": "2026-11-25"
+   "reason": "2026-12-11 复验：范围缩至 id 界面 2 格、7 px；360×640 起 PASS",
+   "date": "2026-12-11"
   },
   {
    "fingerprint": "zh-choose-distractor-above-rung-level",
@@ -8858,12 +8858,12 @@
   },
   {
    "fingerprint": "pinyin-fixes-dead-key-weizhi",
-   "title": "scripts/pinyin-fixes.json 的 位置 wèi zhi 不被任何首义/词头引用；买卖 / 做得过分 仅为次义（惰性）",
+   "title": "scripts/pinyin-fixes.json 死键：位置、买卖、做得过分（次义）+ 无薪假（12-11 新）",
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "E/C 各自发现；无运行影响，保留反而在 位置 回归首义时保护轻声读法，不清理 ｜ 11-23 复验仍在：E J7 / C：位置 仍无引用 ｜ 11-24 复验仍在：E：位置 仍无引用 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验 ｜ 11-29 复验仍在 ｜ 12-02 复验：E：位置 仍无引用；无薪假 自 2439a68 起只为次义，同类惰性钉 ｜ 12-05 复验仍在：C / E：位置 无首义引用；买卖 / 做得过分 / 执行落差 / 无薪假 仅次义 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-11-25"
+   "reason": "2026-12-11 E 复验 +1（无薪假）；惰性",
+   "date": "2026-12-11"
   },
   {
    "fingerprint": "grid-foreign-dict-select-stays",
@@ -10136,12 +10136,12 @@
   },
   {
    "fingerprint": "zh-ladder-controls-below-fold-landscape-phone",
-   "title": "640×360 横屏：认读 按钮底 398 / 360、选汉字 选项底 468 / 360 落在 64 px 底栏之后，状态行却说 按 SPACE / 选汉字 开始；页面可滚动，打拼音 不受影响（输入框自动聚焦滚入）",
+   "title": "640×360 横屏：认读 按钮底 398、选汉字 选项 322–390 / 400–468、输入法 词头 280–311 下底栏 15 px + 框 451–502 折叠线下；拉丁练习 en / id 词头 274–309 下底栏 13 px、释义 352–391 全在底栏下（12-11 新量）",
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "C pw/layout.cjs 实测，截图 pw/landscape-*.png；非必测格（375×812 等 6 视口皆过）；需横屏下压缩卡片内边距或让状态行滚入，非琐碎 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：L / B（124 格；320 宽与横屏不在今日格内，代码未变）",
-   "date": "2026-12-05"
+   "reason": "2026-12-11 L 复验 STILL（72 格）；根因 max-height:560 令牌 + --strip-h 145 + 卡片 pad 64 + 64 px 底栏；任何修法（横屏隐藏模式行 / 底栏改 sticky）属设计决定 → 需主人",
+   "date": "2026-12-11"
   },
   {
    "fingerprint": "gloss-keep-star-2026-12-05",
@@ -10460,12 +10460,12 @@
   },
   {
    "fingerprint": "zh-def-no-donor-1000-rows",
-   "title": "zh-* 无 donor 的 def：zh-upper 441 行未读（zh-core / zh-plus 431 行 12-10 已读）",
-   "priority": "释义",
-   "status": "deferred",
-   "commit": "",
-   "reason": "2026-12-10：无 donor 行实为 872（zh-core 195 / zh-plus 236 / zh-upper 441）；今日 Z1 / Z2 读完 zh-core + zh-plus 431 行，78 行两读者皆错、73 行改（zh-core 错率 ~37%，zh-plus ~12%）；zh-upper 441 行明日",
-   "date": "2026-12-08"
+   "title": "zh-* 无 donor 的 def 共 872 行（zh-core 195 / zh-plus 236 / zh-upper 441→448）已全部双盲读",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "881753a",
+   "reason": "2026-12-11 Z1 / Z2 读完 zh-upper 448 行（Z1 36 / Z2 35 WRONG，皆错 31 全 AGREE 应用，KEEP☆ 9 入 gloss-split-keep-2026-12-11）",
+   "date": "2026-12-11"
   },
   {
    "fingerprint": "long-def-on-card-311-chars",
@@ -10577,21 +10577,21 @@
   },
   {
    "fingerprint": "zh-hanzi-ime-input-under-bottom-bar-320",
-   "title": "320×568：输入法 档 .ime-input（y 505–557）整个落在固定底栏（504 起）之下，静止时不可见；375×667 / 360×640 正常",
+   "title": "320×568：输入法 档 .ime-input 静止时部分落在固定底栏之下（7b2cb5b 后 471–523 vs 504：下 19 px，上 33 px 可见可点；原 505–557 全部不可见）",
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "L 发现（6 格）；修法需改 ≤344 px 的 --word-top / --strip-h 或挂载时 scrollIntoView，影响折线布局，今日未改；同根因 zh-choose-options-under-bottom-bar-320（选项第 2 行下 16 px 被底栏盖住，仍可点）",
-   "date": "2026-12-10"
+   "reason": "2026-12-11：≤344 px CSS 规则把框抬高 34 px，仍余 19 px；根因是 输入法 档独有的 93 px 模式行（!zhLadder）+ 568 高度；彻底修需 App.tsx 挂载后 scrollBy（rung/practiceLang 在 if(!ready) 之后声明，不能直接做 effect）或横/竖屏设计调整（K2 建议 max-height:600 规则改 --card-pad-t 20 / --air-min 6，L 测 ★/▶ 按钮把 pad-t 下限卡在 ~48）",
+   "date": "2026-12-11"
   },
   {
    "fingerprint": "gloss-split-keep-2026-12-10",
-   "title": "释义待取齐：en-core SPLIT 35（false salah / palsu、mode、stream、info、affect、motion、kiss、plot、understood…，线上值仍错）+ 携带 SPLIT 14（while、sure、top、inside、officer、kept、multiple、联想、complex、learned、opened、proper、remove、turning）+ KEEP☆ en-core 22 / zhdef 22 / 携带 5 / 样本 2 + VETO 重读 violent（线上 angkara 亦错）",
+   "title": "释义待取齐：SPLIT 35 + 携带 SPLIT 14 + KEEP☆ 51 + violent",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "按规则不改；明日第三读者取齐（VG2 建议直接复查：learned → terpelajar、remove → menyingkirkan、turning 去 pusing / giliran）；见 vg-2026-12-10.md",
-   "date": "2026-12-10"
+   "status": "fixed",
+   "commit": "881753a",
+   "reason": "2026-12-11 A1 / A2 第三读 106 行 + VG2：AGREE 84 应用；仍 SPLIT 10（false、motion、admitted、fought、assumed、profits、strip、sure、multiple、violent，皆同词根屈折 2–2 平手）→ gloss-split-keep-2026-12-11；KEEP☆ 1 log（balak 为 KBBI 词，线上不错，关闭）；OWNER cape；关闭 10（blow、theatre、theater、repeat、capture、beat、spirit、毒气、诺言 def、人身安全）",
+   "date": "2026-12-11"
   },
   {
    "fingerprint": "en-core-sense-flag-def-zh-marginal-batch2",
@@ -10604,21 +10604,165 @@
   },
   {
    "fingerprint": "zh-side-issues-from-def-readers-2026-12-10",
-   "title": "zh def 读者顺带标出的他列错误：zh-core:162 一场 trans scene；zh-plus:173 发誓 idtrans memecat；menguman、trans depose；zh-plus:414 在世 idtrans menarik；menghirup；zh-plus:511 诺言 idtrans istilah；zh-plus:51 目睹 trans find；戏曲 def 为西方歌剧",
+   "title": "zh def 读者顺带标出的他列错误 6 行（一场 / 发誓 / 在世 / 诺言 / 目睹 / 戏曲）",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "VG2 NOTES；单路读者发现，需两读者 + 核验者路线，明日列入 zh trans / idtrans 读单",
-   "date": "2026-12-10"
+   "status": "fixed",
+   "commit": "881753a",
+   "reason": "2026-12-11 A1 / A2 双盲读 + VG2：6 行全部 AGREE 应用（一场 trans scene → one (match, show, rain)；a round；a bout、发誓 bersumpah；berjanji；berikrar、在世 hidup；masih hidup、诺言 janji；ikrar、目睹 trans/def、戏曲 def 传统戏曲）",
+   "date": "2026-12-11"
   },
   {
    "fingerprint": "en-upper-idtrans-unread",
-   "title": "en-plus 2095 / en-upper 1703 / en-academic 2309 行印尼列从未系统读过（en-core 今日读完，错率 51%；en-toefl 经刷新继承池）",
+   "title": "en-plus 2095 / en-upper 1703 / en-academic 2309 行印尼列未系统读过（en-upper 第 1 批 850 行 12-11 已读，错率 40%；余 en-upper 第 2 批 849 行 + en-plus + en-academic）",
    "priority": "P2",
    "status": "deferred",
    "commit": "",
-   "reason": "按主人测得错率 en-upper 33% / en-academic 30% 先读 en-upper；每批 ≤ 800 行双盲读",
-   "date": "2026-12-10"
+   "reason": "2026-12-11：en-upper 非主题词头 1699 行的前 850（idx 0–1082）I1 / I2 双盲读完，315 字段改；第 2 批 idx 列表在 G/enupper-batch2-idx.json（随沙箱丢失，按 words.json 词头排除后取 nt[850:] 可重建）；接着 en-academic（主人测 30%）",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "zh-renames-key-is-live-first-sense-pibei",
+   "title": "zh-renames.json 钉 疲惫 → tired（12-02），而 12-08 起 疲惫 又是 exhaustion 的首义：planKeyMoves 先按现首义匹配，旧设备的 zh:疲惫 / 疲惫 进度迁到 zh:trio:exhaustion 而非 tired",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "b891e1a",
+   "reason": "ZH_RENAMES 循环移到首义循环之前（!moves.has 守卫不变，其余键解析不变）；M/pibei.cjs 种子核验：基线 → exhaustion，补丁 → tired（reps 2+1 合并、flag v4.323 幂等重迁）；K1 hooks 7 组件 0 个早返回后 hook；E check.py 的 keys-retired 规则按新契约应放宽（钉值优先）",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "zh-pinyin-dianziyan-chanpin-unpinned-reading",
+   "title": "zh-pinyin.json 电子烟产品 存 diàn zǐ…（正确）但 pinyin-fixes.json 未钉，现行规则给 diàn zi…，重生成会回退",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "acb3f62",
+   "reason": "pinyin-fixes.json 加钉 电子烟产品: diàn zǐ yān chǎn pǐn；E check.py zh-pinyin.vs-current-rule 0 条",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "zh-choose-options-under-bottom-bar-320",
+   "title": "320×568 选汉字 第二行选项（452–520）下 16 px 被固定底栏（504 起）盖住",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "7b2cb5b",
+   "reason": "≤344 px 规则（zh-compact --card-pad-t 48、梯级/框 8 px 边距、选项按钮 10px 4px）置于 zh-compact 边距规则之后：两行选项 348–408 / 418–478 全在底栏之上；L layout.cjs 320 全 ui×主题 PASS，360/375 无变化",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "zh-headword-26px-landscape-phone",
+   "title": "640×360 横屏（max-height 560）中文梯级词头 --word-zh-ladder clamp 下限 26 px，低于其它视口的 28 px 下限",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "7b2cb5b",
+   "reason": "clamp(26px…) → clamp(28px…)；L 全格 headword ≥ 28 px",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "first-visit-dialog-close-drops-focus-to-body",
+   "title": "首访对话框以 ✕ / Escape 关闭后焦点落在 <body>（首访无 opener，App.tsx 只还焦点给 opener）；从设置打开则正确回到按钮",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "554790a",
+   "reason": "opener 为空或 body 时焦点交给页眉 .chapter 按钮（不选输入框：聚焦即开钟）；M/dialogfocus.cjs 三语 → BUTTON.chapter、无专注模式、只写 ketiklab-langs-asked；F a11y 149/0（原 1 WARN 转 PASS）；K1 cold 141/0",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "reduced-motion-leaves-13-transition-rules",
+   "title": "prefers-reduced-motion 块只停 4 个选择器的过渡，13 条规则（.zh-options button、.zh-pinbox .syl、.ime-input、.dict-card、.vocab-card、.reading-list button…）仍跑 150 ms 过渡",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "bc1dcc4",
+   "reason": "块内改为 *,*::before,*::after{transition:none!important}（无 transitionend 监听）；K2 css.js reduced-motion 0 元素仍动",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "gloss-fixes-2026-12-11",
+   "title": "释义修正 450 字段：en-upper idtrans 315（第 1 批 850 行，170 空字段补齐）；zh-upper def 31 + trans 7 + idtrans 11（SIDE-AGREE）+ 当归 1；携带 84（en-core idtrans 57、zh def 19、zh trans/idtrans 6、words 2）；words dais 音标 1；另 en-toefl 刷新 53 行（17 从空）",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "881753a",
+   "reason": "I1 366 / I2 352 WRONG（850 行，皆错 343、同领首 302、VG1 应用 315 含 170 AGREE-FILL、0 否决）；Z1 36 / Z2 35（448 行，皆错 31 全 AGREE）；A1 90 / A2 94（携带 106 行，AGREE 84）；日样本 320 行 0 一致错；全部钉入 gloss-fixes；zh-renames 323（三轮机动车 → three-wheeler）；见 reports/gloss-changes-2026-12-11.md 与 vg-2026-12-11.md",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "gloss-split-keep-2026-12-11",
+   "title": "释义待取齐：en-upper SPLIT 27（12 为近同义顺序之争：distribute、jade、offspring、restart、privileged、prank、reside、chartered、manor、pumped、stunned、stainless）+ KEEP☆ 26；携带 SPLIT 10（false、motion、admitted、fought、assumed、profits、strip、sure、multiple、violent，2–2 平手，VG2 建议按 trans[0] 机械破平）；zh-upper KEEP☆ 9（城市化、枷锁、不屈不挠、小孔、中伤、下颚、商业中心、实验品、丧服）；日样本 KEEP☆ 10（straight / cheerful / arid / furtive 的 的 规则、nun、emerald、neurological、hectare→hektare、retribution、addict）",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "按规则不改；明日第三读者取齐；名单与建议值见 vg-2026-12-11.md",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "zh-upper-side-issues-2026-12-11",
+   "title": "zh-upper 他列问题（单读者或两读者不同列）：乌贼 trans squid / idtrans cumi-cumi；满口 idtrans sepenuh mulut；俏皮话 idtrans 词性；水牛 trans buffalo → water buffalo；极点 idtrans ban（轮胎）；癫狂 trans 名词；铁饼 saucer、滚开 get、作乐 racket 等无用英译；idtrans 列整体像词库倾倒（VGZ 建议 zh-upper idtrans 单独双盲读）",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "需两读者 + 核验者路线；列入明日读单",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "en-upper-side-issues-2026-12-11",
+   "title": "en-upper 第 1 批两读者皆标的他列错误：pitched zh 投掷 vs def 音高、trillion def 用过时长级 10^18（万亿 = 10^12）、das zh 兔子（hyrax）、detector zh 传感器（= sensor）、litter zh 乱扔 动词 vs 名词 def、persona zh 任务 为 人物 之误 + 角 片段、receipts zh 毛利、perimeter def 笔误 a plane areas、overlap zh 完全一致、capita / gal / horny / somerset / wheeler / scotch / pike / mack 边缘义词头",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "def / trans 需两读者 + 核验者；persona 任务 与 perimeter 笔误近乎机械可改，明日先过",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "en-upper-proper-name-headwords",
+   "title": "en-upper 专名 / 缩写 / 无 KBBI 词词头：afghan、capita、gal、morocco、tesla、mil、mack、das（hyrax 无印尼词）；trout 应用 ikan trout；ikan forel（KBBI 无条目，线上 ikan air tawar 明显错）；货币单位 rand / dong / yen / yuan 填裸名",
+   "priority": "P3",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "是否从 en-upper 删专名行、是否接受 trout 借词、货币行是否加 货币 标注",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "words-abbreviation-only-id-kitap-sim",
+   "title": "words.json 1150 permanent residence card id KITAP、1678 driving license id SIM：仅缩写作印尼释义（两读者 UNSURE，建议 kartu izin tinggal tetap / surat izin mengemudi）",
+   "priority": "P3",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "与 11-20 UMP / UMK、KITAS 同题：缩写是否展开（会改 idSyllables，不改进度键）",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "en-core-while-affect-row-sense",
+   "title": "en-core:16 while：def / zh 教名词 a while（一下；一会儿），四位读者都读作连词；今日按本行释义线改 idtrans 为 sebentar；sesaat；sejenak，是否把整行改为连词义（ketika / sementara）；en-core:1541 affect：zh 影响 动词而 def 为心理学名词，idtrans 已改 memengaruhi，def 建议 to have an effect on; to influence；en-core:2106 capture def 为天文学义",
+   "priority": "P3",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "改 def / trans 属 sense-flag 同题（是否授权两读者 + 核验者路线改 def / trans）",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "words-three-wheeler-shares-sanlunche-with-pedicab",
+   "title": "words:1823 three-wheeler zh 首义改为 三轮车（原 三轮机动车 技术扩展），与 words:1111 pedicab 的 三轮车 同首义（practisedOnce 练一次；中文学习者主题总数 3829 → 3828）",
+   "priority": "P3",
+   "status": "needs-owner",
+   "commit": "881753a",
+   "reason": "按「正确优先于唯一」已应用并写入 zh-renames；若主人更想区分，可取 三轮摩托车 作首义（再一次键迁移）",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "words-dais-phonetic-vs-cmudict",
+   "title": "words:3593 dais 音标 /dˈeɪz/（= daze）改为 /dˈeɪɪs/（两读者 + 词典）；但本地 CMUdict 恰给 D EY1 Z，若将来按 CMUdict 重生成音标会回退，而音标无钉文件",
+   "priority": "P3",
+   "status": "needs-owner",
+   "commit": "881753a",
+   "reason": "是否为 words.json 音标加钉机制（类似 pinyin-fixes.json）",
+   "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "zh-adjective-de-suffix-house-rule",
+   "title": "words.json 形容词 zh 首义带 的（笔直的、开朗的、干旱的、偷偷摸摸的 等）：A2 判为多余（裸词已是形容词），A1 判 OK；首义改动 = 进度键迁移",
+   "priority": "P3",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "是否定一条房屋规则（名词派生形容词 住宅的 / 地质的 保留 的，其余去 的）；若定，需成批键迁移",
+   "date": "2026-12-11"
   }
  ]
 }
