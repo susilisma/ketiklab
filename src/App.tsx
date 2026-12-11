@@ -3181,7 +3181,7 @@ export default function Home() {
                   : item.lang === lang ? <button type="button" className="meaning-pick" onClick={e => { e.stopPropagation(); setShowLangSetup(true); }}>{TX("选择释义语言", "Pilih bahasa arti", "Choose a meaning language", uiLang)}</button>
                   : <select className="meaning-pick" value="" aria-label={TX("释义语言", "Bahasa arti", "Meaning language", uiLang)} onClick={e => e.stopPropagation()} onChange={e => changeMeaning(e.target.value as MeaningLang, item.lang)}><option value="" disabled>{TX("选择释义语言", "Pilih bahasa arti", "Choose a meaning language", uiLang)}</option>{LANG_CARDS.filter(c => c.code !== item.lang).map(c => <option key={c.code} value={c.code} lang={htmlLang(c.code)}>{c.name}</option>)}<option value="none">{TX("不显示释义", "Tanpa arti", "No meaning", uiLang)}</option></select>)
               : meaningHidden ? peekButton(peekLabel)
-              : itemMeaning ? <span lang={htmlLang(itemMeaning.lang)}>{extrasShown && <small>{itemMeaning.label}</small>}{itemMeaning.def ? <span lang="en">{itemMeaning.text}</span> : itemMeaning.text}</span>
+              : itemMeaning ? <span lang={htmlLang(itemMeaning.lang)}>{extrasShown && itemExtras.length > 0 && <small>{itemMeaning.label}</small>}{itemMeaning.def ? <span lang="en">{itemMeaning.text}</span> : itemMeaning.text}</span>
               : <span>{item.meaning}</span>}
             {extrasShown && itemExtras.map(x => <span key={`${x.kind}:${x.label}`} className={`meaning-extra ${x.kind}`}><small>{x.label}</small><span lang={htmlLang(x.lang)}>{x.text}</span></span>)}
           </div>}
