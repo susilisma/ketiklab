@@ -278,6 +278,13 @@ function wordValue(word: Word, language: Lang) {
 }
 const trioGlosses = (w: Word, lg: Lang) => cleanGlosses({ zh: w.zh, id: w.id, en: w.en }, lg);
 
+// The language name that opens every stored pronunciation line ("普通话 · nǐ hǎo",
+// "Bahasa Indonesia · li·a·bi·li·tas") is dropped when the line is shown: a learner who
+// chose the language knows which one it is. The stored form keeps it — favourites carry it
+// and the pinyin readers parse it (plainPyOf, savedRaw).
+const LANG_NAME_PREFIX = /^(普通话|Bahasa Indonesia|American English)(?: · |$)/;
+const dropLangName = (s: string) => s.replace(LANG_NAME_PREFIX, "");
+
 // the label names the language being learned, in its own language; the call to action
 // when no transcription exists is written in the interface language
 function pronunciation(word: Word, language: Lang, ui: Lang) {
@@ -1742,7 +1749,7 @@ export default function Home() {
   // nothing, so the "tap to hear" call to action a row without a transcription carries on the
   // practice card (where ▶ is beside it) is not true here — the language label stands alone
   const stripHear = (s: string) => { const hear = " · " + TX("点击播放标准发音", "ketuk untuk mendengar", "tap to hear pronunciation", uiLang); const i = s.indexOf(hear); return i < 0 ? s : s.slice(0, i) + s.slice(i + hear.length); };
-  const gridSub = (w: Word, lg: Lang) => stripHear(trioItem(w, lg).sub);
+  const gridSub = (w: Word, lg: Lang) => dropLangName(stripHear(trioItem(w, lg).sub));
   // No branch may yield an empty list: `item` is dereferenced unguarded below.
   // ladderWords cannot be empty here — `ready` means words.json loaded.
   // a topic favourite froze "点击播放标准发音" in the interface language of the day it was
@@ -3153,12 +3160,13 @@ export default function Home() {
               splits a phrase in the middle of a word (pelayan / an) */}{letter === " " && <wbr />}</Fragment>)}</h1>}
           {/* the pronunciation line is in the word's language ("普通话 · nǐ hǎo"); one that ends in the interface-language
               call to action ("American English · ketuk untuk mendengar") is mixed and keeps the page language */}
-          {!zhLadder && <p className={pronHidden ? "phonetic pron-hidden" : "phonetic"} aria-hidden={pronHidden || undefined} lang={stripHear(item.sub) === item.sub ? htmlLang(item.lang) : undefined}>{stripHear(item.sub) === item.sub ? item.sub : (() => {
-            // the mixed line keeps the page language, but "American English" and the gloss before and
-            // after the call to action are in the word's language: a Chinese voice read the name as Chinese
-            const hear = " · " + TX("点击播放标准发音", "ketuk untuk mendengar", "tap to hear pronunciation", uiLang);
-            const i = item.sub.indexOf(hear); const before = item.sub.slice(0, i), after = item.sub.slice(i + hear.length);
-            return <><span lang={htmlLang(item.lang)}>{before}</span>{hear}{after && <span lang={htmlLang(item.lang)}>{after}</span>}</>;
+          {!zhLadder && dropLangName(item.sub) && <p className={pronHidden ? "phonetic pron-hidden" : "phonetic"} aria-hidden={pronHidden || undefined} lang={stripHear(item.sub) === item.sub ? htmlLang(item.lang) : undefined}>{stripHear(item.sub) === item.sub ? dropLangName(item.sub) : (() => {
+            // the mixed line keeps the page language, but the gloss before and after the call to
+            // action is in the word's language: a Chinese voice read it as Chinese
+            const sub = dropLangName(item.sub);
+            const hear = TX("点击播放标准发音", "ketuk untuk mendengar", "tap to hear pronunciation", uiLang);
+            const i = sub.indexOf(hear); const before = sub.slice(0, i).replace(/ · $/, ""), after = sub.slice(i + hear.length);
+            return <>{before && <span lang={htmlLang(item.lang)}>{before} · </span>}{hear}{after && <span lang={htmlLang(item.lang)}>{after}</span>}</>;
           })()}</p>}
           {/* the meaning sits right under the word stack; the ladder pills come after it */}
           {(itemMeaningLang !== "none" || (itemExtras.length > 0 && (extrasShown || meaningHidden))) && <div className="meanings">
@@ -3173,7 +3181,7 @@ export default function Home() {
                   : item.lang === lang ? <button type="button" className="meaning-pick" onClick={e => { e.stopPropagation(); setShowLangSetup(true); }}>{TX("选择释义语言", "Pilih bahasa arti", "Choose a meaning language", uiLang)}</button>
                   : <select className="meaning-pick" value="" aria-label={TX("释义语言", "Bahasa arti", "Meaning language", uiLang)} onClick={e => e.stopPropagation()} onChange={e => changeMeaning(e.target.value as MeaningLang, item.lang)}><option value="" disabled>{TX("选择释义语言", "Pilih bahasa arti", "Choose a meaning language", uiLang)}</option>{LANG_CARDS.filter(c => c.code !== item.lang).map(c => <option key={c.code} value={c.code} lang={htmlLang(c.code)}>{c.name}</option>)}<option value="none">{TX("不显示释义", "Tanpa arti", "No meaning", uiLang)}</option></select>)
               : meaningHidden ? peekButton(peekLabel)
-              : itemMeaning ? <span lang={htmlLang(itemMeaning.lang)}><small>{itemMeaning.label}</small>{itemMeaning.def ? <span lang="en">{itemMeaning.text}</span> : itemMeaning.text}</span>
+              : itemMeaning ? <span lang={htmlLang(itemMeaning.lang)}>{extrasShown && <small>{itemMeaning.label}</small>}{itemMeaning.def ? <span lang="en">{itemMeaning.text}</span> : itemMeaning.text}</span>
               : <span>{item.meaning}</span>}
             {extrasShown && itemExtras.map(x => <span key={`${x.kind}:${x.label}`} className={`meaning-extra ${x.kind}`}><small>{x.label}</small><span lang={htmlLang(x.lang)}>{x.text}</span></span>)}
           </div>}
@@ -3298,13 +3306,13 @@ export default function Home() {
               : (!gq
                   ? <div className="empty"><b aria-hidden="true">🌐</b><h2>{uiLang === "zh" ? "输入关键词，在全部词库中搜索" : uiLang === "id" ? "Ketik untuk mencari di semua kamus" : "Type to search across all libraries"}</h2><p>{TX(`主题词汇 + ${searchable.length} 个考试词库，共 ${globalCount} 词`, `Kosakata Tematik + ${searchable.length} kamus ujian · ${globalCount} kata`, `Words by Topic + ${searchable.length} ${enOne(searchable.length, "exam library", "exam libraries")} · ${globalCount} words`, uiLang)}</p></div>
                   : (globalResults.length
-                      ? <div className="word-grid">{globalResults.map((r, i) => <button className={`vocab-card ${r.lang === "zh" ? "zh" : r.lang}`} key={`${r.src}-${r.key}-${i}`} onClick={() => { if (r.src !== "trio") { gotoDictWord(r.src, r.key); return; } const w = trioOf(r.key); if (w) gotoTrioWord(w); }}><span className={`res-src ${r.lang}`}>{r.dictName || TX("主题词汇", "Kosakata Tematik", "Words by Topic", uiLang)}</span><h2 lang={htmlLang(r.lang)}>{r.text}</h2><p lang={htmlLang(r.lang)}>{r.sub}</p><div>{meaningCell({ text: r.meaning, note: r.note, label: r.label, lang: r.meaningLang })}</div></button>)}</div>
+                      ? <div className="word-grid">{globalResults.map((r, i) => <button className={`vocab-card ${r.lang === "zh" ? "zh" : r.lang}`} key={`${r.src}-${r.key}-${i}`} onClick={() => { if (r.src !== "trio") { gotoDictWord(r.src, r.key); return; } const w = trioOf(r.key); if (w) gotoTrioWord(w); }}><span className={`res-src ${r.lang}`}>{r.dictName || TX("主题词汇", "Kosakata Tematik", "Words by Topic", uiLang)}</span><h2 lang={htmlLang(r.lang)}>{r.text}</h2><p lang={htmlLang(r.lang)}>{dropLangName(r.sub)}</p><div>{meaningCell({ text: r.meaning, note: r.note, label: r.label, lang: r.meaningLang })}</div></button>)}</div>
                       : <div className="empty"><b aria-hidden="true">🔍</b><h2>{uiLang === "zh" ? "没有找到" : uiLang === "id" ? "Tidak ditemukan" : "No matches"}</h2></div>)))
           : dictInfo || favList
           // a search with no match says so, as the global search does, instead of an empty grid under "0 词"
           ? (search && !activeItems.some(it => `${it.text} ${it.meaning}`.toLowerCase().includes(search.toLowerCase()))
               ? <div className="empty"><b aria-hidden="true">🔍</b><h2>{uiLang === "zh" ? "没有找到" : uiLang === "id" ? "Tidak ditemukan" : "No matches"}</h2></div>
-              : <div className="word-grid">{activeItems.map((it, ix) => ({ it, ix })).filter(({ it }) => `${it.text} ${it.meaning}`.toLowerCase().includes(search.toLowerCase())).slice(0, LIB_CAP).map(({ it, ix }) => <button className={`vocab-card ${it.lang}`} key={`${it.lang}-${it.key}-${ix}`} onClick={() => jumpToItem(ix)}><span>{String(ix + 1).padStart(3, "0")}</span><h2 lang={htmlLang(it.lang)}>{it.text}</h2><p lang={htmlLang(it.lang)}>{stripHear(it.sub || "")}</p><em>{dictInfo ? dictName(dictInfo) : it.dict || TX("主题词汇", "Kosakata Tematik", "Words by Topic", uiLang)}</em><div>{meaningCell(listMeaning(it))}</div></button>)}</div>)
+              : <div className="word-grid">{activeItems.map((it, ix) => ({ it, ix })).filter(({ it }) => `${it.text} ${it.meaning}`.toLowerCase().includes(search.toLowerCase())).slice(0, LIB_CAP).map(({ it, ix }) => <button className={`vocab-card ${it.lang}`} key={`${it.lang}-${it.key}-${ix}`} onClick={() => jumpToItem(ix)}><span>{String(ix + 1).padStart(3, "0")}</span><h2 lang={htmlLang(it.lang)}>{it.text}</h2><p lang={htmlLang(it.lang)}>{dropLangName(stripHear(it.sub || ""))}</p><em>{dictInfo ? dictName(dictInfo) : it.dict || TX("主题词汇", "Kosakata Tematik", "Words by Topic", uiLang)}</em><div>{meaningCell(listMeaning(it))}</div></button>)}</div>)
           : search && !filtered.length
           ? <div className="empty"><b aria-hidden="true">🔍</b><h2>{uiLang === "zh" ? "没有找到" : uiLang === "id" ? "Tidak ditemukan" : "No matches"}</h2></div>
           : <div className="word-grid">{filtered.slice(0, LIB_CAP).map((w,i)=><button className={`vocab-card ${lang}`} key={w.en} onClick={()=>practiceWord(w)}><span>{String(i+1).padStart(3,"0")}</span><h2 lang={htmlLang(lang)}>{wordValue(w, lang)}</h2><p lang={htmlLang(lang)}>{gridSub(w, lang)}</p><em>{w.level} · {CATEGORY_META[w.category][uiLang]}</em><div>{meaningCell(listMeaning({ lang, glosses: trioGlosses(w, lang), meaning: "" }))}</div></button>)}</div>}
