@@ -152,7 +152,7 @@
   "description_id": "Kata Mandarin umum",
   "description_en": "Common Chinese words",
   "lang": "zh",
-  "length": 1240,
+  "length": 1239,
   "file": "zh-plus.json",
   "coverage": {
    "zh": 0,
@@ -170,7 +170,7 @@
   "description_id": "Kata Mandarin tingkat lanjut",
   "description_en": "Higher-level Chinese words",
   "lang": "zh",
-  "length": 1127,
+  "length": 1125,
   "file": "zh-upper.json",
   "coverage": {
    "zh": 0,
