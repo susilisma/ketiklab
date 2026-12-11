@@ -515,6 +515,14 @@ export default function Home() {
   const [readingId, setReadingId] = useState("");
   const [readingLine, setReadingLine] = useState(0);
   const [readingTyped, setReadingTyped] = useState("");
+  // an IME's pre-edit text (the pinyin before a character is chosen) is part of the textarea's value
+  // and used to be graded as typed letters, so the whole line went red while the learner was still
+  // choosing characters: while a composition is open only the text committed before it is graded.
+  // The value itself is still stored as typed, since a controlled textarea reset mid-composition
+  // cancels the IME; the ref is what the event handlers read, the state is what the render reads
+  const [readingComposing, setReadingComposing] = useState(false);
+  const readingComposingRef = useRef(false);
+  const readingCompBase = useRef(0);
   const [readingSeconds, setReadingSeconds] = useState(0);
   const [readingActive, setReadingActive] = useState(false);
   const [readingDone, setReadingDone] = useState(false);
@@ -2014,12 +2022,16 @@ export default function Home() {
   // the texts keep their typographic marks (summer’s day, Dickinson's dashes); a keyboard
   // types ' " -, so the line is graded with both sides folded — 24 of the 47 English pieces
   // could not be finished by typing, and one had no key for — at all
-  const readingTargetF = foldReading(readingTarget), readingTypedF = foldReading(readingTyped);
-  const readingLineDone = readingTypedF === readingTargetF;
-  const readingAccuracy = readingTyped.length
-    ? Math.round(readingTypedF.split("").filter((character, i) => character === readingTargetF[i]).length / readingTyped.length * 100)
+  const readingGraded = readingComposing ? readingTyped.slice(0, readingCompBase.current) : readingTyped;
+  const readingTargetF = foldReading(readingTarget), readingTypedF = foldReading(readingGraded);
+  const readingLineDone = !readingComposing && readingTypedF === readingTargetF;
+  const readingAccuracy = readingGraded.length
+    ? Math.round(readingTypedF.split("").filter((character, i) => character === readingTargetF[i]).length / readingGraded.length * 100)
     : 100;
-  const readingProgress = Math.round(((readingLine + Math.min(readingTyped.length / Math.max(readingTarget.length, 1), 1)) / reading.lines.length) * 100);
+  // the help line is about red characters, so it waits for one (or for a line typed to its full
+  // length that still differs: a missed punctuation mark or capital); it used to show from the first key
+  const readingHasWrong = readingTypedF.split("").some((character, i) => character !== readingTargetF[i]);
+  const readingProgress = Math.round(((readingLine + Math.min(readingGraded.length / Math.max(readingTarget.length, 1), 1)) / reading.lines.length) * 100);
   // "<lang>:<key>" → the trio word in that language, else a loaded dictionary of that language
   // a bare key in hanzi is a Chinese one whatever is being learned now: the first Chinese build
   // stored a zh dictionary mistake as the bare headword (现在), and read as the learning language
@@ -3071,6 +3083,12 @@ export default function Home() {
     setReadingId(id); setReadingLine(0); setReadingTyped(""); setReadingSeconds(0); setReadingActive(false); setReadingDone(false);
     setTimeout(() => readingInput.current?.focus(), 30);
   }
+  // every change of the reading textarea; the line is graded, and finished, only from committed text
+  function readingTypedNow(raw: string, composing: boolean) {
+    const v = raw.replace(/\n/g, "");
+    setReadingTyped(v);
+    if (!composing && foldReading(v) === readingTargetF) { const tk = ++readingAuto.current; window.setTimeout(() => { if (readingAuto.current === tk) submitReading(v); }, 220); }
+  }
   function submitReading(typedNow?: string) {
     readingAuto.current++;
     if (foldReading(typedNow ?? readingTyped) !== readingTargetF) return;
@@ -3381,13 +3399,13 @@ export default function Home() {
               <div className="line-practice">
                 <div className="line-meta"><span>{uiLang === "zh" ? `第 ${readingLine + 1} / ${reading.lines.length} 句` : `${t.lineLabel} ${readingLine + 1} / ${reading.lines.length}`}</span><b>{readingAccuracy}% {t.accuracy}</b></div>
                 <div className={`target-line ${reading.lang}`} lang={htmlLang(reading.lang)}>
-                  {readingTarget.split("").map((character, i) => <span key={`${character}-${i}`} className={readingTyped[i] ? (readingTypedF[i] === readingTargetF[i] ? "right" : "wrong") : i === readingTyped.length ? "cursor" : ""}>{character}</span>)}
+                  {readingTarget.split("").map((character, i) => <span key={`${character}-${i}`} className={readingGraded[i] ? (readingTypedF[i] === readingTargetF[i] ? "right" : "wrong") : i === readingGraded.length ? "cursor" : ""}>{character}</span>)}
                 </div>
                 <div className="reading-input-wrap">
-                  <textarea ref={readingInput} value={readingTyped} onFocus={() => setReadingActive(true)} onChange={e => { const v = e.target.value.replace(/\n/g,""); setReadingTyped(v); if (foldReading(v) === readingTargetF) { const tk = ++readingAuto.current; window.setTimeout(() => { if (readingAuto.current === tk) submitReading(v); }, 220); } }} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); submitReading(); }}} placeholder={TX("照着上方文字输入…", "Ketik baris di atas…", "Type the line above…", uiLang)} aria-label={TX("照着上方文字输入", "Ketik baris di atas", "Type the line above", uiLang)} spellCheck={false} />
+                  <textarea ref={readingInput} value={readingTyped} onFocus={() => setReadingActive(true)} onChange={e => readingTypedNow(e.target.value, readingComposingRef.current)} onCompositionStart={e => { readingComposingRef.current = true; readingCompBase.current = e.currentTarget.value.length; setReadingComposing(true); }} onCompositionEnd={e => { readingComposingRef.current = false; setReadingComposing(false); readingTypedNow(e.currentTarget.value, false); }} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); submitReading(); }}} placeholder={TX("照着上方文字输入…", "Ketik baris di atas…", "Type the line above…", uiLang)} aria-label={TX("照着上方文字输入", "Ketik baris di atas", "Type the line above", uiLang)} spellCheck={false} />
                   <button className={readingLineDone ? "ready" : ""} onClick={() => submitReading()} disabled={!readingLineDone}>{t.nextLine} <span>↵</span></button>
                 </div>
-                {readingTyped && !readingLineDone && <p className="typing-help">{t.typingHelp}</p>}
+                {!readingComposing && !readingLineDone && (readingHasWrong || readingGraded.length >= readingTarget.length) && <p className="typing-help">{t.typingHelp}</p>}
               </div>
             </> : <div className="reading-complete">
               <span>✓</span><small>{t.completed}</small><h2 lang={htmlLang(reading.lang)}>{reading.title}</h2><p>{reading.author === "KetikLab" ? TX("你刚刚完整地输入了一篇练习短文。", "Kamu baru saja mengetik satu teks latihan secara lengkap.", "You have typed an entire practice text.", uiLang) : t.completedNote}</p><div><b>{reading.lines.join("").length}</b><small>{t.characters}</small><b>{String(Math.floor(readingSeconds/60)).padStart(2,"0")}:{String(readingSeconds%60).padStart(2,"0")}</b><small>{t.timeUsed}</small></div><button onClick={restartReading}>{t.practiceAgain}</button>
