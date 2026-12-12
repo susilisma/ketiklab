@@ -2035,9 +2035,11 @@ export default function Home() {
   // length that still differs: a missed punctuation mark or capital); it used to show from the first key
   const readingHasWrong = readingTypedF.split("").some((character, i) => character !== readingTargetF[i]);
   const readingProgress = Math.round(((readingLine + Math.min(readingGraded.length / Math.max(readingTarget.length, 1), 1)) / reading.lines.length) * 100);
-  // the translation under the target line: the meaning language the learner chose for the piece's
-  // language, else the interface language; none when that is the piece's own language or "none"
-  const readingTransLang = (() => { const pick = defByLearn[reading.lang] ?? uiLang; return pick === "none" || pick === reading.lang ? null : pick; })();
+  // the translation under the target line: the meaning language the cards use for the piece's
+  // language (the learner's choice, else the same default meaningFor gives the cards); none when that
+  // is the piece's own language or "none". `?? uiLang` left a zh-UI learner of Chinese with no choice
+  // yet and no translation while the cards showed English meanings
+  const readingTransLang = (() => { const pick = meaningFor(reading.lang); return !pick || pick === "none" || pick === reading.lang ? null : pick; })();
   const readingTrans = readingTransLang ? reading.trans?.[readingTransLang]?.[readingLine] : undefined;
   // "<lang>:<key>" → the trio word in that language, else a loaded dictionary of that language
   // a bare key in hanzi is a Chinese one whatever is being learned now: the first Chinese build
@@ -3410,7 +3412,7 @@ export default function Home() {
                 </div>
                 {readingTrans && readingTransLang && <p className="target-trans" lang={htmlLang(readingTransLang)}>{readingTrans}</p>}
                 <div className="reading-input-wrap">
-                  <textarea ref={readingInput} value={readingTyped} onFocus={() => setReadingActive(true)} onChange={e => readingTypedNow(e.target.value, readingComposingRef.current)} onCompositionStart={e => { readingComposingRef.current = true; readingCompBase.current = e.currentTarget.value.length; setReadingComposing(true); }} onCompositionEnd={e => { readingComposingRef.current = false; setReadingComposing(false); readingTypedNow(e.currentTarget.value, false); }} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); submitReading(); }}} placeholder={TX("照着上方文字输入…", "Ketik baris di atas…", "Type the line above…", uiLang)} aria-label={TX("照着上方文字输入", "Ketik baris di atas", "Type the line above", uiLang)} spellCheck={false} />
+                  <textarea ref={readingInput} value={readingTyped} onFocus={() => setReadingActive(true)} onChange={e => readingTypedNow(e.target.value, readingComposingRef.current)} onCompositionStart={e => { readingComposingRef.current = true; readingCompBase.current = e.currentTarget.selectionStart ?? e.currentTarget.value.length; setReadingComposing(true); }} onCompositionEnd={e => { readingComposingRef.current = false; setReadingComposing(false); readingTypedNow(e.currentTarget.value, false); }} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); submitReading(); }}} placeholder={TX("照着上方文字输入…", "Ketik baris di atas…", "Type the line above…", uiLang)} aria-label={TX("照着上方文字输入", "Ketik baris di atas", "Type the line above", uiLang)} spellCheck={false} />
                   <button className={readingLineDone ? "ready" : ""} onClick={() => submitReading()} disabled={!readingLineDone}>{t.nextLine} <span>↵</span></button>
                 </div>
                 {!readingComposing && !readingLineDone && (readingHasWrong || readingGraded.length >= readingTarget.length) && <p className="typing-help">{t.typingHelp}</p>}
