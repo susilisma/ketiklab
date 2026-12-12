@@ -10763,6 +10763,150 @@
    "commit": "",
    "reason": "是否定一条房屋规则（名词派生形容词 住宅的 / 地质的 保留 的，其余去 的）；若定，需成批键迁移",
    "date": "2026-12-11"
+  },
+  {
+   "fingerprint": "signin-banner-blames-network",
+   "title": "登录失败时后端不可达也说“检查一下网络”",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "407859c",
+   "reason": "本站 favicon HEAD 探测（2.5 s）通则改服务器措辞；假 GoTrue 三语 4 臂 12/12",
+   "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "manifest-coverage-stale-zh-plus-upper",
+   "title": "31dcaf6 后 zh-plus / zh-upper coverage 大于 length",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "2685a11",
+   "reason": "重跑 manifest-coverage.py",
+   "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "gloss-2026-12-12",
+   "title": "释义 184 字段：zh-core def 142、en-core idtrans 18、en-core 中文行+def 12×2",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "a3c404a",
+   "reason": "两读者交集 + 核验者全认定；撰写者首义一致；明细 reports/gloss-changes-2026-12-12.md",
+   "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "sources-md-739",
+   "title": "SOURCES.md 人工词条 739 应为 738",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "95f0d24",
+   "reason": "d37b877 撤 看到",
+   "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "pinyin-line-tagged-zh-CN",
+   "title": "拼音行仍标 lang=zh-CN",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "7e904ad",
+   "reason": "pronLang → zh-Latn-pinyin",
+   "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "reading-ime-midline-graded",
+   "title": "阅读行中组字时未提交拼音被判分",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "5734076",
+   "reason": "基点取 selectionStart；ime2 6/6",
+   "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "reading-trans-default-differs-from-cards",
+   "title": "阅读译文默认语言与卡片 meaningFor 不一致",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "5734076",
+   "reason": "改用 meaningFor；主人可回退（需主人项 #3）",
+   "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "reading-era-clip-1280",
+   "title": "1280×800 阅读列表 PROSA MODERN · 2026 被截 10.5 px",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "与 reading-genre-era-raw 同处",
+   "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "nav-keyboard-glyph-small-zh",
+   "title": "zh 界面 ⌨ 图标字形很小（疑沙箱字体）",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "低置信，真机待看",
+   "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "en-toefl-cop-register-label",
+   "title": "en-toefl cop 中文行带〈俚〉",
+   "priority": "P3",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "房屋格式是否允许语域标记",
+   "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "en-core-idtrans-1300-2589",
+   "title": "en-core 印尼列 i 1300–2589 未读",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "今日读 0–1299（率约 4–5%）",
+   "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "zh-core-def-empty-311",
+   "title": "zh-core i 1200–1511 共 311 条 def 为空",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "需双写 + 第三人",
+   "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "zh-core-def-split-2026-12-12",
+   "title": "zh-core def 单方判错 51 条",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "明日第三读者",
+   "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "en-core-zh-def-split-2026-12-12",
+   "title": "en-core conditions / sitting / board 中文行撰写者分歧",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "明日第三写者",
+   "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "zh-core-trans-side-issues-2026-12-12",
+   "title": "Z2 旁注 zh-core trans / idtrans 约 25 条（严重 grossly、队伍 queue、访问 access…）",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "列入明日读单",
+   "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "signin-backend-frozen",
+   "title": "Supabase 项目 spnvuseebxnacjfmfupm 冻结，登录 / 同步不可用；Backend keepalive 每日红",
+   "priority": "P0",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "只有主人能恢复或新建（supabase/schema.sql）；非新发现",
+   "date": "2026-12-12"
   }
  ]
 }
