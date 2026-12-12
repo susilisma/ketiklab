@@ -130,6 +130,9 @@ const NO_READING: ReadingPiece = { id: "", lang: "en", title: "", author: "", er
 // the lang attribute for text in one of our languages: a screen reader otherwise reads the
 // Chinese word, the Indonesian meaning and the English reading in the interface language's voice
 const htmlLang = (l: Lang) => l === "zh" ? "zh-CN" : l;
+/** A pronunciation line: since dropLangName took "普通话 · " off it, a Chinese one is pinyin only, and
+ *  lang="zh-CN" had a Chinese voice read Latin letters as Mandarin; BCP 47 names pinyin itself. */
+const pronLang = (l: Lang) => l === "zh" ? "zh-Latn-pinyin" : htmlLang(l);
 // a reading note with a Chinese version: 88 of the 160 notes are written only in the piece's own
 // language (English or Indonesian), and the Chinese interface used to print them as they are
 const HAS_CJK = /[\u3400-\u9fff]/;
@@ -3182,7 +3185,7 @@ export default function Home() {
               splits a phrase in the middle of a word (pelayan / an) */}{letter === " " && <wbr />}</Fragment>)}</h1>}
           {/* the pronunciation line is in the word's language ("普通话 · nǐ hǎo"); one that ends in the interface-language
               call to action ("American English · ketuk untuk mendengar") is mixed and keeps the page language */}
-          {!zhLadder && dropLangName(item.sub) && <p className={pronHidden ? "phonetic pron-hidden" : "phonetic"} aria-hidden={pronHidden || undefined} lang={stripHear(item.sub) === item.sub ? htmlLang(item.lang) : undefined}>{stripHear(item.sub) === item.sub ? dropLangName(item.sub) : (() => {
+          {!zhLadder && dropLangName(item.sub) && <p className={pronHidden ? "phonetic pron-hidden" : "phonetic"} aria-hidden={pronHidden || undefined} lang={stripHear(item.sub) === item.sub ? pronLang(item.lang) : undefined}>{stripHear(item.sub) === item.sub ? dropLangName(item.sub) : (() => {
             // the mixed line keeps the page language, but the gloss before and after the call to
             // action is in the word's language: a Chinese voice read it as Chinese
             const sub = dropLangName(item.sub);
@@ -3328,16 +3331,16 @@ export default function Home() {
               : (!gq
                   ? <div className="empty"><b aria-hidden="true">🌐</b><h2>{uiLang === "zh" ? "输入关键词，在全部词库中搜索" : uiLang === "id" ? "Ketik untuk mencari di semua kamus" : "Type to search across all libraries"}</h2><p>{TX(`主题词汇 + ${searchable.length} 个考试词库，共 ${globalCount} 词`, `Kosakata Tematik + ${searchable.length} kamus ujian · ${globalCount} kata`, `Words by Topic + ${searchable.length} ${enOne(searchable.length, "exam library", "exam libraries")} · ${globalCount} words`, uiLang)}</p></div>
                   : (globalResults.length
-                      ? <div className="word-grid">{globalResults.map((r, i) => <button className={`vocab-card ${r.lang === "zh" ? "zh" : r.lang}`} key={`${r.src}-${r.key}-${i}`} onClick={() => { if (r.src !== "trio") { gotoDictWord(r.src, r.key); return; } const w = trioOf(r.key); if (w) gotoTrioWord(w); }}><span className={`res-src ${r.lang}`}>{r.dictName || TX("主题词汇", "Kosakata Tematik", "Words by Topic", uiLang)}</span><h2 lang={htmlLang(r.lang)}>{r.text}</h2><p lang={htmlLang(r.lang)}>{dropLangName(r.sub)}</p><div>{meaningCell({ text: r.meaning, note: r.note, label: r.label, lang: r.meaningLang })}</div></button>)}</div>
+                      ? <div className="word-grid">{globalResults.map((r, i) => <button className={`vocab-card ${r.lang === "zh" ? "zh" : r.lang}`} key={`${r.src}-${r.key}-${i}`} onClick={() => { if (r.src !== "trio") { gotoDictWord(r.src, r.key); return; } const w = trioOf(r.key); if (w) gotoTrioWord(w); }}><span className={`res-src ${r.lang}`}>{r.dictName || TX("主题词汇", "Kosakata Tematik", "Words by Topic", uiLang)}</span><h2 lang={htmlLang(r.lang)}>{r.text}</h2><p lang={pronLang(r.lang)}>{dropLangName(r.sub)}</p><div>{meaningCell({ text: r.meaning, note: r.note, label: r.label, lang: r.meaningLang })}</div></button>)}</div>
                       : <div className="empty"><b aria-hidden="true">🔍</b><h2>{uiLang === "zh" ? "没有找到" : uiLang === "id" ? "Tidak ditemukan" : "No matches"}</h2></div>)))
           : dictInfo || favList
           // a search with no match says so, as the global search does, instead of an empty grid under "0 词"
           ? (search && !activeItems.some(it => `${it.text} ${it.meaning}`.toLowerCase().includes(search.toLowerCase()))
               ? <div className="empty"><b aria-hidden="true">🔍</b><h2>{uiLang === "zh" ? "没有找到" : uiLang === "id" ? "Tidak ditemukan" : "No matches"}</h2></div>
-              : <div className="word-grid">{activeItems.map((it, ix) => ({ it, ix })).filter(({ it }) => `${it.text} ${it.meaning}`.toLowerCase().includes(search.toLowerCase())).slice(0, LIB_CAP).map(({ it, ix }) => <button className={`vocab-card ${it.lang}`} key={`${it.lang}-${it.key}-${ix}`} onClick={() => jumpToItem(ix)}><span>{String(ix + 1).padStart(3, "0")}</span><h2 lang={htmlLang(it.lang)}>{it.text}</h2><p lang={htmlLang(it.lang)}>{dropLangName(stripHear(it.sub || ""))}</p><em>{dictInfo ? dictName(dictInfo) : it.dict || TX("主题词汇", "Kosakata Tematik", "Words by Topic", uiLang)}</em><div>{meaningCell(listMeaning(it))}</div></button>)}</div>)
+              : <div className="word-grid">{activeItems.map((it, ix) => ({ it, ix })).filter(({ it }) => `${it.text} ${it.meaning}`.toLowerCase().includes(search.toLowerCase())).slice(0, LIB_CAP).map(({ it, ix }) => <button className={`vocab-card ${it.lang}`} key={`${it.lang}-${it.key}-${ix}`} onClick={() => jumpToItem(ix)}><span>{String(ix + 1).padStart(3, "0")}</span><h2 lang={htmlLang(it.lang)}>{it.text}</h2><p lang={pronLang(it.lang)}>{dropLangName(stripHear(it.sub || ""))}</p><em>{dictInfo ? dictName(dictInfo) : it.dict || TX("主题词汇", "Kosakata Tematik", "Words by Topic", uiLang)}</em><div>{meaningCell(listMeaning(it))}</div></button>)}</div>)
           : search && !filtered.length
           ? <div className="empty"><b aria-hidden="true">🔍</b><h2>{uiLang === "zh" ? "没有找到" : uiLang === "id" ? "Tidak ditemukan" : "No matches"}</h2></div>
-          : <div className="word-grid">{filtered.slice(0, LIB_CAP).map((w,i)=><button className={`vocab-card ${lang}`} key={w.en} onClick={()=>practiceWord(w)}><span>{String(i+1).padStart(3,"0")}</span><h2 lang={htmlLang(lang)}>{wordValue(w, lang)}</h2><p lang={htmlLang(lang)}>{gridSub(w, lang)}</p><em>{w.level} · {CATEGORY_META[w.category][uiLang]}</em><div>{meaningCell(listMeaning({ lang, glosses: trioGlosses(w, lang), meaning: "" }))}</div></button>)}</div>}
+          : <div className="word-grid">{filtered.slice(0, LIB_CAP).map((w,i)=><button className={`vocab-card ${lang}`} key={w.en} onClick={()=>practiceWord(w)}><span>{String(i+1).padStart(3,"0")}</span><h2 lang={htmlLang(lang)}>{wordValue(w, lang)}</h2><p lang={pronLang(lang)}>{gridSub(w, lang)}</p><em>{w.level} · {CATEGORY_META[w.category][uiLang]}</em><div>{meaningCell(listMeaning({ lang, glosses: trioGlosses(w, lang), meaning: "" }))}</div></button>)}</div>}
         <div className="source-note"><b>{uiLang === "zh" ? "词库来源" : uiLang === "id" ? "Sumber kosakata" : "Vocabulary sources"}</b><p><a href={DATA + "SOURCES.md"} target="_blank" rel="noreferrer">Open English WordNet · Chinese Open Wordnet · Wordnet Bahasa · wordfreq · CMUdict · pypinyin</a></p><span>{uiLang === "zh" ? "各词库的具体来源与授权见上方链接；其中托福词表取自第三方备考材料，未获再分发授权。" : uiLang === "id" ? "Sumber dan lisensi tiap kamus ada di tautan di atas; daftar TOEFL berasal dari materi pihak ketiga tanpa izin distribusi." : "Per-library sources and licences are linked above; the TOEFL list comes from third-party material with no redistribution licence."}</span></div>
       </Panel>}
 
