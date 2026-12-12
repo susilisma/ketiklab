@@ -64,16 +64,16 @@ single reading, covering 1979 of the 2100 entries; Indonesian glosses cover 1446
 
 `zh-core.json` · `zh-plus.json` · `zh-upper.json`
 
-生成部分由 `scripts/build-zh-dicts.py` 产出，可完整复现：按 wordfreq 的中文词频选词，释义经 ILI 在三个开放词网之间对齐；下述 739 个人工词条不出自词网，重建时由脚本原样保留。
+生成部分由 `scripts/build-zh-dicts.py` 产出，可完整复现：按 wordfreq 的中文词频选词，释义经 ILI 在三个开放词网之间对齐；下述 738 个人工词条不出自词网，重建时由脚本原样保留。
 The generated rows come from `scripts/build-zh-dicts.py` and are fully reproducible: headwords are
 selected by Chinese corpus frequency and the glosses are aligned across three open wordnets
-through ILI. The 739 hand-sourced rows described below have no wordnet source; a rebuild carries
+through ILI. The 738 hand-sourced rows described below have no wordnet source; a rebuild carries
 them over unchanged.
 
-2026-12-07 起另有 739 个高频词条不是生成的：其中 651 个的英文与印尼语直接取自本站主题词汇中
+2026-12-07 起另有 738 个高频词条不是生成的：其中 650 个的英文与印尼语直接取自本站主题词汇中
 对齐好的同一个词，88 个（我们、知道、为什么 等生成器未覆盖的基础词）由两人独立撰写、第三人
 校验后收录，释义自行编写，拼音由 pypinyin 按本库惯例生成。
-Since 2026-12-07, 739 high-frequency rows are not generated: 651 take their English and
+Since 2026-12-07, 738 high-frequency rows are not generated: 650 take their English and
 Indonesian from the aligned row the in-house topic collection already holds for the same
 word, and 88 basic words the generator never reached (我们, 知道, 为什么 …) were written
 twice independently and kept only where a third reader agreed. Those glosses are our own.
