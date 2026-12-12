@@ -10140,7 +10140,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "2026-12-11 L 复验 STILL（72 格）；根因 max-height:560 令牌 + --strip-h 145 + 卡片 pad 64 + 64 px 底栏；任何修法（横屏隐藏模式行 / 底栏改 sticky）属设计决定 → 需主人",
+   "reason": "2026-12-11 L 复验 STILL（72 格）；根因 max-height:560 令牌 + --strip-h 145 + 卡片 pad 64 + 64 px 底栏；任何修法（横屏隐藏模式行 / 底栏改 sticky）属设计决定 → 需主人；2026-12-13 K 复验 STILL",
    "date": "2026-12-11"
   },
   {
@@ -10581,7 +10581,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "2026-12-11：≤344 px CSS 规则把框抬高 34 px，仍余 19 px；根因是 输入法 档独有的 93 px 模式行（!zhLadder）+ 568 高度；彻底修需 App.tsx 挂载后 scrollBy（rung/practiceLang 在 if(!ready) 之后声明，不能直接做 effect）或横/竖屏设计调整（K2 建议 max-height:600 规则改 --card-pad-t 20 / --air-min 6，L 测 ★/▶ 按钮把 pad-t 下限卡在 ~48）",
+   "reason": "2026-12-11：≤344 px CSS 规则把框抬高 34 px，仍余 19 px；根因是 输入法 档独有的 93 px 模式行（!zhLadder）+ 568 高度；彻底修需 App.tsx 挂载后 scrollBy（rung/practiceLang 在 if(!ready) 之后声明，不能直接做 effect）或横/竖屏设计调整（K2 建议 max-height:600 规则改 --card-pad-t 20 / --air-min 6，L 测 ★/▶ 按钮把 pad-t 下限卡在 ~48）；2026-12-13 K 复验 STILL（2 px）",
    "date": "2026-12-11"
   },
   {
@@ -10831,9 +10831,9 @@
    "fingerprint": "reading-era-clip-1280",
    "title": "1280×800 阅读列表 PROSA MODERN · 2026 被截 10.5 px",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "与 reading-genre-era-raw 同处",
+   "status": "fixed",
+   "commit": "0e9d652",
+   "reason": "2026-12-13 .reading-list small 换行；1024–1280 皆复现，30 格复验 0 截断",
    "date": "2026-12-12"
   },
   {
@@ -10858,27 +10858,27 @@
    "fingerprint": "en-core-idtrans-1300-2589",
    "title": "en-core 印尼列 i 1300–2589 未读",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "今日读 0–1299（率约 4–5%）",
+   "status": "fixed",
+   "commit": "d443c4c",
+   "reason": "2026-12-13 双盲读 + 核验，68 改",
    "date": "2026-12-12"
   },
   {
    "fingerprint": "zh-core-def-empty-311",
    "title": "zh-core i 1200–1511 共 311 条 def 为空",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "需双写 + 第三人",
+   "status": "fixed",
+   "commit": "410b3ad,f01a0cc",
+   "reason": "2026-12-13 两写一读 297 + 核验者 14 → 1,584/1,584",
    "date": "2026-12-12"
   },
   {
    "fingerprint": "zh-core-def-split-2026-12-12",
    "title": "zh-core def 单方判错 51 条",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "明日第三读者",
+   "status": "fixed",
+   "commit": "f01a0cc",
+   "reason": "2026-12-13 zh-core 全表重读（B1/B2 + 核验者），单方名单已失，以全读替代",
    "date": "2026-12-12"
   },
   {
@@ -10894,9 +10894,9 @@
    "fingerprint": "zh-core-trans-side-issues-2026-12-12",
    "title": "Z2 旁注 zh-core trans / idtrans 约 25 条（严重 grossly、队伍 queue、访问 access…）",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "列入明日读单",
+   "status": "fixed",
+   "commit": "f01a0cc",
+   "reason": "2026-12-13 trans/idtrans 全读，325 字段改",
    "date": "2026-12-12"
   },
   {
@@ -10907,6 +10907,51 @@
    "commit": "",
    "reason": "只有主人能恢复或新建（supabase/schema.sql）；非新发现",
    "date": "2026-12-12"
+  },
+  {
+   "fingerprint": "gloss-split-2026-12-13",
+   "title": "核验者与读者替换值不一致 12 条：zh-core 使用/以为/全体/睡觉/原文 def、一年/一场/一口 trans、针对/坚持 idtrans；en-core miller、assumed",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "明日第三读者",
+   "date": "2026-12-13"
+  },
+  {
+   "fingerprint": "en-core-sense-flag-2026-12-13",
+   "title": "en-core abuse/measure/plot/yard/server/rick 中文行教边缘义",
+   "priority": "P2",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "sense-flag 主人项",
+   "date": "2026-12-13"
+  },
+  {
+   "fingerprint": "en-core-proper-names",
+   "title": "en-core 专名词头 bob/jimmy/billy/anna/amazon",
+   "priority": "P3",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "去留需主人",
+   "date": "2026-12-13"
+  },
+  {
+   "fingerprint": "reading-waiting-line-contrast",
+   "title": "阅读待读行亮色对比 3.64:1",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "有意弱化的视觉设计",
+   "date": "2026-12-13"
+  },
+  {
+   "fingerprint": "backend-frozen-2026-12-13",
+   "title": "登录后端 spnvuseebxnacjfmfupm 仍冻结",
+   "priority": "P2",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "照列",
+   "date": "2026-12-13"
   }
  ]
 }
