@@ -156,9 +156,9 @@
   "file": "zh-plus.json",
   "coverage": {
    "zh": 0,
-   "id": 1240,
-   "en": 1240,
-   "def": 1005
+   "id": 1239,
+   "en": 1239,
+   "def": 1004
   }
  },
  {
@@ -174,9 +174,9 @@
   "file": "zh-upper.json",
   "coverage": {
    "zh": 0,
-   "id": 1127,
-   "en": 1127,
-   "def": 1025
+   "id": 1125,
+   "en": 1125,
+   "def": 1023
   }
  }
 ]
