@@ -1,0 +1,79 @@
+name: Backend keepalive
+
+# Sign-in and sync run on a free Supabase project. Supabase pauses a free project after a
+# week without traffic and freezes it for good about 90 days later: the first project
+# (spnvuseebxnacjfmfupm) was paused on 2026-08-30 and frozen on 2026-11-28, and sign-in was
+# down that whole time without anyone being told. One small database read a day keeps the
+# project awake, and a red run here is the alarm if it is ever paused or gone again.
+# It also runs whenever src/cloud.ts changes, so a new project is checked the moment its
+# URL and key go in. The publishable key it reads is the one shipped in the site's bundle.
+on:
+  schedule:
+    - cron: "17 2 * * *"   # 09:17 WIB, daily
+  push:
+    branches: [main]
+    paths:
+      - src/cloud.ts
+      - .github/workflows/keepalive.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: src/cloud.ts
+          sparse-checkout-cone-mode: false
+      - name: Query the project the site is built against
+        shell: bash
+        run: |
+          set -u
+          url=$(sed -n 's/^export const SUPABASE_URL = "\(.*\)";.*$/\1/p' src/cloud.ts)
+          key=$(sed -n 's/^export const SUPABASE_KEY = "\(.*\)";.*$/\1/p' src/cloud.ts)
+          if [ -z "$url" ] || [ -z "$key" ]; then
+            echo "::error::src/cloud.ts has no SUPABASE_URL / SUPABASE_KEY line in the form this check reads; update the two sed lines in keepalive.yml."
+            exit 1
+          fi
+          host=${url#https://}; host=${host%%/*}
+          get() {  # path, body file: prints the HTTP status, returns curl's exit code
+            curl -s -o "$2" -w '%{http_code}' --max-time 30 --retry 2 --retry-all-errors --retry-delay 5 \
+              -H "apikey: $key" "$url$1"
+          }
+          rc=0; auth=$(get /auth/v1/health auth.txt) || rc=$?
+          if [ "$rc" = 6 ]; then
+            echo "::error::$host does not resolve: the Supabase project is frozen or deleted, so sign-in and sync are down. Restore it in the Supabase dashboard if it still offers that; otherwise create a new project, run supabase/schema.sql in its SQL editor, and put its Project URL and publishable key in src/cloud.ts."
+            exit 1
+          fi
+          rc2=0; rest=$(get "/rest/v1/profiles?select=id&limit=1" rest.txt) || rc2=$?
+          echo "auth/v1/health   curl $rc, HTTP $auth: $(head -c 160 auth.txt 2>/dev/null)"
+          echo "rest/v1/profiles curl $rc2, HTTP $rest: $(head -c 160 rest.txt 2>/dev/null)"
+          fail=0
+          if [ "$auth" != 200 ]; then
+            echo "::error::Supabase Auth on $host answered HTTP $auth (curl exit $rc), so sign-in is down. If the dashboard shows the project as paused, restore it there: a paused free project is frozen for good about 90 days later."
+            fail=1
+          fi
+          case "$rest" in
+            200) echo "The database answered." ;;
+            401|403)
+              if grep -q '42501' rest.txt; then
+                echo "The database answered (permission denied to the anonymous key, which is expected)."
+              else
+                echo "::error::The REST API on $host refused the key in src/cloud.ts (HTTP $rest): the publishable key is wrong or revoked, so sign-in and sync fail too."
+                fail=1
+              fi ;;
+            404)
+              echo "::error::The profiles table is missing on $host: run supabase/schema.sql in the project's SQL editor."
+              fail=1 ;;
+            *)
+              echo "::error::The database behind $host answered HTTP $rest (curl exit $rc2)."
+              fail=1 ;;
+          esac
+          if [ "$fail" = 0 ]; then
+            echo "Backend $host is up: auth HTTP $auth, database HTTP $rest." >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit $fail
