@@ -111,6 +111,9 @@ The first ~2,200 entries are authored in-house; later entries are generated in b
 `readings.json` — 收录公共领域（public domain）文本，另有两篇本站原创的印尼语练习短文（`pagi-di-kantor`、`kunjungan-ke-toko`，版权归本站，非公共领域）；每篇的 `note` 字段标注作者、年代、来源与授权状态。
 Public-domain texts plus two KetikLab practice pieces in Indonesian (`pagi-di-kantor`, `kunjungan-ke-toko`, KetikLab copyright, not public domain); each entry's `note` field records author, era, source and licence status.
 
+每篇的 `trans` 字段是逐行译文：中文篇目译成印尼语和英语，印尼语篇目译成中文和英语，英语篇目译成中文和印尼语，与 `lines` 一行对一行，练习时显示在正在输入的那一行下方。译文为本站所作（2026-12）：每批先独立译出两稿，一稿直译、一稿意译；再对照原文逐行定稿；最后逐行复核，改了 46 行。
+The `trans` field holds a line-by-line translation into the two other languages (Chinese pieces into Indonesian and English, Indonesian into Chinese and English, English into Chinese and Indonesian), aligned with `lines` and shown under the line being typed. The translations were made for KetikLab (2026-12): each batch was translated twice independently, one literal and one natural draft, settled line by line against the source, then checked line by line, which changed 46 lines.
+
 ## 署名要求 / Attribution
 
 CC BY 4.0 要求署名。本文件即为署名声明，随应用一同发布于
