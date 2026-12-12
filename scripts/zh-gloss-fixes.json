@@ -18643,5 +18643,896 @@
  },
  "恒星": {
   "def": "a celestial body of hot gases that radiates energy, like the sun"
+ },
+ "国家": {
+  "def": "a nation or state with its own territory and government"
+ },
+ "自己": {
+  "def": "one's own person, as distinct from others"
+ },
+ "问题": {
+  "def": "a matter that needs to be answered or solved"
+ },
+ "因为": {
+  "def": "for the reason that"
+ },
+ "已经": {
+  "def": "before now or before a stated time"
+ },
+ "发展": {
+  "def": "grow or change into a more advanced state"
+ },
+ "开始": {
+  "def": "start to do something or come into being"
+ },
+ "公司": {
+  "def": "a business organization that makes or sells things"
+ },
+ "政府": {
+  "def": "the body of people that governs a state"
+ },
+ "工作": {
+  "def": "do a job or task, especially for pay"
+ },
+ "如果": {
+  "def": "used to introduce a condition"
+ },
+ "需要": {
+  "def": "require something because it is necessary"
+ },
+ "但是": {
+  "def": "used to introduce a contrasting statement"
+ },
+ "必须": {
+  "def": "have to; be required to"
+ },
+ "发现": {
+  "def": "find something that was unknown or hidden"
+ },
+ "决定": {
+  "def": "make up one's mind about something"
+ },
+ "影响": {
+  "def": "have an effect on someone or something"
+ },
+ "希望": {
+  "def": "want something to happen and expect that it may"
+ },
+ "技术": {
+  "def": "practical knowledge and skills used to make or do things"
+ },
+ "关系": {
+  "def": "the way in which people or things are connected"
+ },
+ "系统": {
+  "def": "a set of connected parts working together as a whole"
+ },
+ "结果": {
+  "def": "something that happens because of something else"
+ },
+ "因此": {
+  "def": "for that reason"
+ },
+ "虽然": {
+  "def": "in spite of the fact that"
+ },
+ "今天": {
+  "def": "this present day"
+ },
+ "代表": {
+  "def": "act or speak on behalf of someone else"
+ },
+ "城市": {
+  "def": "a large town where many people live and work"
+ },
+ "市场": {
+  "def": "a place or system where goods are bought and sold"
+ },
+ "之后": {
+  "def": "later than a certain time or event"
+ },
+ "教育": {
+  "def": "the process of teaching and learning, especially in schools"
+ },
+ "获得": {
+  "def": "get something, especially through effort"
+ },
+ "方式": {
+  "def": "the manner in which something is done"
+ },
+ "孩子": {
+  "def": "a young person who is not yet an adult"
+ },
+ "部分": {
+  "def": "a piece or portion of a whole"
+ },
+ "很多": {
+  "def": "a large number or amount of"
+ },
+ "自由": {
+  "def": "the state of not being controlled or restricted"
+ },
+ "选择": {
+  "def": "pick one from among several possibilities"
+ },
+ "管理": {
+  "def": "the control and running of an organization or business"
+ },
+ "记者": {
+  "def": "a person who gathers and reports news"
+ },
+ "进入": {
+  "def": "go or come into a place"
+ },
+ "完成": {
+  "def": "bring a task or activity to an end"
+ },
+ "环境": {
+  "def": "the surroundings or conditions in which people or things live"
+ },
+ "一点": {
+  "def": "a small amount"
+ },
+ "保护": {
+  "def": "keep someone or something safe from harm"
+ },
+ "民主": {
+  "def": "a system of government in which the people hold power"
+ },
+ "甚至": {
+  "def": "used to stress something surprising or extreme"
+ },
+ "机构": {
+  "def": "an organization set up for a particular purpose"
+ },
+ "法律": {
+  "def": "the system of rules enforced by a state"
+ },
+ "直接": {
+  "def": "without anything or anyone in between"
+ },
+ "设计": {
+  "def": "plan how something will look or work"
+ },
+ "事情": {
+  "def": "a thing that happens or must be dealt with"
+ },
+ "存在": {
+  "def": "be real or be present"
+ },
+ "学习": {
+  "def": "gain knowledge or skill by study or practice"
+ },
+ "总统": {
+  "def": "the elected head of state of a republic"
+ },
+ "成功": {
+  "def": "achieve what one has aimed for"
+ },
+ "或者": {
+  "def": "used to link alternatives in a statement"
+ },
+ "最大": {
+  "def": "the largest in size or amount"
+ },
+ "政策": {
+  "def": "a course of action adopted by a government or organization"
+ },
+ "方法": {
+  "def": "a way of doing something"
+ },
+ "时期": {
+  "def": "a particular length of time in history or life"
+ },
+ "项目": {
+  "def": "a planned piece of work with a specific aim"
+ },
+ "故事": {
+  "def": "an account of events, real or imagined"
+ },
+ "认识": {
+  "def": "know or be familiar with someone or something"
+ },
+ "之前": {
+  "def": "earlier than a certain time or event"
+ },
+ "任务": {
+  "def": "a piece of work that someone is given to do"
+ },
+ "参与": {
+  "def": "take part in an activity or event"
+ },
+ "小时": {
+  "def": "a period of sixty minutes"
+ },
+ "处理": {
+  "def": "deal with a matter or problem"
+ },
+ "拥有": {
+  "def": "have something as one's own"
+ },
+ "能力": {
+  "def": "the power or skill to do something"
+ },
+ "解决": {
+  "def": "find a way to deal with a problem"
+ },
+ "其实": {
+  "def": "in reality, contrary to what is thought"
+ },
+ "机会": {
+  "def": "a time or situation that makes something possible"
+ },
+ "超过": {
+  "def": "go beyond a certain amount or level"
+ },
+ "产生": {
+  "def": "cause something to come into existence"
+ },
+ "期间": {
+  "def": "a period of time during which something happens"
+ },
+ "目标": {
+  "def": "something that one aims to achieve or hit"
+ },
+ "真正": {
+  "def": "real and not false"
+ },
+ "调查": {
+  "def": "examine facts carefully to find out the truth"
+ },
+ "严重": {
+  "def": "very bad or worrying in degree"
+ },
+ "帮助": {
+  "def": "make it easier for someone to do something"
+ },
+ "家庭": {
+  "def": "a group of people related by blood or marriage living together"
+ },
+ "相信": {
+  "def": "accept something as true"
+ },
+ "实现": {
+  "def": "make a plan or hope come true"
+ },
+ "只要": {
+  "def": "on the sole condition that"
+ },
+ "媒体": {
+  "def": "the means of mass communication such as newspapers and television"
+ },
+ "几个": {
+  "def": "a small number of"
+ },
+ "加入": {
+  "def": "become a member of a group or activity"
+ },
+ "发布": {
+  "def": "make information or a product publicly available"
+ },
+ "建筑": {
+  "def": "a structure with walls and a roof"
+ },
+ "数据": {
+  "def": "facts and figures collected for analysis"
+ },
+ "行政": {
+  "def": "the running of government or public affairs"
+ },
+ "银行": {
+  "def": "an institution that keeps and lends money"
+ },
+ "变化": {
+  "def": "the act or result of becoming different"
+ },
+ "医院": {
+  "def": "a place where sick or injured people are treated"
+ },
+ "权利": {
+  "def": "something that a person is morally or legally entitled to"
+ },
+ "母亲": {
+  "def": "a female parent"
+ },
+ "警察": {
+  "def": "the official body that keeps public order and enforces the law"
+ },
+ "解释": {
+  "def": "make something clear by giving reasons or details"
+ },
+ "父亲": {
+  "def": "a male parent"
+ },
+ "理论": {
+  "def": "a set of ideas intended to explain something"
+ },
+ "老师": {
+  "def": "a person who teaches, especially in a school"
+ },
+ "讨论": {
+  "def": "talk about something in order to exchange ideas"
+ },
+ "证明": {
+  "def": "show that something is true"
+ },
+ "社区": {
+  "def": "a group of people living in the same area"
+ },
+ "坚持": {
+  "def": "continue firmly in doing or believing something"
+ },
+ "意思": {
+  "def": "what something means"
+ },
+ "找到": {
+  "def": "succeed in finding something being looked for"
+ },
+ "范围": {
+  "def": "the extent of an area or subject covered"
+ },
+ "例如": {
+  "def": "used to introduce an example"
+ },
+ "共同": {
+  "def": "shared by or done together by two or more parties"
+ },
+ "农业": {
+  "def": "the practice of farming crops and raising animals"
+ },
+ "取得": {
+  "def": "gain or achieve something"
+ },
+ "同样": {
+  "def": "the same as something else"
+ },
+ "实施": {
+  "def": "put a plan or law into effect"
+ },
+ "民族": {
+  "def": "a large group of people sharing a culture and history"
+ },
+ "健康": {
+  "def": "the state of being well and free from illness"
+ },
+ "容易": {
+  "def": "not difficult to do"
+ },
+ "权力": {
+  "def": "the right or ability to control others"
+ },
+ "消息": {
+  "def": "a piece of news or information"
+ },
+ "然而": {
+  "def": "used to introduce a contrasting statement"
+ },
+ "声音": {
+  "def": "something that can be heard"
+ },
+ "想要": {
+  "def": "wish to have or do something"
+ },
+ "最终": {
+  "def": "in the end, after a long time"
+ },
+ "汽车": {
+  "def": "a road vehicle with an engine, usually for passengers"
+ },
+ "美元": {
+  "def": "the basic unit of money of the united states"
+ },
+ "设备": {
+  "def": "a piece of equipment made for a particular purpose"
+ },
+ "几乎": {
+  "def": "very nearly but not completely"
+ },
+ "原来": {
+  "def": "as it turns out, contrary to what was thought"
+ },
+ "名字": {
+  "def": "the word by which a person or thing is known"
+ },
+ "居民": {
+  "def": "a person who lives in a particular place"
+ },
+ "曾经": {
+  "def": "at some time in the past"
+ },
+ "明显": {
+  "def": "easily seen or understood"
+ },
+ "职业": {
+  "def": "a type of work that a person does for a living"
+ },
+ "阅读": {
+  "def": "look at and understand written words"
+ },
+ "实行": {
+  "def": "put a plan or policy into practice"
+ },
+ "来源": {
+  "def": "the place or thing that something comes from"
+ },
+ "理解": {
+  "def": "know the meaning or reason of something"
+ },
+ "责任": {
+  "def": "a duty to deal with or take care of something"
+ },
+ "保持": {
+  "def": "keep something in the same state"
+ },
+ "减少": {
+  "def": "make or become smaller in amount or number"
+ },
+ "报道": {
+  "def": "report news in the media"
+ },
+ "看见": {
+  "def": "notice something with the eyes"
+ },
+ "经历": {
+  "def": "live through an event or situation"
+ },
+ "至少": {
+  "def": "not less than"
+ },
+ "交易": {
+  "def": "an act of buying, selling or exchanging"
+ },
+ "动物": {
+  "def": "a living creature that is not a plant"
+ },
+ "承认": {
+  "def": "accept that something is true, often reluctantly"
+ },
+ "此外": {
+  "def": "in addition to what has been said"
+ },
+ "清楚": {
+  "def": "easy to see, hear or understand"
+ },
+ "谢谢": {
+  "def": "express gratitude to someone"
+ },
+ "分享": {
+  "def": "let others have or use part of something"
+ },
+ "尽管": {
+  "def": "in spite of the fact that"
+ },
+ "创新": {
+  "def": "introduce new ideas or methods"
+ },
+ "协议": {
+  "def": "an arrangement accepted by two or more parties"
+ },
+ "晚上": {
+  "def": "the time between evening and bedtime"
+ },
+ "资金": {
+  "def": "money available for a particular purpose"
+ },
+ "限制": {
+  "def": "keep something within certain limits"
+ },
+ "方向": {
+  "def": "the way in which someone or something moves or faces"
+ },
+ "电脑": {
+  "def": "an electronic machine for storing and processing data"
+ },
+ "突然": {
+  "def": "happening quickly and unexpectedly"
+ },
+ "部长": {
+  "def": "a person in charge of a government department"
+ },
+ "宗教": {
+  "def": "belief in and worship of a god or gods"
+ },
+ "意识": {
+  "def": "knowledge or perception of a situation or fact"
+ },
+ "版本": {
+  "def": "a particular form of a book, text or program"
+ },
+ "销售": {
+  "def": "the selling of goods or services"
+ },
+ "失败": {
+  "def": "not succeed in doing something"
+ },
+ "质量": {
+  "def": "how good or bad something is"
+ },
+ "全面": {
+  "def": "covering all parts or aspects"
+ },
+ "困难": {
+  "def": "hard to do or deal with"
+ },
+ "检查": {
+  "def": "look at something carefully to find problems"
+ },
+ "武器": {
+  "def": "a thing used to fight or cause harm"
+ },
+ "危险": {
+  "def": "likely to cause harm or injury"
+ },
+ "拒绝": {
+  "def": "say no to an offer or request"
+ },
+ "监督": {
+  "def": "watch over and check that rules are followed"
+ },
+ "规划": {
+  "def": "a long-term plan for future development"
+ },
+ "面对": {
+  "def": "deal with a difficult situation directly"
+ },
+ "明天": {
+  "def": "the day after today"
+ },
+ "评论": {
+  "def": "a written or spoken opinion about something"
+ },
+ "软件": {
+  "def": "the programs used to operate a computer"
+ },
+ "公里": {
+  "def": "a unit of length equal to 1000 meters"
+ },
+ "办公室": {
+  "def": "a room or building where people work at desks"
+ },
+ "妻子": {
+  "def": "the woman a man is married to"
+ },
+ "放弃": {
+  "def": "stop trying to do or have something"
+ },
+ "父母": {
+  "def": "a person's father and mother"
+ },
+ "医生": {
+  "def": "a person trained to treat sick people"
+ },
+ "回家": {
+  "def": "go back to one's home"
+ },
+ "直到": {
+  "def": "up to the time that"
+ },
+ "论坛": {
+  "def": "a place or meeting for public discussion"
+ },
+ "停止": {
+  "def": "cease doing something or moving"
+ },
+ "公共": {
+  "def": "belonging to or used by people in general"
+ },
+ "取消": {
+  "def": "decide that a planned event will not happen"
+ },
+ "地位": {
+  "def": "a person's position or rank in society"
+ },
+ "寻找": {
+  "def": "try to find something or someone"
+ },
+ "工人": {
+  "def": "a person who does manual or industrial work"
+ },
+ "改善": {
+  "def": "make something better"
+ },
+ "风险": {
+  "def": "the possibility of loss or harm"
+ },
+ "程序": {
+  "def": "a fixed series of steps for doing something"
+ },
+ "不够": {
+  "def": "less than is needed"
+ },
+ "习惯": {
+  "def": "something one does regularly without thinking"
+ },
+ "身份": {
+  "def": "who or what a person is"
+ },
+ "专门": {
+  "def": "for a particular purpose only"
+ },
+ "互联网": {
+  "def": "the global computer network connecting computers worldwide"
+ },
+ "复杂": {
+  "def": "made of many parts and hard to understand"
+ },
+ "指导": {
+  "def": "help and advice given to someone"
+ },
+ "法院": {
+  "def": "a place where legal cases are heard and judged"
+ },
+ "犯罪": {
+  "def": "an act that breaks the law"
+ },
+ "结婚": {
+  "def": "become husband and wife"
+ },
+ "邀请": {
+  "def": "ask someone to come to an event"
+ },
+ "学者": {
+  "def": "a person who studies a subject deeply"
+ },
+ "满足": {
+  "def": "give someone what they need or want"
+ },
+ "移民": {
+  "def": "move to live permanently in another country"
+ },
+ "连续": {
+  "def": "happening one after another without a break"
+ },
+ "鼓励": {
+  "def": "give support or confidence to someone to do something"
+ },
+ "员工": {
+  "def": "a person who works for a company or organization"
+ },
+ "访问": {
+  "def": "go to see a person or place"
+ },
+ "贡献": {
+  "def": "give something to help achieve a common goal"
+ },
+ "财产": {
+  "def": "things that someone owns"
+ },
+ "法规": {
+  "def": "an official rule made by an authority"
+ },
+ "移动": {
+  "def": "change position or place"
+ },
+ "队伍": {
+  "def": "a group of people organized for a purpose, such as troops"
+ },
+ "开心": {
+  "def": "feeling pleased and happy"
+ },
+ "福利": {
+  "def": "help and benefits provided to people, especially by the state"
+ },
+ "眼睛": {
+  "def": "the organ of the body used for seeing"
+ },
+ "课程": {
+  "def": "a series of lessons in a subject"
+ },
+ "资格": {
+  "def": "the conditions that make someone eligible for something"
+ },
+ "修改": {
+  "def": "make changes to something to improve or correct it"
+ },
+ "培训": {
+  "def": "teach skills needed for a particular job"
+ },
+ "机制": {
+  "def": "the way a system or process works"
+ },
+ "爆发": {
+  "def": "start suddenly and violently"
+ },
+ "集中": {
+  "def": "bring together in one place or on one thing"
+ },
+ "食物": {
+  "def": "things that people or animals eat"
+ },
+ "吸引": {
+  "def": "make someone interested in or drawn to something"
+ },
+ "娱乐": {
+  "def": "activities that amuse people and give enjoyment"
+ },
+ "支付": {
+  "def": "pay money for something"
+ },
+ "昨天": {
+  "def": "the day before today"
+ },
+ "维持": {
+  "def": "keep something in its existing state"
+ },
+ "观众": {
+  "def": "the people who watch a show or event"
+ },
+ "客户": {
+  "def": "a person or business that buys goods or services"
+ },
+ "批准": {
+  "def": "give official permission for something"
+ },
+ "早上": {
+  "def": "the early part of the day"
+ },
+ "比例": {
+  "def": "the relationship in size or number between two things"
+ },
+ "观察": {
+  "def": "watch something carefully to learn about it"
+ },
+ "规范": {
+  "def": "an accepted standard or rule"
+ },
+ "完美": {
+  "def": "having no faults or flaws"
+ },
+ "怀疑": {
+  "def": "feel unsure whether something is true"
+ },
+ "成本": {
+  "def": "the amount of money needed to produce something"
+ },
+ "描述": {
+  "def": "say or write what something is like"
+ },
+ "考试": {
+  "def": "a test of knowledge or ability"
+ },
+ "资产": {
+  "def": "something of value that is owned"
+ },
+ "升级": {
+  "def": "raise to a higher grade or newer version"
+ },
+ "情绪": {
+  "def": "a person's state of feeling at a given time"
+ },
+ "消失": {
+  "def": "stop being seen or stop existing"
+ },
+ "直播": {
+  "def": "broadcast an event live as it happens"
+ },
+ "确保": {
+  "def": "make certain that something happens"
+ },
+ "包含": {
+  "def": "have something inside as a part"
+ },
+ "忘记": {
+  "def": "fail to remember something"
+ },
+ "特征": {
+  "def": "a typical quality that identifies something"
+ },
+ "立即": {
+  "def": "at once, without delay"
+ },
+ "立法": {
+  "def": "the making of laws"
+ },
+ "道德": {
+  "def": "principles of right and wrong behavior"
+ },
+ "一边": {
+  "def": "used to show two actions happening at the same time"
+ },
+ "监狱": {
+  "def": "a building where criminals are kept as punishment"
+ },
+ "酒店": {
+  "def": "a building where travelers pay to stay"
+ },
+ "关闭": {
+  "def": "shut something so it is not open"
+ },
+ "出席": {
+  "def": "be present at a meeting or event"
+ },
+ "广播": {
+  "def": "send out programs by radio or television"
+ },
+ "疯狂": {
+  "def": "wild and out of control"
+ },
+ "转移": {
+  "def": "move something from one place to another"
+ },
+ "预算": {
+  "def": "a plan of how much money will be spent"
+ },
+ "市长": {
+  "def": "the head of a city government"
+ },
+ "标志": {
+  "def": "a mark or symbol that represents something"
+ },
+ "痛苦": {
+  "def": "great physical or mental suffering"
+ },
+ "确认": {
+  "def": "state that something is true or settled"
+ },
+ "进口": {
+  "def": "bring goods into a country from abroad"
+ },
+ "预测": {
+  "def": "say what will happen in the future"
+ },
+ "贷款": {
+  "def": "money that is borrowed and must be repaid"
+ },
+ "地点": {
+  "def": "the place where something is or happens"
+ },
+ "思考": {
+  "def": "think deeply about something"
+ },
+ "有趣": {
+  "def": "arousing interest or amusement"
+ },
+ "等待": {
+  "def": "stay until someone comes or something happens"
+ },
+ "议会": {
+  "def": "the elected body that makes a country's laws"
+ },
+ "适应": {
+  "def": "adjust to a new situation"
+ },
+ "事实上": {
+  "def": "used to say what is really true"
+ },
+ "尝试": {
+  "def": "make an effort to do something"
+ },
+ "报纸": {
+  "def": "a printed publication containing news"
+ },
+ "指挥": {
+  "def": "direct and control a group or operation"
+ },
+ "互相": {
+  "def": "each doing the same to the other"
+ },
+ "当前": {
+  "def": "happening or existing now"
+ },
+ "承诺": {
+  "def": "a pledge to do or not do something"
+ },
+ "污染": {
+  "def": "make air, water or land dirty and harmful"
+ },
+ "下降": {
+  "def": "go or become lower"
+ },
+ "合理": {
+  "def": "fair and sensible"
+ },
+ "工资": {
+  "def": "money paid regularly for work"
+ },
+ "期待": {
+  "def": "wait for something with hope or pleasure"
+ },
+ "成熟": {
+  "def": "fully grown or developed"
+ },
+ "请求": {
+  "def": "ask for something politely or formally"
  }
 }
