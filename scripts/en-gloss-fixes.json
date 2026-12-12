@@ -2549,7 +2549,12 @@
   "responsibility": {
    "idtrans": [
     "tanggung jawab"
-   ]
+   ],
+   "trans": [
+    "责任",
+    "职责"
+   ],
+   "def": "a duty to deal with something and be accountable for it"
   },
   "technical": {
    "trans": [
@@ -5939,7 +5944,12 @@
   "important": {
    "idtrans": [
     "penting"
-   ]
+   ],
+   "trans": [
+    "重要",
+    "重大"
+   ],
+   "def": "of great significance or value"
   },
   "newspaper": {
    "idtrans": [
@@ -7231,7 +7241,11 @@
    "idtrans": [
     "mengambil",
     "membawa"
-   ]
+   ],
+   "trans": [
+    "拿（take 过去式）"
+   ],
+   "def": "past tense of take"
   },
   "came": {
    "idtrans": [
@@ -7362,7 +7376,11 @@
     "dikenal",
     "diketahui",
     "terkenal"
-   ]
+   ],
+   "trans": [
+    "知道（know 过去分词）"
+   ],
+   "def": "past participle of know"
   },
   "wrong": {
    "idtrans": [
@@ -7450,7 +7468,11 @@
    "idtrans": [
     "diambil",
     "dibawa"
-   ]
+   ],
+   "trans": [
+    "拿（take 过去分词）"
+   ],
+   "def": "past participle of take"
   },
   "deal": {
    "idtrans": [
@@ -7616,7 +7638,11 @@
     "tahu",
     "mengetahui",
     "mengenal"
-   ]
+   ],
+   "trans": [
+    "知道（know 过去式）"
+   ],
+   "def": "past tense of know"
   },
   "lead": {
    "idtrans": [
@@ -7685,13 +7711,24 @@
     "acara",
     "peristiwa",
     "kejadian"
-   ]
+   ],
+   "trans": [
+    "事件",
+    "活动",
+    "大事"
+   ],
+   "def": "something that happens at a given place and time"
   },
   "result": {
    "idtrans": [
     "hasil",
     "akibat"
-   ]
+   ],
+   "trans": [
+    "结果",
+    "成果"
+   ],
+   "def": "the outcome of an action, process or event"
   },
   "guess": {
    "idtrans": [
@@ -8282,7 +8319,13 @@
   "difference": {
    "idtrans": [
     "perbedaan"
-   ]
+   ],
+   "trans": [
+    "差异",
+    "区别",
+    "不同"
+   ],
+   "def": "the quality of being unlike or dissimilar"
   },
   "expect": {
    "idtrans": [
@@ -9135,7 +9178,13 @@
     "massa",
     "kumpulan",
     "misa"
-   ]
+   ],
+   "trans": [
+    "大量",
+    "团块",
+    "质量"
+   ],
+   "def": "a large number or amount or extent"
   },
   "pop": {
    "idtrans": [
@@ -12777,6 +12826,120 @@
     "pameran",
     "peragaan"
    ]
+  },
+  "right": {
+   "idtrans": [
+    "kanan"
+   ]
+  },
+  "today": {
+   "idtrans": [
+    "hari ini",
+    "dewasa ini",
+    "masa kini"
+   ]
+  },
+  "side": {
+   "idtrans": [
+    "samping",
+    "sampingan"
+   ]
+  },
+  "several": {
+   "idtrans": [
+    "beberapa"
+   ]
+  },
+  "sex": {
+   "idtrans": [
+    "jenis kelamin"
+   ]
+  },
+  "record": {
+   "idtrans": [
+    "rekor"
+   ]
+  },
+  "voice": {
+   "idtrans": [
+    "menyuarakan",
+    "mengungkapkan"
+   ]
+  },
+  "earth": {
+   "idtrans": [
+    "tanah"
+   ]
+  },
+  "internet": {
+   "idtrans": [
+    "internet"
+   ]
+  },
+  "access": {
+   "idtrans": [
+    "akses",
+    "hak akses"
+   ]
+  },
+  "sales": {
+   "idtrans": [
+    "penjualan",
+    "hasil penjualan"
+   ]
+  },
+  "ice": {
+   "idtrans": [
+    "es"
+   ]
+  },
+  "nature": {
+   "idtrans": [
+    "sifat",
+    "hakikat",
+    "pembawaan"
+   ]
+  },
+  "posted": {
+   "idtrans": [
+    "dipasang",
+    "diumumkan",
+    "ditempel"
+   ]
+  },
+  "youth": {
+   "idtrans": [
+    "masa muda",
+    "masa remaja"
+   ]
+  },
+  "parliament": {
+   "idtrans": [
+    "parlemen"
+   ]
+  },
+  "governor": {
+   "idtrans": [
+    "gubernur"
+   ]
+  },
+  "republican": {
+   "idtrans": [
+    "Partai Republik"
+   ]
+  },
+  "sun": {
+   "trans": [
+    "太阳"
+   ],
+   "def": "the star that is the source of light and heat for the planets of the solar system"
+  },
+  "labour": {
+   "trans": [
+    "劳动",
+    "劳工"
+   ],
+   "def": "productive work, especially physical work done for wages"
   }
  },
  "en-plus": {

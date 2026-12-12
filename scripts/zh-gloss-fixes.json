@@ -194,7 +194,8 @@
   "trans": [
    "narcotics",
    "illegal drugs"
-  ]
+  ],
+  "def": "an illegal addictive drug such as heroin or cocaine"
  },
  "通用": {
   "trans": [
@@ -323,7 +324,8 @@
   "trans": [
    "ratio",
    "rate"
-  ]
+  ],
+  "def": "the relative size of two quantities expressed as a quotient"
  },
  "警官": {
   "idtrans": [
@@ -1208,7 +1210,8 @@
   "idtrans": [
    "merekomendasikan",
    "rekomendasi"
-  ]
+  ],
+  "def": "express a good opinion of"
  },
  "情报": {
   "trans": [
@@ -2201,7 +2204,8 @@
   "trans": [
    "information",
    "message"
-  ]
+  ],
+  "def": "a message received and understood"
  },
  "战争": {
   "idtrans": [
@@ -2210,7 +2214,8 @@
   ],
   "trans": [
    "war"
-  ]
+  ],
+  "def": "a state of armed conflict between nations or groups"
  },
  "报告": {
   "idtrans": [
@@ -2245,7 +2250,8 @@
   "trans": [
    "major",
    "specialty"
-  ]
+  ],
+  "def": "a specialized field of study or work; a student's principal field of study"
  },
  "艺术": {
   "idtrans": [
@@ -2259,7 +2265,8 @@
    "perilaku",
    "tingkah laku",
    "perbuatan"
-  ]
+  ],
+  "def": "the manner in which a person or animal acts or conducts itself"
  },
  "人类": {
   "idtrans": [
@@ -2279,7 +2286,8 @@
   "trans": [
    "analysis",
    "analyze"
-  ]
+  ],
+  "def": "a detailed examination of the elements or structure of something"
  },
  "告诉": {
   "idtrans": [
@@ -2447,7 +2455,8 @@
   "idtrans": [
    "nyawa",
    "kehidupan"
-  ]
+  ],
+  "def": "the condition that distinguishes living organisms from dead matter"
  },
  "强调": {
   "idtrans": [
@@ -2457,7 +2466,8 @@
   "trans": [
    "emphasize",
    "stress"
-  ]
+  ],
+  "def": "to stress, single out as important"
  },
  "平台": {
   "idtrans": [
@@ -2465,7 +2475,8 @@
   ],
   "trans": [
    "platform"
-  ]
+  ],
+  "def": "a raised horizontal surface"
  },
  "下来": {
   "idtrans": [
@@ -2523,7 +2534,8 @@
    "manage",
    "run",
    "operate"
-  ]
+  ],
+  "def": "manage or run a business or enterprise"
  },
  "和平": {
   "idtrans": [
@@ -2571,7 +2583,8 @@
   ],
   "trans": [
    "similar"
-  ]
+  ],
+  "def": "marked by correspondence or resemblance"
  },
  "交通": {
   "idtrans": [
@@ -2607,7 +2620,8 @@
   "idtrans": [
    "pertukaran",
    "komunikasi"
-  ]
+  ],
+  "def": "the mutual giving and receiving of ideas, information or culture"
  },
  "出版": {
   "idtrans": [
@@ -2670,7 +2684,8 @@
    "career",
    "undertaking",
    "cause"
-  ]
+  ],
+  "def": "a person's lifework or profession; an undertaking or cause pursued"
  },
  "作家": {
   "idtrans": [
@@ -2693,7 +2708,8 @@
   "trans": [
    "document",
    "file"
-  ]
+  ],
+  "def": "writing that provides information (especially information of an official nature)"
  },
  "似乎": {
   "idtrans": [
@@ -2706,7 +2722,8 @@
   "idtrans": [
    "saudara laki-laki",
    "kakak beradik"
-  ]
+  ],
+  "def": "a male with the same parents as someone else"
  },
  "实在": {
   "idtrans": [
@@ -2746,7 +2763,8 @@
    "peduli",
    "memperhatikan",
    "perhatian"
-  ]
+  ],
+  "def": "care about and take an interest in someone or something"
  },
  "批评": {
   "idtrans": [
@@ -2767,7 +2785,8 @@
   "trans": [
    "necessary",
    "essential"
-  ]
+  ],
+  "def": "absolutely essential"
  },
  "听到": {
   "idtrans": [
@@ -2859,7 +2878,8 @@
   "trans": [
    "express",
    "expression"
-  ]
+  ],
+  "def": "to show or say what you think or feel"
  },
  "享受": {
   "idtrans": [
@@ -2907,7 +2927,8 @@
   "trans": [
    "difference",
    "distinguish"
-  ]
+  ],
+  "def": "the way in which things are not the same; a distinction"
  },
  "形象": {
   "idtrans": [
@@ -3010,7 +3031,8 @@
  "品牌": {
   "idtrans": [
    "merek"
-  ]
+  ],
+  "def": "a name or trademark identifying a product or its manufacturer"
  },
  "导演": {
   "idtrans": [
@@ -3071,7 +3093,8 @@
   "trans": [
    "achievement",
    "accomplishment"
-  ]
+  ],
+  "def": "something accomplished, especially through effort or skill"
  },
  "命运": {
   "idtrans": [
@@ -3115,7 +3138,8 @@
    "power",
    "motive force",
    "motivation"
-  ]
+  ],
+  "def": "the force or energy that drives something; motive power"
  },
  "居住": {
   "idtrans": [
@@ -3230,7 +3254,8 @@
    "others",
    "other people",
    "household"
-  ]
+  ],
+  "def": "other people; someone else"
  },
  "承担": {
   "idtrans": [
@@ -3287,7 +3312,8 @@
    "transform",
    "remodel",
    "reform"
-  ]
+  ],
+  "def": "change thoroughly in form or nature; remodel or reform"
  },
  "公主": {
   "idtrans": [
@@ -3314,7 +3340,8 @@
   "trans": [
    "satisfied",
    "satisfaction"
-  ]
+  ],
+  "def": "pleased because you got what you wanted"
  },
  "黑暗": {
   "idtrans": [
@@ -3388,7 +3415,8 @@
   "idtrans": [
    "kesan",
    "impresi"
-  ]
+  ],
+  "def": "an idea, feeling or opinion formed about someone or something"
  },
  "坚决": {
   "idtrans": [
@@ -3420,7 +3448,8 @@
    "careful",
    "be careful",
    "caution"
-  ]
+  ],
+  "def": "exercising caution or showing care or attention"
  },
  "排名": {
   "idtrans": [
@@ -3430,7 +3459,8 @@
   "trans": [
    "ranking",
    "rank"
-  ]
+  ],
+  "def": "a position in a list ordered by rank or score"
  },
  "交给": {
   "idtrans": [
@@ -3450,7 +3480,8 @@
   "trans": [
    "excited",
    "excitement"
-  ]
+  ],
+  "def": "in an aroused state"
  },
  "失望": {
   "idtrans": [
@@ -3460,7 +3491,8 @@
   "trans": [
    "disappointed",
    "disappointment"
-  ]
+  ],
+  "def": "sad because one's hopes or expectations were not met"
  },
  "女士": {
   "idtrans": [
@@ -3476,7 +3508,8 @@
   ],
   "trans": [
    "mood"
-  ]
+  ],
+  "def": "a characteristic (habitual or relatively temporary) state of feeling"
  },
  "气候": {
   "idtrans": [
@@ -3512,7 +3545,8 @@
    "alone",
    "separately",
    "individually"
-  ]
+  ],
+  "def": "by oneself; separately from others"
  },
  "庆祝": {
   "idtrans": [
@@ -3537,7 +3571,8 @@
   "trans": [
    "similar",
    "alike"
-  ]
+  ],
+  "def": "marked by correspondence or resemblance"
  },
  "合适": {
   "idtrans": [
@@ -3564,7 +3599,8 @@
   "trans": [
    "mysterious",
    "mystery"
-  ]
+  ],
+  "def": "of an unknown or secret nature; hard to understand or explain"
  },
  "金属": {
   "idtrans": [
@@ -3592,7 +3628,8 @@
   "trans": [
    "break",
    "smash"
-  ]
+  ],
+  "def": "break into pieces; also put an end to or surpass (a record, silence or rule)"
  },
  "一套": {
   "idtrans": [
@@ -3624,7 +3661,8 @@
   "trans": [
    "save",
    "rescue"
-  ]
+  ],
+  "def": "free from harm or evil"
  },
  "离婚": {
   "idtrans": [
@@ -3677,7 +3715,8 @@
   "trans": [
    "taste",
    "flavor"
-  ]
+  ],
+  "def": "how food or drink tastes"
  },
  "摧毁": {
   "idtrans": [
@@ -3688,7 +3727,8 @@
  "王国": {
   "idtrans": [
    "kerajaan"
-  ]
+  ],
+  "def": "a country ruled by a king or queen"
  },
  "内心": {
   "idtrans": [
@@ -3753,7 +3793,7 @@
    "deny",
    "denial"
   ],
-  "def": "the act of asserting that something alleged is not true"
+  "def": "declare untrue; refuse to admit or acknowledge"
  },
  "落后": {
   "idtrans": [
@@ -3812,7 +3852,7 @@
    "excited",
    "agitated"
   ],
-  "def": "the state of being emotionally aroused and worked up"
+  "def": "feeling strong emotion; excited or agitated"
  },
  "实体": {
   "idtrans": [
@@ -3829,7 +3869,8 @@
    "host",
    "sponsor",
    "organize"
-  ]
+  ],
+  "def": "act as host or organizer of an event"
  },
  "空中": {
   "idtrans": [
@@ -3919,7 +3960,8 @@
   "trans": [
    "determination",
    "resolve"
-  ]
+  ],
+  "def": "firmness of purpose; resolve"
  },
  "发动机": {
   "idtrans": [
@@ -4046,7 +4088,8 @@
   "trans": [
    "simulate",
    "simulation"
-  ]
+  ],
+  "def": "to create a model or imitation of a real situation or process"
  },
  "职位": {
   "idtrans": [
@@ -4099,7 +4142,7 @@
    "mengklaim",
    "menyatakan"
   ],
-  "def": "an assertion that something is true or factual"
+  "def": "assert or maintain that something is true"
  },
  "女朋友": {
   "idtrans": [
@@ -4155,7 +4198,8 @@
    "rich",
    "wealthy",
    "full of"
-  ]
+  ],
+  "def": "possessing material wealth"
  },
  "愉快": {
   "idtrans": [
@@ -4167,7 +4211,8 @@
    "pleasant",
    "happy",
    "cheerful"
-  ]
+  ],
+  "def": "affording pleasure; being in harmony with your taste or likings"
  },
  "热爱": {
   "idtrans": [
@@ -4176,7 +4221,8 @@
   ],
   "trans": [
    "love ardently"
-  ]
+  ],
+  "def": "love deeply and passionately"
  },
  "不准": {
   "idtrans": [
@@ -4256,7 +4302,8 @@
   "idtrans": [
    "hakikat",
    "inti"
-  ]
+  ],
+  "def": "the essential nature or most important part of something; essence"
  },
  "码头": {
   "idtrans": [
@@ -4293,7 +4340,8 @@
   "trans": [
    "image",
    "picture"
-  ]
+  ],
+  "def": "a visual representation of something, such as a picture or photograph"
  },
  "对应": {
   "idtrans": [
@@ -4303,7 +4351,8 @@
   "trans": [
    "correspond",
    "corresponding"
-  ]
+  ],
+  "def": "be compatible, similar or consistent; coincide in their characteristics"
  },
  "画家": {
   "idtrans": [
@@ -4323,7 +4372,8 @@
    "welcome",
    "greet",
    "meet"
-  ]
+  ],
+  "def": "go to meet and receive (a guest or an event); welcome"
  },
  "不良": {
   "idtrans": [
@@ -4340,7 +4390,8 @@
   "trans": [
    "sad",
    "heartbroken"
-  ]
+  ],
+  "def": "experiencing or showing sorrow or unhappiness"
  },
  "击败": {
   "idtrans": [
@@ -4369,7 +4420,8 @@
   ],
   "trans": [
    "potential"
-  ]
+  ],
+  "def": "the capacity to develop or achieve something in the future"
  },
  "王子": {
   "idtrans": [
@@ -4405,7 +4457,8 @@
   ],
   "trans": [
    "describe"
-  ]
+  ],
+  "def": "give a description of"
  },
  "显著": {
   "idtrans": [
@@ -4415,7 +4468,8 @@
   "trans": [
    "significant",
    "notable"
-  ]
+  ],
+  "def": "striking or noticeable; large enough to be important"
  },
  "电池": {
   "idtrans": [
@@ -4436,7 +4490,8 @@
   "trans": [
    "unwilling",
    "reluctant"
-  ]
+  ],
+  "def": "not disposed to and refusing to do something"
  },
  "仓库": {
   "idtrans": [
@@ -4445,7 +4500,8 @@
   "trans": [
    "warehouse",
    "storehouse"
-  ]
+  ],
+  "def": "a large building where goods are stored"
  },
  "农产品": {
   "idtrans": [
@@ -4563,7 +4619,8 @@
   "trans": [
    "order",
    "sequence"
-  ]
+  ],
+  "def": "the arrangement of things one after another; sequence"
  },
  "不利": {
   "idtrans": [
@@ -4572,7 +4629,8 @@
   ],
   "trans": [
    "unfavorable"
-  ]
+  ],
+  "def": "not favorable; disadvantageous or harmful"
  },
  "乐观": {
   "idtrans": [
@@ -4581,7 +4639,8 @@
   "trans": [
    "optimistic",
    "optimism"
-  ]
+  ],
+  "def": "expecting the best in this best of all possible worlds"
  },
  "优点": {
   "idtrans": [
@@ -4601,7 +4660,8 @@
   "trans": [
    "overcome",
    "conquer"
-  ]
+  ],
+  "def": "get the better of a difficulty or obstacle; surmount"
  },
  "后悔": {
   "idtrans": [
@@ -4610,7 +4670,8 @@
   ],
   "trans": [
    "regret"
-  ]
+  ],
+  "def": "feel sorry about something one did or failed to do"
  },
  "响应": {
   "idtrans": [
@@ -4637,7 +4698,8 @@
   "idtrans": [
    "petunjuk",
    "mengingatkan"
-  ]
+  ],
+  "def": "give a hint or reminder to; point out"
  },
  "无力": {
   "idtrans": [
@@ -4671,7 +4733,8 @@
    "fluctuate",
    "fluctuation",
    "wave"
-  ]
+  ],
+  "def": "rise and fall irregularly in number or amount"
  },
  "激情": {
   "idtrans": [
@@ -4694,7 +4757,8 @@
   ],
   "trans": [
    "muscle"
-  ]
+  ],
+  "def": "one of the contractile organs of the body"
  },
  "课题": {
   "idtrans": [
@@ -4794,7 +4858,8 @@
    "calm",
    "tranquil",
    "peaceful"
-  ]
+  ],
+  "def": "free from agitation or disturbance; tranquil"
  },
  "悲伤": {
   "idtrans": [
@@ -4811,7 +4876,8 @@
    "depict",
    "portray",
    "describe"
-  ]
+  ],
+  "def": "give a description of"
  },
  "大地": {
   "idtrans": [
@@ -4937,7 +5003,8 @@
   "trans": [
    "dormitory",
    "dorm"
-  ]
+  ],
+  "def": "a college or university building containing living quarters for students"
  },
  "蛋糕": {
   "idtrans": [
@@ -4950,12 +5017,14 @@
    "baik",
    "unggul",
    "bermutu"
-  ]
+  ],
+  "def": "of high quality; excellent or fine"
  },
  "困扰": {
   "idtrans": [
    "mengganggu"
-  ]
+  ],
+  "def": "cause persistent trouble, worry or difficulty to"
  },
  "城堡": {
   "idtrans": [
@@ -4997,12 +5066,14 @@
  "安娜": {
   "idtrans": [
    "anna"
-  ]
+  ],
+  "def": "a female given name, Anna"
  },
  "接待": {
   "idtrans": [
    "penyambutan"
-  ]
+  ],
+  "def": "the act of receiving and attending to guests or visitors"
  },
  "提取": {
   "idtrans": [
@@ -5055,7 +5126,8 @@
   ],
   "trans": [
    "cruel"
-  ]
+  ],
+  "def": "causing pain or suffering deliberately"
  },
  "简化": {
   "idtrans": [
@@ -5144,7 +5216,8 @@
   "trans": [
    "fight for",
    "compete for"
-  ]
+  ],
+  "def": "struggle or compete to gain or win something"
  },
  "关税": {
   "idtrans": [
@@ -5189,7 +5262,8 @@
   "trans": [
    "doll",
    "baby"
-  ]
+  ],
+  "def": "a small replica of a person; used as a toy"
  },
  "想念": {
   "idtrans": [
@@ -5250,14 +5324,16 @@
    "couple",
    "lovers",
    "sweethearts"
-  ]
+  ],
+  "def": "a pair of people in a romantic relationship"
  },
  "排队": {
   "idtrans": [
    "antre",
    "mengantre",
    "antrean"
-  ]
+  ],
+  "def": "stand in line; form a queue"
  },
  "掩盖": {
   "idtrans": [
@@ -5296,7 +5372,8 @@
   "trans": [
    "excuse",
    "pretext"
-  ]
+  ],
+  "def": "a false or invented reason given to justify an action; a pretext"
  },
  "同行": {
   "idtrans": [
@@ -5330,7 +5407,8 @@
    "play (an instrument)",
    "perform",
    "performance"
-  ]
+  ],
+  "def": "perform music on an instrument"
  },
  "乐园": {
   "idtrans": [
@@ -5352,7 +5430,8 @@
  "余额": {
   "idtrans": [
    "saldo"
-  ]
+  ],
+  "def": "the amount of money remaining in an account"
  },
  "拿下": {
   "idtrans": [
@@ -5396,7 +5475,8 @@
    "inject",
    "pour into",
    "infuse"
-  ]
+  ],
+  "def": "pour, inject or infuse into something"
  },
  "焦虑": {
   "idtrans": [
@@ -5444,7 +5524,8 @@
   "trans": [
    "wealthy",
    "prosperous"
-  ]
+  ],
+  "def": "having an abundant supply of money or possessions of value"
  },
  "推测": {
   "idtrans": [
@@ -5507,7 +5588,8 @@
    "isolated",
    "isolate",
    "isolation"
-  ]
+  ],
+  "def": "being or feeling set or kept apart from others"
  },
  "安慰": {
   "idtrans": [
@@ -5536,7 +5618,8 @@
    "support",
    "endorse",
    "uphold"
-  ]
+  ],
+  "def": "give active support to (a leader, cause or policy); back or endorse"
  },
  "祖先": {
   "idtrans": [
@@ -5570,7 +5653,8 @@
    "formulate",
    "draw up",
    "work out"
-  ]
+  ],
+  "def": "work out and draw up a plan, rule or policy"
  },
  "好运": {
   "idtrans": [
@@ -5655,7 +5739,8 @@
   ],
   "trans": [
    "guilty"
-  ]
+  ],
+  "def": "responsible for or having committed an offense or crime"
  },
  "爱好者": {
   "idtrans": [
@@ -5705,7 +5790,8 @@
   "trans": [
    "absurd",
    "ridiculous"
-  ]
+  ],
+  "def": "inconsistent with reason or logic; ridiculous"
  },
  "一百": {
   "idtrans": [
@@ -5729,7 +5815,8 @@
   "trans": [
    "freeze",
    "frozen"
-  ]
+  ],
+  "def": "become or make frozen; fix (assets, prices) so they cannot be used or changed"
  },
  "协作": {
   "idtrans": [
@@ -5749,7 +5836,8 @@
   ],
   "trans": [
    "fall ill"
-  ]
+  ],
+  "def": "become ill; fall sick"
  },
  "短信": {
   "idtrans": [
@@ -5759,7 +5847,8 @@
   "trans": [
    "text message",
    "SMS"
-  ]
+  ],
+  "def": "a short electronic message sent between mobile phones"
  },
  "精选": {
   "idtrans": [
@@ -5783,7 +5872,8 @@
    "inisiatif",
    "usulan",
    "prakarsa"
-  ]
+  ],
+  "def": "a proposal or call to action put forward for others to take up"
  },
  "分割": {
   "idtrans": [
@@ -5795,7 +5885,8 @@
    "divide",
    "split",
    "partition"
-  ]
+  ],
+  "def": "separate into parts or portions"
  },
  "外表": {
   "idtrans": [
@@ -5872,7 +5963,8 @@
   "trans": [
    "pistol",
    "handgun"
-  ]
+  ],
+  "def": "a small firearm designed to be held and fired with one hand"
  },
  "拜访": {
   "idtrans": [
@@ -5939,7 +6031,8 @@
   "trans": [
    "rebound",
    "bounce back"
-  ]
+  ],
+  "def": "spring back after hitting something; recover after a fall"
  },
  "小麦": {
   "idtrans": [
@@ -5953,7 +6046,8 @@
   ],
   "trans": [
    "monster"
-  ]
+  ],
+  "def": "an imaginary creature that is large, ugly and frightening"
  },
  "手册": {
   "idtrans": [
@@ -5976,7 +6070,8 @@
   "trans": [
    "reconcile",
    "reconciliation"
-  ]
+  ],
+  "def": "become friendly again after a quarrel; settle a dispute"
  },
  "干燥": {
   "idtrans": [
@@ -6043,7 +6138,8 @@
   "trans": [
    "dress up",
    "make up"
-  ]
+  ],
+  "def": "dress oneself up and make oneself look attractive"
  },
  "扫描": {
   "idtrans": [
@@ -6118,7 +6214,8 @@
    "enlarge",
    "magnify",
    "amplify"
-  ]
+  ],
+  "def": "make large"
  },
  "无罪": {
   "idtrans": [
@@ -6127,7 +6224,8 @@
   "trans": [
    "innocent",
    "not guilty"
-  ]
+  ],
+  "def": "not guilty of a specific crime or offense"
  },
  "肮脏": {
   "idtrans": [
@@ -6305,7 +6403,8 @@
   "trans": [
    "kind",
    "cordial"
-  ]
+  ],
+  "def": "having or showing a tender and considerate and helpful nature; used especially of persons and their behavior"
  },
  "倾听": {
   "idtrans": [
@@ -6367,7 +6466,8 @@
   "trans": [
    "pronunciation",
    "pronounce"
-  ]
+  ],
+  "def": "the way in which a word or language is spoken"
  },
  "召唤": {
   "idtrans": [
@@ -6513,7 +6613,8 @@
   "trans": [
    "cross",
    "intersect"
-  ]
+  ],
+  "def": "meet at a point"
  },
  "容忍": {
   "idtrans": [
@@ -6579,7 +6680,8 @@
   "trans": [
    "preview",
    "trailer"
-  ]
+  ],
+  "def": "an advance notice or showing of something to come, such as a film trailer"
  },
  "乘坐": {
   "idtrans": [
@@ -6597,7 +6699,8 @@
    "sorrow",
    "grief",
    "sad"
-  ]
+  ],
+  "def": "a feeling of deep sadness or grief"
  },
  "挫折": {
   "idtrans": [
@@ -6684,7 +6787,8 @@
   "trans": [
    "mutual aid",
    "help each other"
-  ]
+  ],
+  "def": "the practice of helping one another"
  },
  "否决": {
   "idtrans": [
@@ -6759,7 +6863,8 @@
   "trans": [
    "collision",
    "collide"
-  ]
+  ],
+  "def": "an instance of two or more objects striking together violently"
  },
  "众议院": {
   "idtrans": [
@@ -6812,27 +6917,31 @@
    "leader",
    "leadership",
    "lead"
-  ]
+  ],
+  "def": "a person who rules or guides or inspires others"
  },
  "准备": {
   "trans": [
    "prepare",
    "preparation",
    "get ready"
-  ]
+  ],
+  "def": "make ready or suitable or equip in advance for a particular purpose or for some use, event, etc"
  },
  "办法": {
   "trans": [
    "way",
    "method",
    "means"
-  ]
+  ],
+  "def": "a way of doing something, especially a systematic way; implies an orderly logical arrangement (usually in steps)"
  },
  "简单": {
   "trans": [
    "simple",
    "easy"
-  ]
+  ],
+  "def": "having few parts; not complex or complicated or involved"
  },
  "公开": {
   "trans": [
@@ -6846,7 +6955,8 @@
   "trans": [
    "stable",
    "stability"
-  ]
+  ],
+  "def": "resistant to change of position or condition"
  },
  "事实": {
   "trans": [
@@ -6863,7 +6973,8 @@
    "happy",
    "joyful",
    "happiness"
-  ]
+  ],
+  "def": "enjoying or showing or marked by joy or pleasure"
  },
  "按照": {
   "trans": [
@@ -6908,7 +7019,8 @@
  "上帝": {
   "trans": [
    "God"
-  ]
+  ],
+  "def": "the supreme being, creator and ruler of the universe in monotheistic religions"
  },
  "幸福": {
   "trans": [
@@ -6965,7 +7077,8 @@
   "trans": [
    "only",
    "merely"
-  ]
+  ],
+  "def": "and nothing more"
  },
  "信任": {
   "trans": [
@@ -6977,7 +7090,8 @@
   "trans": [
    "way",
    "channel"
-  ]
+  ],
+  "def": "a route or channel by which something is reached or achieved"
  },
  "经费": {
   "trans": [
@@ -7039,7 +7153,8 @@
   "trans": [
    "brave",
    "courageous"
-  ]
+  ],
+  "def": "possessing or displaying courage; able to face and deal with danger or fear without flinching"
  },
  "职责": {
   "trans": [
@@ -7051,7 +7166,8 @@
   "trans": [
    "ingredient",
    "component"
-  ]
+  ],
+  "def": "a component of a mixture or compound"
  },
  "严肃": {
   "trans": [
@@ -7095,7 +7211,8 @@
   "trans": [
    "anonymous",
    "anonymity"
-  ]
+  ],
+  "def": "having no known name or identity or known source"
  },
  "会长": {
   "trans": [
@@ -7108,7 +7225,8 @@
   "trans": [
    "browse",
    "skim"
-  ]
+  ],
+  "def": "look through or read casually; skim"
  },
  "凶手": {
   "trans": [
@@ -7153,7 +7271,8 @@
   "trans": [
    "lifespan",
    "life expectancy"
-  ]
+  ],
+  "def": "the length of time a person, animal or thing lives or functions"
  },
  "发作": {
   "trans": [
@@ -7171,7 +7290,8 @@
  "指望": {
   "trans": [
    "count on"
-  ]
+  ],
+  "def": "rely on; look to with expectation"
  },
  "处女": {
   "trans": [
@@ -11035,7 +11155,8 @@
   "idtrans": [
    "membandingkan",
    "perbandingan"
-  ]
+  ],
+  "def": "examine and note the similarities or differences of"
  },
  "一段": {
   "trans": [
@@ -11054,7 +11175,8 @@
   "idtrans": [
    "semua orang",
    "pemilik"
-  ]
+  ],
+  "def": "every person; all people"
  },
  "奴隶": {
   "idtrans": [
@@ -11075,14 +11197,16 @@
   ],
   "idtrans": [
    "menerima"
-  ]
+  ],
+  "def": "accept and process an application, case or complaint"
  },
  "值得": {
   "trans": [
    "be worth",
    "deserve",
    "worthwhile"
-  ]
+  ],
+  "def": "be worthy or deserving"
  },
  "出价": {
   "idtrans": [
@@ -18474,5 +18598,50 @@
  },
  "字形": {
   "def": "the shape or form of a written character; a glyph"
+ },
+ "政治": {
+  "def": "the activities and affairs involved in governing a state or society"
+ },
+ "个人": {
+  "def": "a single human being as distinct from a group"
+ },
+ "商品": {
+  "def": "goods produced for sale; merchandise"
+ },
+ "纪念": {
+  "def": "an act or object that honors the memory of a person or event"
+ },
+ "风格": {
+  "def": "a distinctive manner of doing, expressing or designing something"
+ },
+ "古代": {
+  "def": "ancient times; the distant past"
+ },
+ "教会": {
+  "def": "a body of Christians organized as a religious community"
+ },
+ "自主": {
+  "def": "acting independently; free to make one's own decisions"
+ },
+ "领先": {
+  "def": "be ahead of others in a race, competition or development"
+ },
+ "活力": {
+  "def": "physical or mental energy and liveliness; vitality"
+ },
+ "局部": {
+  "def": "affecting or limited to a part rather than the whole"
+ },
+ "缺陷": {
+  "def": "an imperfection or flaw that makes something less effective"
+ },
+ "昨日": {
+  "def": "the day before today"
+ },
+ "船长": {
+  "def": "the person in command of a ship"
+ },
+ "恒星": {
+  "def": "a celestial body of hot gases that radiates energy, like the sun"
  }
 }
