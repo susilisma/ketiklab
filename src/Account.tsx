@@ -34,6 +34,28 @@ function suggestEmail(raw: string, typing = false): string | null {
   return raw.slice(0, at + 1) + fixed;
 }
 
+/** The browser's fetch failed: until something says otherwise, the learner's connection is the suspect. */
+const netErrorText = (l: Lang) => T("连不上服务器，检查一下网络再试。",
+  "Tidak bisa terhubung ke server. Cek koneksimu.",
+  "Could not reach the server. Check your connection.", l);
+/** The site's own origin answered but the sign-in server did not: the learner's connection works,
+ *  so "check your connection" would blame it for a server that is down (the Supabase project was
+ *  frozen from 2026-11-28 and every sign-in ended in the network wording). Practice is local first. */
+const serverDownText = (l: Lang) => T("登录服务器暂时连不上（你的网络是通的）。练习不受影响，进度照常保存在这台设备上。",
+  "Server akun sedang tidak bisa dihubungi (koneksimu baik-baik saja). Latihan tetap jalan dan progres tetap tersimpan di perangkat ini.",
+  "The sign-in server cannot be reached right now (your connection is fine). Practice keeps working and your progress stays saved on this device.", l);
+/** One bounded request to a tiny file of the app itself. HEAD is never handled by public/sw.js
+ *  (it answers GET only), so an offline browser cannot be answered from the worker's cache, and
+ *  no-store keeps the HTTP cache out of it. 2.5 s caps the wait for an offline learner. */
+async function originAnswers(): Promise<boolean> {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), 2500);
+  try {
+    const r = await fetch(new URL("favicon.svg", document.baseURI).href, { method: "HEAD", cache: "no-store", signal: ctl.signal });
+    return r.ok;
+  } catch { return false; } finally { clearTimeout(t); }
+}
+
 /** Supabase speaks English error codes; learners deserve their own language. */
 function humanError(e: unknown, l: Lang): string {
   const ae = (e && typeof e === "object" ? e : {}) as { name?: string; status?: number; message?: string; code?: string };
@@ -51,9 +73,7 @@ function humanError(e: unknown, l: Lang): string {
   // Firefox "NetworkError…", Safari "Load failed" — so the error class is checked
   // first and the text only as a fallback.
   if (ae.name === "AuthRetryableFetchError" || ae.status === 0 || m.includes("failed to fetch") || m.includes("network") || m.includes("load failed") || m.includes("offline"))
-    return T("连不上服务器，检查一下网络再试。",
-             "Tidak bisa terhubung ke server. Cek koneksimu.",
-             "Could not reach the server. Check your connection.", l);
+    return netErrorText(l);
   if (m.includes("sync timed out"))
     return T("同步没有响应，请稍后再试。",
              "Sinkronisasi tidak merespons. Coba lagi nanti.",
@@ -223,6 +243,19 @@ export function Account({ uiLang, name, onName }: {
   // the prefix of the name field's failure line: a later save that succeeds clears that line and no other
   const notSaved = T("名字没有保存：", "Nama tidak tersimpan: ", "The name was not saved: ", uiLang);
   const stamp = () => new Date().toLocaleTimeString(uiLang === "zh" ? "zh-CN" : uiLang === "id" ? "id-ID" : "en-US");
+
+  // A fetch failure reads as "check your connection" at first; if the app's own origin answers,
+  // the connection is fine and it is the sign-in server that is down, so the line says that instead.
+  // A prefix (the "not saved" note) is kept. A real offline case keeps the network wording.
+  useEffect(() => {
+    const net = netErrorText(uiLang);
+    if (!err.endsWith(net)) return;
+    let live = true;
+    originAnswers().then(ok => {
+      if (live && ok) setErr(cur => cur.endsWith(net) ? cur.slice(0, cur.length - net.length) + serverDownText(uiLang) : cur);
+    });
+    return () => { live = false; };
+  }, [err, uiLang]);
 
   useEffect(() => {
     // a first link that finished while the learner was practising: its restore (and reload) now
