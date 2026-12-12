@@ -548,7 +548,7 @@ html.dark{color-scheme:dark}.dark .language option,.dark .setting option,.dark .
 
 /* reading titles were cut to one line at 1024-1439px where the library column is 240-300px wide,
    so three "Gurindam Pasal…" rows read the same; the title now wraps instead */
-.reading-list b{white-space:normal}
+.reading-list b,.reading-list small{white-space:normal}
 
 /* at >=1280px wide and <=800px tall the nav row is 40px, but an Indonesian label (or an English
    one beside a due badge) needs two lines and spilled 1px over the next row */
