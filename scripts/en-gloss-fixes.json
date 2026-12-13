@@ -46227,6 +46227,10 @@
    "idtrans": [
     "menyeringai",
     "seringai"
+   ],
+   "trans": [
+    "露齿而笑",
+    "咧嘴笑"
    ]
   },
   "inherently": {
@@ -46298,6 +46302,10 @@
   "foreman": {
    "idtrans": [
     "mandor"
+   ],
+   "trans": [
+    "工头",
+    "领班"
    ]
   },
   "liaison": {
@@ -46341,6 +46349,11 @@
     "jubah",
     "mantel",
     "selubung"
+   ],
+   "trans": [
+    "斗篷",
+    "披风",
+    "遮盖物"
    ]
   },
   "dwell": {
@@ -46384,18 +46397,33 @@
    "idtrans": [
     "pembersihan",
     "menyingkirkan"
+   ],
+   "trans": [
+    "清洗",
+    "清除",
+    "肃清"
    ]
   },
   "wary": {
    "idtrans": [
     "waspada",
     "berhati-hati"
+   ],
+   "trans": [
+    "警惕的",
+    "谨慎的",
+    "小心翼翼的"
    ]
   },
   "belongings": {
    "idtrans": [
     "barang-barang",
     "harta benda"
+   ],
+   "trans": [
+    "财物",
+    "所有物",
+    "行李"
    ]
   },
   "bun": {
@@ -46438,7 +46466,7 @@
     "行星的"
    ],
    "idtrans": [
-    "planet"
+    "planeter"
    ],
    "def": "relating to a planet or planets"
   },
@@ -46780,7 +46808,11 @@
    ]
   },
   "duct": {
-   "def": "a tube or channel that carries air, liquid or cables"
+   "def": "a tube or channel that carries air, liquid or cables",
+   "idtrans": [
+    "saluran",
+    "pipa"
+   ]
   },
   "stabbing": {
    "idtrans": [
@@ -46791,6 +46823,10 @@
   "dominating": {
    "trans": [
     "支配的"
+   ],
+   "idtrans": [
+    "mendominasi",
+    "dominan"
    ]
   },
   "snail": {
@@ -46883,6 +46919,11 @@
     "俗气的",
     "低劣的",
     "廉价的"
+   ],
+   "idtrans": [
+    "murahan",
+    "norak",
+    "picisan"
    ]
   },
   "flyer": {
@@ -46890,6 +46931,10 @@
     "传单",
     "宣传单",
     "飞行员"
+   ],
+   "idtrans": [
+    "selebaran",
+    "brosur"
    ]
   },
   "mastery": {
@@ -47058,6 +47103,10 @@
     "翻转",
     "翻书页",
     "翻动书页"
+   ],
+   "idtrans": [
+    "membalik",
+    "membolak-balik"
    ]
   },
   "hoax": {
@@ -47157,6 +47206,11 @@
     "令人不安的",
     "使心烦",
     "打扰"
+   ],
+   "idtrans": [
+    "menjengkelkan",
+    "menyedihkan",
+    "mengecewakan"
    ]
   },
   "compelled": {
@@ -47223,6 +47277,11 @@
     "狂欢",
     "大吃大喝",
     "放纵"
+   ],
+   "idtrans": [
+    "makan berlebihan",
+    "melahap",
+    "pesta pora"
    ]
   },
   "evangelical": {
@@ -50171,6 +50230,1138 @@
     "menggetarkan hati",
     "menggembirakan",
     "sensasi"
+   ]
+  },
+  "scarlet": {
+   "trans": [
+    "猩红色",
+    "鲜红色"
+   ]
+  },
+  "adapter": {
+   "idtrans": [
+    "adaptor"
+   ]
+  },
+  "adjustable": {
+   "idtrans": [
+    "dapat disetel",
+    "dapat disesuaikan"
+   ]
+  },
+  "adulthood": {
+   "trans": [
+    "成年",
+    "成年期"
+   ]
+  },
+  "attendant": {
+   "trans": [
+    "服务员",
+    "侍者",
+    "随从"
+   ]
+  },
+  "brutality": {
+   "idtrans": [
+    "kebrutalan",
+    "kekejaman",
+    "kebiadaban"
+   ]
+  },
+  "caste": {
+   "trans": [
+    "种姓",
+    "等级"
+   ]
+  },
+  "cellar": {
+   "idtrans": [
+    "ruang bawah tanah",
+    "gudang bawah tanah"
+   ]
+  },
+  "cinematic": {
+   "idtrans": [
+    "sinematik"
+   ],
+   "trans": [
+    "电影的",
+    "电影般的"
+   ]
+  },
+  "climax": {
+   "trans": [
+    "高潮",
+    "顶点"
+   ]
+  },
+  "crimson": {
+   "idtrans": [
+    "merah tua",
+    "merah darah"
+   ],
+   "trans": [
+    "深红色",
+    "绯红"
+   ]
+  },
+  "cultivated": {
+   "idtrans": [
+    "dibudidayakan",
+    "berbudaya"
+   ]
+  },
+  "incurred": {
+   "idtrans": [
+    "menanggung",
+    "mengalami",
+    "mendatangkan"
+   ]
+  },
+  "mare": {
+   "idtrans": [
+    "kuda betina"
+   ]
+  },
+  "muddy": {
+   "idtrans": [
+    "berlumpur",
+    "keruh"
+   ],
+   "trans": [
+    "泥泞的",
+    "沾满泥的",
+    "浑浊的"
+   ]
+  },
+  "nominal": {
+   "trans": [
+    "名义上的",
+    "象征性的",
+    "名词性的"
+   ]
+  },
+  "pairing": {
+   "idtrans": [
+    "pemasangan",
+    "pasangan"
+   ],
+   "trans": [
+    "配对",
+    "成对",
+    "搭配"
+   ]
+  },
+  "restless": {
+   "idtrans": [
+    "gelisah",
+    "resah",
+    "tidak bisa diam"
+   ]
+  },
+  "sap": {
+   "idtrans": [
+    "getah",
+    "cairan tumbuhan"
+   ]
+  },
+  "segregation": {
+   "trans": [
+    "隔离",
+    "种族隔离",
+    "分离"
+   ]
+  },
+  "shaken": {
+   "idtrans": [
+    "terguncang",
+    "diguncang",
+    "gemetar"
+   ]
+  },
+  "strait": {
+   "trans": [
+    "海峡",
+    "困境"
+   ]
+  },
+  "suppressed": {
+   "idtrans": [
+    "tertekan",
+    "ditekan",
+    "terpendam"
+   ]
+  },
+  "accumulation": {
+   "idtrans": [
+    "akumulasi",
+    "penumpukan",
+    "timbunan"
+   ],
+   "trans": [
+    "积累",
+    "积聚",
+    "堆积"
+   ]
+  },
+  "admiration": {
+   "idtrans": [
+    "kekaguman",
+    "penghargaan"
+   ]
+  },
+  "aesthetics": {
+   "idtrans": [
+    "estetika"
+   ]
+  },
+  "asserted": {
+   "idtrans": [
+    "ditegaskan",
+    "dinyatakan"
+   ]
+  },
+  "barker": {
+   "trans": [
+    "招揽顾客的人"
+   ]
+  },
+  "billing": {
+   "idtrans": [
+    "penagihan",
+    "tagihan"
+   ]
+  },
+  "booty": {
+   "idtrans": [
+    "rampasan",
+    "jarahan"
+   ]
+  },
+  "bravery": {
+   "idtrans": [
+    "keberanian"
+   ]
+  },
+  "browse": {
+   "idtrans": [
+    "melihat-lihat",
+    "menjelajah",
+    "membaca sekilas"
+   ]
+  },
+  "buff": {
+   "idtrans": [
+    "penggemar",
+    "pencinta"
+   ],
+   "trans": [
+    "爱好者",
+    "迷",
+    "浅黄色"
+   ]
+  },
+  "commence": {
+   "idtrans": [
+    "memulai",
+    "dimulai"
+   ]
+  },
+  "congratulate": {
+   "idtrans": [
+    "memberi selamat",
+    "mengucapkan selamat"
+   ]
+  },
+  "cynical": {
+   "trans": [
+    "愤世嫉俗的",
+    "怀疑的"
+   ]
+  },
+  "echoes": {
+   "idtrans": [
+    "gema",
+    "gaung",
+    "kumandang"
+   ]
+  },
+  "elastic": {
+   "idtrans": [
+    "elastis",
+    "karet"
+   ],
+   "trans": [
+    "有弹性的",
+    "松紧带"
+   ]
+  },
+  "fetish": {
+   "trans": [
+    "迷恋",
+    "恋物癖",
+    "物神"
+   ]
+  },
+  "happiest": {
+   "idtrans": [
+    "paling bahagia",
+    "terbahagia"
+   ]
+  },
+  "lumber": {
+   "trans": [
+    "木材",
+    "木料"
+   ]
+  },
+  "marital": {
+   "idtrans": [
+    "perkawinan",
+    "pernikahan"
+   ]
+  },
+  "nineteen": {
+   "idtrans": [
+    "sembilan belas"
+   ]
+  },
+  "orbital": {
+   "idtrans": [
+    "orbital",
+    "orbit"
+   ]
+  },
+  "patriotism": {
+   "idtrans": [
+    "patriotisme",
+    "cinta tanah air"
+   ]
+  },
+  "rested": {
+   "idtrans": [
+    "segar kembali",
+    "cukup istirahat"
+   ],
+   "trans": [
+    "休息好的",
+    "精力恢复的"
+   ]
+  },
+  "sermon": {
+   "idtrans": [
+    "khotbah",
+    "ceramah"
+   ]
+  },
+  "sucker": {
+   "idtrans": [
+    "orang yang mudah ditipu",
+    "pengisap"
+   ],
+   "trans": [
+    "容易受骗的人",
+    "吸盘",
+    "棒棒糖"
+   ]
+  },
+  "superiority": {
+   "idtrans": [
+    "keunggulan",
+    "superioritas"
+   ]
+  },
+  "supervised": {
+   "idtrans": [
+    "diawasi"
+   ]
+  },
+  "surreal": {
+   "idtrans": [
+    "surealis",
+    "tidak nyata"
+   ]
+  },
+  "tease": {
+   "idtrans": [
+    "menggoda",
+    "mengejek",
+    "ejekan"
+   ]
+  },
+  "unreal": {
+   "idtrans": [
+    "tidak nyata",
+    "khayal"
+   ]
+  },
+  "vibration": {
+   "idtrans": [
+    "getaran",
+    "vibrasi"
+   ]
+  },
+  "wartime": {
+   "idtrans": [
+    "masa perang"
+   ]
+  },
+  "abdominal": {
+   "idtrans": [
+    "perut",
+    "abdominal"
+   ]
+  },
+  "awaited": {
+   "idtrans": [
+    "dinanti-nantikan",
+    "ditunggu"
+   ]
+  },
+  "citrus": {
+   "idtrans": [
+    "jeruk",
+    "sitrus"
+   ]
+  },
+  "clad": {
+   "idtrans": [
+    "berpakaian",
+    "berlapis"
+   ]
+  },
+  "competence": {
+   "idtrans": [
+    "kompetensi",
+    "kemampuan",
+    "kecakapan"
+   ]
+  },
+  "constituent": {
+   "idtrans": [
+    "unsur",
+    "komponen",
+    "pemilih"
+   ],
+   "trans": [
+    "成分",
+    "组成部分",
+    "选民"
+   ]
+  },
+  "dictate": {
+   "idtrans": [
+    "mendikte",
+    "menentukan"
+   ]
+  },
+  "electromagnetic": {
+   "idtrans": [
+    "elektromagnetik"
+   ]
+  },
+  "improper": {
+   "idtrans": [
+    "tidak pantas",
+    "tidak patut",
+    "tidak layak"
+   ]
+  },
+  "influx": {
+   "idtrans": [
+    "arus masuk",
+    "masuknya",
+    "serbuan"
+   ]
+  },
+  "installment": {
+   "idtrans": [
+    "cicilan",
+    "angsuran"
+   ]
+  },
+  "kernel": {
+   "idtrans": [
+    "inti biji",
+    "biji",
+    "kernel"
+   ]
+  },
+  "miner": {
+   "idtrans": [
+    "penambang",
+    "buruh tambang"
+   ]
+  },
+  "mosaic": {
+   "idtrans": [
+    "mosaik"
+   ]
+  },
+  "mustang": {
+   "idtrans": [
+    "kuda mustang"
+   ]
+  },
+  "priceless": {
+   "idtrans": [
+    "tak ternilai",
+    "sangat berharga"
+   ]
+  },
+  "swipe": {
+   "idtrans": [
+    "menggesek",
+    "mengusap",
+    "memukul"
+   ],
+   "trans": [
+    "刷",
+    "滑动",
+    "猛击"
+   ]
+  },
+  "tang": {
+   "idtrans": [
+    "rasa tajam",
+    "aroma menyengat"
+   ]
+  },
+  "tolerant": {
+   "idtrans": [
+    "toleran",
+    "bertoleransi",
+    "sabar"
+   ]
+  },
+  "toxicity": {
+   "idtrans": [
+    "toksisitas",
+    "daya racun"
+   ]
+  },
+  "wrapping": {
+   "idtrans": [
+    "membungkus",
+    "pembungkus",
+    "kertas pembungkus"
+   ]
+  },
+  "affirmative": {
+   "idtrans": [
+    "afirmatif",
+    "positif"
+   ]
+  },
+  "archaeology": {
+   "idtrans": [
+    "arkeologi"
+   ]
+  },
+  "arse": {
+   "idtrans": [
+    "pantat",
+    "bokong"
+   ],
+   "trans": [
+    "屁股"
+   ]
+  },
+  "attained": {
+   "idtrans": [
+    "tercapai",
+    "diraih"
+   ]
+  },
+  "autopsy": {
+   "idtrans": [
+    "autopsi",
+    "bedah mayat"
+   ]
+  },
+  "brightness": {
+   "idtrans": [
+    "kecerahan",
+    "terang"
+   ]
+  },
+  "brushed": {
+   "idtrans": [
+    "disikat",
+    "diusap"
+   ]
+  },
+  "colt": {
+   "idtrans": [
+    "anak kuda jantan"
+   ]
+  },
+  "deportation": {
+   "trans": [
+    "驱逐出境",
+    "遣返"
+   ]
+  },
+  "deserving": {
+   "idtrans": [
+    "layak",
+    "pantas"
+   ]
+  },
+  "discourage": {
+   "idtrans": [
+    "mencegah",
+    "mematahkan semangat",
+    "menghalangi"
+   ]
+  },
+  "distressed": {
+   "idtrans": [
+    "tertekan",
+    "sedih",
+    "kesusahan"
+   ],
+   "trans": [
+    "苦恼的",
+    "痛苦的",
+    "陷入困境的"
+   ]
+  },
+  "dungeon": {
+   "idtrans": [
+    "penjara bawah tanah"
+   ]
+  },
+  "fiery": {
+   "idtrans": [
+    "berapi-api",
+    "bersemangat",
+    "menyala"
+   ]
+  },
+  "flux": {
+   "trans": [
+    "不断变化",
+    "流动",
+    "通量"
+   ]
+  },
+  "goofy": {
+   "idtrans": [
+    "konyol",
+    "bodoh",
+    "lucu"
+   ]
+  },
+  "immensely": {
+   "trans": [
+    "极大地",
+    "非常"
+   ]
+  },
+  "indicative": {
+   "idtrans": [
+    "menunjukkan",
+    "indikatif"
+   ],
+   "trans": [
+    "表明的",
+    "指示的",
+    "直陈语气"
+   ]
+  },
+  "inexpensive": {
+   "idtrans": [
+    "murah",
+    "tidak mahal"
+   ]
+  },
+  "majestic": {
+   "idtrans": [
+    "megah",
+    "agung"
+   ]
+  },
+  "offend": {
+   "idtrans": [
+    "menyinggung",
+    "menyakiti hati"
+   ]
+  },
+  "piercing": {
+   "idtrans": [
+    "melengking",
+    "menusuk",
+    "tajam"
+   ],
+   "trans": [
+    "尖锐的",
+    "刺耳的",
+    "穿孔"
+   ]
+  },
+  "poisonous": {
+   "idtrans": [
+    "beracun",
+    "berbisa"
+   ]
+  },
+  "pretended": {
+   "idtrans": [
+    "pura-pura",
+    "berpura-pura",
+    "palsu"
+   ]
+  },
+  "riches": {
+   "idtrans": [
+    "kekayaan",
+    "harta"
+   ]
+  },
+  "sandstone": {
+   "idtrans": [
+    "batu pasir"
+   ]
+  },
+  "satisfactory": {
+   "idtrans": [
+    "memuaskan",
+    "memadai"
+   ]
+  },
+  "secrecy": {
+   "idtrans": [
+    "kerahasiaan"
+   ]
+  },
+  "seeded": {
+   "idtrans": [
+    "unggulan",
+    "berbiji"
+   ]
+  },
+  "skipping": {
+   "idtrans": [
+    "melewatkan",
+    "melompati"
+   ]
+  },
+  "springer": {
+   "idtrans": [
+    "anjing springer"
+   ],
+   "trans": [
+    "史宾格犬",
+    "待产的母牛"
+   ]
+  },
+  "summed": {
+   "idtrans": [
+    "menjumlahkan",
+    "meringkas",
+    "merangkum"
+   ]
+  },
+  "abdomen": {
+   "trans": [
+    "腹部",
+    "肚子"
+   ]
+  },
+  "bedtime": {
+   "idtrans": [
+    "waktu tidur"
+   ]
+  },
+  "blush": {
+   "idtrans": [
+    "tersipu",
+    "merona",
+    "perona pipi"
+   ],
+   "trans": [
+    "脸红",
+    "腮红"
+   ]
+  },
+  "booster": {
+   "trans": [
+    "加强剂",
+    "助推器",
+    "增强器"
+   ]
+  },
+  "cleansing": {
+   "idtrans": [
+    "pembersihan",
+    "membersihkan"
+   ]
+  },
+  "complementary": {
+   "idtrans": [
+    "saling melengkapi",
+    "komplementer"
+   ]
+  },
+  "contend": {
+   "idtrans": [
+    "bersaing",
+    "berpendapat",
+    "berselisih"
+   ]
+  },
+  "culinary": {
+   "idtrans": [
+    "kuliner",
+    "masak-memasak"
+   ],
+   "trans": [
+    "烹饪的",
+    "烹调的"
+   ]
+  },
+  "din": {
+   "idtrans": [
+    "hiruk-pikuk",
+    "kebisingan"
+   ],
+   "trans": [
+    "喧闹声",
+    "嘈杂声"
+   ]
+  },
+  "discrete": {
+   "trans": [
+    "离散的",
+    "分立的",
+    "独立的"
+   ]
+  },
+  "eminent": {
+   "idtrans": [
+    "terkemuka",
+    "ternama",
+    "terpandang"
+   ]
+  },
+  "hardship": {
+   "idtrans": [
+    "kesulitan",
+    "kesusahan",
+    "penderitaan"
+   ]
+  },
+  "hen": {
+   "idtrans": [
+    "ayam betina",
+    "induk ayam"
+   ]
+  },
+  "implication": {
+   "trans": [
+    "影响",
+    "含意",
+    "暗示"
+   ]
+  },
+  "insecurity": {
+   "idtrans": [
+    "rasa tidak aman",
+    "ketidakamanan",
+    "rasa minder"
+   ]
+  },
+  "liabilities": {
+   "idtrans": [
+    "kewajiban",
+    "utang",
+    "liabilitas"
+   ]
+  },
+  "overlapping": {
+   "idtrans": [
+    "tumpang tindih",
+    "bertumpang tindih"
+   ],
+   "trans": [
+    "重叠的",
+    "交叠的"
+   ]
+  },
+  "rue": {
+   "idtrans": [
+    "menyesali",
+    "penyesalan"
+   ]
+  },
+  "sparkling": {
+   "idtrans": [
+    "berkilauan",
+    "berkilau",
+    "bersoda"
+   ]
+  },
+  "submitting": {
+   "idtrans": [
+    "menyerahkan",
+    "mengajukan",
+    "tunduk"
+   ]
+  },
+  "tame": {
+   "trans": [
+    "驯服的",
+    "温顺的",
+    "平淡的"
+   ]
+  },
+  "tanner": {
+   "idtrans": [
+    "penyamak kulit"
+   ],
+   "trans": [
+    "制革工人",
+    "鞣皮工"
+   ]
+  },
+  "tipping": {
+   "idtrans": [
+    "memberi tip",
+    "memiringkan"
+   ]
+  },
+  "topping": {
+   "idtrans": [
+    "taburan",
+    "lapisan atas"
+   ],
+   "trans": [
+    "浇头",
+    "配料"
+   ]
+  },
+  "upstream": {
+   "idtrans": [
+    "hulu",
+    "ke hulu"
+   ]
+  },
+  "vapor": {
+   "idtrans": [
+    "uap",
+    "uap air"
+   ]
+  },
+  "woven": {
+   "idtrans": [
+    "tenunan",
+    "ditenun",
+    "anyaman"
+   ]
+  },
+  "ambush": {
+   "idtrans": [
+    "penyergapan",
+    "serangan mendadak",
+    "menyergap"
+   ]
+  },
+  "canton": {
+   "idtrans": [
+    "kanton",
+    "wilayah"
+   ],
+   "trans": [
+    "州",
+    "行政区"
+   ]
+  },
+  "colourful": {
+   "idtrans": [
+    "berwarna-warni",
+    "penuh warna"
+   ]
+  },
+  "comrade": {
+   "trans": [
+    "同志",
+    "战友",
+    "伙伴"
+   ]
+  },
+  "convertible": {
+   "idtrans": [
+    "mobil atap terbuka",
+    "konvertibel"
+   ]
+  },
+  "deity": {
+   "idtrans": [
+    "dewa",
+    "dewata",
+    "ilah"
+   ]
+  },
+  "desperation": {
+   "idtrans": [
+    "keputusasaan",
+    "putus asa"
+   ]
+  },
+  "disposed": {
+   "idtrans": [
+    "cenderung",
+    "bersedia"
+   ],
+   "trans": [
+    "倾向于的",
+    "愿意的"
+   ]
+  },
+  "doctoral": {
+   "idtrans": [
+    "doktoral"
+   ]
+  },
+  "drifting": {
+   "idtrans": [
+    "hanyut",
+    "terapung",
+    "mengembara"
+   ]
+  },
+  "edged": {
+   "idtrans": [
+    "bertepi",
+    "bermata"
+   ]
+  },
+  "harassed": {
+   "idtrans": [
+    "terganggu",
+    "dilecehkan"
+   ],
+   "trans": [
+    "被骚扰的",
+    "疲于应付的",
+    "烦恼的"
+   ]
+  },
+  "hesitation": {
+   "idtrans": [
+    "keraguan",
+    "kebimbangan"
+   ]
+  },
+  "impairment": {
+   "idtrans": [
+    "gangguan",
+    "kerusakan",
+    "hendaya"
+   ]
+  },
+  "intricate": {
+   "idtrans": [
+    "rumit",
+    "berbelit-belit"
+   ]
+  },
+  "meltdown": {
+   "idtrans": [
+    "pelelehan inti reaktor",
+    "kehancuran total"
+   ]
+  },
+  "ministerial": {
+   "idtrans": [
+    "kementerian",
+    "tingkat menteri"
+   ],
+   "trans": [
+    "部长的",
+    "内阁的"
+   ]
+  },
+  "mocking": {
+   "trans": [
+    "嘲弄的",
+    "嘲笑的"
+   ]
+  },
+  "mystical": {
+   "idtrans": [
+    "mistis",
+    "mistik",
+    "gaib"
+   ]
+  },
+  "plum": {
+   "idtrans": [
+    "prem",
+    "buah plum"
+   ],
+   "trans": [
+    "李子",
+    "梅子"
+   ]
+  },
+  "plural": {
+   "idtrans": [
+    "jamak",
+    "plural"
+   ],
+   "trans": [
+    "复数",
+    "复数的"
+   ]
+  },
+  "portrayal": {
+   "idtrans": [
+    "penggambaran",
+    "gambaran"
+   ],
+   "trans": [
+    "描绘",
+    "刻画",
+    "描写"
+   ]
+  },
+  "replicate": {
+   "idtrans": [
+    "mereplikasi",
+    "meniru",
+    "menggandakan"
+   ],
+   "trans": [
+    "复制",
+    "重复"
+   ]
+  },
+  "retaliation": {
+   "idtrans": [
+    "pembalasan",
+    "balas dendam"
+   ]
+  },
+  "rooting": {
+   "idtrans": [
+    "perakaran",
+    "berakar"
+   ]
+  },
+  "safeguard": {
+   "trans": [
+    "保护",
+    "保障",
+    "防护措施"
+   ]
+  },
+  "sewage": {
+   "idtrans": [
+    "limbah",
+    "air limbah"
    ]
   }
  },
