@@ -10507,10 +10507,10 @@
    "fingerprint": "en-core-sense-flag-def-zh-marginal-43-rows",
    "title": "en-core 43 行（VG1 ↻ 30 + VG2 SENSE-FLAG 13）的 def / zh 教 WordNet 边缘义（fall=秋、match=火柴、interest=利息、china=瓷器、trump=吹喇叭、net=互联网、transport=分子跨膜…），印尼列今日已改领首义，三列不一致",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "需 def + trans 两读者 + 核验者一并改；是否授权列入 12-09 需要主人决定 #5；名单见 vg-2026-12-09.md",
-   "date": "2026-12-09"
+   "status": "fixed",
+   "commit": "351c13b",
+   "reason": "按常设决定「错误的释义要修」：30 行 61 字段已改；measure/bother/consent 驳回；rick 归专名项；defined/attached 中文行分歧留账",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "restore-keeps-second-colon-key",
@@ -10597,10 +10597,10 @@
    "fingerprint": "en-core-sense-flag-def-zh-marginal-batch2",
    "title": "en-core 1440–2589 另 21 行 def / zh 教 WordNet 边缘义而印尼列今日改领首义（charged 电、defined、attached、bound、tons / scores、trail、handed、bother、shell 炮弹、consent、gaming 赌、regard、fancy、fighter 战机、underground 地铁、relation、nuts、instant、blues、baseball、sec）",
    "priority": "P2",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "与 en-core-sense-flag-def-zh-marginal-43-rows 同一主人项：是否授权按两读者 + 核验者路线改 def / trans",
-   "date": "2026-12-10"
+   "status": "fixed",
+   "commit": "351c13b",
+   "reason": "按常设决定「错误的释义要修」：30 行 61 字段已改；measure/bother/consent 驳回；rick 归专名项；defined/attached 中文行分歧留账",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-side-issues-from-def-readers-2026-12-10",
@@ -10885,10 +10885,10 @@
    "fingerprint": "en-core-zh-def-split-2026-12-12",
    "title": "en-core conditions / sitting / board 中文行撰写者分歧",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "明日第三写者",
-   "date": "2026-12-12"
+   "status": "fixed",
+   "commit": "351c13b",
+   "reason": "conditions/sitting/board 中文行与定义读者 + 核验者一致后已改",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-core-trans-side-issues-2026-12-12",
@@ -10912,19 +10912,19 @@
    "fingerprint": "gloss-split-2026-12-13",
    "title": "核验者与读者替换值不一致 12 条：zh-core 使用/以为/全体/睡觉/原文 def、一年/一场/一口 trans、针对/坚持 idtrans；en-core miller、assumed",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "明日第三读者",
-   "date": "2026-12-13"
+   "status": "fixed",
+   "commit": "108277e",
+   "reason": "第三读者 + 核验者：9 条已改（351c13b assumed、108277e 8 条），使用/一场 无误，miller 归主人",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-core-sense-flag-2026-12-13",
    "title": "en-core abuse/measure/plot/yard/server/rick 中文行教边缘义",
    "priority": "P2",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "sense-flag 主人项",
-   "date": "2026-12-13"
+   "status": "fixed",
+   "commit": "351c13b",
+   "reason": "按常设决定「错误的释义要修」：30 行 61 字段已改；measure/bother/consent 驳回；rick 归专名项；defined/attached 中文行分歧留账",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-core-proper-names",
@@ -10952,6 +10952,78 @@
    "commit": "",
    "reason": "照列",
    "date": "2026-12-13"
+  },
+  {
+   "fingerprint": "en-upper-full-read-2026-12-14",
+   "title": "en-upper 全读 625 处释义错误（中文 247 / 印尼 378，空印尼 160）",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "82ba840 5e1b27b 2b90eb5",
+   "reason": "读者 + 核验者一致",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "en-academic-full-read-2026-12-14",
+   "title": "en-academic 全读 216 处释义错误（中文 56 / 印尼 160，空印尼 106）",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "b717ac4 2cbd2a3",
+   "reason": "读者 + 核验者一致",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "en-toefl-heteronym-phonetics",
+   "title": "en-toefl 多读音词音标取 CMUdict 第一变体：18 处与首义不符",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "686075c",
+   "reason": "读者选变体、核验者一致；以脚本 ipa() 生成并钉入",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "en-toefl-pool-stale-idtrans",
+   "title": "en-toefl 印尼列滞后于 en-* 池（18 + 45 行）",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "85f8d8b af589a1",
+   "reason": "build-toefl-dict.py --refresh；以后每次改 en-* 印尼列后都应 refresh",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "gloss-split-2026-12-14",
+   "title": "读者与核验者分歧 26 条（en-upper 11、en-academic 13、en-core defined/attached）+ 印尼项含括号 6 条 + assumed 印尼列 + en-toefl bow 中文行",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "明日第三读者",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "en-lists-proper-name-headwords-2026-12-14",
+   "title": "en-upper/en-academic 专名缩写词头 24 个（rpm psi lucifer airbus dal andromeda mrna marseille levant somerset das afghan brit veronica amelia meg raj kylie sawyer adobe bach chevy ling rad）",
+   "priority": "P3",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "与 en-core-proper-names 同一主人项",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "dictation-random-clipped-320-en",
+   "title": "英文界面 320 宽听写行「Random」在横向滚动条中半露",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "条带 overflow-x:auto 为设计，可滚动到达",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "backend-frozen-2026-12-14",
+   "title": "登录后端 spnvuseebxnacjfmfupm 仍冻结",
+   "priority": "P2",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "照列",
+   "date": "2026-12-14"
   }
  ]
 }
