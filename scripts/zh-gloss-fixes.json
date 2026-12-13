@@ -2431,7 +2431,8 @@
   "idtrans": [
    "mengira",
    "menyangka"
-  ]
+  ],
+  "def": "to believe or assume something is so, often wrongly"
  },
  "功能": {
   "idtrans": [
@@ -7243,7 +7244,8 @@
    "seluruh",
    "semua",
    "keseluruhan"
-  ]
+  ],
+  "def": "all the members of a group; the whole group"
  },
  "同一": {
   "trans": [
@@ -7255,7 +7257,8 @@
  "睡觉": {
   "trans": [
    "sleep"
-  ]
+  ],
+  "def": "to rest with the eyes closed and the mind unconscious, usually at night"
  },
  "仅仅": {
   "trans": [
@@ -18279,6 +18282,11 @@
   "trans": [
    "be aimed at",
    "target"
+  ],
+  "idtrans": [
+   "menyasar",
+   "ditujukan kepada",
+   "terhadap"
   ]
  },
  "法庭": {
@@ -19321,6 +19329,11 @@
    "persist",
    "insist",
    "stick to"
+  ],
+  "idtrans": [
+   "bertahan",
+   "berpegang teguh",
+   "bersikeras"
   ]
  },
  "意思": {
@@ -20733,6 +20746,11 @@
    "sesuap",
    "seteguk",
    "gigitan"
+  ],
+  "trans": [
+   "a mouthful",
+   "a bite",
+   "a sip"
   ]
  },
  "想像": {
@@ -20864,7 +20882,8 @@
   "trans": [
    "original text",
    "original"
-  ]
+  ],
+  "def": "the original text from which a translation or quotation is taken"
  },
  "演说": {
   "idtrans": [
@@ -21042,6 +21061,12 @@
    "but",
    "however",
    "only"
+  ]
+ },
+ "一年": {
+  "trans": [
+   "one year",
+   "a year"
   ]
  }
 }
