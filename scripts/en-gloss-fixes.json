@@ -48049,7 +48049,8 @@
     "menahan",
     "bertahan",
     "menanggung"
-   ]
+   ],
+   "usphone": "ɪndˈʊr"
   },
   "surge": {
    "idtrans": [
@@ -48414,7 +48415,8 @@
     "组织",
     "薄纸",
     "面巾纸"
-   ]
+   ],
+   "usphone": "tˈɪʃu"
   },
   "encounter": {
    "trans": [
@@ -48460,7 +48462,8 @@
     "估计",
     "估算",
     "预测"
-   ]
+   ],
+   "usphone": "ˈɛstəmˌeɪt"
   },
   "productive": {
    "trans": [
@@ -48793,7 +48796,8 @@
     "提炼",
     "摘录",
     "引文"
-   ]
+   ],
+   "usphone": "ɪkstrˈækt"
   },
   "tone": {
    "trans": [
@@ -48872,7 +48876,47 @@
    "idtrans": [
     "benturan",
     "dampak"
-   ]
+   ],
+   "usphone": "ˈɪmpækt"
+  },
+  "associate": {
+   "usphone": "əsˈoʊsiˌeɪt"
+  },
+  "combine": {
+   "usphone": "kəmbˈaɪn"
+  },
+  "decade": {
+   "usphone": "dˈɛkeɪd"
+  },
+  "recall": {
+   "usphone": "rɪkˈɔl"
+  },
+  "coordinate": {
+   "usphone": "koʊˈɔrdənˌeɪt"
+  },
+  "elaborate": {
+   "usphone": "ɪlˈæbɝˌeɪt"
+  },
+  "convert": {
+   "usphone": "kənvˈɝt"
+  },
+  "attribute": {
+   "usphone": "ətrˈɪbjˌut"
+  },
+  "survey": {
+   "usphone": "sˈɝvˌeɪ"
+  },
+  "converse": {
+   "usphone": "kənvˈɝs"
+  },
+  "extraordinary": {
+   "usphone": "ɪkstrˈɔrdənˌɛri"
+  },
+  "discount": {
+   "usphone": "dˈɪskaʊnt"
+  },
+  "duplicate": {
+   "usphone": "dˈupləkˌeɪt"
   }
  },
  "en-business": {
