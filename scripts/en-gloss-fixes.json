@@ -7490,7 +7490,13 @@
     "meninggalkan",
     "pergi",
     "cuti"
-   ]
+   ],
+   "trans": [
+    "离开",
+    "留下",
+    "假期"
+   ],
+   "def": "to go away from a person or place"
   },
   "taken": {
    "idtrans": [
@@ -7575,7 +7581,13 @@
    "idtrans": [
     "papan",
     "dewan"
-   ]
+   ],
+   "trans": [
+    "木板",
+    "董事会",
+    "板"
+   ],
+   "def": "a flat, thin piece of wood or other hard material"
   },
   "field": {
    "idtrans": [
@@ -7771,7 +7783,13 @@
     "ketertarikan",
     "bunga",
     "kepentingan"
-   ]
+   ],
+   "trans": [
+    "兴趣",
+    "利息",
+    "利益"
+   ],
+   "def": "a feeling of wanting to know more about or take part in something"
   },
   "certain": {
    "idtrans": [
@@ -7864,7 +7882,13 @@
     "jatuh",
     "terjatuh",
     "musim gugur"
-   ]
+   ],
+   "trans": [
+    "落下",
+    "跌倒",
+    "秋天"
+   ],
+   "def": "to drop down from a higher place to a lower one"
   },
   "fast": {
    "idtrans": [
@@ -7883,7 +7907,13 @@
     "pertandingan",
     "korek api",
     "cocok"
-   ]
+   ],
+   "trans": [
+    "比赛",
+    "火柴",
+    "相配"
+   ],
+   "def": "a sports game or contest between two people or teams"
   },
   "model": {
    "idtrans": [
@@ -7970,14 +8000,25 @@
     "Tiongkok",
     "Cina",
     "porselen"
-   ]
+   ],
+   "trans": [
+    "中国",
+    "瓷器"
+   ],
+   "def": "the large country in East Asia; also fine porcelain dishes"
   },
   "lord": {
    "idtrans": [
     "tuan",
     "bangsawan",
     "Tuhan"
-   ]
+   ],
+   "trans": [
+    "领主",
+    "贵族",
+    "上帝"
+   ],
+   "def": "a man of high rank or power; also a name used for God"
   },
   "oil": {
    "idtrans": [
@@ -8469,7 +8510,13 @@
     "kondisi",
     "keadaan",
     "syarat"
-   ]
+   ],
+   "trans": [
+    "条件",
+    "状况",
+    "环境"
+   ],
+   "def": "the situation or circumstances in which something exists or happens"
   },
   "earlier": {
    "idtrans": [
@@ -9239,7 +9286,13 @@
    "idtrans": [
     "duduk",
     "sidang"
-   ]
+   ],
+   "trans": [
+    "坐着",
+    "就座",
+    "会议"
+   ],
+   "def": "the act or position of resting on a seat"
   },
   "actual": {
    "idtrans": [
@@ -10198,7 +10251,13 @@
     "didakwa",
     "dikenai biaya",
     "bermuatan listrik"
-   ]
+   ],
+   "trans": [
+    "被指控",
+    "收费",
+    "充电"
+   ],
+   "def": "accused of a crime, or asked to pay an amount of money"
   },
   "kingdom": {
    "idtrans": [
@@ -10536,7 +10595,8 @@
     "didefinisikan",
     "terdefinisi",
     "jelas"
-   ]
+   ],
+   "def": "having its meaning, limits or outline stated or marked clearly"
   },
   "excuse": {
    "idtrans": [
@@ -10634,7 +10694,8 @@
   "baseball": {
    "idtrans": [
     "bisbol"
-   ]
+   ],
+   "def": "a game played with a bat and ball by two teams who run around four bases"
   },
   "calm": {
    "idtrans": [
@@ -10710,7 +10771,8 @@
     "terlampir",
     "terpasang",
     "melekat"
-   ]
+   ],
+   "def": "joined, fastened or added to something"
   },
   "automatically": {
    "idtrans": [
@@ -11052,7 +11114,13 @@
     "pasti",
     "batas",
     "menuju"
-   ]
+   ],
+   "trans": [
+    "必定的",
+    "受约束的",
+    "被捆绑的"
+   ],
+   "def": "certain to do or happen; tied or obliged"
   },
   "cloud": {
    "idtrans": [
@@ -11176,7 +11244,13 @@
     "jalan setapak",
     "jejak",
     "mengikuti"
-   ]
+   ],
+   "trans": [
+    "小径",
+    "踪迹",
+    "追踪"
+   ],
+   "def": "a path through countryside, a forest or mountains"
   },
   "unusual": {
    "idtrans": [
@@ -11284,7 +11358,13 @@
     "skor",
     "nilai",
     "banyak sekali"
-   ]
+   ],
+   "trans": [
+    "分数",
+    "得分",
+    "许多"
+   ],
+   "def": "the numbers of points earned in games, tests or competitions"
   },
   "strategic": {
    "idtrans": [
@@ -11323,7 +11403,12 @@
     "menyerahkan",
     "diserahkan",
     "memberikan"
-   ]
+   ],
+   "trans": [
+    "交给",
+    "递给"
+   ],
+   "def": "gave something to someone by passing it with the hand"
   },
   "odd": {
    "idtrans": [
@@ -11578,7 +11663,13 @@
     "cangkang",
     "kulit",
     "kerang"
-   ]
+   ],
+   "trans": [
+    "壳",
+    "贝壳",
+    "炮弹"
+   ],
+   "def": "the hard outer covering of an egg, nut, or sea animal"
   },
   "silly": {
    "idtrans": [
@@ -11719,7 +11810,13 @@
     "gim",
     "permainan",
     "perjudian"
-   ]
+   ],
+   "trans": [
+    "玩电子游戏",
+    "电子游戏",
+    "赌博"
+   ],
+   "def": "the activity of playing video or computer games"
   },
   "initiative": {
    "idtrans": [
@@ -11732,7 +11829,13 @@
     "menganggap",
     "memandang",
     "penghargaan"
-   ]
+   ],
+   "trans": [
+    "认为",
+    "看待",
+    "尊重"
+   ],
+   "def": "to think of someone or something in a particular way"
   },
   "tube": {
    "idtrans": [
@@ -11759,7 +11862,13 @@
     "mewah",
     "khayalan",
     "menyukai"
-   ]
+   ],
+   "trans": [
+    "精美的",
+    "高档的",
+    "想要"
+   ],
+   "def": "expensive, decorated, or more elaborate than usual"
   },
   "heroes": {
    "idtrans": [
@@ -11811,7 +11920,13 @@
     "blues",
     "musik blues",
     "kesedihan"
-   ]
+   ],
+   "trans": [
+    "蓝调",
+    "布鲁斯音乐",
+    "忧郁"
+   ],
+   "def": "a slow, sad style of music that began among African Americans"
   },
   "bull": {
    "idtrans": [
@@ -11978,7 +12093,13 @@
     "petarung",
     "pejuang",
     "pesawat tempur"
-   ]
+   ],
+   "trans": [
+    "战士",
+    "斗士",
+    "战斗机"
+   ],
+   "def": "a person who fights, such as a boxer or a soldier"
   },
   "occupied": {
    "idtrans": [
@@ -12005,7 +12126,13 @@
     "bawah tanah",
     "di bawah tanah",
     "kereta bawah tanah"
-   ]
+   ],
+   "trans": [
+    "地下的",
+    "秘密的",
+    "地铁"
+   ],
+   "def": "below the surface of the ground"
   },
   "arranged": {
    "idtrans": [
@@ -12026,7 +12153,13 @@
     "hubungan",
     "relasi",
     "kerabat"
-   ]
+   ],
+   "trans": [
+    "关系",
+    "联系",
+    "亲属"
+   ],
+   "def": "the way in which two or more people or things are connected"
   },
   "ruin": {
    "idtrans": [
@@ -12090,7 +12223,12 @@
     "kacang",
     "gila",
     "kacang-kacangan"
-   ]
+   ],
+   "trans": [
+    "坚果",
+    "疯狂的"
+   ],
+   "def": "dry fruits with a hard shell and an edible part inside"
   },
   "partly": {
    "idtrans": [
@@ -12548,10 +12686,16 @@
   },
   "plot": {
    "idtrans": [
+    "alur cerita",
     "persekongkolan",
-    "konspirasi",
-    "muslihat"
-   ]
+    "sebidang tanah"
+   ],
+   "trans": [
+    "情节",
+    "阴谋",
+    "小块土地"
+   ],
+   "def": "the series of events that make up the story of a book, film or play"
   },
   "understood": {
    "idtrans": [
@@ -13302,6 +13446,50 @@
    "idtrans": [
     "tenggorokan",
     "kerongkongan"
+   ]
+  },
+  "abuse": {
+   "trans": [
+    "虐待",
+    "滥用",
+    "辱骂"
+   ],
+   "idtrans": [
+    "penganiayaan",
+    "penyalahgunaan",
+    "caci maki"
+   ],
+   "def": "cruel or harmful treatment of someone, or wrong use of something"
+  },
+  "yard": {
+   "trans": [
+    "院子",
+    "码"
+   ],
+   "idtrans": [
+    "halaman",
+    "pekarangan",
+    "yard"
+   ],
+   "def": "an area of ground next to a house, often covered with grass"
+  },
+  "server": {
+   "trans": [
+    "服务器",
+    "服务员"
+   ],
+   "idtrans": [
+    "peladen",
+    "server",
+    "pelayan"
+   ],
+   "def": "a computer or program that provides data or services to other computers"
+  },
+  "assumed": {
+   "trans": [
+    "假定",
+    "认为",
+    "承担"
    ]
   }
  },
