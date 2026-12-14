@@ -594,6 +594,9 @@ html.dark,.app.dark{--bg:#fff;--surface:#fff;--text:#171822;--muted:#62657a;--li
 .seg>button:first-child{border-radius:11px 0 0 11px}
 .seg>button:last-child{border-radius:0 11px 11px 0}
 .seg>button+button{border-left:1px solid var(--line)}
+/* a Choice directly in a settings row: .setting>div (0,1,1) was written for the title column and gave the control
+   a 220px basis and flex-grow, so 字号 and 自动朗读 drew a wide empty outline after their last option */
+.setting>.seg{flex:0 1 auto}
 .seg>button:hover{color:var(--purple)}
 .seg>button.on{background:var(--purple-soft);color:var(--purple);font-weight:800}
 /* inside the segment: drawn outside it, the ring ran under the neighbouring button */
