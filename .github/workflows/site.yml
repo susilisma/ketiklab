@@ -3,6 +3,10 @@ name: Build and deploy
 on:
   push:
     branches: [main]
+  # GitHub starts scheduled runs when it has capacity, not on the minute: this hourly
+  # entry fired about four times a day when measured in October. promote.mjs releases
+  # by elapsed time (12 words an hour, at most 24 hours' worth in one run), so the
+  # daily amount does not depend on how often it fires, only the size of each batch.
   schedule:
     - cron: "7 * * * *"
   # The rebuild workflows push their libraries with GITHUB_TOKEN, and a push made
