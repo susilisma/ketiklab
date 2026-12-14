@@ -58,7 +58,7 @@
   "def": "the whole of something",
   "idtrans": [
    "seluruh",
-   "seluruhnya"
+   "semua"
   ]
  },
  "方案": {
@@ -725,7 +725,13 @@
   "idtrans": [
    "puncak",
    "mercu"
-  ]
+  ],
+  "trans": [
+   "pinnacle",
+   "peak",
+   "crest"
+  ],
+  "def": "a pointed mountain top or highest point"
  },
  "火炉": {
   "trans": [
@@ -2369,10 +2375,11 @@
    "melalui"
   ],
   "trans": [
+   "pass by",
    "go through",
-   "undergo"
+   "after (a process)"
   ],
-  "def": "pass through a process or period"
+  "def": "pass by or through a place, time or process"
  },
  "图片": {
   "idtrans": [
@@ -2818,15 +2825,15 @@
  "实在": {
   "idtrans": [
    "sungguh",
-   "memang",
-   "benar-benar"
+   "benar-benar",
+   "jujur"
   ],
   "trans": [
-   "honestly",
+   "truly",
    "in truth",
-   "solid"
+   "honest"
   ],
-  "def": "truly and not merely in appearance"
+  "def": "used to stress that something is really so"
  },
  "年轻": {
   "idtrans": [
@@ -4211,7 +4218,7 @@
    "state of play",
    "aspect"
   ],
-  "def": "the aspect a situation presents"
+  "def": "the overall state of a game or of events"
  },
  "条款": {
   "idtrans": [
@@ -5968,8 +5975,8 @@
    "nalar"
   ],
   "trans": [
-   "reason",
    "rationality",
+   "reason",
    "reasonableness"
   ]
  },
@@ -7328,11 +7335,11 @@
    "everybody"
   ],
   "idtrans": [
-   "seluruh",
-   "semua",
-   "keseluruhan"
+   "seluruh anggota",
+   "segenap",
+   "semua orang"
   ],
-  "def": "all the members of a group; the whole group"
+  "def": "all the members of a group"
  },
  "同一": {
   "trans": [
@@ -10935,9 +10942,9 @@
    "berlalunya waktu"
   ],
   "trans": [
+   "go by",
    "pass",
-   "elapse",
-   "lapse"
+   "elapse"
   ]
  },
  "赛道": {
@@ -11681,10 +11688,11 @@
    "firasat"
   ],
   "trans": [
-   "sign",
-   "augury",
-   "foretoken"
-  ]
+   "harbinger",
+   "omen",
+   "sign"
+  ],
+  "def": "a sign of something to come"
  },
  "下雪": {
   "idtrans": [
@@ -12989,9 +12997,10 @@
    "melambai"
   ],
   "trans": [
-   "wave",
+   "wave to",
    "beckon"
-  ]
+  ],
+  "def": "to wave one's hand to call or greet someone"
  },
  "豆类": {
   "idtrans": [
@@ -13498,13 +13507,12 @@
  "兵工厂": {
   "idtrans": [
    "pabrik senjata",
-   "gudang senjata",
    "arsenal"
   ],
   "trans": [
-   "arsenal",
-   "armory",
-   "armoury"
+   "arms factory",
+   "munitions factory",
+   "arsenal"
   ]
  },
  "卷发": {
@@ -14468,11 +14476,11 @@
    "unggul",
    "mendominasi"
   ],
-  "def": "to have the upper hand; to gain the advantage",
+  "def": "to have the upper hand in a contest",
   "trans": [
-   "dominate",
-   "predominate",
-   "rule"
+   "prevail",
+   "gain the advantage",
+   "dominate"
   ]
  },
  "反光": {
@@ -16065,13 +16073,13 @@
  },
  "毁谤": {
   "trans": [
-   "slander",
    "defame",
+   "slander",
    "libel"
   ],
   "idtrans": [
-   "memfitnah",
    "mencemarkan nama baik",
+   "memfitnah",
    "fitnah"
   ],
   "def": "to slander or defame someone"
@@ -16431,9 +16439,9 @@
  },
  "过多": {
   "trans": [
-   "excessive",
+   "too much",
    "too many",
-   "too much"
+   "excessive"
   ],
   "idtrans": [
    "terlalu banyak",
@@ -16682,7 +16690,12 @@
  "奖章": {
   "idtrans": [
    "medali"
-  ]
+  ],
+  "trans": [
+   "medal",
+   "decoration"
+  ],
+  "def": "a metal award given for merit or achievement"
  },
  "暴行": {
   "trans": [
@@ -17472,7 +17485,13 @@
    "dekorasi",
    "hiasan",
    "dekorasi interior"
-  ]
+  ],
+  "trans": [
+   "decor",
+   "interior decoration",
+   "decoration"
+  ],
+  "def": "the way a room or building is decorated"
  },
  "其时": {
   "idtrans": [
@@ -18425,6 +18444,10 @@
   "idtrans": [
    "mengoper bola",
    "operan"
+  ],
+  "trans": [
+   "pass the ball",
+   "pass"
   ]
  },
  "大意": {
@@ -18785,14 +18808,14 @@
   "trans": [
    "chairman",
    "chairperson",
-   "chair",
    "president"
   ],
   "idtrans": [
    "ketua",
    "pemimpin",
    "presiden"
-  ]
+  ],
+  "def": "the person who leads a meeting or organization"
  },
  "前景": {
   "trans": [
@@ -20346,7 +20369,11 @@
   "def": "the place where something is or happens"
  },
  "思考": {
-  "def": "think deeply about something"
+  "def": "think deeply about something",
+  "trans": [
+   "think about",
+   "think over"
+  ]
  },
  "有趣": {
   "def": "arousing interest or amusement"
@@ -20908,9 +20935,11 @@
  },
  "签名": {
   "trans": [
-   "sign",
-   "signature"
-  ]
+   "sign one's name",
+   "signature",
+   "autograph"
+  ],
+  "def": "to write one's own name on something"
  },
  "中期": {
   "idtrans": [
@@ -21041,8 +21070,8 @@
    "pengeboman"
   ],
   "trans": [
-   "bomb",
-   "bombard"
+   "bombard",
+   "bomb"
   ]
  },
  "搜集": {
@@ -21350,9 +21379,9 @@
   "trans": [
    "mom",
    "mum",
-   "mama",
-   "mother"
-  ]
+   "mama"
+  ],
+  "def": "an informal word for one's mother"
  },
  "影片": {
   "idtrans": [
@@ -21442,8 +21471,8 @@
  },
  "住户": {
   "idtrans": [
-   "penghuni",
-   "rumah tangga"
+   "rumah tangga",
+   "penghuni"
   ],
   "trans": [
    "household",
@@ -21515,14 +21544,22 @@
    "state of affairs",
    "how things stand"
   ],
-  "def": "how a state of affairs stands"
+  "def": "the state a matter has reached, often serious",
+  "idtrans": [
+   "perkembangan situasi",
+   "keadaan"
+  ]
  },
  "境况": {
   "trans": [
    "circumstances",
    "lot"
   ],
-  "def": "the circumstances someone lives in"
+  "def": "the circumstances someone lives in",
+  "idtrans": [
+   "keadaan hidup",
+   "nasib"
+  ]
  },
  "一切": {
   "trans": [
@@ -22289,9 +22326,14 @@
  },
  "乐曲": {
   "trans": [
-   "composition",
-   "opus",
-   "piece"
+   "musical composition",
+   "piece of music",
+   "opus"
+  ],
+  "idtrans": [
+   "lagu",
+   "karya",
+   "komposisi"
   ]
  },
  "混杂": {
@@ -22323,9 +22365,11 @@
  },
  "揭穿": {
   "trans": [
+   "debunk",
    "expose",
-   "debunk"
-  ]
+   "unmask"
+  ],
+  "def": "to reveal the truth behind a lie or trick"
  },
  "闹事": {
   "trans": [
@@ -22475,8 +22519,9 @@
  },
  "不复存在": {
   "trans": [
-   "disappear",
-   "vanish"
+   "no longer exist",
+   "vanish",
+   "disappear"
   ]
  },
  "讲台": {
@@ -22685,10 +22730,11 @@
  },
  "中伤": {
   "trans": [
+   "smear",
    "slander",
-   "aspersion",
    "calumny"
-  ]
+  ],
+  "def": "a false attack on someone's good name"
  },
  "避风港": {
   "trans": [
@@ -22829,6 +22875,11 @@
   "trans": [
    "cramp",
    "spasm"
+  ],
+  "idtrans": [
+   "keram",
+   "kejang",
+   "kekejangan"
   ]
  },
  "擦掉": {
@@ -22928,7 +22979,11 @@
   "trans": [
    "hangar",
    "airdock"
-  ]
+  ],
+  "idtrans": [
+   "hanggar"
+  ],
+  "def": "a building where aircraft are stored and maintained"
  },
  "驼背": {
   "trans": [
@@ -23057,8 +23112,34 @@
    "inaugurate"
   ],
   "idtrans": [
-   "mengangkat",
-   "melantik"
+   "melantik",
+   "mengangkat"
+  ]
+ },
+ "居住者": {
+  "trans": [
+   "occupant",
+   "resident",
+   "occupier"
+  ],
+  "idtrans": [
+   "penghuni",
+   "penduduk"
+  ],
+  "def": "someone who lives in a particular home or place"
+ },
+ "过度": {
+  "trans": [
+   "excessive",
+   "excessively",
+   "overdo"
+  ]
+ },
+ "主宰": {
+  "idtrans": [
+   "mendominasi",
+   "menguasai",
+   "memimpin"
   ]
  }
 }
