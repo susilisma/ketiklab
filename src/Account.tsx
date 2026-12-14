@@ -683,7 +683,7 @@ export function Account({ uiLang, name, onName }: {
           </button>
         </div>
         {syncedAt && <p className="acct-note">{T("上次同步 ", "Sinkron terakhir ", "Last synced ", uiLang)}{syncedAt}</p>}
-        <div aria-live="polite">
+        <div role="status">
           {noteText && <p className="acct-ok">{noteText}</p>}
           {msg && <p className="acct-ok">{msg}</p>}
           {urlErr && <p className="acct-err">{linkError(urlErr, uiLang)}</p>}
@@ -741,7 +741,7 @@ export function Account({ uiLang, name, onName }: {
       {mode === "in" && <button className="acct-link" onClick={forgot}>
         {T("忘记密码？", "Lupa kata sandi?", "Forgot password?", uiLang)}
       </button>}
-      <div aria-live="polite">
+      <div role="status">
         {noteText && <p className="acct-ok">{noteText}</p>}
         {msg && <p className="acct-ok">{msg}</p>}
         {urlErr && <p className="acct-err">{linkError(urlErr, uiLang)}</p>}

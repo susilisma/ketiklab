@@ -3158,13 +3158,15 @@ export default function Home() {
 
       {view === "learn" && <section className="learn-view">
         {zhWaiting ? <div className="empty"><b aria-hidden="true">⏳</b><h2>{t.loading}</h2></div> : <>
-        {dictsError && <div className="review-banner"><span><span aria-hidden="true">⚠ </span>{TX("考试词库加载失败", "Kamus ujian gagal dimuat", "Exam libraries failed to load", uiLang)}</span><button onClick={loadManifest}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
-        {dictLoadError && <div className="review-banner"><span><span aria-hidden="true">⚠ </span>{TX(`${dictName(dictLoadError)} 加载失败`, `${dictName(dictLoadError)} gagal dimuat`, `${dictName(dictLoadError)} failed to load`, uiLang)}</span><button onClick={() => selectDict(dictLoadError)}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
+        {/* the ⚠ banners here, in the library and in 错词本 are role=status (polite): one that appears while the
+            learner is typing or reading the list is announced without taking the focus off the word */}
+        {dictsError && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX("考试词库加载失败", "Kamus ujian gagal dimuat", "Exam libraries failed to load", uiLang)}</span><button onClick={loadManifest}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
+        {dictLoadError && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX(`${dictName(dictLoadError)} 加载失败`, `${dictName(dictLoadError)} gagal dimuat`, `${dictName(dictLoadError)} failed to load`, uiLang)}</span><button onClick={() => selectDict(dictLoadError)}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
         {/* the level map that sorts the Chinese ladder failed to load (useZhMap): the rung offers every word of
             the category meanwhile, which used to happen in silence. Only the topic ladder is sorted by level:
             a dictionary, the favourites and a review session list the same words either way, and 输入法 never filters */}
-        {practiceLang === "zh" && zhMapFailed && rung !== "hanzi" && source === "trio" && !reviewKeys && <div className="review-banner"><span><span aria-hidden="true">⚠ </span>{TX("拼音等级表加载失败：阶梯暂未按难度筛选，显示全部词", "Peta tingkat pinyin gagal dimuat: tangga belum disaring menurut tingkat, semua kata ditampilkan", "The pinyin level map failed to load: the ladder is not filtered by level, every word is shown", uiLang)}</span><button onClick={() => location.reload()}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
-        {linkedMissing && <div className="review-banner"><span><span aria-hidden="true">⚠ </span>{linkedMissing.saved
+        {practiceLang === "zh" && zhMapFailed && rung !== "hanzi" && source === "trio" && !reviewKeys && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX("拼音等级表加载失败：阶梯暂未按难度筛选，显示全部词", "Peta tingkat pinyin gagal dimuat: tangga belum disaring menurut tingkat, semua kata ditampilkan", "The pinyin level map failed to load: the ladder is not filtered by level, every word is shown", uiLang)}</span><button onClick={() => location.reload()}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
+        {linkedMissing && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{linkedMissing.saved
           ? TX(`上次练习的词库已下架：${linkedMissing.id}`, `Daftar kata yang terakhir dilatih sudah tidak tersedia: ${linkedMissing.id}`, `The word list you last practised is no longer available: ${linkedMissing.id}`, uiLang)
           : TX(`链接的词库不存在：${linkedMissing.id}`, `Daftar kata di tautan tidak ada: ${linkedMissing.id}`, `The linked word list does not exist: ${linkedMissing.id}`, uiLang)}</span><button onClick={() => { setLinkedMissing(null); setView("library"); }}>{t.library}</button></div>}
         {reviewKeys && <div className="review-banner"><span><span aria-hidden="true">◎ </span>{reviewItems && reviewItems.length ? `${t.reviewing} · ${reviewItems.length}${Math.max(reviewKeys.length, reviewDueTotal) > reviewItems.length ? ` / ${Math.max(reviewKeys.length, reviewDueTotal)}` : ""}` : TX("本列表没有到期的复习词", "Tidak ada kata yang perlu diulang di daftar ini", "Nothing due in this list", uiLang)}</span><button onClick={exitReview}>{t.exitReview}</button></div>}
@@ -3276,7 +3278,7 @@ export default function Home() {
           <span>✓</span><small>{reviewKeys ? TX("复习完成", "Pengulangan selesai", "Review complete", uiLang) : TX("本章完成", "Bab selesai", "Chapter complete", uiLang)}</small>
           {/* the card replaces the practice word, so its title is the view's h1 */}
           <h1>{reviewKeys ? t.reviewing : uiLang === "zh" ? `第 ${finishedChapter + 1} 章` : uiLang === "id" ? `Bab ${finishedChapter + 1}` : `Chapter ${finishedChapter + 1}`}</h1>
-          <p>{uiLang === "zh" ? `${chDone} 个词 · ${chWrongKeys.length} 个错词` : uiLang === "id" ? `${chDone} kata · ${chWrongKeys.length} salah` : `${chDone} ${enOne(chDone, "word", "words")} · ${chWrongKeys.length} missed`}</p>
+          <p role="status">{uiLang === "zh" ? `${chDone} 个词 · ${chWrongKeys.length} 个错词` : uiLang === "id" ? `${chDone} kata · ${chWrongKeys.length} salah` : `${chDone} ${enOne(chDone, "word", "words")} · ${chWrongKeys.length} missed`}</p>
           <div><b>{Math.max(0, Math.round((chDone - chWrongKeys.length) / Math.max(chDone, 1) * 100))}%</b><small>{t.accuracy}</small><b>{String(Math.floor(chElapsed / 60)).padStart(2, "0")}:{String(chElapsed % 60).padStart(2, "0")}</b><small>{t.timeUsed}</small></div>
           {/* the one moment the learner has earned a reason to come back: the first correct answer
               schedules a word for tomorrow (srs.ts INTERVALS[0] = 1 day). Only the words answered
@@ -3331,8 +3333,8 @@ export default function Home() {
         <div className="category-tabs" ref={categoryTabs} onScroll={fadeCategoryTabs}>
           {CATEGORIES.map(catItem => <button key={catItem} className={source === "trio" && category === catItem ? "active" : ""} aria-pressed={source === "trio" && category === catItem} onClick={() => selectTrio(catItem)}>{catItem === "all" ? t.all : CATEGORY_META[catItem][uiLang]}<small>{catCount[catItem]}</small></button>)}
         </div>
-        {dictsError && <div className="review-banner"><span><span aria-hidden="true">⚠ </span>{TX("考试词库加载失败", "Kamus ujian gagal dimuat", "Exam libraries failed to load", uiLang)}</span><button onClick={loadManifest}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
-        {dictLoadError && <div className="review-banner"><span><span aria-hidden="true">⚠ </span>{TX(`${dictName(dictLoadError)} 加载失败`, `${dictName(dictLoadError)} gagal dimuat`, `${dictName(dictLoadError)} failed to load`, uiLang)}</span><button onClick={() => selectDict(dictLoadError)}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
+        {dictsError && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX("考试词库加载失败", "Kamus ujian gagal dimuat", "Exam libraries failed to load", uiLang)}</span><button onClick={loadManifest}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
+        {dictLoadError && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX(`${dictName(dictLoadError)} 加载失败`, `${dictName(dictLoadError)} gagal dimuat`, `${dictName(dictLoadError)} failed to load`, uiLang)}</span><button onClick={() => selectDict(dictLoadError)}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
         {dicts.length > 0 && <>
           <div className="library-section-title"><b>{TX("考试词库", "Kamus ujian", "Exam libraries", uiLang)}</b><span>{dicts.reduce((a, d) => a + d.length, 0)} {uiLang === "id" ? "kata" : uiLang === "zh" ? "词" : "words"}</span></div>
           <div className="dict-grid">
@@ -3344,7 +3346,7 @@ export default function Home() {
           </div>
         </>}
         <div className="toolbar"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder={globalSearch ? (uiLang === "zh" ? "在全部词库中搜索…" : uiLang === "id" ? "Cari di semua kamus…" : "Search all libraries…") : t.search} aria-label={globalSearch ? TX("在全部词库中搜索", "Cari di semua kamus", "Search all libraries", uiLang) : t.search.replace(/…$/, "")}/><button className={globalSearch ? "global-toggle on" : "global-toggle"} aria-pressed={globalSearch} onClick={toggleGlobal}>🌐 {TX("全部词库", "Semua kamus", "All libraries", uiLang)}</button><span>{globalSearch ? (globalLoading ? "…" : gq ? `${globalResults.length}${globalTotal > globalResults.length ? "+" : ""}` : `${globalCount}`) : (libMatches > LIB_CAP ? `${LIB_CAP} / ${libMatches}` : libMatches)} {uiLang === "id" ? "kata" : uiLang === "zh" ? "词" : enOne(globalSearch ? (globalLoading ? 2 : gq ? globalResults.length : globalCount) : libMatches, "word", "words")}</span></div>
-        {globalSearch && !globalLoading && globalFailed.length > 0 && <div className="review-banner"><span><span aria-hidden="true">⚠ </span>{TX(`有 ${globalFailed.length} 个词库加载失败，搜索不包含它们`, `${globalFailed.length} kamus gagal dimuat dan tidak ikut dicari`, `${globalFailed.length} ${globalFailed.length === 1 ? "library" : "libraries"} failed to load and can't be searched`, uiLang)}</span><button onClick={() => { ensureAllDicts(); }}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
+        {globalSearch && !globalLoading && globalFailed.length > 0 && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX(`有 ${globalFailed.length} 个词库加载失败，搜索不包含它们`, `${globalFailed.length} kamus gagal dimuat dan tidak ikut dicari`, `${globalFailed.length} ${globalFailed.length === 1 ? "library" : "libraries"} failed to load and can't be searched`, uiLang)}</span><button onClick={() => { ensureAllDicts(); }}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
         {globalSearch
           ? (globalLoading
               ? <div className="empty"><b aria-hidden="true">⏳</b><h2>{uiLang === "zh" ? "正在加载全部词库…" : uiLang === "id" ? "Memuat semua kamus…" : "Loading all libraries…"}</h2></div>
@@ -3366,7 +3368,7 @@ export default function Home() {
 
       {view === "mistakes" && <Panel title={t.mistakes} eyebrow={EYEBROW.mistakes[uiLang]}>
         <div className="review-summary"><Metric value={srs.due} label={t.due} accent="violet"/><Metric value={srs.mastered} label={t.mastered} accent="mint"/><Metric value={srs.learning} label={t.learning} accent="amber"/></div>
-        {reviewLoadFailed && <div className="review-banner"><span><span aria-hidden="true">⚠ </span>{TX("到期词所在的词库加载失败", "Daftar kata yang memuat kata yang perlu diulang gagal dimuat", "The word list holding the due words failed to load", uiLang)}</span><button onClick={startReview}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
+        {reviewLoadFailed && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX("到期词所在的词库加载失败", "Daftar kata yang memuat kata yang perlu diulang gagal dimuat", "The word list holding the due words failed to load", uiLang)}</span><button onClick={startReview}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
         <div className="review-cta"><div><b>{t.reviewHint}</b><small>{srs.total} {uiLang === "zh" ? "个词在复习计划中" : uiLang === "id" ? "kata dalam jadwal" : `${enOne(srs.total, "word", "words")} in your review schedule`}</small></div><button className={(srs.due || mistakes.length) ? "ready" : ""} disabled={!srs.due && !mistakes.length} onClick={startReview}>{t.startReview}{srs.due ? ` · ${Math.min(srs.due, REVIEW_CAP)}${srs.due > REVIEW_CAP ? ` / ${srs.due}` : ""}` : ""}</button></div>
         {dueEntries.length > 0 && <div className="library-section-title" style={{marginTop:0}}><b>{TX("错词本", "Buku kesalahan", "Words you missed", uiLang)}</b><span>{dueEntries.length}</span></div>}
         {/* "nothing due" only when nothing is: due rows whose list is not loaded, or a
@@ -3377,7 +3379,7 @@ export default function Home() {
           : <div className="empty"><b aria-hidden="true">✓</b><h2>{t.noDueTitle}</h2><p>{t.noDueNote}</p></div>}</div>
       </Panel>}
 
-      {view === "articles" && !readings.length && <section className="reading-panel"><div className="empty"><b aria-hidden="true">{readingsError ? "⚠" : "⏳"}</b><h2>{readingsError
+      {view === "articles" && !readings.length && <section className="reading-panel"><div className="empty" role="status"><b aria-hidden="true">{readingsError ? "⚠" : "⏳"}</b><h2>{readingsError
         ? TX("阅读篇目加载失败", "Bacaan gagal dimuat", "Readings failed to load", uiLang)
         : TX("正在加载阅读篇目…", "Memuat bacaan…", "Loading readings…", uiLang)}</h2>
         {readingsError && <p><button className="primary" onClick={() => { setReadingsError(false); fetch(DATA + "readings.json").then(r => r.json()).then((r: ReadingPiece[]) => { if (Array.isArray(r) && r.length) openReadings(r); else setReadingsError(true); }).catch(() => setReadingsError(true)); }}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></p>}
