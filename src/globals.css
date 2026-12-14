@@ -187,6 +187,11 @@
 .chapter-actions button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:11px;padding:11px 18px;font-size:12px;font-weight:700;white-space:nowrap}
 .chapter-actions button:hover{border-color:var(--purple);color:var(--purple)}
 .chapter-actions button.go{background:var(--purple-fill);border-color:var(--purple-fill);color:#fff}
+/* the primary button's key (ENTER: it has the focus when the card comes up), drawn as 认读's SPACE is, where there is a keyboard and a mouse; a phone has no key to press. 16px + its border fit the label's 18px line, so the button keeps its height. Not in a desktop window under 460px: the card's two button columns, 319px at most before (Latih kata salah (3) beside Akhiri pengulangan →), are 370px with it, and the card's inside is the window less 80px there */
+.chapter-actions .keycap{display:none}
+@media(hover:hover) and (pointer:fine) and (min-width:460px){.chapter-actions .keycap{display:inline-block;margin-left:8px;padding:0 5px;border:1px solid rgba(255,255,255,.55);border-radius:6px;font:inherit;font-size:12px;line-height:16px}}
+/* 默写本章 beside 练习错词 (the row's four buttons) under 360px: the two columns of nowrap labels were 306px against the 288px card at 320 ("Dictate this chapter" over "Next chapter →", beside "Practice missed (3)"), so there its label may take two lines */
+@media(max-width:359px){.chapter-actions .dictate:nth-last-child(3){white-space:normal}}
 .chapter-complete>div:not(.chapter-actions):not(.finish-wrong){display:grid;grid-auto-flow:column;grid-template-rows:auto auto;justify-content:center;column-gap:70px;row-gap:3px;max-width:none;margin:22px auto 8px}
 /* a chapter read on 认读 shows its time alone: the two 1fr columns of .reading-complete>div left it in the left half */
 .chapter-complete>div.time-only{grid-template-columns:none}

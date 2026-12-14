@@ -2751,6 +2751,10 @@ export default function Home() {
     setTimeout(() => input.current?.focus(), 30);
   }
   function retryChapter() { setChapterTo(chapterSafe); }
+  // 默写本章: the chapter just typed with its words in view, typed again from memory — every word hidden
+  // (默写 全隐藏) and the run started over from its first word as 重练本章 starts it. The dictation stays
+  // on after it, as one picked in the mode row does, until the learner turns it off there
+  function dictateChapter() { setDictation("all"); retryChapter(); }
   function nextChapter() { setChapterTo(chapterSafe + 1 >= chapterCount ? 0 : chapterSafe + 1); }
   // the chapter's finish card, when a review is started over it, for exitReview to put back
   // ...and a review started over a review (练习错词 on the review's own card) keeps what the first
@@ -3604,9 +3608,14 @@ export default function Home() {
           <div className="chapter-actions">
             {/* after a review: practise its missed words again or leave it; the chapter buttons belong to a chapter */}
             {!reviewKeys && <button onClick={retryChapter}>{uiLang === "zh" ? "重练本章" : uiLang === "id" ? "Ulangi bab" : "Retry chapter"}</button>}
+            {/* not on a ladder rung, which takes no dictation (the mode row is not there), nor with one already on */}
+            {!reviewKeys && !zhLadder && dictation === "off" && <button className="dictate" onClick={dictateChapter}>{TX("默写本章", "Dikte bab ini", "Dictate this chapter", uiLang)}</button>}
             {chWrongKeys.length > 0 && <button onClick={practiceChapterWrong}>{uiLang === "zh" ? `练习错词 (${chWrongKeys.length})` : uiLang === "id" ? `Latih kata salah (${chWrongKeys.length})` : `Practice missed (${chWrongKeys.length})`}</button>}
-            {reviewKeys ? <button className="go" onClick={exitReview}>{t.exitReview} →</button>
-              : <button className="go" onClick={nextChapter}>{uiLang === "zh" ? "下一章" : uiLang === "id" ? "Bab berikutnya" : "Next chapter"} →</button>}
+            {/* the primary button has the focus when the card comes up, so ENTER presses it: its keycap says so
+                where there is a keyboard (globals.css). The key's name is the one the hints print in all three
+                languages (ENTER 跳过 / ENTER untuk melewati / ENTER to skip); the button's name stays its label */}
+            {reviewKeys ? <button className="go" onClick={exitReview}>{t.exitReview} →<kbd className="keycap" aria-hidden="true">Enter</kbd></button>
+              : <button className="go" onClick={nextChapter}>{uiLang === "zh" ? "下一章" : uiLang === "id" ? "Bab berikutnya" : "Next chapter"} →<kbd className="keycap" aria-hidden="true">Enter</kbd></button>}
           </div>
         </div>}
         <div className="metrics">
