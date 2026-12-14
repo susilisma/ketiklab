@@ -372,7 +372,8 @@ const NAV: { id: Exclude<View, "account">; icon: string }[] = [
 const EMPTY_STATS: SrsStats = { due: 0, learning: 0, mastered: 0, total: 0 };
 // the weekday initials under the 7-day bars and the plan, Sunday first, in the interface language
 const DAY_LETTERS: Record<Lang, string> = { zh: "日一二三四五六", id: "MSSRKJS", en: "SMTWTFS" };
-const DAILY_GOAL = 20;
+// 每日目标 on the plan's goal card: words a day, 20 unless the learner picks another (dailyGoal)
+type DailyGoal = 10 | 20 | 40;
 // 字号 on the settings page: the factor each stored size draws the practice card's text at
 type FontSize = "s" | "m" | "l";
 const FONT_SCALE: Record<FontSize, number> = { s: 0.85, m: 1, l: 1.2 };
@@ -382,7 +383,7 @@ const LIB_CHUNK = 120;
 // What a backup file may carry: the synced progress plus this device's own
 // preferences. Never the Supabase session, the referrer code or the sync uid —
 // a hand-made "backup" would otherwise sign the importer into someone else's account.
-const BACKUP_KEYS = new Set([...SYNCED_KEYS, "ketiklab-category", "ketiklab-zh-step", "ketiklab-dark", "ketiklab-sound", "ketiklab-sound-profile", "ketiklab-font-scale", "ketiklab-autospeak"]);
+const BACKUP_KEYS = new Set([...SYNCED_KEYS, "ketiklab-category", "ketiklab-zh-step", "ketiklab-dark", "ketiklab-sound", "ketiklab-sound-profile", "ketiklab-font-scale", "ketiklab-autospeak", "ketiklab-goal"]);
 
 // The single definition of what the learn view practises. The zh steps are a
 // difficulty ladder: 认读 admits level 1, 打拼音 2, 选汉字 3, 输入法 everything.
@@ -599,6 +600,10 @@ export default function Home() {
   // one not yet read, a pass on the Chinese ladder). Off, only the learner's own ▶, CTRL+SPACE, a tap
   // on the pinyin, the held-speech TAB, 测试发音 and the reader's ▶ speak. "0" when off, no key when on
   const [autoSpeak, setAutoSpeak] = useState(() => { try { return localStorage.getItem("ketiklab-autospeak") !== "0"; } catch { return true; } });
+  // 每日目标: the words a day the sidebar bar, the plan's ring and week and the finish card count
+  // towards. The streak is not this: it stays a run of days with at least one word. Stored as "10" or
+  // "40", the 20 everyone had before as no key at all; a backup carries it, sync does not
+  const [dailyGoal, setDailyGoal] = useState<DailyGoal>(() => { try { const v = localStorage.getItem("ketiklab-goal"); return v === "10" ? 10 : v === "40" ? 40 : 20; } catch { return 20; } });
   const [showLangSetup, setShowLangSetup] = useState(false);
   // read before the first render, so a saved theme never paints the other one first. With none saved
   // (a first visit) the theme is the system's, and follows it, until the learner picks one with ☾ / ☀
@@ -2183,7 +2188,7 @@ export default function Home() {
   });
   const last7max = Math.max(1, ...last7.map(x => x.count));
   const todayCount = dayCounts[todayStr(0)] || 0;
-  const goalPct = Math.min(Math.round(todayCount / DAILY_GOAL * 100), 100);
+  const goalPct = Math.min(Math.round(todayCount / dailyGoal * 100), 100);
   // last 91 days heatmap (13 weeks x 7), oldest -> newest, plus totals
   const heat = Array.from({ length: 91 }, (_, k) => { const off = 90 - k; return { day: todayStr(off), count: dayCounts[todayStr(off)] || 0 }; });
   const heatMax = Math.max(1, ...heat.map(h => h.count));
@@ -2590,6 +2595,10 @@ export default function Home() {
   function pickAutoSpeak(on: boolean) {
     setAutoSpeak(on);
     try { if (on) localStorage.removeItem("ketiklab-autospeak"); else localStorage.setItem("ketiklab-autospeak", "0"); } catch { /* ignore */ }
+  }
+  function pickGoal(g: DailyGoal) {
+    setDailyGoal(g);
+    try { if (g === 20) localStorage.removeItem("ketiklab-goal"); else localStorage.setItem("ketiklab-goal", String(g)); } catch { /* ignore */ }
   }
   function pickSound(pf: SoundProfile) {
     setSoundProfileState(pf); setSoundProfile(pf);
@@ -3350,7 +3359,7 @@ export default function Home() {
       <button className="brand" onClick={() => setView("learn")} aria-label={TX("KetikLab 首页", "Beranda KetikLab", "KetikLab home", uiLang)}><span>KL</span><b>KetikLab</b></button>
       <nav>{NAV.map(item => <button key={item.id} className={view === item.id ? "nav active" : "nav"} aria-current={view === item.id ? "page" : undefined} title={t[item.id]} aria-label={item.id === "mistakes" && srs.due > 0 ? `${t[item.id]} · ${t.due} ${srs.due}` : t[item.id]} onClick={() => setView(item.id)}><i>{item.icon}</i><span>{t[item.id]}</span>{item.id === "mistakes" && srs.due > 0 && <em className="nav-badge" aria-hidden="true">{srs.due}</em>}</button>)}</nav>
       <div className="sidebar-bottom">
-        <div className="mini-progress"><span>{t.daily}<b>{Math.min(todayCount, DAILY_GOAL)}/{DAILY_GOAL}</b></span><div><i style={{width:`${Math.min(todayCount / DAILY_GOAL * 100, 100)}%`}} /></div></div>
+        <div className="mini-progress"><span>{t.daily}<b>{Math.min(todayCount, dailyGoal)}/{dailyGoal}</b></span><div><i style={{width:`${Math.min(todayCount / dailyGoal * 100, 100)}%`}} /></div></div>
         {/* named for the reader: under 640 px the name and 账号与同步 are display:none and the button's
             content is the avatar initial alone, so a screen reader announced "?" or one letter */}
         <button className="profile" onClick={() => setView("account")} title={TX("账号", "Akun", "Account", uiLang)} aria-label={`${profileName.trim() || TX("学习者", "Pelajar", "Learner", uiLang)} · ${TX("账号与同步", "Akun & sinkronisasi", "Account & sync", uiLang)}`}>
@@ -3507,7 +3516,7 @@ export default function Home() {
               cleanly are promised — a missed word returns in ten minutes, not tomorrow. */}
           {(() => {
             const back = chTomorrow;
-            const goal = `${Math.min(todayCount, DAILY_GOAL)}/${DAILY_GOAL}`;
+            const goal = `${Math.min(todayCount, dailyGoal)}/${dailyGoal}`;
             const streak = streakDays > 1 ? (uiLang === "zh" ? ` · 连续 ${streakDays} 天` : uiLang === "id" ? ` · ${streakDays} hari beruntun` : ` · ${streakDays}-day streak`) : "";
             const tomorrow = !back ? "" : uiLang === "zh" ? `${back} 个词明天回来复习 · ` : uiLang === "id" ? `${back} kata kembali besok · ` : `${back} ${enOne(back, "word comes", "words come")} back tomorrow · `;
             return <p className="finish-tomorrow">{tomorrow}{uiLang === "zh"
@@ -3672,8 +3681,10 @@ export default function Home() {
 
       {view === "plan" && <Panel title={t.plan} eyebrow={EYEBROW.plan[uiLang]}>
         <div className="plan-layout">
-          <div className="goal-card"><span>{t.finish}</span><strong>{goalPct}%</strong><div className="goal-ring" style={{"--p":`${goalPct*3.6}deg`} as React.CSSProperties}><b>{Math.min(todayCount, DAILY_GOAL)}</b><small>/{DAILY_GOAL} {TX("词", "kata", "words", uiLang)}</small></div></div>
-          <div className="week">{last7.map((d, i) => <div className={d.count >= DAILY_GOAL ? (i === 6 ? "today done" : "done") : i === 6 ? "today" : ""} key={i}><span>{d.label}</span><b>{i === 6 ? d.count : d.count >= DAILY_GOAL ? "✓" : (d.count || "·")}</b><small>{i === 6 ? `/${DAILY_GOAL}` : d.count ? `${d.count} ${TX("词", "kata", enOne(d.count, "word", "words"), uiLang)}` : TX("未练", "Absen", "No study", uiLang)}</small></div>)}</div>
+          <div className="goal-card"><span>{t.finish}</span><strong>{goalPct}%</strong><div className="goal-ring" style={{"--p":`${goalPct*3.6}deg`} as React.CSSProperties}><b>{Math.min(todayCount, dailyGoal)}</b><small>/{dailyGoal} {TX("词", "kata", "words", uiLang)}</small></div>
+            {/* the goal itself, under the ring it fills: the group is named by the line above it */}
+            <div className="goal-pick"><span id="goal-pick-label">{TX("每日目标", "Target harian", "Daily goal", uiLang)}</span><Choice aria-labelledby="goal-pick-label" value={dailyGoal} options={([10, 20, 40] as const).map(g => [g, `${g} ${TX("词", "kata", "words", uiLang)}`] as const)} onPick={pickGoal} /></div></div>
+          <div className="week">{last7.map((d, i) => <div className={d.count >= dailyGoal ? (i === 6 ? "today done" : "done") : i === 6 ? "today" : ""} key={i}><span>{d.label}</span><b>{i === 6 ? d.count : d.count >= dailyGoal ? "✓" : (d.count || "·")}</b><small>{i === 6 ? `/${dailyGoal}` : d.count ? `${d.count} ${TX("词", "kata", enOne(d.count, "word", "words"), uiLang)}` : TX("未练", "Absen", "No study", uiLang)}</small></div>)}</div>
         </div>
       </Panel>}
 

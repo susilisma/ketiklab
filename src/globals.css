@@ -552,6 +552,11 @@ html.dark,.app.dark{--bg:#fff;--surface:#fff;--text:#171822;--muted:#62657a;--li
 /* inside the segment: drawn outside it, the ring ran under the neighbouring button */
 .seg>button:focus-visible{outline:2px solid var(--purple);outline-offset:-2px}
 @media(pointer:coarse),(max-width:640px){.seg>button{min-height:var(--touch)}}
+/* 每日目标 under the plan's ring, a step smaller than the settings' Choice: "10 words · 20 words ·
+   40 words" fits the 238 px a 320 px phone leaves inside the card (the desktop column leaves 250) */
+.goal-pick{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:18px}
+.goal-pick>span{color:var(--muted);font-size:13px}
+.goal-pick .seg>button{padding:0 8px;font-size:13px}
 
 /* 键盘快捷键 (App.tsx shortcutRows): read-only, across the whole settings grid, its keycaps drawn as the
    ladder's SPACE key is but in the page's own colours. A touch screen without hover has no keyboard

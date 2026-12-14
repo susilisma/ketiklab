@@ -398,6 +398,7 @@ export function collectLocal(): ProgressBlob {
 const SETTING_VALUES = new Map<string, readonly string[]>([
   ["ketiklab-font-scale", ["s", "l"]],
   ["ketiklab-autospeak", ["0"]],
+  ["ketiklab-goal", ["10", "40"]],
 ]);
 export function storable(k: string, v: string): boolean {
   const allowed = SETTING_VALUES.get(k);
