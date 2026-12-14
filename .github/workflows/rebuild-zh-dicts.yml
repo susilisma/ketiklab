@@ -1,14 +1,16 @@
 name: Rebuild Chinese word libraries
 
 # Regenerates public/data/zh-*.json (plus the pinyin ladder map and the
-# manifest) from openly-licensed sources. Run manually whenever
+# manifest) from openly-licensed sources, and queue/zh-candidates.json, the
+# words that wait to be read before they are published. Run manually whenever
 # scripts/build-zh-dicts.py changes.
 
 on:
   workflow_dispatch:
 
+# Read-only by default; the rebuild job asks for write because it pushes the libraries.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: rebuild-zh-dicts
@@ -17,6 +19,8 @@ concurrency:
 jobs:
   rebuild:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # pushes the rebuilt libraries
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -26,9 +30,13 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ~/.wn_data
-          key: wn-oewn2024-cmn14-id14
+          # carries the wn version, so a wn upgrade starts from a fresh database
+          # instead of one written by the previous version
+          key: wn1.1.1-oewn2024-cmn14-id14
       - name: Install generator dependencies
-        run: pip install wn wordfreq pypinyin
+        # exact versions, the latest on PyPI on 2026-12-14: a new release cannot change
+        # the output unannounced. Bump wn together with the cache key above.
+        run: pip install wn==1.1.1 wordfreq==3.1.1 pypinyin==0.55.0
       - name: Download open wordnets
         run: |
           python -m wn download oewn:2024 || true
@@ -43,7 +51,7 @@ jobs:
           # than failing with the regenerated libraries thrown away.
           for attempt in 1 2 3 4 5; do
             python scripts/build-zh-dicts.py
-            git add public/data
+            git add public/data queue/zh-candidates.json
             git commit -m "chore(data): rebuild Chinese libraries from open sources" || echo "nothing to commit"
             git push && exit 0
             sleep $((attempt * 10))

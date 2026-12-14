@@ -15,34 +15,34 @@ Glosses come from the open wordnets, linked through ILI:
 
 Quality gates, learned the hard way on the English pipeline:
   1. two to four characters — single characters are too polysemous to gloss,
-  2. at most three senses,
+  2. at most four senses,
   3. both an English and an Indonesian gloss must exist for the SAME synset,
   4. the Indonesian gloss is picked by Indonesian corpus frequency, because
      Wordnet Bahasa lemma order is not meaningful,
   5. proper nouns and multi-word lemmas are dropped.
 
-Gate 2 used to add "and the headword must head its first sense", which threw away
-more words than it kept: of the 6000 most frequent Chinese words, 938 came through
-and 918 were dropped by that rule alone. omw-cmn stores Chinese DEFINITIONS as
-lemmas, so lemmas[0] is often a phrase no one would type — 孩子 lost "child" to
-儿子或女儿, 官员 lost "official" to 做负责人或行使特殊使命的人, 工资 lost "wage" to
-作报偿的东西 — and 国家, 政府, 孩子, 城市, 市场, 自由, 技术, 电影 and 认为 were all
-missing from a site that teaches Chinese. The rule contradicted gate 4, which
-already states that wordnet lemma order is not meaningful.
+Whether the headword HEADS the synset it is glossed from decides where its row goes:
 
-Membership in the synset is now enough, so near-synonyms both come through:
-妈妈 and 母亲, 老师 and 教师, 以为 and 认为. They share a leading gloss, which is
-fine — the practice card prints the answer (src/App.tsx letterVisible), so two
-cards cueing alike are still never ambiguous, and scripts/check-gloss-collisions.py
-reports such overlaps without blocking a word.
+  it heads one       the libraries, as always. The synsets a word heads are tried first,
+                     in wordnet order, so the sense is the one the word is filed under.
+  it only belongs    queue/zh-candidates.json, which no page reads.
 
-A synset the word DOES head is still tried first. Dropping the rule outright left
-the choice of sense to wordnet order, and 302 of the 3213 rows that were already in
-the libraries changed under it: 平民 went from "civilian" to "park", 毒素 from
-"toxin" to "virus", 教授 from "professor" to "teaching", 红色 from "red" to
-"bloom" — and rows whose gloss had been corrected by hand kept the correction but
-took the definition of a different sense. Heading a synset is good evidence of which
-sense a word carries. It was only ever a bad reason to drop the word.
+The second kind used to be thrown away, and that cost more words than it kept. omw-cmn
+stores Chinese DEFINITIONS as lemmas, so the first lemma of a synset is often a phrase no
+one would type: 孩子 lost "child" to 儿子或女儿, 工资 lost "wage" to 作报偿的东西, and of
+the 6000 most frequent words 938 came through while 918 were dropped by that test alone.
+
+They are kept now, but not published unread. A word that merely belongs to a synset gets
+the same card as every other member of it (姑姑 姨妈 姑妈 婶婶 舅妈 and four more all read
+"aunt, auntie, aunty"), and its sense is the wordnet's first guess: 傻瓜 and nine other
+words come out as "asshole", 遣散 as "displace, fire, can" with the Indonesian for "be able
+to". A candidate enters a library by being read, corrected and moved into the library file
+by hand (name, trans, idtrans, def; the rebuild writes usphone); carry_hand_rows keeps it
+there from then on, and a headword already in a library is never a candidate.
+
+A rebuild leaves the committed libraries exactly as they are: the wordnet rows come out
+again, hand corrections come back from zh-gloss-fixes.json, hand-written rows are carried,
+and a headword in zh-withdrawn.json stays out.
 
 Usage: python3 scripts/build-zh-dicts.py
 """
@@ -58,6 +58,7 @@ DATA = os.path.join(ROOT, "public", "data")
 
 HAN = re.compile(r"^[一-鿿]+$")
 SCAN = 60000
+CANDIDATES = os.path.join(ROOT, "queue", "zh-candidates.json")
 
 def annotate_coverage(manifest):
     # scripts/manifest-coverage.py has a hyphen in its name, so load it by path
@@ -117,16 +118,45 @@ def clean_lemmas(raw):
         out.append(g)
     return list(dict.fromkeys(out))
 
+def load_rows(path):
+    """The committed rows of one list, [] when the file does not exist yet."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            rows = json.load(f)
+        return rows if isinstance(rows, list) else []
+    except (OSError, ValueError):
+        return []
+
+def carry_hand_rows(existing, generated):
+    """The rows of a committed list whose headword the wordnet pass did not produce, in their
+    committed order: hand-written and topic-sourced words are kept where they are instead of
+    being dropped by a rebuild. A headword the pass now generates is left to the generated row."""
+    hand = [r for r in existing if isinstance(r, dict) and r.get("name") and r["name"] not in generated]
+    if hand:
+        print(f"carried {len(hand)} hand-sourced rows that the wordnets do not produce")
+    return hand
+
 def head_lemma(syn):
     lemmas = [l.split("+")[0].strip() for l in syn.lemmas()]
     return lemmas[0] if lemmas else None
+
+def load_withdrawn():
+    """Headwords taken out of the libraries by hand, with the reason. They are filtered out
+    after the bands are cut, so withdrawing one never moves another word across a band."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "zh-withdrawn.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return {k for k in json.load(f) if not k.startswith("_")}
+    except OSError:
+        return set()
 
 def main():
     cmn = wn.Wordnet("omw-cmn:1.4")
     eng = wn.Wordnet("oewn:2024")
     idn = wn.Wordnet("omw-id:1.4")
 
-    kept, scanned = [], 0
+    # kept: the word heads the synset it is glossed from. pool: it only belongs to it.
+    kept, pool, scanned = [], [], 0
     for word in top_n_list("zh", SCAN):
         scanned += 1
         if not HAN.match(word) or not (2 <= len(word) <= 4):
@@ -153,11 +183,11 @@ def main():
             id_g.sort(key=lambda g: zipf_frequency(g, "id"), reverse=True)
             if zipf_frequency(id_g[0], "id") < 2.0:  # too rare to teach
                 continue
-            chosen = (ili, en_g, id_g)
+            chosen = (ili, en_g, id_g, heads[id(syn)] == word)
             break
         if not chosen:
             continue
-        ili, en_g, id_g = chosen
+        ili, en_g, id_g, headed = chosen
         definition = ""
         try:
             for x in eng.synsets(ili=ili):
@@ -166,7 +196,7 @@ def main():
                     break
         except Exception:
             pass
-        kept.append({
+        (kept if headed else pool).append({
             "name": word,
             "trans": en_g[:3],          # shown to zh / en interface users
             "idtrans": id_g[:3],        # shown to id interface users
@@ -180,11 +210,11 @@ def main():
     # headword only: a word moves between the bands when the frequency list changes)
     fixes_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "zh-gloss-fixes.json")
     fixes = json.load(open(fixes_path, encoding="utf-8")) if os.path.exists(fixes_path) else {}
-    for row in kept:
+    for row in kept + pool:
         for field, value in fixes.get(row["name"], {}).items():
             row[field] = value
 
-    print(f"scanned {scanned} headwords, kept {len(kept)}")
+    print(f"scanned {scanned} headwords, kept {len(kept)}, {len(pool)} more by membership only")
 
     manifest_path = os.path.join(DATA, "manifest.json")
     with open(manifest_path, encoding="utf-8") as f:
@@ -198,11 +228,23 @@ def main():
     except Exception:
         pinmap = {}
 
+    generated = {r["name"] for r in kept}
+    withdrawn = load_withdrawn()
+    live = set()
     for dict_id, name, blurb, name_id, name_en, blurb_id, blurb_en, lo, hi in BANDS:
-        rows = kept[lo:hi]
+        path = os.path.join(DATA, dict_id + ".json")
+        # rows the wordnets never produced (since 2026-12-07: 739 words taken from the topic
+        # collection or written by hand, see public/data/SOURCES.md) live only in the committed
+        # file; a rebuild used to write the wordnet rows alone and would have deleted them
+        rows = [r for r in kept[lo:hi] + carry_hand_rows(load_rows(path), generated) if r["name"] not in withdrawn]
         if not rows:
             continue
-        path = os.path.join(DATA, dict_id + ".json")
+        # a row written by hand leaves its reading to pypinyin and pinyin-fixes.json, like every
+        # generated row: add it without "usphone" and the next rebuild fills the line in
+        for r in rows:
+            if not r.get("usphone"):
+                r["usphone"] = toned(r["name"])
+        live.update(r["name"] for r in rows)
         with open(path, "w", encoding="utf-8") as f:
             json.dump(rows, f, ensure_ascii=False, separators=(",", ":"))
         manifest.append({
@@ -236,6 +278,14 @@ def main():
 
     with open(pin_path, "w", encoding="utf-8") as f:
         json.dump(pinmap, f, ensure_ascii=False, separators=(",", ":"))
+
+    # the words that only belong to their synset wait here until someone has read them: one
+    # row to a line, so a correction or a promotion shows up as that line in a diff
+    waiting = [r for r in pool if r["name"] not in live and r["name"] not in withdrawn]
+    os.makedirs(os.path.dirname(CANDIDATES), exist_ok=True)
+    with open(CANDIDATES, "w", encoding="utf-8", newline="\n") as f:
+        f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in waiting) + "\n]\n")
+    print(f"candidates: {len(waiting)} words waiting in queue/zh-candidates.json")
     annotate_coverage(manifest)
     with open(manifest_path, "w", encoding="utf-8") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1)

@@ -2,7 +2,7 @@
   "id": "/",
   "name": "KetikLab",
   "short_name": "KetikLab",
-  "description": "免费开源的打字背单词网站。学中文、印尼语或英语，释义用你最熟悉的语言。Latihan mengetik dan kosakata gratis dan open source: belajar Mandarin, Inggris, atau Indonesia, artinya dalam bahasa yang paling kamu pahami. Free, open-source typing and vocabulary practice: learn Chinese, English or Indonesian, with meanings in the language you know best. Words by topic, exam word lists, a four-step pinyin ladder for Chinese, spaced repetition, and classic readings you type through.",
+  "description": "免费的打字背单词网站，代码开源。学中文、印尼语或英语，释义用你最熟悉的语言。Latihan mengetik dan kosakata gratis; kode sumbernya terbuka. Belajar Mandarin, Inggris, atau Indonesia, artinya dalam bahasa yang paling kamu pahami. Free typing and vocabulary practice; its code is open source. Learn Chinese, English or Indonesian, with meanings in the language you know best. Words by topic, exam and frequency word lists, a four-step pinyin ladder for Chinese, spaced repetition, and classic readings you type through.",
   "categories": ["education", "productivity"],
   "start_url": "./",
   "scope": "./",

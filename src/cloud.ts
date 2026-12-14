@@ -144,10 +144,10 @@ supabase.auth.onAuthStateChange((event, s) => {
   if (event === "PASSWORD_RECOVERY" || (event === "SIGNED_IN" && fromLink)) { fromLink = false; try { localStorage.removeItem(OUT_KEY); } catch { /* ignore */ } wantAccount(); }
   // the link's token was rejected or could not be checked: auth-js keeps whatever session it had (none, or
   // the one a sign-out never finished) and reports nothing. Said on the account page; the hash stays so a
-  // reload retries the link; a sign-out still pending is finished now
+  // reload retries the link; a sign-out still pending is finished now (this device only, as signOut() ends it)
   if (event === "INITIAL_SESSION" && fromLink && (!s || s.access_token.slice(-24) !== thisLink)) {
     fromLink = false; urlError = "link_failed"; keepHash = true; wantAccount();
-    try { if (localStorage.getItem(OUT_KEY)) void supabase.auth.signOut().catch(() => { /* offline: the mark stays */ }); } catch { /* ignore */ }
+    try { if (localStorage.getItem(OUT_KEY)) void supabase.auth.signOut({ scope: "local" }).catch(() => { /* offline: the mark stays */ }); } catch { /* ignore */ }
     return;
   }
   tidyUrl();
@@ -155,8 +155,9 @@ supabase.auth.onAuthStateChange((event, s) => {
 // a sign-out the page did not live to finish — the tab closed during the push in signOut(), or
 // 合并到本机 reloaded the page first — is finished on the next load instead of leaving the
 // account signed in on a shared computer; a sign-in link opened since then wins over it
+// ...on this device only, as signOut() ends it (scope local)
 try {
-  if (localStorage.getItem(OUT_KEY) && !fromLink) void supabase.auth.signOut().catch(() => { /* offline: the mark stays and the next load tries again */ });
+  if (localStorage.getItem(OUT_KEY) && !fromLink) void supabase.auth.signOut({ scope: "local" }).catch(() => { /* offline: the mark stays and the next load tries again */ });
 } catch { /* ignore */ }
 
 /** Whether this account is still the one signed in here: a sync that outlives a sign-out from
@@ -224,9 +225,11 @@ export async function signOut() {
   // load tries the server again. Without this the card came back in silence and the next tick synced on.
   // ...and bounded like every other request (15 s): a revocation that never answered held the
   // card on 正在退出… with the session kept and the next tick syncing on
+  // ...and it ends this device's session only (scope local): the default scope, global, revoked every
+  // session of the account, so 退出登录 on a shared computer signed the learner's phone and laptop out too
   let failed = false;
   try {
-    const res = await Promise.race([supabase.auth.signOut(), new Promise<{ error: unknown }>(r => setTimeout(() => r({ error: new Error("timeout") }), 15000))]);
+    const res = await Promise.race([supabase.auth.signOut({ scope: "local" }), new Promise<{ error: unknown }>(r => setTimeout(() => r({ error: new Error("timeout") }), 15000))]);
     failed = !!res.error;
   } catch { failed = true; }
   const key = `sb-${new URL(SUPABASE_URL).hostname.split(".")[0]}-auth-token`;

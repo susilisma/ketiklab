@@ -48,7 +48,7 @@
   "file": "en-core.json",
   "coverage": {
    "zh": 2590,
-   "id": 2373,
+   "id": 2585,
    "en": 0,
    "def": 2590
   }
@@ -84,7 +84,7 @@
   "file": "en-upper.json",
   "coverage": {
    "zh": 2131,
-   "id": 1703,
+   "id": 2035,
    "en": 0,
    "def": 2131
   }
@@ -102,7 +102,7 @@
   "file": "en-academic.json",
   "coverage": {
    "zh": 2439,
-   "id": 2309,
+   "id": 2415,
    "en": 0,
    "def": 2439
   }
@@ -120,7 +120,7 @@
   "file": "en-toefl.json",
   "coverage": {
    "zh": 2100,
-   "id": 1403,
+   "id": 1455,
    "en": 0,
    "def": 0
   }
@@ -134,13 +134,13 @@
   "description_id": "Kata Mandarin paling sering dipakai",
   "description_en": "Highest-frequency Chinese words",
   "lang": "zh",
-  "length": 1200,
+  "length": 1584,
   "file": "zh-core.json",
   "coverage": {
    "zh": 0,
-   "id": 1200,
-   "en": 1200,
-   "def": 1200
+   "id": 1584,
+   "en": 1584,
+   "def": 1584
   }
  },
  {
@@ -152,13 +152,13 @@
   "description_id": "Kata Mandarin umum",
   "description_en": "Common Chinese words",
   "lang": "zh",
-  "length": 1000,
+  "length": 1239,
   "file": "zh-plus.json",
   "coverage": {
    "zh": 0,
-   "id": 1000,
-   "en": 1000,
-   "def": 1000
+   "id": 1239,
+   "en": 1239,
+   "def": 1004
   }
  },
  {
@@ -170,13 +170,13 @@
   "description_id": "Kata Mandarin tingkat lanjut",
   "description_en": "Higher-level Chinese words",
   "lang": "zh",
-  "length": 4692,
+  "length": 1125,
   "file": "zh-upper.json",
   "coverage": {
    "zh": 0,
-   "id": 4692,
-   "en": 4692,
-   "def": 4692
+   "id": 1125,
+   "en": 1125,
+   "def": 1023
   }
  }
 ]

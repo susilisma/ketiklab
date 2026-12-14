@@ -9,8 +9,10 @@ on:
     branches-ignore: [main, maintenance-log]
   workflow_dispatch:
 
+# Read-only by default; the build job asks for write because its last step pushes
+# the regenerated lockfile back to the branch.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: build-check-${{ github.ref }}
@@ -19,8 +21,14 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # the last step pushes the regenerated lockfile
     steps:
       - uses: actions/checkout@v5
+        with:
+          # npm packages, tsc and Vite run below: the token that can push is handed to
+          # git in the last step instead of sitting in .git/config for all of them
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -37,9 +45,21 @@ jobs:
             echo "no type errors"
             exit 0
           fi
-          grep -E '^[^(]+\([0-9]+,[0-9]+\): error ' tsc.log | head -50 \
-            | sed -E -e 's/%/%25/g' \
-                     -e 's/^([^(]+)\(([0-9]+),([0-9]+)\): error (.*)$/::warning file=\1,line=\2,col=\3::\4/' || true
+          # path(line,col): error TS...: the path runs up to the first "(line,col): error TS",
+          # so a path that holds "(" (src/(group)/x.ts) is annotated as well as counted,
+          # and "%", ":" and "," are escaped in the file property, where a bare ","
+          # ended the path early
+          python3 - tsc.log <<'PY' || true
+          import re, sys
+          diag = re.compile(r"^(.+?)\((\d+),(\d+)\): error (TS\d+:.*)$")
+          shown = 0
+          for line in open(sys.argv[1], encoding="utf-8", errors="replace"):
+              m = diag.match(line.rstrip("\r\n"))
+              if m and shown < 50:
+                  shown += 1
+                  path = m[1].replace("%", "%25").replace(":", "%3A").replace(",", "%2C")
+                  print(f"::warning file={path},line={m[2]},col={m[3]}::{m[4].replace('%', '%25')}")
+          PY
           # a global diagnostic (a bad compilerOptions value, a missing tsconfig or extends
           # target, no inputs) has no file(line,col) prefix: it was swallowed and the step
           # said "0 type error(s)" while nothing had been checked
@@ -77,9 +97,13 @@ jobs:
 
       - name: Commit the regenerated lockfile
         if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "ketiklab-bot"
           git config user.email "bot@users.noreply.github.com"
+          # the checkout kept no credentials: git gets the token here, for this push alone
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           # the branch may have moved since checkout (a second push while this ran). A
           # rejected push regenerates the lockfile on the new tip and tries again, as
           # site.yml's bot push does, rather than ending the run red with nothing pushed.
@@ -90,10 +114,12 @@ jobs:
             fi
             git add package-lock.json
             git commit -m "chore(deps): sync package-lock.json with package.json"
-            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git push "$remote" "HEAD:${GITHUB_REF_NAME}" && exit 0
             sleep $((attempt * 10))
-            git fetch origin "$GITHUB_REF_NAME"
-            git reset --hard "origin/$GITHUB_REF_NAME"
-            npm install --no-audit --no-fund
+            git fetch "$remote" "$GITHUB_REF_NAME"
+            git reset --hard FETCH_HEAD
+            # the token is in this step's environment, so no package script may run
+            # here; only the lockfile is wanted from this install
+            npm install --no-audit --no-fund --ignore-scripts
           done
           exit 1

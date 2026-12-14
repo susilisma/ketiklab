@@ -3,6 +3,10 @@ name: Build and deploy
 on:
   push:
     branches: [main]
+  # GitHub starts scheduled runs when it has capacity, not on the minute: this hourly
+  # entry fired about four times a day when measured in October. promote.mjs releases
+  # by elapsed time (12 words an hour, at most 24 hours' worth in one run), so the
+  # daily amount does not depend on how often it fires, only the size of each batch.
   schedule:
     - cron: "7 * * * *"
   # The rebuild workflows push their libraries with GITHUB_TOKEN, and a push made
@@ -18,17 +22,26 @@ on:
         type: number
         default: 999
 
+# Read-only by default. Only promote pushes and only deploy publishes, so the npm
+# packages, Vite and the scripts that the build job runs never hold a token that
+# can write.
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 jobs:
-  # Promotion and the build sit in different concurrency groups. A group holds one
-  # running and one pending run, and a newly queued run cancels the pending one,
-  # so a scheduled run that promotes nothing must never enter the "site" group:
-  # there it would take the pending slot from a push's build and that push would
-  # stay undeployed. Pushes skip straight to the gate.
+  # A concurrency group holds one running and one pending job, and a newly queued job
+  # cancels the pending one.
+  # - "promote" is shared only by the runs that promote (hourly and manual). A push or
+  #   a finished rebuild promotes nothing and takes a group of its own, so it never
+  #   waits there: it used to, and a scheduled run queued after it cancelled it,
+  #   leaving its commit undeployed until the next deploying event.
+  # - build and deploy each have one group for every run. Builds run one at a time
+  #   and check out the tip of main, so a build that replaces a pending one builds a
+  #   newer main, which holds the replaced run's commit, and deploys go out in the
+  #   order their builds ran. When build and deploy shared one group, a deploy could
+  #   cancel a newer run's pending build, and that newer commit stayed undeployed.
+  # - A scheduled run that promoted nothing builds only when the tip of main has not
+  #   gone live and no push, rebuild or manual run is in flight (see the gate step).
   promote:
     # a rebuild that failed pushed nothing: nothing to deploy. Only main is ever
     # promoted or deployed: dispatched on another branch, the run used to append the
@@ -38,8 +51,12 @@ jobs:
     # unchanged main; only a rebuild that ran on main has something for Pages.
     if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'))
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # pushes the promoted content
+      statuses: read    # the gate asks whether the tip of main has gone live
+      actions: read     # ...and whether a push, rebuild or manual run is still in flight
     concurrency:
-      group: promote
+      group: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'promote' || format('promote-{0}', github.run_id) }}
       cancel-in-progress: false
     outputs:
       go: ${{ steps.gate.outputs.go }}
@@ -57,8 +74,9 @@ jobs:
       # queue row that failed validation failed the run, the rebuilt libraries stayed
       # undeployed and the run blamed the queue. Promotion belongs to the hourly schedule
       # and to a manual dispatch; a rebuild's run goes straight to the gate (go=true).
+      # A push checks out too, for the library-size step.
       - uses: actions/checkout@v5
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'workflow_run'
       - uses: actions/setup-node@v5
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         with:
@@ -85,28 +103,78 @@ jobs:
             node scripts/promote.mjs
           done
           exit 1
+      # The loop above records the library size only when the queue promoted something,
+      # so words.json edited by hand (a push) never reached history.json and the /ops/
+      # growth curve stopped at the last promotion. This writes a row whenever the size
+      # differs from the last recorded day. Best effort: it never holds up the deploy.
+      - name: Record the library size after a hand edit
+        if: github.event_name != 'workflow_run' && steps.promote.outputs.changed != 'true'
+        continue-on-error: true
+        run: |
+          python3 scripts/snapshot-history.py --if-changed
+          if git diff --quiet -- public/data/history.json; then exit 0; fi
+          git config user.name "ketiklab-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add public/data/history.json
+          git commit -m "chore(content): record the library size"
+          # the build checks out the tip of main, so the row goes out with this run's
+          # deploy (a scheduled run deploys because that new tip has not gone live); a
+          # rejected push is left to the next run, which records the size again
+          git push || echo "::warning title=snapshot-history::push rejected; the next run records the library size"
       - name: Decide whether to deploy
         id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          PROMOTED: ${{ steps.promote.outputs.changed }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ steps.promote.outputs.changed }}" != "true" ]; then
-            echo "go=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "go=true" >> "$GITHUB_OUTPUT"
+          go=true
+          if [ "$EVENT" = schedule ] && [ "$PROMOTED" != true ]; then
+            # A push, rebuild or manual run still in flight builds the tip of main itself. Sent
+            # to build beside it, this run replaced that run's pending build or deploy in the
+            # shared groups, and a push's deploy must never be cancelled by a scheduled run.
+            # If that run fails, the next hourly run finds nothing in flight and deploys.
+            inflight=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/site.yml/runs?branch=main&per_page=50" \
+              --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .event != \"schedule\" and .status != \"completed\")] | length") || inflight=0
+            if [ "${inflight:-0}" -gt 0 ]; then
+              echo "a push, rebuild or manual run is in flight; it builds the tip of main"
+              go=false
+            else
+              # Nothing promoted: deploy only if the tip of main has not gone live. A deploy
+              # that failed or was cancelled, or a commit pushed with GITHUB_TOKEN (which
+              # starts no run), used to stay undeployed until the next push or dispatch.
+              # The deploy job marks every commit it puts live with a "deployed" status;
+              # when the lookup fails, the run deploys.
+              state=$(gh api "repos/$GITHUB_REPOSITORY/commits/main/status" \
+                --jq '[.statuses[] | select(.context == "deployed")][0].state // ""') || state=""
+              echo "tip of main: deployed status '${state:-none}'"
+              if [ "$state" = success ]; then go=false; fi
+            fi
           fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"
 
   build:
     needs: promote
     if: needs.promote.outputs.go == 'true'
     runs-on: ubuntu-latest
     concurrency:
-      group: site
+      group: site-build
       cancel-in-progress: false
+    outputs:
+      sha: ${{ steps.head.outputs.sha }}
     steps:
       - uses: actions/checkout@v5
         with:
           # the branch tip rather than github.sha, so the commit the promote job
           # just pushed is what gets built
           ref: ${{ github.ref }}
+          # npm packages, Vite and the page generator run in this job, which pushes
+          # nothing: no token is left behind in .git/config for them
+          persist-credentials: false
+      # the deploy job marks this commit as deployed
+      - name: Note the commit being built
+        id: head
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -119,9 +187,6 @@ jobs:
         run: npm run build
       - name: Generate language landing pages, library pages and sitemap
         run: python3 scripts/build-seo-pages.py dist
-      - uses: actions/configure-pages@v6
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -129,12 +194,34 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write      # configure-pages and deploy-pages
+      id-token: write   # deploy-pages proves the deployment comes from this workflow
+      statuses: write   # marks the deployed commit for the hourly gate
     concurrency:
-      group: site
+      group: site-deploy
       cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # here rather than in build, which holds no Pages permission: configure-pages
+      # reads the Pages settings and, with enablement, may try to switch Pages on,
+      # which takes pages: write
+      - uses: actions/configure-pages@v6
+        with:
+          enablement: true
       - id: deployment
         uses: actions/deploy-pages@v5
+      # what the hourly gate looks for: a scheduled run deploys main whenever its tip
+      # lacks this status, so failing to set it costs no more than a redundant deploy
+      - name: Mark the commit as deployed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.build.outputs.sha }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" -f state=success -f context=deployed \
+            -f description="Live on GitHub Pages" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null \
+            || echo "::warning title=deployed status::could not mark $SHA as deployed; the next hourly run deploys main again"

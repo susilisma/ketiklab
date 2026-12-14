@@ -18,3 +18,7 @@
 .source-note p a:hover{color:var(--purple)}
 .source-note span{color:var(--muted);font-size:12px;line-height:1.6}
 @media(max-width:640px){.category-tabs{margin-top:-5px}.category-tabs button{padding:8px 11px}.toolbar{align-items:stretch}.toolbar>span{display:flex;align-items:center}.source-note{padding:16px}}
+/* 显示更多 under a grid drawn 120 cards at a time (App.tsx LIB_CHUNK); text in --text, since --purple on --surface is 4.4:1; nothing to press on paper */
+.lib-more{display:block;margin:16px auto 0;min-width:160px;min-height:44px;padding:0 22px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-size:13px;font-weight:700}
+.lib-more:hover{border-color:var(--purple);color:var(--purple)}
+@media print{.lib-more{display:none}}

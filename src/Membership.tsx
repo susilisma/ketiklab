@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase, currentSession, loadProfile, type Profile } from "./cloud";
+import payJson from "./data/pay.json";
+import "./Membership.css";
 
 export type UiLang = "zh" | "id" | "en";
 
@@ -84,22 +86,11 @@ type PayConfig = {
   bank?: { name?: string; account?: string; holder?: string };
 };
 
-/* Payment details live in public/data/pay.json so they can be filled in
-   without a rebuild — which is also why they are never read from a cache:
-   a stale copy could show a closed bank account. Empty config = the offer
-   shows as "opening soon". */
-function usePayConfig(base: string) {
-  const [cfg, setCfg] = useState<PayConfig>({});
-  useEffect(() => {
-    let alive = true;
-    fetch(base + "pay.json", { cache: "no-store" })
-      .then(r => (r.ok ? r.json() : {}))
-      .then(d => { if (alive) setCfg(d || {}); })
-      .catch(() => {});
-    return () => { alive = false; };
-  }, [base]);
-  return cfg;
-}
+/* Payment details live in src/data/pay.json and are built into this module:
+   under public/ the file was published with the site while the page stayed
+   hidden. A change ships with the next deploy, like the rest of the page.
+   Empty config = the offer shows as "opening soon". */
+const PAY: PayConfig = payJson;
 
 /* undefined while Supabase is still answering, so the checkout can tell
    "not signed in" apart from "not known yet". */
@@ -131,10 +122,10 @@ function useProfile(uid: string | undefined) {
 const orderRef = (userId: string, referrer: string) =>
   `KL-${userId.replace(/-/g, "").slice(0, 8).toUpperCase()}${referrer ? `-${referrer}` : ""}`;
 
-type Props = { uiLang: UiLang; base?: string; onSignIn?: () => void };
+type Props = { uiLang: UiLang; onSignIn?: () => void };
 
-export function Membership({ uiLang, base = "./data/", onSignIn }: Props) {
-  const cfg = usePayConfig(base);
+export function Membership({ uiLang, onSignIn }: Props) {
+  const cfg = PAY;
   const seatsTaken = cfg.seatsTaken || 0;
   const session = useSession();
   const profile = useProfile(session?.user.id);

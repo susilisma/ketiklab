@@ -59,4 +59,7 @@ export type ReadingPiece = {
   genre: string;
   lines: string[];
   note: string;
+  // one translation per line into each of the two other languages, for the line the practice
+  // view shows under the target; absent on a piece that has not been translated
+  trans?: Partial<Record<Lang, string[]>>;
 };
