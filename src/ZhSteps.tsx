@@ -210,6 +210,8 @@ type Props = {
   onSkip: () => boolean | void;
   onMiss: () => void;
   onSpeak: () => void;
+  // 自动朗读 in the settings: off, a pass on 打拼音 or 选汉字 does not read the word aloud (absent: on)
+  autoSpeak?: boolean;
   // Escape left the pinyin box on purpose: the App pauses the clock, as it does for its own box
   onLeave: () => void;
   // a key typed into the pinyin box: the App starts (or resumes) the clock, as its own box
@@ -224,7 +226,7 @@ type Props = {
   isRunning?: () => boolean;
 };
 
-export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSkip, onMiss, onSpeak, onLeave, onResume, canFocus, isRunning }: Props) {
+export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSkip, onMiss, onSpeak, autoSpeak = true, onLeave, onResume, canFocus, isRunning }: Props) {
   const keptKey = `${step}\u0000${word}\u0000${plain}`;
   const [typed, setTyped] = useState(() => kept.key === keptKey ? kept.typed : "");
   const [wrong, setWrong] = useState(() => kept.key === keptKey ? kept.wrong : 0);
@@ -280,7 +282,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
       // only the chime, so a learner with the sound on heard nothing until the word passed
       if (v.length > typed.length) keyClick();
       setTyped(v);
-      if (v.length === target.length && v.length > 0) { onSpeak(); end(onPass); }
+      if (v.length === target.length && v.length > 0) { if (autoSpeak) onSpeak(); end(onPass); }
     } else {
       errorBeep();
       onMiss();
@@ -339,6 +341,8 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
     const on = (e: KeyboardEvent) => {
       if (e.key === "Tab") return;
       if (e.key !== " " && e.key !== "Enter") return;
+      // Ctrl/Cmd+Space is the replay, not the pass (see the pinyin box below)
+      if (e.key === " " && (e.ctrlKey || e.metaKey) && !e.repeat) { e.preventDefault(); onSpeak(); return; }
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
       const t = e.target instanceof HTMLElement ? e.target : null;
       // fields, dialogs and a control the learner tabbed to keep their own keys;
@@ -412,7 +416,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
     // ...and on a paused card that is all it does: it continues the run and is not graded (选汉字继续)
     if (wasPaused) return;
     setPicked(o);
-    if (o === word) { onSpeak(); onPass(); }
+    if (o === word) { if (autoSpeak) onSpeak(); onPass(); }
     // the wrong pick's own clear only: a right pick inside the 420 ms lost its green and the
     // guard above reopened, so a further click on the passed card buzzed and flashed red
     else { errorBeep(); onMiss(); setTimeout(() => setPicked(p => (p === o ? null : p)), 420); }
@@ -426,6 +430,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
   useEffect(() => {
     if (step !== "choose" || !active) return;
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === " " && (e.ctrlKey || e.metaKey) && !e.repeat) { e.preventDefault(); onSpeak(); return; }
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.key < "1" || e.key > "4") return;
       const el = document.activeElement as HTMLElement | null;
       if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable || el.closest("[role=dialog]"))) return;
@@ -520,6 +525,9 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
         // a Chinese input method on had the ENTER that committed a candidate skip the word with a
         // lapse, and TAB reveal the answer and count a miss
         if (e.nativeEvent.isComposing || e.key === "Process" || e.keyCode === 229) return;
+        // Ctrl/Cmd+Space replays the word, as in the App's box: a read the learner asked for, so autoSpeak
+        // does not gate it. With auto-play off these rungs had no keyboard way to hear the word
+        if (e.key === " " && (e.ctrlKey || e.metaKey)) { e.preventDefault(); onSpeak(); return; }
         // Shift+TAB and Escape leave the box, so the page stays reachable by keyboard
         // TAB only shows the answer, as it does in the App's box at 输入法 and on Latin words: a peek is
         // never scored. It used to count as a miss here — an SRS lapse, a 错词本 entry and the word

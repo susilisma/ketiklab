@@ -351,7 +351,7 @@ const trioGlosses = (w: Word, lg: Lang) => cleanGlosses({ zh: w.zh, id: w.id, en
 // The language name that opens every stored pronunciation line ("普通话 · nǐ hǎo",
 // "Bahasa Indonesia · li·a·bi·li·tas") is dropped when the line is shown: a learner who
 // chose the language knows which one it is. The stored form keeps it — favourites carry it
-// and the pinyin readers parse it (plainPyOf, savedRaw).
+// and the pinyin readers parse it (pinyinOf).
 const LANG_NAME_PREFIX = /^(普通话|Bahasa Indonesia|American English)(?: · |$)/;
 const dropLangName = (s: string) => s.replace(LANG_NAME_PREFIX, "");
 
@@ -372,14 +372,18 @@ const NAV: { id: Exclude<View, "account">; icon: string }[] = [
 const EMPTY_STATS: SrsStats = { due: 0, learning: 0, mastered: 0, total: 0 };
 // the weekday initials under the 7-day bars and the plan, Sunday first, in the interface language
 const DAY_LETTERS: Record<Lang, string> = { zh: "日一二三四五六", id: "MSSRKJS", en: "SMTWTFS" };
-const DAILY_GOAL = 20;
+// 每日目标 on the plan's goal card: words a day, 20 unless the learner picks another (dailyGoal)
+type DailyGoal = 10 | 20 | 40;
+// 字号 on the settings page: the factor each stored size draws the practice card's text at
+type FontSize = "s" | "m" | "l";
+const FONT_SCALE: Record<FontSize, number> = { s: 0.85, m: 1, l: 1.2 };
 const CATEGORIES: WordFilter[] = ["all", "daily", "business", "indonesia", "study"];
 // the library grids draw this many cards at first, and 显示更多 adds as many again (see libShown)
 const LIB_CHUNK = 120;
 // What a backup file may carry: the synced progress plus this device's own
 // preferences. Never the Supabase session, the referrer code or the sync uid —
 // a hand-made "backup" would otherwise sign the importer into someone else's account.
-const BACKUP_KEYS = new Set([...SYNCED_KEYS, "ketiklab-category", "ketiklab-zh-step", "ketiklab-dark", "ketiklab-sound", "ketiklab-sound-profile"]);
+const BACKUP_KEYS = new Set([...SYNCED_KEYS, "ketiklab-category", "ketiklab-zh-step", "ketiklab-dark", "ketiklab-sound", "ketiklab-sound-profile", "ketiklab-font-scale", "ketiklab-autospeak", "ketiklab-goal"]);
 
 // The single definition of what the learn view practises. The zh steps are a
 // difficulty ladder: 认读 admits level 1, 打拼音 2, 选汉字 3, 输入法 everything.
@@ -586,7 +590,28 @@ export default function Home() {
     try { return localStorage.getItem("ketiklab-meaning-visibility") === "hidden" ? "hidden" : "shown"; } catch { return "shown"; }
   });
   const [hidePron, setHidePron] = useState(() => { try { return localStorage.getItem("ketiklab-hide-pron") === "1"; } catch { return false; } });
+  // 字号: the word, the pronunciation and the meaning on the practice card (the Chinese ladder's hanzi,
+  // pinyin and meaning, and the reader's target line with its translation) drawn smaller or larger by
+  // one factor, --font-scale on .app, so the card keeps its 5.3 : 2.2 : 1.7 scale and the chrome its
+  // size. This device's choice, kept in a backup but not synced: "s" or "l", standard is no key at all
+  const [fontSize, setFontSize] = useState<FontSize>(() => { try { const v = localStorage.getItem("ketiklab-font-scale"); return v === "s" || v === "l" ? v : "m"; } catch { return "m"; } });
+  const fontScale = FONT_SCALE[fontSize];
+  // 自动朗读: each word is read aloud as it comes up (the next one after a pass, the first letter of
+  // one not yet read, a pass on the Chinese ladder). Off, only the learner's own ▶, CTRL+SPACE, a tap
+  // on the pinyin, the held-speech TAB, 测试发音 and the reader's ▶ speak. "0" when off, no key when on
+  const [autoSpeak, setAutoSpeak] = useState(() => { try { return localStorage.getItem("ketiklab-autospeak") !== "0"; } catch { return true; } });
+  // 每日目标: the words a day the sidebar bar, the plan's ring and week and the finish card count
+  // towards. The streak is not this: it stays a run of days with at least one word. Stored as "10" or
+  // "40", the 20 everyone had before as no key at all; a backup carries it, sync does not
+  const [dailyGoal, setDailyGoal] = useState<DailyGoal>(() => { try { const v = localStorage.getItem("ketiklab-goal"); return v === "10" ? 10 : v === "40" ? 40 : 20; } catch { return 20; } });
   const [showLangSetup, setShowLangSetup] = useState(false);
+  // 本章词表: the chapter's words with their reading and meaning, to look over before typing them —
+  // read-only, in a drawer beside the card (a sheet above the tab bar on a phone). Its ☰ sits in the
+  // chapter row; the ☰ and the list's ✕ are held for the focus, the rows to show the current word
+  const [chapterListOpen, setChapterListOpen] = useState(false);
+  const chapterListOpener = useRef<HTMLButtonElement>(null);
+  const chapterListClose = useRef<HTMLButtonElement>(null);
+  const chapterListRows = useRef<HTMLOListElement>(null);
   // read before the first render, so a saved theme never paints the other one first. With none saved
   // (a first visit) the theme is the system's, and follows it, until the learner picks one with ☾ / ☀
   const [savedDark, setSavedDark] = useState<boolean | null>(() => { try { const v = localStorage.getItem("ketiklab-dark"); return v === "1" ? true : v === "0" ? false : null; } catch { return null; } });
@@ -850,20 +875,24 @@ export default function Home() {
   }, [lang, favorites, reviewKeys]);
   const { map: zhMap, settled: zhMapSettled, failed: zhMapFailed } = useZhMap(DATA, zhNeeded);
   useEffect(() => { try { localStorage.setItem("ketiklab-zh-step", zhStep); } catch { /* ignore */ } }, [zhStep]);
+  // how the focused control got its focus (as ZhSteps' pointerFocus does): a button the learner tabbed
+  // to keeps its SPACE, one that was merely clicked still lets SPACE mean "any key". A ref, not a variable
+  // of the effect: the effect re-subscribes when 本章词表 opens or closes, and a flag inside it forgot
+  // that the ☰ the focus came back to had been clicked, so SPACE there reopened the list instead of
+  // starting the card while ZhSteps, remembering the click, passed a 认读 word on the same key
+  const keyByPointer = useRef(false);
   useEffect(() => {
-    // how the focused control got its focus (as ZhSteps does): a button the learner tabbed
-    // to keeps its SPACE, one that was merely clicked still lets SPACE mean "any key"
-    let byPointer = false;
-    const down = () => { byPointer = true; };
+    const down = () => { keyByPointer.current = true; };
     const onAnyKey = (e: KeyboardEvent) => {
-      if (e.key === "Tab") { byPointer = false; return; }
-      // with the language dialog open its buttons hold focus; a key must not reach the word behind it
-      if (view !== "learn" || showLangSetup) return;
+      if (e.key === "Tab") { keyByPointer.current = false; return; }
+      // with the language dialog or 本章词表 open its buttons hold focus; a key must not reach the word
+      // behind it (start, continue or skip it)
+      if (view !== "learn" || showLangSetup || chapterListOpen) return;
       const el = document.activeElement as HTMLElement | null;
       if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable)) return;
       // SPACE on a keyboard-focused button is that button's activation (下一章, 暂停, ★, a
       // ladder pill): swallowed here it did nothing, and ENTER was the only way to press it
-      if (e.key === " " && el && el !== document.body && el.closest("button, a, [role=button]") && !byPointer) return;
+      if (e.key === " " && el && el !== document.body && el.closest("button, a, [role=button]") && !keyByPointer.current) return;
       // ENTER skips, as the card says, also after Escape or a control click took the focus
       // out of the box; a focused button or link keeps its own ENTER, and the zh rungs
       // without the App box handle theirs
@@ -914,7 +943,7 @@ export default function Home() {
     window.addEventListener("pointerdown", down, true);
     window.addEventListener("keydown", onAnyKey);
     return () => { window.removeEventListener("pointerdown", down, true); window.removeEventListener("keydown", onAnyKey); };
-  }, [view, showLangSetup]);
+  }, [view, showLangSetup, chapterListOpen]);
 
   // layout effects, these two: as passive effects they ran after the browser could already
   // deliver the next key, which was then graded against the new word with the old word still
@@ -1755,6 +1784,19 @@ export default function Home() {
     const el = document.querySelector<HTMLButtonElement>(".chapter-actions .go");
     if (el && (!document.activeElement || document.activeElement === document.body)) el.focus();
   }, [chapterFinished, view]);
+  // 本章词表 takes the focus to its ✕, as a dialog does, and opens on the current word's row; Escape
+  // closes it wherever the focus is. Closing gives the focus back to the ☰ that opened it, not to the
+  // typing box: a focused box starts the clock, and nothing resumes until the learner does
+  useEffect(() => {
+    if (!chapterListOpen) return;
+    const opener = chapterListOpener.current;
+    chapterListClose.current?.focus({ preventScroll: true });
+    const rows = chapterListRows.current, cur = rows?.querySelector<HTMLElement>("[aria-current]");
+    if (rows && cur) rows.scrollTop = Math.max(0, cur.offsetTop - (rows.clientHeight - cur.offsetHeight) / 2);
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); setChapterListOpen(false); } };
+    window.addEventListener("keydown", onKey);
+    return () => { window.removeEventListener("keydown", onKey); if (opener?.isConnected) opener.focus(); };
+  }, [chapterListOpen]);
 
   if (!ready) {
     return <div className={dark ? "app dark" : "app"}>
@@ -1840,6 +1882,15 @@ export default function Home() {
   const defTag = (label?: string) => label ? <i className="meaning-def">{label} · </i> : null;
   const langAttr = (l?: Lang) => l ? htmlLang(l) : undefined;
   const meaningCell = (m: MeaningLine) => m.note ? <small className="meaning-missing" lang={langAttr(m.lang)}>{m.text}</small> : <b>{defTag(m.label)}<span lang={langAttr(m.lang)}>{m.text}</span></b>;
+  // 本章词表's meaning line, as the card shows the learner's choice: the line the other lists print
+  // (listMeaning), none under 不显示释义 — where listMeaning still gives a legacy favourite's saved
+  // text — and the card's missing note where such a favourite saved none
+  const rowMeaning = (it: PracticeItem): MeaningLine | null => {
+    const ml = meaningFor(it.lang);
+    if (ml === "none") return null;
+    const m = listMeaning(it);
+    return m.text ? m : ml ? { text: missingNote(it, ml), note: true } : null;
+  };
   // what this learner gets from a list, from the manifest counts; a row without them keeps the old note
   const coverageNote = (d: DictInfo) => {
     const cov = d.coverage, ml = meaningFor(d.lang);
@@ -1904,6 +1955,19 @@ export default function Home() {
   // practice card (where ▶ is beside it) is not true here — the language label stands alone
   const stripHear = (s: string) => { const hear = " · " + TX("点击播放标准发音", "ketuk untuk mendengar", "tap to hear pronunciation", uiLang); const i = s.indexOf(hear); return i < 0 ? s : s.slice(0, i) + s.slice(i + hear.length); };
   const gridSub = (w: Word, lg: Lang) => dropLangName(stripHear(trioItem(w, lg).sub));
+  // the pronunciation line the card prints under a word, and 本章词表 beside each word of the chapter:
+  // null when the stored line was the language's name alone. A line in the word's language
+  // ("普通话 · nǐ hǎo") carries its lang; one that ends in the interface-language call to action
+  // ("American English · ketuk untuk mendengar") is mixed and keeps the page language, but the gloss
+  // before and after the call is in the word's language: a Chinese voice read it as Chinese
+  const pronOf = (it: PracticeItem): { lang?: string; body: React.ReactNode } | null => {
+    const sub = dropLangName(it.sub);
+    if (!sub) return null;
+    if (stripHear(it.sub) === it.sub) return { lang: pronLang(it.lang), body: sub };
+    const hear = TX("点击播放标准发音", "ketuk untuk mendengar", "tap to hear pronunciation", uiLang);
+    const i = sub.indexOf(hear); const before = sub.slice(0, i).replace(/ · $/, ""), after = sub.slice(i + hear.length);
+    return { body: <>{before && <span lang={htmlLang(it.lang)}>{before} · </span>}{hear}{after && <span lang={htmlLang(it.lang)}>{after}</span>}</> };
+  };
   // No branch may yield an empty list: `item` is dereferenced unguarded below.
   // ladderWords cannot be empty here — `ready` means words.json loaded.
   // a topic favourite froze "点击播放标准发音" in the interface language of the day it was
@@ -2022,35 +2086,54 @@ export default function Home() {
   // place they did not fit
   const longestToken = practiceLang === "zh" ? Array.from(targetWord).length : Math.max(0, ...targetWord.split(/[ -]/).map(tk => tk.length));
   const fitLetters = practiceLang === "zh" ? 8 : 13;
-  const wordScale = longestToken > fitLetters ? fitLetters / longestToken : 1;
+  const fitScale = longestToken > fitLetters ? fitLetters / longestToken : 1;
+  // ...and 字号 draws it smaller or larger: 小 by its whole factor, 大 only within the room a word may take
+  // at 标准 on a 320 px phone, thirteen letters or seven hanzi (eight at 30 px take 269 px of the card's
+  // 260), so a word as long as that room or longer is drawn as at 标准 and a shorter one grows up to it.
+  // `drawn` is the size against the base; --word-scale carries it divided by --font-scale, which the
+  // stylesheet multiplies back in
+  const zoomRoom = practiceLang === "zh" ? 7 : fitLetters;
+  const drawn = fontScale <= 1 ? fontScale * fitScale : Math.max(fitScale, Math.min(fontScale, zoomRoom / longestToken));
+  const wordScale = drawn / fontScale;
   const itemMeaningLang = meaningFor(item.lang);
   const itemMeaning = resolveMeaning(item);
+  const itemPron = pronOf(item);
   // 选汉字 hides the hanzi and asks for it: the Chinese example sentence contains that very
   // word, so on that rung it is not shown (the other extra lines carry no hanzi to give away)
   const itemExtras = extrasFor(item).filter(x => !(practiceLang === "zh" && rung === "choose" && x.kind === "example"));
   // about 1,200 trio first senses have no zh-pinyin entry; the ladder filters them out but
   // favourites do not, so fall back to the word's own (toned) pinyin
-  // the plain pinyin any item is graded against at 打拼音 (empty when it has none): the next
-  // word's needs it too, to know whether that word's rung holds its speech
-  const plainPyOf = (it: PracticeItem) => {
+  // A favourite keeps the sense it was saved with; the row may have been re-glossed since, so its
+  // pinyin is trusted only while it still names this word, else the saved line is read. A favourite
+  // saved before its row had pinyin carries the "tap to hear" prompt there; only Latin syllables
+  // (a pinyin syllable is at most six letters) are a reading
+  const pinyinOf = (it: PracticeItem, lookup: typeof zhPlain) => {
     const w = favWord(it);
     const row = w && (it.lang !== "zh" || wordValue(w, "zh") === it.text) ? w : undefined;
     const raw = /普通话 · (.+)$/.exec(it.sub || "")?.[1] || "";
     const saved = /^[A-Za-zÀ-ɏḀ-ỿ ]+$/.test(raw) && raw.split(" ").every(sy => sy.length <= 6) ? raw : "";
-    return zhPlain(zhMap, it.text) || row?.pinyin || saved;
+    return lookup(zhMap, it.text) || row?.pinyin || saved;
   };
+  // the plain pinyin any item is graded against at 打拼音 (empty when it has none): the next
+  // word's needs it too, to know whether that word's rung holds its speech
+  const plainPyOf = (it: PracticeItem) => pinyinOf(it, zhPlain);
+  // the toned pinyin 认读 and 选汉字 print: on the card, and for each word in 本章词表
+  const zhToneOf = (it: PracticeItem) => pinyinOf(it, zhToned);
+  // whether a word is practised on a ladder rung, per word as a mixed list (favourites) moves between
+  // languages: a word with no pinyin at all cannot be passed at 打拼音, so that rung types it through the IME
+  const onLadder = (it: PracticeItem) => it.lang === "zh" && rung !== "hanzi" && (rung !== "pinyin" || !!plainPyOf(it));
   const trioW = favWord(item);
-  // a favourite keeps the sense it was saved with; the row may have been re-glossed since, so
-  // its pinyin is trusted only while it still names this word, else the saved line is read
-  const trioRow = trioW && (practiceLang !== "zh" || wordValue(trioW, "zh") === targetWord) ? trioW : undefined;
-  // a favourite saved before its row had pinyin carries the "tap to hear" prompt here;
-  // only Latin syllables (a pinyin syllable is at most six letters) are a reading
-  const savedRaw = /普通话 · (.+)$/.exec(item.sub || "")?.[1] || "";
-  const savedPy = /^[A-Za-zÀ-ɏḀ-ỿ ]+$/.test(savedRaw) && savedRaw.split(" ").every(sy => sy.length <= 6) ? savedRaw : "";
-  const zhToneText = zhToned(zhMap, targetWord) || trioRow?.pinyin || savedPy;
+  const zhToneText = zhToneOf(item);
   const plainPy = plainPyOf(item);
-  // a word with no pinyin at all cannot be passed at 打拼音, so that rung types it through the IME
-  const zhLadder = practiceLang === "zh" && rung !== "hanzi" && (rung !== "pinyin" || !!plainPy);
+  const zhLadder = onLadder(item);
+  // where the row under the card prints the neighbouring words, 本章词表 opens too (its ☰ is greyed out
+  // elsewhere): not on 选汉字, whose distractors are those words, nor under dictation, where the next
+  // word printed in full was the answer one word early
+  const neighboursShown = !(practiceLang === "zh" && rung === "choose") && !(dictation !== "off" && !zhLadder);
+  // ...and an open list closes when that stops being so, or when another view, a review or the language
+  // dialog takes over: the page behind it is inert, so only a change from elsewhere gets here
+  if (chapterListOpen && (view !== "learn" || !!reviewKeys || zhWaiting || !neighboursShown || showLangSetup)) setChapterListOpen(false);
+  const chapterListName = TX("本章词表", "Kata di bab ini", "Words in this chapter", uiLang);
   veiledRef.current = !typingFocus && !zhLadder;
   // 认读 only shows the word: its SPACE (or 认识了) moves the card on and answers nothing, so it
   // schedules no review and counts toward no tally (finishWord, the chapter's tally and finish card)
@@ -2076,7 +2159,7 @@ export default function Home() {
   // line, and the word is not read aloud on its own either until CTRL+SPACE or TAB
   // a word on a zh rung is not under dictation, so its speech is never held; the rule is per
   // item because a mixed list (favourites) moves between languages from one word to the next
-  const holdsSpeech = (it: PracticeItem) => hidePron && dictation === "all" && !(it.lang === "zh" && rung !== "hanzi" && (rung !== "pinyin" || !!plainPyOf(it)));
+  const holdsSpeech = (it: PracticeItem) => hidePron && dictation === "all" && !onLadder(it);
   const holdSpeech = holdsSpeech(item);
   // the Indonesian line "Bahasa Indonesia · men·ca·pai" is the spelling with dots: under any
   // dictation it is masked with the letters, or every id dictation mode showed the answer
@@ -2169,7 +2252,7 @@ export default function Home() {
   });
   const last7max = Math.max(1, ...last7.map(x => x.count));
   const todayCount = dayCounts[todayStr(0)] || 0;
-  const goalPct = Math.min(Math.round(todayCount / DAILY_GOAL * 100), 100);
+  const goalPct = Math.min(Math.round(todayCount / dailyGoal * 100), 100);
   // last 91 days heatmap (13 weeks x 7), oldest -> newest, plus totals
   const heat = Array.from({ length: 91 }, (_, k) => { const off = 90 - k; return { day: todayStr(off), count: dayCounts[todayStr(off)] || 0 }; });
   const heatMax = Math.max(1, ...heat.map(h => h.count));
@@ -2413,7 +2496,7 @@ export default function Home() {
       const ni = (index + 1) % Math.max(learnItems.length, 1);
       const nx = learnItems[ni];
       setIndex(ni);
-      if (nx && !holdsSpeech(nx)) {
+      if (nx && autoSpeak && !holdsSpeech(nx)) {
         autoSpokenWord.current = `${source}:${nx.key}`;
         // a sidebar click in the moment after the last letter moves to another view: the
         // next word is still served there, but it is not read aloud over the library page
@@ -2569,6 +2652,18 @@ export default function Home() {
     try { localStorage.setItem("ketiklab-loop", String(n)); } catch { /* ignore */ }
     setTimeout(() => input.current?.focus(), 20);
   }
+  function pickFontSize(fs: FontSize) {
+    setFontSize(fs);
+    try { if (fs === "m") localStorage.removeItem("ketiklab-font-scale"); else localStorage.setItem("ketiklab-font-scale", fs); } catch { /* ignore */ }
+  }
+  function pickAutoSpeak(on: boolean) {
+    setAutoSpeak(on);
+    try { if (on) localStorage.removeItem("ketiklab-autospeak"); else localStorage.setItem("ketiklab-autospeak", "0"); } catch { /* ignore */ }
+  }
+  function pickGoal(g: DailyGoal) {
+    setDailyGoal(g);
+    try { if (g === 20) localStorage.removeItem("ketiklab-goal"); else localStorage.setItem("ketiklab-goal", String(g)); } catch { /* ignore */ }
+  }
   function pickSound(pf: SoundProfile) {
     setSoundProfileState(pf); setSoundProfile(pf);
     if (pf !== "off") keyClick();
@@ -2666,6 +2761,10 @@ export default function Home() {
     setTimeout(() => input.current?.focus(), 30);
   }
   function retryChapter() { setChapterTo(chapterSafe); }
+  // 默写本章: the chapter just typed with its words in view, typed again from memory — every word hidden
+  // (默写 全隐藏) and the run started over from its first word as 重练本章 starts it. The dictation stays
+  // on after it, as one picked in the mode row does, until the learner turns it off there
+  function dictateChapter() { setDictation("all"); retryChapter(); }
   function nextChapter() { setChapterTo(chapterSafe + 1 >= chapterCount ? 0 : chapterSafe + 1); }
   // the chapter's finish card, when a review is started over it, for exitReview to put back
   // ...and a review started over a review (练习错词 on the review's own card) keeps what the first
@@ -2740,7 +2839,7 @@ export default function Home() {
     // a single key past the end is still ignored, as soft mode types past a red letter
     const overlong = (practiceLang === "zh" ? kept.length : kept.replace(/ +$/, "").length) > targetWord.length && (practiceLang === "zh" || kept.length - typed.length > 1);
     const clean = kept.slice(0, targetWord.length);
-    if (typed.length === 0 && clean.length > 0 && autoSpokenWord.current !== targetKey && !holdSpeech) {
+    if (autoSpeak && typed.length === 0 && clean.length > 0 && autoSpokenWord.current !== targetKey && !holdSpeech) {
       autoSpokenWord.current = targetKey;
       speak(targetWord, targetVoice);
     }
@@ -3305,13 +3404,46 @@ export default function Home() {
     setTimeout(() => readingInput.current?.focus(), 30);
   }
 
-  return <div className={`app${dark ? " dark" : ""}${running && view === "learn" ? " focused" : ""}`}>
-    {/* while the language dialog is open everything behind it is inert: Tab cannot walk out of it and ENTER cannot press a button behind it */}
-    <aside className="sidebar" inert={showLangSetup}>
+  // 学到第 n / m 章 on a word list's card in the library: the chapter ketiklab-chapters holds for the
+  // list (its id is the key setChapterTo and the other writers use), read as savedChapter reads it; a list
+  // typed in but never moved on from its first chapter is in ketiklab-position only, under the same id,
+  // and showed nothing while a list whose 下一章 was pressed once showed 第 2 章. A list never opened shows
+  // nothing. m counts its 20-word chapters as chapterCount does, from the
+  // loaded list when there is one, and n is clamped to it should the list have shrunk since
+  const listChapters: Record<string, unknown> = view === "library" ? readChapters() : {};
+  const listPositions: Record<string, unknown> = view === "library" ? readPositions() : {};
+  const listAt = (d: DictInfo) => {
+    const p = listPositions[d.id];
+    const raw = d.id in listChapters ? listChapters[d.id] : p && typeof p === "object" ? (p as { ch?: unknown }).ch : undefined;
+    const ch = typeof raw === "number" || (typeof raw === "string" && raw.trim() !== "") ? Math.floor(Number(raw)) : NaN;
+    if (!Number.isFinite(ch)) return null;
+    const m = Math.max(1, Math.ceil((dictCache.current.get(d.id)?.length ?? d.length) / 20));
+    return { n: Math.min(Math.max(ch, 0) + 1, m), m };
+  };
+  // 键盘快捷键 on the settings page: what each key does on the practice card, as onAnyKey and
+  // handleGhostKeys above and ZhSteps take it — no key is listed that they do not handle. The
+  // ladder's own keys are listed once Chinese has come into the session (the zhNeeded latch); a
+  // touch screen has no keyboard to list keys for, and the stylesheet hides the entry there
+  const shortcutRows: [React.ReactNode, string][] = [
+    [<kbd>{TX("任意键", "Tombol apa saja", "Any key", uiLang)}</kbd>, TX("开始或继续打字", "Mulai atau lanjut mengetik", "Start or continue typing", uiLang)],
+    [<kbd>ESC</kbd>, TX("暂停，离开打字框", "Jeda dan keluar dari kotak ketik", "Pause and leave the typing box", uiLang)],
+    [<kbd>ENTER</kbd>, TX("跳过正在打的词：记为答错，10 分钟后进入间隔复习", "Lewati kata yang sedang diketik: dihitung salah, masuk Pengulangan Berjarak 10 menit lagi", "Skip the word you are typing: counted as missed, due in Spaced Review 10 minutes later", uiLang)],
+    [<kbd>TAB</kbd>, TX("按住：显示隐藏的答案、发音或释义", "Tahan: tampilkan jawaban, lafal, atau arti yang disembunyikan", "Hold: show a hidden answer, pronunciation or meaning", uiLang)],
+    [<kbd>CTRL+SPACE</kbd>, TX("重听发音", "Dengar lafal lagi", "Hear the pronunciation again", uiLang)],
+    ...(zhNeeded ? [
+      [<><kbd>{TX("SPACE", "SPASI", "SPACE", uiLang)}</kbd> <kbd>ENTER</kbd></>, TX("认读：认识了，下一个", "Kenali: sudah paham, lanjut", "Recognize: got it, next", uiLang)],
+      [<><kbd>1</kbd>–<kbd>4</kbd></>, TX("选汉字：选对应位置的选项", "Pilih hanzi: pilih opsi di urutan itu", "Pick hanzi: choose the option in that position", uiLang)],
+    ] as [React.ReactNode, string][] : []),
+    [<kbd>ENTER</kbd>, TX("一章练完后：下一章（复习结束时为退出复习）", "Setelah bab selesai: Bab berikutnya (setelah pengulangan: Akhiri pengulangan)", "After a chapter: Next chapter (after a review: Exit review)", uiLang)],
+  ];
+
+  return <div className={`app${dark ? " dark" : ""}${running && view === "learn" ? " focused" : ""}`} style={fontScale !== 1 ? { "--font-scale": fontScale } as React.CSSProperties : undefined}>
+    {/* while the language dialog or 本章词表 is open everything behind it is inert: Tab cannot walk out of it and ENTER cannot press a button behind it */}
+    <aside className="sidebar" inert={showLangSetup || chapterListOpen}>
       <button className="brand" onClick={() => setView("learn")} aria-label={TX("KetikLab 首页", "Beranda KetikLab", "KetikLab home", uiLang)}><span>KL</span><b>KetikLab</b></button>
       <nav>{NAV.map(item => <button key={item.id} className={view === item.id ? "nav active" : "nav"} aria-current={view === item.id ? "page" : undefined} title={t[item.id]} aria-label={item.id === "mistakes" && srs.due > 0 ? `${t[item.id]} · ${t.due} ${srs.due}` : t[item.id]} onClick={() => setView(item.id)}><i>{item.icon}</i><span>{t[item.id]}</span>{item.id === "mistakes" && srs.due > 0 && <em className="nav-badge" aria-hidden="true">{srs.due}</em>}</button>)}</nav>
       <div className="sidebar-bottom">
-        <div className="mini-progress"><span>{t.daily}<b>{Math.min(todayCount, DAILY_GOAL)}/{DAILY_GOAL}</b></span><div><i style={{width:`${Math.min(todayCount / DAILY_GOAL * 100, 100)}%`}} /></div></div>
+        <div className="mini-progress"><span>{t.daily}<b>{Math.min(todayCount, dailyGoal)}/{dailyGoal}</b></span><div><i style={{width:`${Math.min(todayCount / dailyGoal * 100, 100)}%`}} /></div></div>
         {/* named for the reader: under 640 px the name and 账号与同步 are display:none and the button's
             content is the avatar initial alone, so a screen reader announced "?" or one letter */}
         <button className="profile" onClick={() => setView("account")} title={TX("账号", "Akun", "Account", uiLang)} aria-label={`${profileName.trim() || TX("学习者", "Pelajar", "Learner", uiLang)} · ${TX("账号与同步", "Akun & sinkronisasi", "Account & sync", uiLang)}`}>
@@ -3322,7 +3454,7 @@ export default function Home() {
       </div>
     </aside>
 
-    <main className="main" inert={showLangSetup}>
+    <main className="main" inert={showLangSetup || chapterListOpen}>
       <header>
         {/* a review session is its own list: the button names it, not the category or the rung's narrowed total it would otherwise print ("Business & Work · 2 / 614") */}
         <button className="chapter" onClick={() => setView("library")}><small>{t.choose}</small><b><span>{reviewKeys ? t.reviewing : dictInfo ? dictName(dictInfo) : source === "fav" ? TX("我的收藏", "Favorit saya", "My favorites", uiLang) : ladder.broad ? TX("入门阶梯", "Tangga dasar", "Starter ladder", uiLang) : (category === "all" ? t.all : CATEGORY_META[category][uiLang])}</span>{/* no-break spaces inside the count: on a phone the span wraps as a whole, so a line never ends "53 /" or clips the last digit (the space before the dot is the one break the line is allowed) */}<span>{zhWaiting ? " ·\u00a0…" : ` ·\u00a0${reviewKeys ? learnItems.length : activeItems.length}${ladderNarrowed && !reviewKeys ? `\u00a0/\u00a0${activeWords.length}` : ""}`}</span></b></button>
@@ -3347,7 +3479,7 @@ export default function Home() {
           ? TX(`上次练习的词库已下架：${linkedMissing.id}`, `Daftar kata yang terakhir dilatih sudah tidak tersedia: ${linkedMissing.id}`, `The word list you last practiced is no longer available: ${linkedMissing.id}`, uiLang)
           : TX(`链接的词库不存在：${linkedMissing.id}`, `Daftar kata di tautan tidak ada: ${linkedMissing.id}`, `The linked word list does not exist: ${linkedMissing.id}`, uiLang)}</span><button onClick={() => { setLinkedMissing(null); setView("library"); }}>{t.library}</button></div>}
         {reviewKeys && <div className="review-banner"><span><span aria-hidden="true">◎ </span>{reviewItems && reviewItems.length ? `${t.reviewing} · ${reviewItems.length}${Math.max(reviewKeys.length, reviewDueTotal) > reviewItems.length ? ` / ${Math.max(reviewKeys.length, reviewDueTotal)}` : ""}` : TX("本列表没有到期的复习词", "Tidak ada kata yang perlu diulang di daftar ini", "Nothing due in this list", uiLang)}</span><button onClick={exitReview}>{t.exitReview}</button></div>}
-        <div className="session-meta"><span><i className="live" />{chapterFinished ? (reviewKeys ? TX("复习完成", "Pengulangan selesai", "Review complete", uiLang) : TX("本章完成", "Bab selesai", "Chapter complete", uiLang)) : running ? TX("专注模式", "MODE FOKUS", "FOCUS MODE", uiLang) : startHint(seconds > 0 || typed.length > 0 || keptPinyinLetters().length > 0 || wrongCountWord > 0)}</span>{!reviewKeys && <span className="chapter-nav"><button onClick={() => setChapterTo(chapterSafe - 1)} disabled={chapterSafe === 0} aria-label={TX("上一章", "Bab sebelumnya", "Previous chapter", uiLang)}>‹</button><select className="chapter-select" value={chapterSafe} onChange={e => setChapterTo(Number(e.target.value))} aria-label={TX("跳到某一章", "Lompat ke bab", "Jump to chapter", uiLang)}>{Array.from({ length: chapterCount }, (_, ci) => <option key={ci} value={ci}>{narrowRow ? `${ci + 1}/${chapterCount}` : uiLang === "zh" ? `第 ${ci + 1} / ${chapterCount} 章` : uiLang === "id" ? `Bab ${ci + 1} / ${chapterCount}` : `Chapter ${ci + 1} / ${chapterCount}`}</option>)}</select><button onClick={() => setChapterTo(chapterSafe + 1)} disabled={chapterSafe >= chapterCount - 1} aria-label={TX("下一章", "Bab berikutnya", "Next chapter", uiLang)}>›</button></span>}<b>{String(Math.floor(seconds/60)).padStart(2,"0")}:{String(seconds%60).padStart(2,"0")}</b></div>
+        <div className="session-meta"><span><i className="live" />{chapterFinished ? (reviewKeys ? TX("复习完成", "Pengulangan selesai", "Review complete", uiLang) : TX("本章完成", "Bab selesai", "Chapter complete", uiLang)) : running ? TX("专注模式", "MODE FOKUS", "FOCUS MODE", uiLang) : startHint(seconds > 0 || typed.length > 0 || keptPinyinLetters().length > 0 || wrongCountWord > 0)}</span>{!reviewKeys && <span className="chapter-nav"><button onClick={() => setChapterTo(chapterSafe - 1)} disabled={chapterSafe === 0} aria-label={TX("上一章", "Bab sebelumnya", "Previous chapter", uiLang)}>‹</button><select className="chapter-select" value={chapterSafe} onChange={e => setChapterTo(Number(e.target.value))} aria-label={TX("跳到某一章", "Lompat ke bab", "Jump to chapter", uiLang)}>{Array.from({ length: chapterCount }, (_, ci) => <option key={ci} value={ci}>{narrowRow ? `${ci + 1}/${chapterCount}` : uiLang === "zh" ? `第 ${ci + 1} / ${chapterCount} 章` : uiLang === "id" ? `Bab ${ci + 1} / ${chapterCount}` : `Chapter ${ci + 1} / ${chapterCount}`}</option>)}</select><button onClick={() => setChapterTo(chapterSafe + 1)} disabled={chapterSafe >= chapterCount - 1} aria-label={TX("下一章", "Bab berikutnya", "Next chapter", uiLang)}>›</button><button type="button" ref={chapterListOpener} className="chapter-list-open" aria-haspopup="dialog" aria-disabled={!neighboursShown || undefined} title={neighboursShown ? chapterListName : practiceLang === "zh" && rung === "choose" ? TX("选汉字时不显示词表", "Daftar kata disembunyikan saat memilih hanzi", "Hidden while picking hanzi", uiLang) : TX("默写时不显示词表", "Daftar kata disembunyikan saat dikte", "Hidden while dictating", uiLang)} aria-label={chapterListName} onClick={() => { if (neighboursShown) setChapterListOpen(true); }}><span aria-hidden="true">☰</span><b>{chapterListName}</b></button></span>}<b className={seconds === 0 || chapterFinished ? "clock-idle" : undefined}>{String(Math.floor(seconds/60)).padStart(2,"0")}:{String(seconds%60).padStart(2,"0")}</b></div>
         {/* neither group applies on a ladder rung: 认读 and 选汉字 type nothing, and 打拼音 rolls a wrong letter
             back whatever the correction setting — the toggle was shown there and did nothing */}
         {!zhLadder && <div className="mode-row"><span className="mode-group"><span>{uiLang === "zh" ? "默写" : uiLang === "id" ? "Dikte" : "Dictation"}</span>{([["off", uiLang === "zh" ? "关" : uiLang === "id" ? "Mati" : "Off"], ["all", uiLang === "zh" ? "全隐藏" : uiLang === "id" ? "Semua" : "Hide all"], ["vowel", practiceLang === "zh" ? TX("留首字", "Huruf awal", "First character", uiLang) : uiLang === "zh" ? "隐元音" : uiLang === "id" ? "Vokal" : "Vowels"], ["random", uiLang === "zh" ? "随机" : uiLang === "id" ? "Acak" : "Random"]] as ["off" | "all" | "vowel" | "random", string][]).map(([mode, label]) => <button key={mode} className={dictation === mode ? "active" : ""} aria-pressed={dictation === mode} onClick={() => { setDictation(mode); setTimeout(() => input.current?.focus(), 20); }}>{label}</button>)}{dictation !== "off" && <em>{uiLang === "zh" ? "TAB 显示答案" : uiLang === "id" ? "TAB lihat jawaban" : "TAB to peek"}</em>}</span><span className="mode-sep" /><span className="mode-group"><span>{uiLang === "zh" ? "纠错" : uiLang === "id" ? "Koreksi" : "Correction"}</span>{([["strict", TX("自动回退", "Mundur otomatis", "Auto rollback", uiLang)], ["soft", uiLang === "zh" ? "退格改错" : uiLang === "id" ? "Backspace" : "Backspace"]] as ["strict" | "soft", string][]).map(([mode, label]) => <button key={mode} className={inputMode === mode ? "active" : ""} aria-pressed={inputMode === mode} onClick={() => { setInputMode(mode); setTyped(""); cancelFlash(); setTimeout(() => input.current?.focus(), 20); }}>{label}</button>)}{inputMode === "soft" && <em>{uiLang === "zh" ? "打错不清空，按退格改" : uiLang === "id" ? "Salah? tekan Backspace" : "Backspace to fix"}</em>}</span></div>}
@@ -3384,14 +3516,7 @@ export default function Home() {
               splits a phrase in the middle of a word (pelayan / an) */}{letter === " " && <wbr />}</Fragment>)}</h1>}
           {/* the pronunciation line is in the word's language ("普通话 · nǐ hǎo"); one that ends in the interface-language
               call to action ("American English · ketuk untuk mendengar") is mixed and keeps the page language */}
-          {!zhLadder && dropLangName(item.sub) && <p className={pronHidden ? "phonetic pron-hidden" : "phonetic"} aria-hidden={pronHidden || undefined} lang={stripHear(item.sub) === item.sub ? pronLang(item.lang) : undefined}>{stripHear(item.sub) === item.sub ? dropLangName(item.sub) : (() => {
-            // the mixed line keeps the page language, but the gloss before and after the call to
-            // action is in the word's language: a Chinese voice read it as Chinese
-            const sub = dropLangName(item.sub);
-            const hear = TX("点击播放标准发音", "ketuk untuk mendengar", "tap to hear pronunciation", uiLang);
-            const i = sub.indexOf(hear); const before = sub.slice(0, i).replace(/ · $/, ""), after = sub.slice(i + hear.length);
-            return <>{before && <span lang={htmlLang(item.lang)}>{before} · </span>}{hear}{after && <span lang={htmlLang(item.lang)}>{after}</span>}</>;
-          })()}</p>}
+          {!zhLadder && itemPron && <p className={pronHidden ? "phonetic pron-hidden" : "phonetic"} aria-hidden={pronHidden || undefined} lang={itemPron.lang}>{itemPron.body}</p>}
           {/* the meaning sits right under the word stack; the ladder pills come after it */}
           {(itemMeaningLang !== "none" || (itemExtras.length > 0 && (extrasShown || meaningHidden))) && <div className="meanings">
             {itemMeaningLang === "none" ? (meaningHidden ? peekButton(peekLabel) : null)
@@ -3439,6 +3564,7 @@ export default function Home() {
             onSkip={skipWord}
             onMiss={() => { if (finishing.current || hadWrong.current) return; noteSlip(); setWrongCountWord(n => n + 1); }}
             onSpeak={() => speak()}
+            autoSpeak={autoSpeak}
             onLeave={() => { leftByKey.current = true; setRunning(false); }}
             onResume={() => { pausedByButton.current = false; leftByKey.current = false; setRunning(true); }}
             canFocus={() => !pausedByButton.current && !leftByKey.current}
@@ -3452,7 +3578,7 @@ export default function Home() {
         </div>
         {/* 选汉字 draws its distractors from the neighbouring words: printing them here gave one away */}
         {/* nor under dictation: the next word, printed in full, was the answer one word early */}
-        {!(practiceLang === "zh" && rung === "choose") && !(dictation !== "off" && !zhLadder) && <div className="prevnext"><span lang={prevItem ? htmlLang(prevItem.lang) : undefined}>‹ {prevItem && prevItem.key !== item.key ? prevItem.text : "—"}</span><span lang={nextItem ? htmlLang(nextItem.lang) : undefined}>{nextItem && nextItem.key !== item.key ? nextItem.text : "—"} ›</span></div>}
+        {neighboursShown && <div className="prevnext"><span lang={prevItem ? htmlLang(prevItem.lang) : undefined}>‹ {prevItem && prevItem.key !== item.key ? prevItem.text : "—"}</span><span lang={nextItem ? htmlLang(nextItem.lang) : undefined}>{nextItem && nextItem.key !== item.key ? nextItem.text : "—"} ›</span></div>}
         </>}
         {chapterFinished && <div className="reading-complete chapter-complete">
           <span>✓</span><small>{reviewKeys ? TX("复习完成", "Pengulangan selesai", "Review complete", uiLang) : TX("本章完成", "Bab selesai", "Chapter complete", uiLang)}</small>
@@ -3467,7 +3593,7 @@ export default function Home() {
               cleanly are promised — a missed word returns in ten minutes, not tomorrow. */}
           {(() => {
             const back = chTomorrow;
-            const goal = `${Math.min(todayCount, DAILY_GOAL)}/${DAILY_GOAL}`;
+            const goal = `${Math.min(todayCount, dailyGoal)}/${dailyGoal}`;
             const streak = streakDays > 1 ? (uiLang === "zh" ? ` · 连续 ${streakDays} 天` : uiLang === "id" ? ` · ${streakDays} hari beruntun` : ` · ${streakDays}-day streak`) : "";
             const tomorrow = !back ? "" : uiLang === "zh" ? `${back} 个词明天回来复习 · ` : uiLang === "id" ? `${back} kata kembali besok · ` : `${back} ${enOne(back, "word comes", "words come")} back tomorrow · `;
             return <p className="finish-tomorrow">{tomorrow}{uiLang === "zh"
@@ -3496,9 +3622,14 @@ export default function Home() {
           <div className="chapter-actions">
             {/* after a review: practise its missed words again or leave it; the chapter buttons belong to a chapter */}
             {!reviewKeys && <button onClick={retryChapter}>{uiLang === "zh" ? "重练本章" : uiLang === "id" ? "Ulangi bab" : "Retry chapter"}</button>}
+            {/* not on a ladder rung, which takes no dictation (the mode row is not there), nor with one already on */}
+            {!reviewKeys && !zhLadder && dictation === "off" && <button className="dictate" onClick={dictateChapter}>{TX("默写本章", "Dikte bab ini", "Dictate this chapter", uiLang)}</button>}
             {chWrongKeys.length > 0 && <button onClick={practiceChapterWrong}>{uiLang === "zh" ? `练习错词 (${chWrongKeys.length})` : uiLang === "id" ? `Latih kata salah (${chWrongKeys.length})` : `Practice missed (${chWrongKeys.length})`}</button>}
-            {reviewKeys ? <button className="go" onClick={exitReview}>{t.exitReview} →</button>
-              : <button className="go" onClick={nextChapter}>{uiLang === "zh" ? "下一章" : uiLang === "id" ? "Bab berikutnya" : "Next chapter"} →</button>}
+            {/* the primary button has the focus when the card comes up, so ENTER presses it: its keycap says so
+                where there is a keyboard (globals.css). The key's name is the one the hints print in all three
+                languages (ENTER 跳过 / ENTER untuk melewati / ENTER to skip); the button's name stays its label */}
+            {reviewKeys ? <button className="go" onClick={exitReview}>{t.exitReview} →<kbd className="keycap" aria-hidden="true">Enter</kbd></button>
+              : <button className="go" onClick={nextChapter}>{uiLang === "zh" ? "下一章" : uiLang === "id" ? "Bab berikutnya" : "Next chapter"} →<kbd className="keycap" aria-hidden="true">Enter</kbd></button>}
           </div>
         </div>}
         <div className="metrics">
@@ -3520,11 +3651,12 @@ export default function Home() {
         {dicts.length > 0 && <>
           <div className="library-section-title"><b>{TX("考试与高频词库", "Daftar Kata Ujian & Frekuensi", "Exam & Frequency Word Lists", uiLang)}</b><span>{dicts.reduce((a, d) => a + d.length, 0)} {uiLang === "id" ? "kata" : uiLang === "zh" ? "词" : "words"}</span></div>
           <div className="dict-grid">
-            {dictOrder.map(d => <button key={d.id} className={source === d.id ? "dict-card active" : "dict-card"} aria-pressed={source === d.id} onClick={() => selectDict(d)}>
+            {dictOrder.map(d => { const at = listAt(d); return <button key={d.id} className={source === d.id ? "dict-card active" : "dict-card"} aria-pressed={source === d.id} onClick={() => selectDict(d)}>
               <span className={`piece-language ${d.lang}`} lang={htmlLang(d.lang)}>{d.lang === "id" ? "ID" : d.lang === "zh" ? "中" : "EN"}</span>
-              <div><b>{dictName(d)}</b><p>{dictDesc(d)}</p><small>{d.length} {uiLang === "id" ? "kata" : uiLang === "zh" ? "词" : "words"} · {coverageNote(d)}</small></div>
+              <div><b>{dictName(d)}</b><p>{dictDesc(d)}</p><small>{d.length} {uiLang === "id" ? "kata" : uiLang === "zh" ? "词" : "words"} · {coverageNote(d)}</small>
+                {at && <><span className="dict-at">{TX(`学到第 ${at.n} / ${at.m} 章`, `Sampai bab ${at.n} / ${at.m}`, `At chapter ${at.n} / ${at.m}`, uiLang)}</span><span className="dict-bar" aria-hidden="true"><span style={{ width: `${at.n / at.m * 100}%` }} /></span></>}</div>
               {source === d.id && <em>✓</em>}
-            </button>)}
+            </button>; })}
           </div>
         </>}
         <div className="toolbar"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder={globalSearch ? (uiLang === "zh" ? "在全部词库中搜索…" : uiLang === "id" ? "Cari di semua daftar kata…" : "Search all word lists…") : t.search} aria-label={globalSearch ? TX("在全部词库中搜索", "Cari di semua daftar kata", "Search all word lists", uiLang) : t.search.replace(/…$/, "")}/><button className={globalSearch ? "global-toggle on" : "global-toggle"} aria-pressed={globalSearch} onClick={toggleGlobal}>🌐 {TX("全部词库", "Semua daftar kata", "All word lists", uiLang)}</button><span>{globalSearch ? (globalLoading ? "…" : gq ? `${globalResults.length > libLimit ? `${libLimit} / ` : ""}${globalResults.length}${globalTotal > globalResults.length ? "+" : ""}` : `${globalCount}`) : (libMatches > libLimit ? `${libLimit} / ${libMatches}` : libMatches)} {uiLang === "id" ? "kata" : uiLang === "zh" ? "词" : enOne(globalSearch ? (globalLoading ? 2 : gq ? globalResults.length : globalCount) : libMatches, "word", "words")}</span></div>
@@ -3632,8 +3764,10 @@ export default function Home() {
 
       {view === "plan" && <Panel title={t.plan} eyebrow={EYEBROW.plan[uiLang]}>
         <div className="plan-layout">
-          <div className="goal-card"><span>{t.finish}</span><strong>{goalPct}%</strong><div className="goal-ring" style={{"--p":`${goalPct*3.6}deg`} as React.CSSProperties}><b>{Math.min(todayCount, DAILY_GOAL)}</b><small>/{DAILY_GOAL} {TX("词", "kata", "words", uiLang)}</small></div></div>
-          <div className="week">{last7.map((d, i) => <div className={d.count >= DAILY_GOAL ? (i === 6 ? "today done" : "done") : i === 6 ? "today" : ""} key={i}><span>{d.label}</span><b>{i === 6 ? d.count : d.count >= DAILY_GOAL ? "✓" : (d.count || "·")}</b><small>{i === 6 ? `/${DAILY_GOAL}` : d.count ? `${d.count} ${TX("词", "kata", enOne(d.count, "word", "words"), uiLang)}` : TX("未练", "Absen", "No study", uiLang)}</small></div>)}</div>
+          <div className="goal-card"><span>{t.finish}</span><strong>{goalPct}%</strong><div className="goal-ring" style={{"--p":`${goalPct*3.6}deg`} as React.CSSProperties}><b>{Math.min(todayCount, dailyGoal)}</b><small>/{dailyGoal} {TX("词", "kata", "words", uiLang)}</small></div>
+            {/* the goal itself, under the ring it fills: the group is named by the line above it */}
+            <div className="goal-pick"><span id="goal-pick-label">{TX("每日目标", "Target harian", "Daily goal", uiLang)}</span><Choice aria-labelledby="goal-pick-label" value={dailyGoal} options={([10, 20, 40] as const).map(g => [g, `${g} ${TX("词", "kata", "words", uiLang)}`] as const)} onPick={pickGoal} /></div></div>
+          <div className="week">{last7.map((d, i) => <div className={d.count >= dailyGoal ? (i === 6 ? "today done" : "done") : i === 6 ? "today" : ""} key={i}><span>{d.label}</span><b>{i === 6 ? d.count : d.count >= dailyGoal ? "✓" : (d.count || "·")}</b><small>{i === 6 ? `/${dailyGoal}` : d.count ? `${d.count} ${TX("词", "kata", enOne(d.count, "word", "words"), uiLang)}` : TX("未练", "Absen", "No study", uiLang)}</small></div>)}</div>
         </div>
       </Panel>}
 
@@ -3654,15 +3788,66 @@ export default function Home() {
       </Panel>}
 
       {view === "settings" && <Panel title={t.settings} eyebrow={EYEBROW.settings[uiLang]}>
-        <div className="settings-grid"><Setting title={MODAL_T[uiLang].title} detail={MODAL_T[uiLang].subtitle}>{/* the only setting whose button text names no subject: a screen reader's button list read a bare "Open" */}<button aria-label={`${uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"} · ${MODAL_T[uiLang].title}`} onClick={()=>setShowLangSetup(true)}>{uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"}</button></Setting><Setting title={TX("学习语言", "Bahasa belajar", "Learning language", uiLang)} detail={TX("中文、印尼语或英语", "Mandarin, Indonesia, atau Inggris", "Chinese, Indonesian or English", uiLang)}><select value={lang} onChange={e=>changeLanguage(e.target.value as Lang)}><option value="zh" lang="zh-CN">中文</option><option value="id" lang="id">Bahasa Indonesia</option><option value="en" lang="en">English</option></select></Setting><Setting title={TX("释义语言", "Bahasa arti", "Meaning language", uiLang)} detail={TX(`学${LANG_NAME.zh[settingsLang]}时显示的释义，每种学习语言分别记住`, `Arti saat belajar bahasa ${LANG_NAME.id[settingsLang]}; diingat per bahasa belajar`, `Meanings while learning ${LANG_NAME.en[settingsLang]}; remembered per learning language`, uiLang)}><select value={meaningFor(settingsLang) ?? ""} onChange={e => changeMeaning(e.target.value as MeaningLang, settingsLang)}>{meaningFor(settingsLang) === null && <option value="" disabled>{TX("请选择", "Pilih", "Choose", uiLang)}</option>}{LANG_CARDS.filter(c => c.code !== settingsLang).map(c => <option key={c.code} value={c.code} lang={htmlLang(c.code)}>{c.name}</option>)}<option value="none">{TX("不显示释义", "Tanpa arti", "No meaning", uiLang)}</option></select></Setting><Setting title={TX("附加释义", "Arti tambahan", "Extra meanings", uiLang)} detail={TX("在释义下方另起一行；英文释义只用于英文词", "Baris kecil di bawah arti; definisi Inggris hanya untuk kata bahasa Inggris", "Smaller lines under the meaning; the English definition is for English words", uiLang)}><select value={extraMeanings} onChange={e => setExtraMeanings(e.target.value as ExtraMeanings)}><option value="none">{TX("无", "Tidak ada", "None", uiLang)}</option><option value="def">{TX("英文释义", "Definisi Inggris", "English definition", uiLang)}</option><option value="all">{TX("全部语言", "Semua bahasa", "All languages", uiLang)}</option></select></Setting><Setting title={TX("释义", "Arti", "Meaning", uiLang)} detail={TX("默写和认读时照常显示", "Dikte dan Kenali tetap menampilkannya", "Dictation and Recognize still show it", uiLang)}><select value={meaningVisibility} onChange={e => setMeaningVisibility(e.target.value === "hidden" ? "hidden" : "shown")}><option value="shown">{TX("一直显示", "Selalu tampil", "Always shown", uiLang)}</option><option value="hidden">{TX("隐藏（按住 TAB 或点一下查看）", "Disembunyikan (tahan TAB atau ketuk untuk melihat)", "Hidden (hold TAB or tap to peek)", uiLang)}</option></select></Setting><Setting title={TX("默写时隐藏发音行", "Sembunyikan pelafalan saat dikte", "Hide pronunciation in dictation", uiLang)} detail={TX("只在“全隐藏”时生效，也不自动朗读，按 TAB 或 CTRL+SPACE 再听", "Hanya saat dikte Semua; kata tidak dibacakan sampai TAB atau CTRL+SPACE", "Only under Hide all; the word is not read aloud until TAB or CTRL+SPACE", uiLang)}><select value={hidePron ? "1" : "0"} onChange={e => setHidePron(e.target.value === "1")}><option value="0">{TX("关闭", "Mati", "Off", uiLang)}</option><option value="1">{TX("开启", "Nyala", "On", uiLang)}</option></select></Setting><Setting title={TX("主题", "Tema", "Theme", uiLang)} detail={TX("选择舒适的阅读模式", "Pilih mode yang nyaman", "Choose a comfortable reading mode", uiLang)}><button onClick={() => setSavedDark(!dark)}>{dark ? TX("浅色模式", "Mode terang", "Light mode", uiLang) : TX("深色模式", "Mode gelap", "Dark mode", uiLang)}</button></Setting><Setting title={TX("发音", "Pelafalan", "Pronunciation", uiLang)} detail={<><span lang={htmlLang(practiceLang)}>{LANGUAGE_META[practiceLang].label}</span> · 0.8×</>}><button onClick={()=>speak(targetWord,targetVoice)}>{TX("测试发音", "Tes suara", "Test sound", uiLang)} ▶</button></Setting><Setting title={uiLang === "zh" ? "键盘音效" : uiLang === "id" ? "Suara ketik" : "Keyboard sound"} detail={TX("柔和 · 清脆 · 打字机 · 关", "lembut · renyah · mesin tik · mati", "soft · crisp · typewriter · off", uiLang)}><select value={soundProfile} onChange={e=>pickSound(e.target.value as SoundProfile)}><option value="soft">{TX("柔和", "Lembut", "Soft", uiLang)}</option><option value="crisp">{TX("清脆", "Renyah", "Crisp", uiLang)}</option><option value="typewriter">{TX("打字机", "Mesin tik", "Typewriter", uiLang)}</option><option value="off">{TX("关闭", "Mati", "Off", uiLang)}</option></select></Setting><Setting title={uiLang === "zh" ? "每词重复" : uiLang === "id" ? "Ulang tiap kata" : "Repeat each word"} detail={TX("连续打对几遍再进入下一个", "Berapa kali harus diketik benar sebelum lanjut ke kata berikutnya", "How many correct tries before the next word", uiLang)}><select value={loopTimes} onChange={e=>changeLoop(Number(e.target.value))}><option value={1}>1×</option><option value={2}>2×</option><option value={3}>3×</option></select></Setting><Setting title={TX("学习数据", "Data belajar", "Learning data", uiLang)} detail={TX("保存在本浏览器；登录后会同步到账号", "Tersimpan di browser ini; disinkronkan ke akun setelah masuk", "Kept in this browser; synced to your account when signed in", uiLang)}><button onClick={resetProgress}>{TX("重置进度", "Atur ulang progres", "Reset progress", uiLang)}</button></Setting></div>
+        <div className="settings-grid"><Setting title={MODAL_T[uiLang].title} detail={MODAL_T[uiLang].subtitle}>{/* the only setting whose button text names no subject: a screen reader's button list read a bare "Open" */}<button aria-label={`${uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"} · ${MODAL_T[uiLang].title}`} onClick={()=>setShowLangSetup(true)}>{uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"}</button></Setting><Setting title={TX("学习语言", "Bahasa belajar", "Learning language", uiLang)} detail={TX("中文、印尼语或英语", "Mandarin, Indonesia, atau Inggris", "Chinese, Indonesian or English", uiLang)}><select value={lang} onChange={e=>changeLanguage(e.target.value as Lang)}><option value="zh" lang="zh-CN">中文</option><option value="id" lang="id">Bahasa Indonesia</option><option value="en" lang="en">English</option></select></Setting><Setting title={TX("释义语言", "Bahasa arti", "Meaning language", uiLang)} detail={TX(`学${LANG_NAME.zh[settingsLang]}时显示的释义，每种学习语言分别记住`, `Arti saat belajar bahasa ${LANG_NAME.id[settingsLang]}; diingat per bahasa belajar`, `Meanings while learning ${LANG_NAME.en[settingsLang]}; remembered per learning language`, uiLang)}><select value={meaningFor(settingsLang) ?? ""} onChange={e => changeMeaning(e.target.value as MeaningLang, settingsLang)}>{meaningFor(settingsLang) === null && <option value="" disabled>{TX("请选择", "Pilih", "Choose", uiLang)}</option>}{LANG_CARDS.filter(c => c.code !== settingsLang).map(c => <option key={c.code} value={c.code} lang={htmlLang(c.code)}>{c.name}</option>)}<option value="none">{TX("不显示释义", "Tanpa arti", "No meaning", uiLang)}</option></select></Setting><Setting title={TX("附加释义", "Arti tambahan", "Extra meanings", uiLang)} detail={TX("在释义下方另起一行；英文释义只用于英文词", "Baris kecil di bawah arti; definisi Inggris hanya untuk kata bahasa Inggris", "Smaller lines under the meaning; the English definition is for English words", uiLang)}><select value={extraMeanings} onChange={e => setExtraMeanings(e.target.value as ExtraMeanings)}><option value="none">{TX("无", "Tidak ada", "None", uiLang)}</option><option value="def">{TX("英文释义", "Definisi Inggris", "English definition", uiLang)}</option><option value="all">{TX("全部语言", "Semua bahasa", "All languages", uiLang)}</option></select></Setting><Setting title={TX("释义", "Arti", "Meaning", uiLang)} detail={TX("默写和认读时照常显示", "Dikte dan Kenali tetap menampilkannya", "Dictation and Recognize still show it", uiLang)}><select value={meaningVisibility} onChange={e => setMeaningVisibility(e.target.value === "hidden" ? "hidden" : "shown")}><option value="shown">{TX("一直显示", "Selalu tampil", "Always shown", uiLang)}</option><option value="hidden">{TX("隐藏（按住 TAB 或点一下查看）", "Disembunyikan (tahan TAB atau ketuk untuk melihat)", "Hidden (hold TAB or tap to peek)", uiLang)}</option></select></Setting><Setting title={TX("默写时隐藏发音行", "Sembunyikan pelafalan saat dikte", "Hide pronunciation in dictation", uiLang)} detail={TX("只在“全隐藏”时生效，也不自动朗读，按 TAB 或 CTRL+SPACE 再听", "Hanya saat dikte Semua; kata tidak dibacakan sampai TAB atau CTRL+SPACE", "Only under Hide all; the word is not read aloud until TAB or CTRL+SPACE", uiLang)}><select value={hidePron ? "1" : "0"} onChange={e => setHidePron(e.target.value === "1")}><option value="0">{TX("关闭", "Mati", "Off", uiLang)}</option><option value="1">{TX("开启", "Nyala", "On", uiLang)}</option></select></Setting><Setting title={TX("主题", "Tema", "Theme", uiLang)} detail={TX("选择舒适的阅读模式", "Pilih mode yang nyaman", "Choose a comfortable reading mode", uiLang)}><button onClick={() => setSavedDark(!dark)}>{dark ? TX("浅色模式", "Mode terang", "Light mode", uiLang) : TX("深色模式", "Mode gelap", "Dark mode", uiLang)}</button></Setting><Setting title={TX("字号", "Ukuran huruf", "Text size", uiLang)} detail={TX("练习卡上的单词、发音和释义一起放大或缩小", "Kata, lafal, dan arti di kartu latihan ikut membesar atau mengecil", "Scales the word, pronunciation and meaning on the practice card together", uiLang)}><Choice value={fontSize} options={[["s", TX("小", "Kecil", "Small", uiLang)], ["m", TX("标准", "Standar", "Standard", uiLang)], ["l", TX("大", "Besar", "Large", uiLang)]]} onPick={pickFontSize} /></Setting><Setting title={TX("发音", "Pelafalan", "Pronunciation", uiLang)} detail={<><span lang={htmlLang(practiceLang)}>{LANGUAGE_META[practiceLang].label}</span> · 0.8×</>}><button onClick={()=>speak(targetWord,targetVoice)}>{TX("测试发音", "Tes suara", "Test sound", uiLang)} ▶</button></Setting><Setting title={TX("自动朗读", "Baca otomatis", "Auto-play pronunciation", uiLang)} detail={TX("出词时自动读一遍；关闭后点 ▶ 或按 Ctrl+Space 再听", "Kata dibacakan saat muncul; jika mati, tekan ▶ atau Ctrl+Space", "Reads each word as it appears; when off, press ▶ or Ctrl+Space to hear it", uiLang)}><Choice value={autoSpeak} options={[[true, TX("开启", "Nyala", "On", uiLang)], [false, TX("关闭", "Mati", "Off", uiLang)]]} onPick={pickAutoSpeak} /></Setting><Setting title={uiLang === "zh" ? "键盘音效" : uiLang === "id" ? "Suara ketik" : "Keyboard sound"} detail={TX("柔和 · 清脆 · 打字机 · 关", "lembut · renyah · mesin tik · mati", "soft · crisp · typewriter · off", uiLang)}><select value={soundProfile} onChange={e=>pickSound(e.target.value as SoundProfile)}><option value="soft">{TX("柔和", "Lembut", "Soft", uiLang)}</option><option value="crisp">{TX("清脆", "Renyah", "Crisp", uiLang)}</option><option value="typewriter">{TX("打字机", "Mesin tik", "Typewriter", uiLang)}</option><option value="off">{TX("关闭", "Mati", "Off", uiLang)}</option></select></Setting><Setting title={uiLang === "zh" ? "每词重复" : uiLang === "id" ? "Ulang tiap kata" : "Repeat each word"} detail={TX("连续打对几遍再进入下一个", "Berapa kali harus diketik benar sebelum lanjut ke kata berikutnya", "How many correct tries before the next word", uiLang)}><select value={loopTimes} onChange={e=>changeLoop(Number(e.target.value))}><option value={1}>1×</option><option value={2}>2×</option><option value={3}>3×</option></select></Setting><Setting className="setting-keys" title={TX("键盘快捷键", "Pintasan keyboard", "Keyboard shortcuts", uiLang)} detail={TX("练习时可以用的按键", "Tombol yang bisa dipakai saat latihan", "Keys you can use while practicing", uiLang)}><dl className="keys">{shortcutRows.map(([keys, what], i) => <div key={i}><dt>{keys}</dt><dd>{what}</dd></div>)}</dl></Setting><Setting title={TX("学习数据", "Data belajar", "Learning data", uiLang)} detail={TX("保存在本浏览器；登录后会同步到账号", "Tersimpan di browser ini; disinkronkan ke akun setelah masuk", "Kept in this browser; synced to your account when signed in", uiLang)}><button onClick={resetProgress}>{TX("重置进度", "Atur ulang progres", "Reset progress", uiLang)}</button></Setting></div>
       </Panel>}
     </main>
 
+    {/* 本章词表, the chapter's words looked over before typing them: read-only, a row is no answer and
+        moves nothing, only its ▶ plays the word. Each word is printed as the card prints it — the reading
+        without a language name, the meaning in the learner's choice (none under 不显示释义) — and on 选汉字
+        a Chinese word shows its pinyin, not the hanzi that rung asks for, while a word the card dictates
+        is masked (a mixed favourites list keeps the list open on a ladder word under dictation) */}
+    {chapterListOpen && <>
+      <div className="chapter-list-backdrop" aria-hidden="true" onMouseDown={e => e.preventDefault()} onClick={() => setChapterListOpen(false)} />
+      <div className="chapter-list" role="dialog" aria-modal="true" aria-labelledby="chapter-list-title" tabIndex={-1} onKeyDown={e => {
+        // ENTER and SPACE on the list's own box (a click on its text focuses it) press nothing
+        if ((e.key === "Enter" || e.key === " ") && e.target === e.currentTarget) e.preventDefault();
+        trapTab(e);
+      }}>
+        <div className="chapter-list-head">
+          <h2 id="chapter-list-title">{TX(`第 ${chapterSafe + 1} 章 · ${chapterItems.length} 词`, `Bab ${chapterSafe + 1} · ${chapterItems.length} kata`, `Chapter ${chapterSafe + 1} · ${chapterItems.length} ${enOne(chapterItems.length, "word", "words")}`, uiLang)}</h2>
+          <button type="button" ref={chapterListClose} className="chapter-list-close" onClick={() => setChapterListOpen(false)} aria-label={TX("关闭", "Tutup", "Close", uiLang)}>✕</button>
+        </div>
+        <ol ref={chapterListRows} className="chapter-list-rows" role="list">
+          {chapterItems.map((it, i) => {
+            const ladder = onLadder(it), pinyinOnly = ladder && rung === "choose", masked = dictation !== "off" && !ladder;
+            const tone = ladder && rung !== "pinyin" ? zhToneOf(it) : "";
+            const pron = ladder || masked ? null : pronOf(it), m = rowMeaning(it);
+            const name = pinyinOnly ? tone : masked ? "" : it.text;
+            return <li key={`${it.lang}-${it.key}-${i}`} aria-current={!chapterFinished && i === index % chapterItems.length ? "true" : undefined}>
+              <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <div>
+                {pinyinOnly ? <b lang="zh-Latn">{tone || "—"}</b>
+                  : masked ? <b className="masked" aria-hidden="true">{Array.from(it.text, ch => /\p{L}/u.test(ch) ? "_" : ch).join("")}</b>
+                  : <b lang={htmlLang(it.lang)}>{it.text}</b>}
+                {!pinyinOnly && tone && <small lang="zh-Latn">{tone}</small>}
+                {pron && <small lang={pron.lang}>{pron.body}</small>}
+                {m && <p>{meaningCell(m)}</p>}
+              </div>
+              <button type="button" className={speakingWord === it.text ? "speaking" : undefined} onClick={() => speak(it.text, it.voice || LANGUAGE_META[it.lang].voice)} aria-label={name ? TX(`播放发音：${name}`, `Putar pelafalan: ${name}`, `Play pronunciation: ${name}`, uiLang) : TX("播放发音", "Putar pelafalan", "Play pronunciation", uiLang)}>▶</button>
+            </li>;
+          })}
+        </ol>
+      </div>
+    </>}
     {/* closing stores nothing: a first visit that never saved asks again on the next load */}
     {/* a first visit from a library page learns its language while the dialog is already open: the
         dialog follows it on the rows the learner has not touched (keyed on it, it remounted and lost every pick) */}
     {langDialog}
   </div>;
+}
+
+// The modal dialog pattern, for the language dialog and 本章词表: Tab and Shift+Tab wrap between a
+// dialog's first and last control, as the page behind it is inert and Tab would otherwise leave the
+// document for the browser's chrome. A dialog box that takes the focus itself (本章词表's, on a click
+// on its text) sends Shift+Tab from there to its last control too; the language dialog's never has it
+function trapTab(e: React.KeyboardEvent<HTMLElement>) {
+  if (e.key !== "Tab") return;
+  const all = Array.from(e.currentTarget.querySelectorAll<HTMLElement>("button:not(:disabled),select,input,a[href]")).filter(el => el.offsetParent !== null);
+  if (!all.length) return;
+  const head = all[0], tail = all[all.length - 1];
+  if (!e.shiftKey && document.activeElement === tail) { head.focus(); e.preventDefault(); }
+  else if (e.shiftKey && (document.activeElement === head || document.activeElement === e.currentTarget)) { tail.focus(); e.preventDefault(); }
 }
 
 function LangSetup({ initialUi, initialLearn, defByLearn, onSave, onClose }: { initialUi: Lang; initialLearn: Lang; defByLearn: MeaningPrefs; onSave: (ui: Lang, learn: Lang, def: MeaningLang | null, learnTouched: boolean) => void; onClose: (settled: boolean) => void }) {
@@ -3709,18 +3894,10 @@ function LangSetup({ initialUi, initialLearn, defByLearn, onSave, onClose }: { i
     // def is read in the handler: a choice made while the dialog is open has to reach it, or
     // Escape would report the state the dialog opened in
   }, [onClose, def]);
-  // ...and Tab wraps inside it: the page behind is inert, so Tab from 保存 left the document for the
-  // browser's own chrome and came back one Tab later at ✕ — a first-time keyboard visitor fell out of
-  // the page once per cycle. The modal dialog pattern keeps the focus between its first and last control
-  const wrapTab = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key !== "Tab") return;
-    const all = Array.from(e.currentTarget.querySelectorAll<HTMLElement>("button:not(:disabled),select,input,a[href]")).filter(el => el.offsetParent !== null);
-    if (!all.length) return;
-    const head = all[0], tail = all[all.length - 1];
-    if (!e.shiftKey && document.activeElement === tail) { head.focus(); e.preventDefault(); }
-    else if (e.shiftKey && document.activeElement === head) { tail.focus(); e.preventDefault(); }
-  };
-  return <div className="lang-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title" onKeyDown={wrapTab}>
+  // ...and Tab wraps inside it (trapTab): the page behind is inert, so Tab from 保存 left the document
+  // for the browser's own chrome and came back one Tab later at ✕ — a first-time keyboard visitor fell
+  // out of the page once per cycle
+  return <div className="lang-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lang-modal-title" onKeyDown={trapTab}>
     {/* the dialog redraws in the draft interface language before 保存, while <html lang> follows the
         committed one: tagged, a screen reader voices 语言设置 / Pengaturan Bahasa in that language */}
     <div className="lang-modal" lang={htmlLang(ui)}>
@@ -3770,8 +3947,15 @@ function Metric({value,label,accent}:{value:string|number;label:string;accent:st
 function Panel({title,eyebrow,children}:{title:string;eyebrow:string;children:React.ReactNode}) { return <section className="panel"><div className="panel-head"><span>{eyebrow}</span><h1>{title}</h1></div>{children}</section> }
 // a select inside a setting is named by the setting's title and described by its detail line: the seven
 // on the settings page had no accessible name at all. A button keeps its own text as its name.
-function Setting({title,detail,children}:{title:string;detail:React.ReactNode;children:React.ReactNode}) {
+// A Choice is a group of buttons, named and described as the select is
+function Setting({title,detail,className,children}:{title:string;detail:React.ReactNode;className?:string;children:React.ReactNode}) {
   const id = useId();
-  const control = isValidElement(children) && children.type === "select" ? cloneElement(children as React.ReactElement<Record<string, unknown>>, { "aria-labelledby": id, "aria-describedby": `${id}-d` }) : children;
-  return <div className="setting"><div><b id={id}>{title}</b><p id={`${id}-d`}>{detail}</p></div>{control}</div>;
+  const control = isValidElement(children) && (children.type === "select" || children.type === Choice) ? cloneElement(children as React.ReactElement<Record<string, unknown>>, { "aria-labelledby": id, "aria-describedby": `${id}-d` }) : children;
+  return <div className={className ? `setting ${className}` : "setting"}><div><b id={id}>{title}</b><p id={`${id}-d`}>{detail}</p></div>{control}</div>;
+}
+// a few values side by side as pressed-state buttons: the group carries the name (the setting's title
+// inside a Setting, a label of its own elsewhere), each button its value's text, and aria-pressed the
+// one in force
+function Choice<T extends string | number | boolean>({ value, options, onPick, ...named }: { value: T; options: readonly (readonly [T, string])[]; onPick: (v: T) => void; "aria-label"?: string; "aria-labelledby"?: string; "aria-describedby"?: string }) {
+  return <div className="seg" role="group" {...named}>{options.map(([v, label]) => <button key={String(v)} type="button" className={v === value ? "on" : undefined} aria-pressed={v === value} onClick={() => onPick(v)}>{label}</button>)}</div>;
 }

@@ -393,7 +393,16 @@ export function collectLocal(): ProgressBlob {
 // the language choice is read as an object (readLangs in App.tsx): a cloud row or a backup
 // holding "null" or "[]" under ketiklab-langs brought the first-visit dialog back over a device
 // that had chosen, so a value that is not an object is left out and the device's own stays
+// ...and a device-only setting a backup carries (BACKUP_KEYS in App.tsx) lands only as a value the
+// app itself writes there: its default is the key's absence, so anything else is no choice at all
+const SETTING_VALUES = new Map<string, readonly string[]>([
+  ["ketiklab-font-scale", ["s", "l"]],
+  ["ketiklab-autospeak", ["0"]],
+  ["ketiklab-goal", ["10", "40"]],
+]);
 export function storable(k: string, v: string): boolean {
+  const allowed = SETTING_VALUES.get(k);
+  if (allowed) return allowed.includes(v);
   if (k !== "ketiklab-langs") return true;
   try { const o = JSON.parse(v); return !!o && typeof o === "object" && !Array.isArray(o) && isLang(o.ui) && isLang(o.learn); } catch { return false; }
 }
