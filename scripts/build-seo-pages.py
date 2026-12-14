@@ -210,7 +210,7 @@ def language_page(index_html, lang, lib_rows, n_readings, c):
         f'<main style="max-width:720px;margin:0 auto;padding:48px 24px;font-family:Inter,\'PingFang SC\',\'Microsoft YaHei\',sans-serif;line-height:1.7">\n'
         f'        <h1 style="font-size:28px;margin:0 0 8px">{esc(T["h1"][lang])} — KetikLab</h1>\n'
         f'        <p lang="{HTML_LANG[lang]}">{esc(fmt("para", lang, **c))}</p>\n'
-        f'        <p><a href="/?ui={lang}" style="color:#7165eb;font-weight:700;{TAP}">{esc(T["open"][lang])} →</a></p>\n'
+        f'        <p><a href="/?ui={lang}" style="color:var(--purple,#6355e9);font-weight:700;{TAP}">{esc(T["open"][lang])} →</a></p>\n'
         f'        <p style="color:var(--muted,#62657a);font-size:14px"><b>{esc(T["libs"][lang])}:</b> {lib_links} · <a href="/{lang}/readings/" style="{TAP}">{esc(T["readings"][lang])} ({n_readings})</a></p>\n'
         f'        <p style="color:var(--muted,#62657a);font-size:14px">' + " · ".join(f'<a href="/{l}/" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}" style="{TAP}">{T["lang_names"][l]}</a>' for l in LANGS) + "</p>\n"
         f"      </main>"
@@ -223,7 +223,7 @@ def root_page(index_html, n_readings):
     h = strip_hreflang(index_html)
     h = sub1(r"</head>", hreflang_links(lambda l: f"/{l}/") + "\n  </head>", h, "</head> (root)")
     # index.html's <main> already links the three language pages; the build adds each language's readings page
-    links = " · ".join(f'<a href="/{l}/readings/" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}" style="color:#7165eb;{TAP}">{esc(T["readings"][l])}</a>' for l in LANGS)
+    links = " · ".join(f'<a href="/{l}/readings/" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}" style="color:var(--purple,#6355e9);{TAP}">{esc(T["readings"][l])}</a>' for l in LANGS)
     if "/zh/readings/" not in h:
         h = sub1(r"(\s*</main>)", lambda m: f'\n        <p style="color:var(--muted,#62657a);font-size:14px">{links} ({n_readings})</p>' + m.group(1), h, "</main> (root)")
     return h
@@ -311,13 +311,13 @@ def meaning_column(lang, row, entries):
 # the system's scheme; globals.css defines html.dark): a dark-mode learner following the in-app library links
 # used to get a white page
 CSS = (
-    ":root{--bg:#f6f7fb;--surface:#fff;--text:#1c1d26;--muted:#62657a;--line:#e6e6ef;--row:#f0f0f5;--head:#fafafd;--purple:#7165eb;--tag-bg:#f0effd;--tag:#5b52c9}"
-    "html.dark{--bg:#111218;--surface:#1b1c24;--text:#f2f2f6;--muted:#9697a4;--line:#2a2c37;--row:#2a2c37;--head:#15161d;--purple:#8a7dff;--tag-bg:#2b284c;--tag:#c9c3ff}"
+    ":root{--bg:#f6f7fb;--surface:#fff;--text:#1c1d26;--muted:#62657a;--line:#e6e6ef;--row:#f0f0f5;--head:#fafafd;--purple:#6355e9;--purple-fill:var(--purple);--tag-bg:#f0effd;--tag:#5b52c9}"
+    "html.dark{--bg:#111218;--surface:#1b1c24;--text:#f2f2f6;--muted:#9697a4;--line:#2a2c37;--row:#2a2c37;--head:#15161d;--purple:#8f82ff;--purple-fill:#6d5dff;--tag-bg:#2b284c;--tag:#c9c3ff}"
     "*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,'PingFang SC','Microsoft YaHei',sans-serif}"
     "header{display:flex;align-items:center;gap:12px;padding:18px 24px;border-bottom:1px solid var(--line);background:var(--surface)}"
-    "header a{color:inherit;text-decoration:none;font-weight:800;padding:3px 0}header i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--purple);color:#fff;font:700 13px Inter,sans-serif;font-style:normal}"
+    "header a{color:inherit;text-decoration:none;font-weight:800;padding:3px 0}header i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--purple-fill);color:#fff;font:700 13px Inter,sans-serif;font-style:normal}"
     "main{max-width:960px;margin:0 auto;padding:36px 24px 64px}h1{font-size:30px;margin:0 0 10px;line-height:1.25}.lead{color:var(--muted);margin:0 0 22px}"
-    ".cta{display:inline-block;background:var(--purple);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px;margin:6px 0 28px}"
+    ".cta{display:inline-block;background:var(--purple-fill);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:12px;margin:6px 0 28px}"
     ".wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px}table{border-collapse:collapse;width:100%;min-width:560px}"
     "th,td{padding:9px 14px;border-bottom:1px solid var(--row);text-align:left;vertical-align:top}th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--head)}"
     "td.w{font-weight:700;white-space:nowrap}td.p{color:var(--purple);white-space:nowrap}"
@@ -484,7 +484,7 @@ def channel_page(slug, ui, learn, step, title, waiting):
     <title>{title}</title>
   </head>
   <body style="margin:0;display:grid;place-items:center;min-height:100vh;font:16px/1.6 system-ui,-apple-system,'PingFang SC',sans-serif;background:#f6f6fb;color:#2a2a35">
-    <p><a href="/{qa}" style="color:#6b5df6">{waiting}</a></p>
+    <p><a href="/{qa}" style="color:#6355e9">{waiting}</a></p>
     <script>location.replace("/{q}");</script>
   </body>
 </html>
