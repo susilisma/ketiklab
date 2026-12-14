@@ -2597,7 +2597,12 @@
   "idtrans": [
    "kondisi",
    "keadaan"
-  ]
+  ],
+  "trans": [
+   "state",
+   "condition"
+  ],
+  "def": "the state something or someone is in"
  },
  "申请": {
   "idtrans": [
@@ -6363,9 +6368,10 @@
    "persilangan"
   ],
   "trans": [
-   "cross",
-   "intersect"
-  ]
+   "intersect",
+   "cross"
+  ],
+  "def": "cross or intersect one another"
  },
  "容忍": {
   "idtrans": [
@@ -7902,8 +7908,8 @@
  },
  "越过": {
   "trans": [
-   "cross",
-   "go over"
+   "go over",
+   "cross"
   ],
   "idtrans": [
    "melintasi",
@@ -8092,9 +8098,9 @@
    "melalui"
   ],
   "trans": [
-   "cross",
    "get through",
-   "tide over"
+   "tide over",
+   "cross"
   ]
  },
  "炸药": {
@@ -17805,6 +17811,34 @@
    "think deeply",
    "cogitate"
   ],
-  "def": "think something over deeply"
+  "def": "think something over deeply",
+  "idtrans": [
+   "memikirkan"
+  ]
+ },
+ "条件": {
+  "trans": [
+   "condition",
+   "term"
+  ],
+  "idtrans": [
+   "syarat",
+   "kondisi",
+   "keadaan"
+  ],
+  "def": "what is required as part of an agreement"
+ },
+ "时刻": {
+  "trans": [
+   "point in time",
+   "moment"
+  ]
+ },
+ "想像": {
+  "idtrans": [
+   "membayangkan",
+   "mengkhayalkan"
+  ],
+  "def": "form a mental image of something"
  }
 }
