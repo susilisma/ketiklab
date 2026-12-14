@@ -11024,6 +11024,69 @@
    "commit": "",
    "reason": "12-14 主人授权自定：与 signin-backend-frozen 是同一件事，合并到那一条。",
    "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "qwerty-chapter-word-list",
+   "title": "练习页缺本章词表：一章 20 个词只能一张卡一张卡地遇到",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "dc5ceba, 055fd28, 8e8e55f",
+   "reason": "12-14 qwerty 对照批（主人授权，参考 qwertylearner.ai 的思路、不抄代码）：章节导航加 ☰「本章词表」只读面板：列出本章词、发音、释义，每行 ▶ 可听；默写与选汉字档下禁用；打开时任意键不触发开始；复查后修了指针标志丢失与手机上暂停时钟消失两处；已入 main 8e8e55f",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "qwerty-dictate-chapter-button",
+   "title": "完成卡只能原样重练，不能立刻默写刚打完的一章",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "ef8cf53",
+   "reason": "12-14 qwerty 对照批（主人授权，参考 qwertylearner.ai 的思路、不抄代码）：完成卡加「默写本章」（dictation=all 后 retryChapter），主按钮加 Enter 键帽（仅精确指针且 ≥460px 显示）；已入 main 8e8e55f",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "qwerty-font-scale-setting",
+   "title": "练习卡字号不可调",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "222559e, 05d751d",
+   "reason": "12-14 qwerty 对照批（主人授权，参考 qwertylearner.ai 的思路、不抄代码）：设置加「字号」小/标准/大 = 0.85/1/1.2，ketiklab-font-scale（s/l），--font-scale 同比缩放单词、发音、释义；复查后修了分段控件被 .setting>div 拉宽；已入 main 8e8e55f",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "qwerty-autospeak-setting",
+   "title": "出词必朗读，无法关闭",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "2287dd2, 6268532",
+   "reason": "12-14 qwerty 对照批（主人授权，参考 qwertylearner.ai 的思路、不抄代码）：设置加「自动朗读」开/关，ketiklab-autospeak=0 关；只拦自动朗读（出词、首字母、阶梯通过），▶ / Ctrl+Space / 点拼音 / TAB 长按 / 测试发音 仍发声；复查后给三个中文档位补上 Ctrl+Space 重听；已入 main 8e8e55f",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "qwerty-shortcut-list",
+   "title": "没有任何地方说明键盘快捷键",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "e8d2e14, 6268532",
+   "reason": "12-14 qwerty 对照批（主人授权，参考 qwertylearner.ai 的思路、不抄代码）：设置加只读「键盘快捷键」清单，每条都对照 onAnyKey / handleGhostKeys / ZhSteps 核实；触屏隐藏；已入 main 8e8e55f",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "qwerty-daily-goal",
+   "title": "每日目标写死 20 词",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "7b1cd51",
+   "reason": "12-14 qwerty 对照批（主人授权，参考 qwertylearner.ai 的思路、不抄代码）：学习计划页加 10 / 20 / 40 分段选择，ketiklab-goal（10/40，缺省 20），DAILY_GOAL 常量的六处用法全改读状态；连续天数仍按「当天 ≥1 词」；已入 main 8e8e55f",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "qwerty-list-progress-cards",
+   "title": "词库卡片不显示学到第几章",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "aadc753, 7a42da0",
+   "reason": "12-14 qwerty 对照批（主人授权，参考 qwertylearner.ai 的思路、不抄代码）：卡片显示「学到第 n / m 章」与细进度条，读 ketiklab-chapters，复查后补读 ketiklab-position（打过但还在第 1 章的词库也显示）；没打开过的词库不显示；已入 main 8e8e55f",
+   "date": "2026-12-14"
   }
  ]
 }

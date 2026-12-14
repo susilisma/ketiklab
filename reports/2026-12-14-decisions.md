@@ -91,3 +91,23 @@
 - `13c2451` fix(a11y): the :has() focus rings sat beside an unconditional rule with the same declarations, which the CSS optimiser can merge, dropping the chapter select's ring where :has() is unsupported
 - `6748a3b` fix(copy): the landing pages and README called all six English lists exam lists, the README counts were three months old, and the demo video script still said "开源" and "Exam libraries"
 - `44b1eb3` ci(site): a scheduled run that promoted nothing could cancel a push's pending build or deploy while that push was still in flight
+
+## 第二批：参考 qwertylearner.ai 补的七样（main 8e8e55f，Build check 与 Build and deploy 均成功、0 注解）
+
+主人说「参考之前的网站 qwerty 看看人家的设计思路」。在他们站上看了练习页、本章词表、词库、错题本、学习计划和设置，只借思路、不抄代码（他们是 GPL，我们是 MIT）。KetikLab 已有的（默写三档、纠错两档、前后词预览、按键音、每词重复、学习日历、间隔复习）不动；补的是下面七样，两个代理各做一支分支，各配一位对抗复查者，复查出的五处随后修掉。
+
+没有采用：章节乱序、错题表格与导出、徽章、从词表跳到某个词（会绕过顺序与判分）；他们的宠物、会员、分享海报与整体外观也不借。
+
+### 功能（7 项）与复查修复（5 项）
+- `222559e` feat(settings): the practice card's text had one size for every eye and screen; 字号 draws it small, standard or large
+- `2287dd2` feat(settings): every word was read aloud as it came up, with no way to keep the card quiet; 自动朗读 can be turned off
+- `e8d2e14` feat(settings): the card's keys were told only one or two at a time in its hint line; 键盘快捷键 lists them all
+- `7b1cd51` feat(plan): the daily goal was a fixed 20 words for everyone; 每日目标 can be 10, 20 or 40
+- `aadc753` feat(library): a word list's card did not say how far the learner had got in it; it shows 学到第 n / m 章 and a bar
+- `dc5ceba` feat(practice): a chapter's 20 words could only be met one card at a time; 本章词表 lists them beside the card
+- `ef8cf53` feat(finish): a chapter just typed could only be retried as it was, never from memory; 默写本章 runs it again under dictation
+- `05d751d` fix(settings): the 字号 and 自动朗读 controls stretched to the width of their row, an empty outlined cell trailing the last option
+- `6268532` fix(zh): Ctrl/Cmd+Space did nothing on 认读, 打拼音 and 选汉字, while the 自动朗读 detail and the shortcut list promised a replay
+- `7a42da0` fix(library): a word list typed in but still on its first chapter showed no 学到第 n / m 章 line
+- `055fd28` fix(practice): closing 本章词表 with the mouse made the App forget the click, so SPACE on the ☰ reopened the list while the 认读 rung passed the word
+- `8e8e55f` fix(practice): on phones the session clock vanished whenever the run was paused, to make room for the ☰
