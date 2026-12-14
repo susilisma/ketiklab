@@ -96,6 +96,8 @@ GitHub Actions（`.github/workflows/site.yml`）在每次 push 到 `main` 时构
 ### 内容规则
 词汇须中 - 印 - 英语义对齐（非表面直译），优先日常 / 商务 / 印尼生活与公共服务 / 公共政策 / 学术研究。朗读只用公共领域或开放授权全文，逐条记录作者、年代、来源、授权。界面支持三种语言但不混排；释义只显示用户选的一种。
 
+**释义正确优先于释义唯一。** 两个词的首位释义撞车（情况 / 局面 / 事态 都是 "situation"）不是把词挡在库外的理由：卡片本来就把答案印在屏幕上，默写时也留着字位和 TAB 偷看，学习者从来不需要只凭释义行把词造出来。只在某一边的释义**确实写错**时才改它，不要为了凑唯一把对的释义改窄——`src/App.tsx` 对镜像情形（两个英文词共用一个中文答案）写的就是这条：*a gloss is not made worse to keep it unique*。`scripts/check-gloss-collisions.py` 只用来知情和防止重叠变多。
+
 ### Content pipeline
 - 追加工具：`node scripts/append-batch.mjs [--dry-run] <batch.json>` — 词条支持元组 `[en,id,zh,category,level?]` 或完整对象；自动 schema 校验 + 去重（词按 en/id/zh；朗读按 id 与 title+author）+ 幂等。例句只保留提交时给出的，不再自动生成。
 - 发布流程跑在 GitHub Actions 上，不依赖任何本机计划任务：

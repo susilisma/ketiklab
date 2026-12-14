@@ -1,14 +1,28 @@
 #!/usr/bin/env python3
-"""Leading-gloss collisions across the practice libraries.
+"""Leading-gloss overlaps across the practice libraries.
 
-A practice card shows ONE meaning line and the learner types the headword, so two
-cards in the same language may not lead with the same gloss: the learner is shown
-"situation" and cannot know whether 情况, 局面 or 事态 is wanted. Only the FIRST
-gloss matters — a word repeated further down a line is extra help, not a prompt.
+Two cards of one language leading with the same gloss — "situation" on 情况, 局面
+and 事态 — is worth knowing about and is NOT a reason to keep a word out.
 
-This was adjudicated by hand for every batch, and rows kept slipping through: a
-rare word would be sitting on a frequent word's gloss, and the frequent word then
-could not be added at all. The check is mechanical, so it lives here.
+The card prints the answer. App.tsx renders the headword letter by letter and
+masks it per `letterVisible`, the way qwerty-learner, which this data model comes
+from, renders `<Letter visible>`; `.letter.masked` in globals.css makes the glyph
+transparent but keeps the span, so even under 默写 the slots, and therefore the
+character count, stay on screen, TAB peeks, and the pronunciation line is still
+there. With 默写 off — the default — the word is simply printed. So a learner is
+never left to produce a word from its meaning line alone, and two rows sharing a
+leading gloss never make a card unanswerable.
+
+App.tsx says it for the mirror case, where two English headwords share one Chinese
+answer: "the data keeps the right word on both rows (a gloss is not made worse to
+keep it unique)". The same holds here. Adjudicating batches against a uniqueness
+rule cost the Chinese libraries six top-frequency words — 认为, 成为, 情况, 真的,
+通过, 所有 — before anyone checked what the card shows. Do not narrow a gloss that
+is right; narrow one that is wrong.
+
+What an overlap does cost is a weaker cue under 默写 "全隐藏", where the meaning
+line is doing most of the work, and a tidier library. So this reports overlaps,
+and --check keeps their number from growing, but nothing here blocks a word.
 
 Collisions are counted per interface language within one headword language, since
 that is what a single card shows: for the zh libraries, trans is the English line
@@ -24,9 +38,11 @@ Usage:
                                                              record (what CI runs)
   python3 scripts/check-gloss-collisions.py --update-baseline
   python3 scripts/check-gloss-collisions.py --candidates batch.json
-                                                             would these rows be
-                                                             blocked?  The gate to run
-                                                             before adjudicating a batch.
+                                                             do these rows overlap an
+                                                             existing line?  Run it when
+                                                             adjudicating a batch — to
+                                                             know, not to exclude.
+                                                             --strict exits 1 on any.
 
 The baseline exists because the libraries are built from the open wordnets, which
 hand out the same lemma to many synsets: thousands of rows arrived with a shared
@@ -183,14 +199,20 @@ def headword_lang(name, available):
     return None
 
 
-def candidates(path, by_lang, annotate, only_lang=None):
-    """Which of these rows could not be added as they stand, and what holds the gloss."""
+def candidates(path, by_lang, annotate, only_lang=None, strict=False):
+    """Which of these rows would share a leading gloss with a row already in, and with which.
+
+    An overlap is reported, never a refusal: the card prints the answer (see the module
+    docstring), so the row can go in as it stands. It is worth seeing because the two
+    cards will cue alike under 默写 "全隐藏" — if one of the two glosses is simply wrong,
+    that is the moment to fix it. --strict exits 1 for a caller that wants a hard gate.
+    """
     with open(path, encoding="utf-8") as fh:
         rows = json.load(fh)
     if isinstance(rows, dict):          # a batch file that wraps its rows
         rows = rows.get("words") or rows.get("rows") or []
     tables = {lang: {f: leaders(rs, f) for f in FIELDS} for lang, rs in by_lang.items()}
-    blocked = unknown = 0
+    overlapping = unknown = 0
     for row in rows:
         if not isinstance(row, dict) or not row.get("name"):
             print(f"skipped (no name): {row!r}", file=sys.stderr)
@@ -213,14 +235,16 @@ def candidates(path, by_lang, annotate, only_lang=None):
                 hits.append(f"{field}[0] {values[0]!r} held by "
                             + ", ".join(f"{n} [{d}]" for n, d in held))
         if hits:
-            blocked += 1
+            overlapping += 1
             line = f"{row['name']} ({lang}): " + "; ".join(hits)
-            print(f"::warning title=Blocked candidate::{line}" if annotate else f"BLOCKED  {line}")
+            print(f"::warning title=Leading-gloss overlap::{line}" if annotate else f"OVERLAP  {line}")
         else:
-            print(f"clear     {row['name']} ({lang})")
+            print(f"distinct {row['name']} ({lang})")
     tail = f", {unknown} skipped" if unknown else ""
-    print(f"\n{blocked} of {len(rows)} candidate rows are blocked on a leading gloss{tail}.")
-    return 1 if blocked else 0
+    print(f"\n{overlapping} of {len(rows)} candidate rows share a leading gloss with a row "
+          f"already in{tail}. They can still be added: the card prints the answer. Check "
+          f"whether either gloss is wrong, and leave both alone if neither is.")
+    return 1 if (overlapping and strict) else 0
 
 
 def main():
@@ -229,6 +253,9 @@ def main():
     ap.add_argument("--check", action="store_true", help="fail on collisions not in the baseline")
     ap.add_argument("--update-baseline", action="store_true")
     ap.add_argument("--candidates", metavar="FILE", help="rows to test before adding them")
+    ap.add_argument("--strict", action="store_true",
+                    help="with --candidates, exit 1 when any row overlaps (off by default: "
+                         "an overlap is not a reason to keep a word out)")
     ap.add_argument("--annotate", action="store_true", help="emit GitHub Actions annotations")
     args = ap.parse_args()
 
@@ -239,7 +266,7 @@ def main():
     found = collisions(by_lang)
 
     if args.candidates:
-        return candidates(args.candidates, by_lang, args.annotate, args.lang)
+        return candidates(args.candidates, by_lang, args.annotate, args.lang, args.strict)
     if args.update_baseline:
         if args.lang:
             print("--update-baseline rewrites the whole file; drop --lang", file=sys.stderr)
