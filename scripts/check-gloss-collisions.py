@@ -140,8 +140,16 @@ def report(found, by_lang):
     return total
 
 
-def check(found, annotate):
-    """Fail only on what the baseline does not already record."""
+def check(found, annotate, strict=False):
+    """Report what the baseline does not already record.
+
+    Warns, and exits 0, unless --strict. A new overlap is worth a note in a pull request
+    — it usually means a gloss landed on a word that is not the best holder of it — but
+    it must not fail a build, because the only way to clear a failure is to narrow one of
+    the two glosses, and a gloss that is right is not narrowed to make it unique (see the
+    module docstring and README). Gating on it would make the build demand the one edit
+    the content rules forbid. tsc in the same workflow is annotated the same way.
+    """
     if not os.path.exists(BASELINE):
         print(f"no baseline at {BASELINE}; run --update-baseline first", file=sys.stderr)
         return 1
@@ -166,20 +174,21 @@ def check(found, annotate):
 
     for lang, field, gloss, members in new:
         line = f"{lang} {field}[0] {gloss!r} is now led by {', '.join(members)}"
-        print(f"::error title=New leading-gloss collision::{line}" if annotate else f"NEW: {line}")
+        print(f"::warning title=New leading-gloss overlap::{line}" if annotate else f"NEW: {line}")
     for lang, field, gloss, added, members in grown:
         line = f"{lang} {field}[0] {gloss!r} gained {', '.join(added)} (now {', '.join(members)})"
-        print(f"::error title=Leading-gloss collision grew::{line}" if annotate else f"GREW: {line}")
+        print(f"::warning title=Leading-gloss overlap grew::{line}" if annotate else f"GREW: {line}")
     if resolved:
         print(f"\n{len(resolved)} collision(s) in the baseline are resolved — "
               f"run --update-baseline to record that:")
         for lang, field, gloss in resolved:
             print(f"  {lang} {field}[0] {gloss!r}")
     if new or grown:
-        print(f"\n{len(new)} new and {len(grown)} widened leading-gloss collision(s).")
-        print("Give the rarer word a gloss of its own — one of the glosses already on "
-              "its line is often free — or leave the frequent word its line.")
-        return 1
+        print(f"\n{len(new)} new and {len(grown)} widened leading-gloss overlap(s).")
+        print("Check whether the gloss is on the right word: the most frequent word with "
+              "that meaning should hold it. If it is, leave both lines alone — the card "
+              "prints the answer, and a right gloss is not narrowed to make it unique.")
+        return 1 if strict else 0
     print(f"no new leading-gloss collisions ({sum(len(c) for f in current.values() for c in f.values())} "
           f"known, unchanged)")
     return 0
@@ -254,8 +263,9 @@ def main():
     ap.add_argument("--update-baseline", action="store_true")
     ap.add_argument("--candidates", metavar="FILE", help="rows to test before adding them")
     ap.add_argument("--strict", action="store_true",
-                    help="with --candidates, exit 1 when any row overlaps (off by default: "
-                         "an overlap is not a reason to keep a word out)")
+                    help="exit 1 on an overlap, in --check or --candidates (off by default: "
+                         "nothing here blocks a word, and clearing an overlap would mean "
+                         "narrowing a gloss that may well be right)")
     ap.add_argument("--annotate", action="store_true", help="emit GitHub Actions annotations")
     args = ap.parse_args()
 
@@ -278,7 +288,7 @@ def main():
         print(f"baseline written: {n} collisions over {sum(len(r) for r in by_lang.values())} rows")
         return 0
     if args.check:
-        return check(found, args.annotate)
+        return check(found, args.annotate, args.strict)
     report(found, by_lang)
     return 0
 

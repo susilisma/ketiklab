@@ -65,13 +65,14 @@ jobs:
       - name: Generate language landing pages, library pages and sitemap
         run: python3 scripts/build-seo-pages.py dist
 
-      # A card shows one meaning line and the learner types the headword, so two cards
-      # of the same language may not lead with the same gloss. This was checked by hand
-      # per batch and rows kept slipping through, which silently locked frequent words
-      # out of the libraries. Only NEW collisions fail: the wordnets handed out thousands
-      # of shared lemmas long before the check existed, and that backlog is in
-      # scripts/gloss-collisions-baseline.json, worked down a batch at a time.
-      - name: Check leading-gloss collisions
+      # Two cards of one language leading with the same gloss usually means the gloss
+      # landed on a word that is not the best holder of it, which is worth seeing in a
+      # pull request. It does not fail the build, and must not: the card prints the
+      # answer, so an overlap breaks nothing, and the only way to clear a failure would
+      # be to narrow one of the two glosses — the one edit the content rules forbid when
+      # the gloss is right. Annotations only, like tsc above. Overlaps already in
+      # scripts/gloss-collisions-baseline.json stay quiet so a diff only shows its own.
+      - name: Check leading-gloss overlaps
         run: python3 scripts/check-gloss-collisions.py --check --annotate
 
       - name: Commit the regenerated lockfile
