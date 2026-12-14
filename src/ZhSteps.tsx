@@ -211,6 +211,7 @@ type Props = {
   onResume: () => void;
   // whether the next word's box may take focus by itself: false while the App holds the card
   // paused (暂停 pressed inside the done window, Escape), as for its own box
+  // ...and, with isRunning, whether the rungs take an answer: a paused card takes none (see paused below)
   canFocus?: () => boolean;
   // whether the clock is running: ENTER in the box of a card whose status line says "press any
   // key to start / continue" is that key, as it is for the App box, not the skip
@@ -229,6 +230,14 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
   // how the focused control got its focus (a ref: the effect below re-runs on every render)
   const byPointer = pointerFocus;
   const target = normWord(plain);
+  // the App holds the card paused (暂停, Escape, a click away from the box) and its clock stopped: the
+  // rungs take no answer then, and the learner's gesture only continues the run, as the status line
+  // says (按空格继续, 选汉字继续, 按任意键继续). SPACE passed the 认读 card and a pick or a letter was
+  // graded — a wrong one filing a lapse and a 错词本 entry — on a card the learner had stopped. The
+  // paused pinyin box is blurred, so its letter comes through the App's window handler, which holds
+  // it back there. A running clock is no pause: 开始 restarts it on 认读 and 选汉字 with no box to
+  // focus, and the App's flag stays set behind it until the next answer clears it
+  const paused = () => !(canFocus?.() ?? true) && !(isRunning?.() ?? true);
 
   // layout effects, this one and the carry below: as passive effects the next key could land in
   // the still-empty box before the carried letters were typed in, and was graded as a miss
@@ -283,6 +292,10 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
   useLayoutEffect(() => {
     const raw = pinyinCarry.current; pinyinCarry.current = "";
     if (!raw || step !== "pinyin") return;
+    // ...and dropped on a paused card (暂停 or Escape inside the done window), as the App's own carry
+    // and the 认读 press are: typed in, they were graded on a card the learner had stopped, and a
+    // carry that completed the word (是 "shi") passed it there
+    if (paused()) return;
     // only the letters this word's pinyin starts with: the rest was typed before the word was
     // on screen, and dropping it, as before, grades nothing — a carried key never counts a miss.
     // They are taken the way grade takes keys, one at a time ("celv", "celve" for 策略), and
@@ -320,7 +333,10 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
       // a button that was merely clicked still lets SPACE advance
       if (t && t.closest("[role=dialog], input, textarea, select, [contenteditable=true]")) return;
       if (t && t !== document.body && !t.classList.contains("zh-go") && t.closest("button, a, [role=button]") && !byPointer.current) return;
-      e.preventDefault(); if (onPass() === false) spaceCarry.current = true;
+      e.preventDefault();
+      // a paused card is continued, not passed (按空格继续)
+      if (paused()) { onResume(); return; }
+      if (onPass() === false) spaceCarry.current = true;
     };
     window.addEventListener("keydown", on);
     return () => { window.removeEventListener("keydown", on); };
@@ -376,10 +392,13 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
 
   const pick = (o: string) => {
     if (picked === word) return;
+    const wasPaused = paused();
     // a pick is the learner's first move on the card: the clock starts (or resumes after a
     // pause) as a key into the pinyin box does — the header used to say 按任意键开始 and the
     // clock to read 00:00 through every wrong pick until the right one passed the word
     onResume();
+    // ...and on a paused card that is all it does: it continues the run and is not graded (选汉字继续)
+    if (wasPaused) return;
     setPicked(o);
     if (o === word) { onSpeak(); onPass(); }
     // the wrong pick's own clear only: a right pick inside the 420 ms lost its green and the
@@ -409,7 +428,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
 
   if (step === "read") {
     return <div className="zh-step">
-      <button className="zh-go" onClick={onPass}>
+      <button className="zh-go" onClick={() => { if (paused()) onResume(); else onPass(); }}>
         {T(uiLang, "认识了，下一个", "Sudah paham, lanjut", "Got it, next")} <i>SPACE</i>
       </button>
       <p className="zh-tip">{zhStepHint("read", uiLang)}</p>

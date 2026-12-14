@@ -839,9 +839,13 @@ export default function Home() {
       }
       if (e.ctrlKey || e.metaKey || e.altKey || (e.key.length !== 1 && e.key !== "Process")) return;
       isComposing.current = false;
+      // the learner's pause on a stopped clock (as ZhSteps reads it), read before the focus below,
+      // whose onFocus resumes the card
+      const paused = !runningRef.current && (pausedByButton.current || leftByKey.current);
       // 打拼音 has its own box in place of the App input: after Escape or a tap on the
       // hanzi it is what the next key must land in, or typing does nothing at all
-      (input.current ?? document.querySelector<HTMLInputElement>(".zh-typebox"))?.focus();
+      const box = input.current ?? document.querySelector<HTMLInputElement>(".zh-typebox");
+      box?.focus();
       // the veil says "press any key": a SPACE is the gesture, not a letter — left alone it
       // lands in the freshly focused box and is graded as a wrong key, at the start or half-way
       // through a word. Only where the word's next letter is itself a space (a phrase whose box
@@ -853,6 +857,10 @@ export default function Home() {
       // hands its keys to the input method and never grades one alone, and a word already typed out
       // (the done window) carries the key over to the next word
       else if (input.current?.classList.contains("ghost-input") && e.key.length === 1 && typedRef.current.length < targetRef.current.length && foldTypography(e.key).toLowerCase() !== foldTypography(targetRef.current[typedRef.current.length]).toLowerCase()) e.preventDefault();
+      // ...and a paused 打拼音 card takes no answer at all, as the other rungs take none (ZhSteps paused):
+      // the key only continues the run, as ENTER does. Its letter was graded, a wrong one filing a lapse
+      // and a 错词本 entry on a card the learner had stopped
+      else if (paused && box && !input.current) e.preventDefault();
     };
     window.addEventListener("pointerdown", down, true);
     window.addEventListener("keydown", onAnyKey);
@@ -2339,7 +2347,11 @@ export default function Home() {
     if (finishing.current) return;
     finishing.current = true;
     successChime();
-    setRunning(true);
+    // the pass runs the clock (a 认读 SPACE is what starts it), but not behind a pause: a paused card
+    // takes no answer (ZhSteps paused, the window handler), and a word that finishes there all the
+    // same keeps it paused — the clock used to come back on in silence, the header in focus mode over
+    // a card the learner had stopped
+    if (!pausedByButton.current && !leftByKey.current) setRunning(true);
     // a slip noted earlier on this word counts even after a rung or language change reset
     // hadWrong: the word used to finish as a clean pass then, counted correct while it sat in the 错词本
     const slipped = slipOn.current === wordId;
@@ -3322,6 +3334,9 @@ export default function Home() {
             // advanced with pausedByButton still set, so the next Latin word mounted unfocused behind
             // its veil with the clock stopped while the header said it was running (the pinyin and
             // 选汉字 rungs resume through onResume before they pass)
+            // ...a paused card takes no pass now (ZhSteps paused: that SPACE only continues it), so what
+            // is cleared here is a flag left over on a running card — 开始 on 认读 or 选汉字 restarts the
+            // clock with no box to focus, and pausedByButton stayed set behind it
             // false inside the 320 ms done window of the word before: the 认读 rung carries that
             // press to the next word, as 打拼音 carries its letters (the press was dropped)
             onPass={() => { pausedByButton.current = false; leftByKey.current = false; if (finishing.current) return false; finishWord(); }}
