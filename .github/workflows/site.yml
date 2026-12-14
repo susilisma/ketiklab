@@ -41,7 +41,7 @@ jobs:
   #   order their builds ran. When build and deploy shared one group, a deploy could
   #   cancel a newer run's pending build, and that newer commit stayed undeployed.
   # - A scheduled run that promoted nothing builds only when the tip of main has not
-  #   gone live (see the gate step).
+  #   gone live and no push, rebuild or manual run is in flight (see the gate step).
   promote:
     # a rebuild that failed pushed nothing: nothing to deploy. Only main is ever
     # promoted or deployed: dispatched on another branch, the run used to append the
@@ -54,6 +54,7 @@ jobs:
     permissions:
       contents: write   # pushes the promoted content
       statuses: read    # the gate asks whether the tip of main has gone live
+      actions: read     # ...and whether a push, rebuild or manual run is still in flight
     concurrency:
       group: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'promote' || format('promote-{0}', github.run_id) }}
       cancel-in-progress: false
@@ -129,15 +130,26 @@ jobs:
         run: |
           go=true
           if [ "$EVENT" = schedule ] && [ "$PROMOTED" != true ]; then
-            # Nothing promoted: deploy only if the tip of main has not gone live. A deploy
-            # that failed or was cancelled, or a commit pushed with GITHUB_TOKEN (which
-            # starts no run), used to stay undeployed until the next push or dispatch.
-            # The deploy job marks every commit it puts live with a "deployed" status;
-            # when the lookup fails, the run deploys.
-            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/main/status" \
-              --jq '[.statuses[] | select(.context == "deployed")][0].state // ""') || state=""
-            echo "tip of main: deployed status '${state:-none}'"
-            if [ "$state" = success ]; then go=false; fi
+            # A push, rebuild or manual run still in flight builds the tip of main itself. Sent
+            # to build beside it, this run replaced that run's pending build or deploy in the
+            # shared groups, and a push's deploy must never be cancelled by a scheduled run.
+            # If that run fails, the next hourly run finds nothing in flight and deploys.
+            inflight=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/site.yml/runs?branch=main&per_page=50" \
+              --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .event != \"schedule\" and .status != \"completed\")] | length") || inflight=0
+            if [ "${inflight:-0}" -gt 0 ]; then
+              echo "a push, rebuild or manual run is in flight; it builds the tip of main"
+              go=false
+            else
+              # Nothing promoted: deploy only if the tip of main has not gone live. A deploy
+              # that failed or was cancelled, or a commit pushed with GITHUB_TOKEN (which
+              # starts no run), used to stay undeployed until the next push or dispatch.
+              # The deploy job marks every commit it puts live with a "deployed" status;
+              # when the lookup fails, the run deploys.
+              state=$(gh api "repos/$GITHUB_REPOSITORY/commits/main/status" \
+                --jq '[.statuses[] | select(.context == "deployed")][0].state // ""') || state=""
+              echo "tip of main: deployed status '${state:-none}'"
+              if [ "$state" = success ]; then go=false; fi
+            fi
           fi
           echo "go=$go" >> "$GITHUB_OUTPUT"
 
