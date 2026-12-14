@@ -37,7 +37,7 @@ ENTRIES_PER_PAGE = 150
 esc = html.escape
 
 # {trio} {nexam} {nfreq} {listed} {total} {readings} {classics} are filled from public/data at build time (see counts()).
-# Only the code is open source (MIT): the data keeps its sources' licences (public/data/SOURCES.md), so no
+# Only the code is open source (MIT): the data keeps its sources' licenses (public/data/SOURCES.md), so no
 # string here calls the site or the app open source as a whole.
 T = {
     # at most 60 characters with the site name, key phrase first (main() checks): /en/ and /id/ ran to 90
@@ -61,7 +61,7 @@ T = {
     "para": {
         "zh": "KetikLab：免费的打字背单词网站，代码开源。学中文、印尼语或英语，释义用你最熟悉的语言。{trio} 个主题词汇（日常、学习与政策、商务、印尼生活四类），{nexam} 个英语考试词库与 {nfreq} 个中文、印尼语高频词库共 {listed} 词（全站 {total} 词），{classics} 篇经典朗读。中文按“认读 → 打拼音 → 选汉字 → 输入法”四步阶梯练习，拼音印在汉字上方；艾宾浩斯间隔复习、错词本、收藏、学习日历与云端同步。浏览器打开即用，可安装到手机。",
         "id": "KetikLab: latihan mengetik dan kosakata gratis; kode sumbernya terbuka. Belajar Mandarin, Inggris, atau Indonesia — artinya dalam bahasa yang paling kamu pahami. Ada {trio} kosakata tematik (harian, belajar & kebijakan, bisnis, hidup di Indonesia), {listed} kata dalam {nexam} daftar kata ujian bahasa Inggris dan {nfreq} daftar kata frekuensi Mandarin dan Indonesia ({total} kata di seluruh situs), dan {classics} bacaan klasik. Bahasa Mandarin dilatih lewat tangga empat langkah, “Kenali → Ketik pinyin → Pilih hanzi → Ketik hanzi”, dengan pinyin di atas hanzi; ada pengulangan berjarak, daftar kata yang salah, favorit, kalender belajar, dan sinkronisasi cloud. Langsung di browser, bisa dipasang di HP.",
-        "en": "KetikLab: free typing and vocabulary practice; its code is open source. Learn Chinese, English or Indonesian, with meanings in the language you know best. There are {trio} words by topic (daily, study & policy, business, life in Indonesia), {listed} words in {nexam} English exam word lists and {nfreq} Chinese and Indonesian frequency lists ({total} across the site), and {classics} classic readings. Chinese is practised on a four-step ladder, “Recognize → Type pinyin → Pick hanzi → IME typing”, with the pinyin printed above the character; spaced repetition, a mistakes book, favourites, a learning calendar and cloud sync. Runs in the browser and installs on your phone.",
+        "en": "KetikLab: free typing and vocabulary practice; its code is open source. Learn Chinese, English or Indonesian, with meanings in the language you know best. There are {trio} words by topic (daily, study & policy, business, life in Indonesia), {listed} words in {nexam} English exam word lists and {nfreq} Chinese and Indonesian frequency lists ({total} across the site), and {classics} classic readings. Chinese is practiced on a four-step ladder, “Recognize → Type pinyin → Pick hanzi → IME typing”, with the pinyin printed above the character; spaced repetition, a mistakes book, favorites, a learning calendar and cloud sync. Runs in the browser and installs on your phone.",
     },
     "open": {"zh": "打开练习", "id": "Buka latihan", "en": "Open the trainer"},
     # the share image's alt text, in the page's language (copied from index.html it stayed Chinese on /id/ and /en/)
@@ -94,7 +94,7 @@ T = {
         "id": "{n} bacaan untuk diketik baris demi baris: {pd} karya klasik domain publik dalam bahasa Mandarin, Indonesia, dan Inggris, plus teks latihan buatan KetikLab.",
         "en": "{n} readings to type through line by line: {pd} public-domain classics in Chinese, Indonesian and English, plus KetikLab practice texts.",
     },
-    "practice": {"zh": "练这个词库", "id": "Latih daftar kata ini", "en": "Practise this word list"},
+    "practice": {"zh": "练这个词库", "id": "Latih daftar kata ini", "en": "Practice this word list"},
     "lang_names": {"zh": "中文", "id": "Bahasa Indonesia", "en": "English"},
     "count": {"zh": "{n} 词", "id": "{n} kata", "en": "{n} words"},
     "pieces": {"zh": "{n} 篇", "id": "{n} bacaan", "en": "{n} readings"},

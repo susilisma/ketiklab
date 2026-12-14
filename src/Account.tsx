@@ -377,7 +377,7 @@ export function Account({ uiLang, name, onName }: {
             ? T("这台设备上的学习记录已上传到你的账号。",
                 "Data di perangkat ini sudah diunggah ke akunmu.",
                 "This device's progress has been uploaded to your account.", uiLang)
-            : T("已同步。", "Tersinkron.", "Synced.", uiLang));
+            : T("已同步。", "Sudah disinkronkan.", "Synced.", uiLang));
         }
         setSyncedAt(stamp());
         if (nameErr !== null && alive) setErr(notSaved + humanError(nameErr, uiLang)); // the sync landed, so this was no outage
@@ -514,7 +514,7 @@ export function Account({ uiLang, name, onName }: {
         linkDevice(uid); setLinkOnly(false);
         setCloudNewer(cloudHasMore);
         setSyncedAt(stamp());
-        setMsg(T("已同步。", "Tersinkron.", "Synced.", uiLang));
+        setMsg(T("已同步。", "Sudah disinkronkan.", "Synced.", uiLang));
       };
       push.then(r => { if (late && wanted() && signedInAs(uid)) { setErr(""); finish(r.merged, r.cloudHasMore).catch((e4: unknown) => { setMsg(""); setErr(humanError(e4, uiLang)); }); } }).catch(() => { /* the capped await reports it */ });
       const { merged, cloudHasMore } = await withinSyncWait(push).catch((e3: unknown) => { late = true; throw e3; });
@@ -556,7 +556,7 @@ export function Account({ uiLang, name, onName }: {
         ? T("这台设备上的学习记录已上传到你的账号。",
             "Data di perangkat ini sudah diunggah ke akunmu.",
             "This device's progress has been uploaded to your account.", uiLang)
-        : T("已同步。", "Tersinkron.", "Synced.", uiLang));
+        : T("已同步。", "Sudah disinkronkan.", "Synced.", uiLang));
     } catch (e2: unknown) { setMsg(""); setErr(humanError(e2, uiLang)); }
     finally { if (signedInAs(session.user.id)) setBusy(false); }
   }
@@ -682,7 +682,7 @@ export function Account({ uiLang, name, onName }: {
             {T("退出登录", "Keluar", "Sign out", uiLang)}
           </button>
         </div>
-        {syncedAt && <p className="acct-note">{T("上次同步 ", "Sinkron terakhir ", "Last synced ", uiLang)}{syncedAt}</p>}
+        {syncedAt && <p className="acct-note">{T("上次同步 ", "Terakhir disinkronkan ", "Last synced ", uiLang)}{syncedAt}</p>}
         <div role="status">
           {noteText && <p className="acct-ok">{noteText}</p>}
           {msg && <p className="acct-ok">{msg}</p>}
@@ -693,7 +693,7 @@ export function Account({ uiLang, name, onName }: {
       <p className="acct-note">
         {T("登录后，学习记录、错词本、收藏和连续天数会跟着账号走，换手机也在。",
            "Setelah masuk, progres, daftar kata salah, favorit, dan hari beruntun ikut akunmu — ganti HP pun tetap ada.",
-           "Once signed in, your progress, mistakes, favourites and streak follow the account across devices.", uiLang)}
+           "Once signed in, your progress, mistakes, favorites and streak follow the account across devices.", uiLang)}
       </p>
     </div>;
   }
@@ -751,7 +751,7 @@ export function Account({ uiLang, name, onName }: {
     <p className="acct-note">
       {T("不登录也能练。登录只是为了让记录跟着你换设备。",
          "Tanpa akun pun tetap bisa latihan. Akun hanya membuat progresmu ikut pindah perangkat.",
-         "You can practise without an account. Signing in only makes your progress portable.", uiLang)}
+         "You can practice without an account. Signing in only makes your progress portable.", uiLang)}
     </p>
   </div>;
 }

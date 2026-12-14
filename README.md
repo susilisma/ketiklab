@@ -20,15 +20,15 @@ Counts as of 2026-09-15. New words are generated in batches, reviewed by hand, a
 | Word lists | **10 lists, nearly 18,000 words** (21,700+ across the site together with Words by Topic): 6 English exam lists — core / intermediate / advanced / academic (by Zipf frequency band), Business English and TOEFL — and 4 frequency lists: Chinese core / intermediate / advanced and Indonesian |
 | Readings | **160** texts in Chinese, Indonesian or English, typed line by line: public-domain classics plus two KetikLab practice pieces |
 | Chinese ladder | **Recognize** (pinyin printed above the character) → **Type pinyin** → **Pick hanzi** → **IME typing** |
-| Memory | Spaced repetition on a 1 / 2 / 4 / 7 / 15 / 30 / 60 / 120-day ladder, a mistakes book, favourites, a learning calendar |
-| Account | Optional; progress lives in the browser. Stats, calendar, favourites, chapters and settings can be synced through an account; the review schedule travels by export / import |
+| Memory | Spaced repetition on a 1 / 2 / 4 / 7 / 15 / 30 / 60 / 120-day ladder, a mistakes book, favorites, a learning calendar |
+| Account | Optional; progress lives in the browser. Stats, calendar, favorites, chapters and settings can be synced through an account; the review schedule travels by export / import |
 | Platform | A PWA: runs in any modern browser, installs to the home screen, works offline for the parts you have opened |
 
 **Who it is for:** Indonesians learning Chinese or English; Chinese speakers learning Indonesian; anyone who wants typing practice in Chinese, Indonesian or English.
 
 **What it is not:** there is no app in the stores, no AI tutor, no live classes, and no ads.
 
-Data sources and licences for every word list are listed in [public/data/SOURCES.md](public/data/SOURCES.md).
+Data sources and licenses for every word list are listed in [public/data/SOURCES.md](public/data/SOURCES.md).
 
 ---
 
@@ -107,6 +107,6 @@ GitHub Actions（`.github/workflows/site.yml`）在每次 push 到 `main` 时构
 
 The source code is released under the [MIT License](LICENSE).
 
-The word lists and readings under `public/data/` are not covered by that licence: each file keeps the licence of its source, listed in [public/data/SOURCES.md](public/data/SOURCES.md). In particular `en-toefl.json` is extracted from third-party material with no redistribution licence.
+The word lists and readings under `public/data/` are not covered by that license: each file keeps the license of its source, listed in [public/data/SOURCES.md](public/data/SOURCES.md). In particular `en-toefl.json` is extracted from third-party material with no redistribution license.
 
 源代码采用 [MIT 许可证](LICENSE)。`public/data/` 下的词库与朗读数据不在此列，各文件沿用其来源的授权，详见 [SOURCES.md](public/data/SOURCES.md)；其中 `en-toefl.json` 取自第三方材料，未获再分发授权。
