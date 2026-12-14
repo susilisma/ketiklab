@@ -373,13 +373,16 @@ const EMPTY_STATS: SrsStats = { due: 0, learning: 0, mastered: 0, total: 0 };
 // the weekday initials under the 7-day bars and the plan, Sunday first, in the interface language
 const DAY_LETTERS: Record<Lang, string> = { zh: "日一二三四五六", id: "MSSRKJS", en: "SMTWTFS" };
 const DAILY_GOAL = 20;
+// 字号 on the settings page: the factor each stored size draws the practice card's text at
+type FontSize = "s" | "m" | "l";
+const FONT_SCALE: Record<FontSize, number> = { s: 0.85, m: 1, l: 1.2 };
 const CATEGORIES: WordFilter[] = ["all", "daily", "business", "indonesia", "study"];
 // the library grids draw this many cards at first, and 显示更多 adds as many again (see libShown)
 const LIB_CHUNK = 120;
 // What a backup file may carry: the synced progress plus this device's own
 // preferences. Never the Supabase session, the referrer code or the sync uid —
 // a hand-made "backup" would otherwise sign the importer into someone else's account.
-const BACKUP_KEYS = new Set([...SYNCED_KEYS, "ketiklab-category", "ketiklab-zh-step", "ketiklab-dark", "ketiklab-sound", "ketiklab-sound-profile"]);
+const BACKUP_KEYS = new Set([...SYNCED_KEYS, "ketiklab-category", "ketiklab-zh-step", "ketiklab-dark", "ketiklab-sound", "ketiklab-sound-profile", "ketiklab-font-scale"]);
 
 // The single definition of what the learn view practises. The zh steps are a
 // difficulty ladder: 认读 admits level 1, 打拼音 2, 选汉字 3, 输入法 everything.
@@ -586,6 +589,12 @@ export default function Home() {
     try { return localStorage.getItem("ketiklab-meaning-visibility") === "hidden" ? "hidden" : "shown"; } catch { return "shown"; }
   });
   const [hidePron, setHidePron] = useState(() => { try { return localStorage.getItem("ketiklab-hide-pron") === "1"; } catch { return false; } });
+  // 字号: the word, the pronunciation and the meaning on the practice card (the Chinese ladder's hanzi,
+  // pinyin and meaning, and the reader's target line with its translation) drawn smaller or larger by
+  // one factor, --font-scale on .app, so the card keeps its 5.3 : 2.2 : 1.7 scale and the chrome its
+  // size. This device's choice, kept in a backup but not synced: "s" or "l", standard is no key at all
+  const [fontSize, setFontSize] = useState<FontSize>(() => { try { const v = localStorage.getItem("ketiklab-font-scale"); return v === "s" || v === "l" ? v : "m"; } catch { return "m"; } });
+  const fontScale = FONT_SCALE[fontSize];
   const [showLangSetup, setShowLangSetup] = useState(false);
   // read before the first render, so a saved theme never paints the other one first. With none saved
   // (a first visit) the theme is the system's, and follows it, until the learner picks one with ☾ / ☀
@@ -2022,7 +2031,15 @@ export default function Home() {
   // place they did not fit
   const longestToken = practiceLang === "zh" ? Array.from(targetWord).length : Math.max(0, ...targetWord.split(/[ -]/).map(tk => tk.length));
   const fitLetters = practiceLang === "zh" ? 8 : 13;
-  const wordScale = longestToken > fitLetters ? fitLetters / longestToken : 1;
+  const fitScale = longestToken > fitLetters ? fitLetters / longestToken : 1;
+  // ...and 字号 draws it smaller or larger: 小 by its whole factor, 大 only within the room a word may take
+  // at 标准 on a 320 px phone, thirteen letters or seven hanzi (eight at 30 px take 269 px of the card's
+  // 260), so a word as long as that room or longer is drawn as at 标准 and a shorter one grows up to it.
+  // `drawn` is the size against the base; --word-scale carries it divided by --font-scale, which the
+  // stylesheet multiplies back in
+  const zoomRoom = practiceLang === "zh" ? 7 : fitLetters;
+  const drawn = fontScale <= 1 ? fontScale * fitScale : Math.max(fitScale, Math.min(fontScale, zoomRoom / longestToken));
+  const wordScale = drawn / fontScale;
   const itemMeaningLang = meaningFor(item.lang);
   const itemMeaning = resolveMeaning(item);
   // 选汉字 hides the hanzi and asks for it: the Chinese example sentence contains that very
@@ -2561,6 +2578,10 @@ export default function Home() {
     setLoopTimes(n); setLoopIx(0);
     try { localStorage.setItem("ketiklab-loop", String(n)); } catch { /* ignore */ }
     setTimeout(() => input.current?.focus(), 20);
+  }
+  function pickFontSize(fs: FontSize) {
+    setFontSize(fs);
+    try { if (fs === "m") localStorage.removeItem("ketiklab-font-scale"); else localStorage.setItem("ketiklab-font-scale", fs); } catch { /* ignore */ }
   }
   function pickSound(pf: SoundProfile) {
     setSoundProfileState(pf); setSoundProfile(pf);
@@ -3298,7 +3319,7 @@ export default function Home() {
     setTimeout(() => readingInput.current?.focus(), 30);
   }
 
-  return <div className={`app${dark ? " dark" : ""}${running && view === "learn" ? " focused" : ""}`}>
+  return <div className={`app${dark ? " dark" : ""}${running && view === "learn" ? " focused" : ""}`} style={fontScale !== 1 ? { "--font-scale": fontScale } as React.CSSProperties : undefined}>
     {/* while the language dialog is open everything behind it is inert: Tab cannot walk out of it and ENTER cannot press a button behind it */}
     <aside className="sidebar" inert={showLangSetup}>
       <button className="brand" onClick={() => setView("learn")} aria-label={TX("KetikLab 首页", "Beranda KetikLab", "KetikLab home", uiLang)}><span>KL</span><b>KetikLab</b></button>
@@ -3647,7 +3668,7 @@ export default function Home() {
       </Panel>}
 
       {view === "settings" && <Panel title={t.settings} eyebrow={EYEBROW.settings[uiLang]}>
-        <div className="settings-grid"><Setting title={MODAL_T[uiLang].title} detail={MODAL_T[uiLang].subtitle}>{/* the only setting whose button text names no subject: a screen reader's button list read a bare "Open" */}<button aria-label={`${uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"} · ${MODAL_T[uiLang].title}`} onClick={()=>setShowLangSetup(true)}>{uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"}</button></Setting><Setting title={TX("学习语言", "Bahasa belajar", "Learning language", uiLang)} detail={TX("中文、印尼语或英语", "Mandarin, Indonesia, atau Inggris", "Chinese, Indonesian or English", uiLang)}><select value={lang} onChange={e=>changeLanguage(e.target.value as Lang)}><option value="zh" lang="zh-CN">中文</option><option value="id" lang="id">Bahasa Indonesia</option><option value="en" lang="en">English</option></select></Setting><Setting title={TX("释义语言", "Bahasa arti", "Meaning language", uiLang)} detail={TX(`学${LANG_NAME.zh[settingsLang]}时显示的释义，每种学习语言分别记住`, `Arti saat belajar bahasa ${LANG_NAME.id[settingsLang]}; diingat per bahasa belajar`, `Meanings while learning ${LANG_NAME.en[settingsLang]}; remembered per learning language`, uiLang)}><select value={meaningFor(settingsLang) ?? ""} onChange={e => changeMeaning(e.target.value as MeaningLang, settingsLang)}>{meaningFor(settingsLang) === null && <option value="" disabled>{TX("请选择", "Pilih", "Choose", uiLang)}</option>}{LANG_CARDS.filter(c => c.code !== settingsLang).map(c => <option key={c.code} value={c.code} lang={htmlLang(c.code)}>{c.name}</option>)}<option value="none">{TX("不显示释义", "Tanpa arti", "No meaning", uiLang)}</option></select></Setting><Setting title={TX("附加释义", "Arti tambahan", "Extra meanings", uiLang)} detail={TX("在释义下方另起一行；英文释义只用于英文词", "Baris kecil di bawah arti; definisi Inggris hanya untuk kata bahasa Inggris", "Smaller lines under the meaning; the English definition is for English words", uiLang)}><select value={extraMeanings} onChange={e => setExtraMeanings(e.target.value as ExtraMeanings)}><option value="none">{TX("无", "Tidak ada", "None", uiLang)}</option><option value="def">{TX("英文释义", "Definisi Inggris", "English definition", uiLang)}</option><option value="all">{TX("全部语言", "Semua bahasa", "All languages", uiLang)}</option></select></Setting><Setting title={TX("释义", "Arti", "Meaning", uiLang)} detail={TX("默写和认读时照常显示", "Dikte dan Kenali tetap menampilkannya", "Dictation and Recognize still show it", uiLang)}><select value={meaningVisibility} onChange={e => setMeaningVisibility(e.target.value === "hidden" ? "hidden" : "shown")}><option value="shown">{TX("一直显示", "Selalu tampil", "Always shown", uiLang)}</option><option value="hidden">{TX("隐藏（按住 TAB 或点一下查看）", "Disembunyikan (tahan TAB atau ketuk untuk melihat)", "Hidden (hold TAB or tap to peek)", uiLang)}</option></select></Setting><Setting title={TX("默写时隐藏发音行", "Sembunyikan pelafalan saat dikte", "Hide pronunciation in dictation", uiLang)} detail={TX("只在“全隐藏”时生效，也不自动朗读，按 TAB 或 CTRL+SPACE 再听", "Hanya saat dikte Semua; kata tidak dibacakan sampai TAB atau CTRL+SPACE", "Only under Hide all; the word is not read aloud until TAB or CTRL+SPACE", uiLang)}><select value={hidePron ? "1" : "0"} onChange={e => setHidePron(e.target.value === "1")}><option value="0">{TX("关闭", "Mati", "Off", uiLang)}</option><option value="1">{TX("开启", "Nyala", "On", uiLang)}</option></select></Setting><Setting title={TX("主题", "Tema", "Theme", uiLang)} detail={TX("选择舒适的阅读模式", "Pilih mode yang nyaman", "Choose a comfortable reading mode", uiLang)}><button onClick={() => setSavedDark(!dark)}>{dark ? TX("浅色模式", "Mode terang", "Light mode", uiLang) : TX("深色模式", "Mode gelap", "Dark mode", uiLang)}</button></Setting><Setting title={TX("发音", "Pelafalan", "Pronunciation", uiLang)} detail={<><span lang={htmlLang(practiceLang)}>{LANGUAGE_META[practiceLang].label}</span> · 0.8×</>}><button onClick={()=>speak(targetWord,targetVoice)}>{TX("测试发音", "Tes suara", "Test sound", uiLang)} ▶</button></Setting><Setting title={uiLang === "zh" ? "键盘音效" : uiLang === "id" ? "Suara ketik" : "Keyboard sound"} detail={TX("柔和 · 清脆 · 打字机 · 关", "lembut · renyah · mesin tik · mati", "soft · crisp · typewriter · off", uiLang)}><select value={soundProfile} onChange={e=>pickSound(e.target.value as SoundProfile)}><option value="soft">{TX("柔和", "Lembut", "Soft", uiLang)}</option><option value="crisp">{TX("清脆", "Renyah", "Crisp", uiLang)}</option><option value="typewriter">{TX("打字机", "Mesin tik", "Typewriter", uiLang)}</option><option value="off">{TX("关闭", "Mati", "Off", uiLang)}</option></select></Setting><Setting title={uiLang === "zh" ? "每词重复" : uiLang === "id" ? "Ulang tiap kata" : "Repeat each word"} detail={TX("连续打对几遍再进入下一个", "Berapa kali harus diketik benar sebelum lanjut ke kata berikutnya", "How many correct tries before the next word", uiLang)}><select value={loopTimes} onChange={e=>changeLoop(Number(e.target.value))}><option value={1}>1×</option><option value={2}>2×</option><option value={3}>3×</option></select></Setting><Setting title={TX("学习数据", "Data belajar", "Learning data", uiLang)} detail={TX("保存在本浏览器；登录后会同步到账号", "Tersimpan di browser ini; disinkronkan ke akun setelah masuk", "Kept in this browser; synced to your account when signed in", uiLang)}><button onClick={resetProgress}>{TX("重置进度", "Atur ulang progres", "Reset progress", uiLang)}</button></Setting></div>
+        <div className="settings-grid"><Setting title={MODAL_T[uiLang].title} detail={MODAL_T[uiLang].subtitle}>{/* the only setting whose button text names no subject: a screen reader's button list read a bare "Open" */}<button aria-label={`${uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"} · ${MODAL_T[uiLang].title}`} onClick={()=>setShowLangSetup(true)}>{uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"}</button></Setting><Setting title={TX("学习语言", "Bahasa belajar", "Learning language", uiLang)} detail={TX("中文、印尼语或英语", "Mandarin, Indonesia, atau Inggris", "Chinese, Indonesian or English", uiLang)}><select value={lang} onChange={e=>changeLanguage(e.target.value as Lang)}><option value="zh" lang="zh-CN">中文</option><option value="id" lang="id">Bahasa Indonesia</option><option value="en" lang="en">English</option></select></Setting><Setting title={TX("释义语言", "Bahasa arti", "Meaning language", uiLang)} detail={TX(`学${LANG_NAME.zh[settingsLang]}时显示的释义，每种学习语言分别记住`, `Arti saat belajar bahasa ${LANG_NAME.id[settingsLang]}; diingat per bahasa belajar`, `Meanings while learning ${LANG_NAME.en[settingsLang]}; remembered per learning language`, uiLang)}><select value={meaningFor(settingsLang) ?? ""} onChange={e => changeMeaning(e.target.value as MeaningLang, settingsLang)}>{meaningFor(settingsLang) === null && <option value="" disabled>{TX("请选择", "Pilih", "Choose", uiLang)}</option>}{LANG_CARDS.filter(c => c.code !== settingsLang).map(c => <option key={c.code} value={c.code} lang={htmlLang(c.code)}>{c.name}</option>)}<option value="none">{TX("不显示释义", "Tanpa arti", "No meaning", uiLang)}</option></select></Setting><Setting title={TX("附加释义", "Arti tambahan", "Extra meanings", uiLang)} detail={TX("在释义下方另起一行；英文释义只用于英文词", "Baris kecil di bawah arti; definisi Inggris hanya untuk kata bahasa Inggris", "Smaller lines under the meaning; the English definition is for English words", uiLang)}><select value={extraMeanings} onChange={e => setExtraMeanings(e.target.value as ExtraMeanings)}><option value="none">{TX("无", "Tidak ada", "None", uiLang)}</option><option value="def">{TX("英文释义", "Definisi Inggris", "English definition", uiLang)}</option><option value="all">{TX("全部语言", "Semua bahasa", "All languages", uiLang)}</option></select></Setting><Setting title={TX("释义", "Arti", "Meaning", uiLang)} detail={TX("默写和认读时照常显示", "Dikte dan Kenali tetap menampilkannya", "Dictation and Recognize still show it", uiLang)}><select value={meaningVisibility} onChange={e => setMeaningVisibility(e.target.value === "hidden" ? "hidden" : "shown")}><option value="shown">{TX("一直显示", "Selalu tampil", "Always shown", uiLang)}</option><option value="hidden">{TX("隐藏（按住 TAB 或点一下查看）", "Disembunyikan (tahan TAB atau ketuk untuk melihat)", "Hidden (hold TAB or tap to peek)", uiLang)}</option></select></Setting><Setting title={TX("默写时隐藏发音行", "Sembunyikan pelafalan saat dikte", "Hide pronunciation in dictation", uiLang)} detail={TX("只在“全隐藏”时生效，也不自动朗读，按 TAB 或 CTRL+SPACE 再听", "Hanya saat dikte Semua; kata tidak dibacakan sampai TAB atau CTRL+SPACE", "Only under Hide all; the word is not read aloud until TAB or CTRL+SPACE", uiLang)}><select value={hidePron ? "1" : "0"} onChange={e => setHidePron(e.target.value === "1")}><option value="0">{TX("关闭", "Mati", "Off", uiLang)}</option><option value="1">{TX("开启", "Nyala", "On", uiLang)}</option></select></Setting><Setting title={TX("主题", "Tema", "Theme", uiLang)} detail={TX("选择舒适的阅读模式", "Pilih mode yang nyaman", "Choose a comfortable reading mode", uiLang)}><button onClick={() => setSavedDark(!dark)}>{dark ? TX("浅色模式", "Mode terang", "Light mode", uiLang) : TX("深色模式", "Mode gelap", "Dark mode", uiLang)}</button></Setting><Setting title={TX("字号", "Ukuran huruf", "Text size", uiLang)} detail={TX("练习卡上的单词、发音和释义一起放大或缩小", "Kata, lafal, dan arti di kartu latihan ikut membesar atau mengecil", "Scales the word, pronunciation and meaning on the practice card together", uiLang)}><Choice value={fontSize} options={[["s", TX("小", "Kecil", "Small", uiLang)], ["m", TX("标准", "Standar", "Standard", uiLang)], ["l", TX("大", "Besar", "Large", uiLang)]]} onPick={pickFontSize} /></Setting><Setting title={TX("发音", "Pelafalan", "Pronunciation", uiLang)} detail={<><span lang={htmlLang(practiceLang)}>{LANGUAGE_META[practiceLang].label}</span> · 0.8×</>}><button onClick={()=>speak(targetWord,targetVoice)}>{TX("测试发音", "Tes suara", "Test sound", uiLang)} ▶</button></Setting><Setting title={uiLang === "zh" ? "键盘音效" : uiLang === "id" ? "Suara ketik" : "Keyboard sound"} detail={TX("柔和 · 清脆 · 打字机 · 关", "lembut · renyah · mesin tik · mati", "soft · crisp · typewriter · off", uiLang)}><select value={soundProfile} onChange={e=>pickSound(e.target.value as SoundProfile)}><option value="soft">{TX("柔和", "Lembut", "Soft", uiLang)}</option><option value="crisp">{TX("清脆", "Renyah", "Crisp", uiLang)}</option><option value="typewriter">{TX("打字机", "Mesin tik", "Typewriter", uiLang)}</option><option value="off">{TX("关闭", "Mati", "Off", uiLang)}</option></select></Setting><Setting title={uiLang === "zh" ? "每词重复" : uiLang === "id" ? "Ulang tiap kata" : "Repeat each word"} detail={TX("连续打对几遍再进入下一个", "Berapa kali harus diketik benar sebelum lanjut ke kata berikutnya", "How many correct tries before the next word", uiLang)}><select value={loopTimes} onChange={e=>changeLoop(Number(e.target.value))}><option value={1}>1×</option><option value={2}>2×</option><option value={3}>3×</option></select></Setting><Setting title={TX("学习数据", "Data belajar", "Learning data", uiLang)} detail={TX("保存在本浏览器；登录后会同步到账号", "Tersimpan di browser ini; disinkronkan ke akun setelah masuk", "Kept in this browser; synced to your account when signed in", uiLang)}><button onClick={resetProgress}>{TX("重置进度", "Atur ulang progres", "Reset progress", uiLang)}</button></Setting></div>
       </Panel>}
     </main>
 
@@ -3763,8 +3784,15 @@ function Metric({value,label,accent}:{value:string|number;label:string;accent:st
 function Panel({title,eyebrow,children}:{title:string;eyebrow:string;children:React.ReactNode}) { return <section className="panel"><div className="panel-head"><span>{eyebrow}</span><h1>{title}</h1></div>{children}</section> }
 // a select inside a setting is named by the setting's title and described by its detail line: the seven
 // on the settings page had no accessible name at all. A button keeps its own text as its name.
+// A Choice is a group of buttons, named and described as the select is
 function Setting({title,detail,children}:{title:string;detail:React.ReactNode;children:React.ReactNode}) {
   const id = useId();
-  const control = isValidElement(children) && children.type === "select" ? cloneElement(children as React.ReactElement<Record<string, unknown>>, { "aria-labelledby": id, "aria-describedby": `${id}-d` }) : children;
+  const control = isValidElement(children) && (children.type === "select" || children.type === Choice) ? cloneElement(children as React.ReactElement<Record<string, unknown>>, { "aria-labelledby": id, "aria-describedby": `${id}-d` }) : children;
   return <div className="setting"><div><b id={id}>{title}</b><p id={`${id}-d`}>{detail}</p></div>{control}</div>;
+}
+// a few values side by side as pressed-state buttons: the group carries the name (the setting's title
+// inside a Setting, a label of its own elsewhere), each button its value's text, and aria-pressed the
+// one in force
+function Choice<T extends string | number | boolean>({ value, options, onPick, ...named }: { value: T; options: readonly (readonly [T, string])[]; onPick: (v: T) => void; "aria-label"?: string; "aria-labelledby"?: string; "aria-describedby"?: string }) {
+  return <div className="seg" role="group" {...named}>{options.map(([v, label]) => <button key={String(v)} type="button" className={v === value ? "on" : undefined} aria-pressed={v === value} onClick={() => onPick(v)}>{label}</button>)}</div>;
 }
