@@ -657,7 +657,8 @@ export default function Home() {
     fadeCategoryTabs();
     window.addEventListener("resize", fadeCategoryTabs);
     return () => window.removeEventListener("resize", fadeCategoryTabs);
-  }, [view, category, source, fadeCategoryTabs]);
+  // words.length > 0: a ?view=library landing runs this behind the loading screen, with no tab bar yet
+  }, [view, category, source, fadeCategoryTabs, words.length > 0]);
   // the phone row: the chapter option reads "1/31", the header option "Indonesia", the touch hint
   // 点击开始. The same 640px the stylesheet caps the chapter select at (96px): at 430px, with the
   // cap reaching 640, a 431–640px window (a phone held sideways, a split screen) printed
@@ -1228,7 +1229,9 @@ export default function Home() {
     resolveReviewRefs(missing).then(tried, tried);
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [view, mistakes, dicts]);
+  // words.length > 0: a ?view=mistakes landing renders this view before words.json arrives, while
+  // the effect still returns on !ready; `ready` itself is declared further down (TDZ in a deps array)
+  }, [view, mistakes, dicts, words.length > 0]);
 
   // language preferences: restore on first load; show the setup modal on first visit and
   // whenever the learning language has no meaning language, chosen or defaulted
@@ -1930,6 +1933,9 @@ export default function Home() {
   // to it keeps them, as it keeps the list
   const libKey = JSON.stringify([globalSearch, source, category, lang, search]);
   const libLimit = libShown.key === libKey ? libShown.n : LIB_CHUNK;
+  // a key that is not the grown one starts over, also when the learner comes back to a key grown
+  // before (it kept its count while another key showed one chunk); guarded, so it settles in one pass
+  if (libShown.key !== libKey && libShown.n !== LIB_CHUNK) setLibShown({ key: libKey, n: LIB_CHUNK });
   // under a grid that holds more than it draws. The focus moves to the first card added: the
   // button itself goes away with the last chunk, and the keyboard's place on the page with it
   const libMore = (total: number) => total > libLimit && <button className="lib-more" onClick={() => {
