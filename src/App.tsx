@@ -2233,9 +2233,6 @@ export default function Home() {
     const m = listMeaning(it);
     return { id, text: it.text, lang: it.lang, meaning: m.text, meaningLang: m.lang, note: m.note, label: m.label };
   };
-  // a bare key from before keys carried a language ("achieve", kept as it is) beside the word's own
-  // key (id:trio:achieve) listed mencapai twice, and 开始复习 then served it once (resolveReviewRefs
-  // folds them): the list folds them the same way, keeping the entry under the word's own key
   // a 错词本 key still waiting for its language's dictionaries (the effect above is fetching them):
   // the list says it is loading rather than that there is nothing to list
   const dictsPending = view === "mistakes" && mistakes.some(k => { const lg = splitId(k)[0], info = lookupKey(k); return (!info || info.legacy) && !dictTried.current.has(lg) && dicts.some(d => d.lang === lg && !dictCache.current.has(d.id)); });
@@ -2245,6 +2242,9 @@ export default function Home() {
   // that does not exist; while a list is missing (the manifest on its way, a fetch that failed)
   // it says the list has not loaded
   const mistakesListless = view === "mistakes" && dicts.length > 0 && mistakes.every(k => { const lg = splitId(k)[0]; return dicts.every(d => d.lang !== lg || dictCache.current.has(d.id)); });
+  // a bare key from before keys carried a language ("achieve", kept as it is) beside the word's own
+  // key (id:trio:achieve) listed mencapai twice, and 开始复习 then served it once (resolveReviewRefs
+  // folds them): the list folds them the same way, keeping the entry under the word's own key
   const dueEntries: { key: string; info: KeyInfo }[] = (() => {
     if (view !== "mistakes") return [];
     const all = mistakes.map(k => ({ key: k, info: lookupKey(k) })).filter((x): x is { key: string; info: KeyInfo } => !!x.info);
