@@ -136,6 +136,40 @@ const isLang = (x: unknown): x is Lang => x === "zh" || x === "id" || x === "en"
 // stands in while readings.json is still on its way, or after it failed: every field the
 // reader renders is present, and the view shows its own waiting line instead of this text
 const NO_READING: ReadingPiece = { id: "", lang: "en", title: "", author: "", era: "", genre: "", lines: [""], note: "" };
+// a reading's genre and era as the interface language names them: readings.json writes them in
+// each piece's own language, so an English interface listed 七言绝句 · 唐 and a Chinese one
+// POETRY · 1609. Every value the file holds is here except bare years; one that is not (a new
+// genre, a year) prints as written. Latin-script genres keep the file's capitals. [value][written in]
+const READING_GENRE: Partial<Record<string, Record<Lang, string>>> = {
+  "POETRY": { zh: "诗歌", id: "PUISI", en: "POETRY" },
+  "SONNET": { zh: "十四行诗", id: "SONETA", en: "SONNET" },
+  "ODE": { zh: "颂歌", id: "ODE", en: "ODE" },
+  "PUISI": { zh: "诗歌", id: "PUISI", en: "POETRY" },
+  "PANTUN": { zh: "班顿诗", id: "PANTUN", en: "PANTUN" },
+  "GURINDAM": { zh: "格言诗", id: "GURINDAM", en: "GURINDAM" },
+  "PROSA LIRIS": { zh: "抒情散文", id: "PROSA LIRIS", en: "LYRICAL PROSE" },
+  "PROSA MODERN": { zh: "现代散文", id: "PROSA MODERN", en: "MODERN PROSE" },
+  "五言绝句": { zh: "五言绝句", id: "KUATRIN LIMA AKSARA", en: "FIVE-CHARACTER QUATRAIN" },
+  "七言绝句": { zh: "七言绝句", id: "KUATRIN TUJUH AKSARA", en: "SEVEN-CHARACTER QUATRAIN" },
+  "五言律诗": { zh: "五言律诗", id: "SAJAK BERATURAN LIMA AKSARA", en: "FIVE-CHARACTER REGULATED VERSE" },
+  "七言律诗": { zh: "七言律诗", id: "SAJAK BERATURAN TUJUH AKSARA", en: "SEVEN-CHARACTER REGULATED VERSE" },
+  "五言古诗": { zh: "五言古诗", id: "SAJAK GAYA KUNO LIMA AKSARA", en: "FIVE-CHARACTER OLD-STYLE VERSE" },
+  "乐府": { zh: "乐府", id: "PUISI YUEFU", en: "YUEFU POEM" },
+  "乐府民歌": { zh: "乐府民歌", id: "LAGU RAKYAT YUEFU", en: "YUEFU FOLK SONG" },
+  "词": { zh: "词", id: "CI (LIRIK LAGU)", en: "CI (SONG LYRIC)" },
+};
+const READING_ERA: Partial<Record<string, Record<Lang, string>>> = {
+  "唐": { zh: "唐", id: "Tang", en: "Tang" },
+  "宋": { zh: "宋", id: "Song", en: "Song" },
+  "北宋": { zh: "北宋", id: "Song Utara", en: "Northern Song" },
+  "1082年·北宋": { zh: "1082年·北宋", id: "Song Utara, 1082", en: "Northern Song, 1082" },
+  "1084年·北宋": { zh: "1084年·北宋", id: "Song Utara, 1084", en: "Northern Song, 1084" },
+  "约1100": { zh: "约1100", id: "sekitar 1100", en: "c. 1100" },
+  "南北朝": { zh: "南北朝", id: "Dinasti Utara dan Selatan", en: "Northern and Southern Dynasties" },
+  "清": { zh: "清", id: "Qing", en: "Qing" },
+  "Tradisional": { zh: "传统", id: "Tradisional", en: "Traditional" },
+  "1930-an": { zh: "1930年代", id: "1930-an", en: "1930s" },
+};
 // the lang attribute for text in one of our languages: a screen reader otherwise reads the
 // Chinese word, the Indonesian meaning and the English reading in the interface language's voice
 const htmlLang = (l: Lang) => l === "zh" ? "zh-CN" : l;
@@ -2126,6 +2160,12 @@ export default function Home() {
   function heatLevel(c: number): number { if (!c) return 0; const r = c / heatMax; return r > 0.75 ? 4 : r > 0.5 ? 3 : r > 0.25 ? 2 : 1; }
   const reading = readings.find(piece => piece.id === readingId) || readings[0] || NO_READING;
   const filteredReadings = readings.filter(pc => readingLang === "all" || pc.lang === readingLang);
+  // a genre or era in the interface language, marked as such inside the piece's lang; a value the
+  // table does not have, or names the same way, stays as written, in the piece's language
+  const readingLabel = (raw: string, table: Partial<Record<string, Record<Lang, string>>>) => {
+    const named = table[raw]?.[uiLang];
+    return named === undefined || named === raw ? raw : <span lang={htmlLang(uiLang)}>{named}</span>;
+  };
   const readingLangName: Record<"zh"|"id"|"en", string> = {
     // the groups hold prose too (three Indonesian pieces are PROSA), so the heading names no genre
     zh: uiLang === "zh" ? "中文篇目" : uiLang === "id" ? "Bacaan Mandarin" : "Chinese readings",
@@ -3524,12 +3564,12 @@ export default function Home() {
                 const open = openReadingGroup === group.id;
                 return <div className={open ? "reading-group open" : "reading-group"} key={group.id}>
                   <button type="button" className="reading-group-head" aria-expanded={open} onClick={() => setOpenReadingGroup(open ? null : group.id)}>
-                    <span lang={readingLang === "all" ? undefined : htmlLang(readingLang)}>{group.label}</span><em>{group.items.length}<i className="reading-chevron">▾</i></em>
+                    <span lang={readingLang === "all" ? undefined : htmlLang(readingLang)}>{readingLang === "all" ? group.label : readingLabel(group.label, READING_GENRE)}</span><em>{group.items.length}<i className="reading-chevron">▾</i></em>
                   </button>
                   {open && <div className="reading-group-items">
                     {group.items.map(piece => <button key={piece.id} className={piece.id === reading.id ? "active" : ""} aria-current={piece.id === reading.id ? "true" : undefined} onClick={() => chooseReading(piece.id)}>
                       <span className={`piece-language ${piece.lang}`} lang={htmlLang(piece.lang)}>{piece.lang === "en" ? "EN" : piece.lang === "id" ? "ID" : "中"}</span>
-                      <div lang={htmlLang(piece.lang)}><small>{piece.genre} · {piece.era}</small><b>{piece.title}</b><em>{piece.author}</em></div>
+                      <div lang={htmlLang(piece.lang)}><small>{readingLabel(piece.genre, READING_GENRE)} · {readingLabel(piece.era, READING_ERA)}</small><b>{piece.title}</b><em>{piece.author}</em></div>
                     </button>)}
                   </div>}
                 </div>;
@@ -3539,7 +3579,7 @@ export default function Home() {
 
           <article className="typing-reader">
             <div className="reader-top">
-              <div lang={htmlLang(reading.lang)}><span>{reading.genre} · {reading.era}</span><h2>{reading.title}</h2><p>{reading.author}</p></div>
+              <div lang={htmlLang(reading.lang)}><span>{readingLabel(reading.genre, READING_GENRE)} · {readingLabel(reading.era, READING_ERA)}</span><h2>{reading.title}</h2><p>{reading.author}</p></div>
               <button onClick={() => speak(reading.lines.join(" "), reading.lang === "zh" ? "zh-CN" : reading.lang === "id" ? "id-ID" : "en-US")} aria-label={t.readAll}>▶ <span>{t.read}</span></button>
             </div>
 
