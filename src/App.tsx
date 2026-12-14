@@ -685,6 +685,10 @@ export default function Home() {
   // inside focus mode, the header still saying 暂停 and nothing focused — the state 5e1b1ad removed
   const refocusBox = () => { if (runningRef.current) setTimeout(() => (input.current ?? document.querySelector<HTMLInputElement>(".zh-typebox"))?.focus(), 20); };
   const veiledRef = useRef(false);
+  // the seconds the clock ran on 认读, which answers nothing (recognizeOnly): kept out of the WPM
+  // denominator, which counted them while the words recognised were (rightly) no longer counted
+  const readSecs = useRef(0);
+  const recognizeRef = useRef(false);
   const targetRef = useRef("");
   const readingInput = useRef<HTMLTextAreaElement>(null);
   // the piece on screen was picked by the app (openReadings' default, a filter's jump), not
@@ -1257,7 +1261,7 @@ export default function Home() {
   // the clock belongs to the practice card: it pauses while another view is open
   // and while the veil covers the card (Escape, a blur, a view switch): the learner is not typing,
   // and counting those seconds made the time and the WPM of the completion card wrong
-  useEffect(() => { if (!running || view !== "learn") return; const timer = setInterval(() => setSeconds(s => veiledRef.current ? s : s + 1), 1000); return () => clearInterval(timer); }, [running, view]);
+  useEffect(() => { if (!running || view !== "learn") return; const timer = setInterval(() => { if (!veiledRef.current && recognizeRef.current) readSecs.current++; setSeconds(s => veiledRef.current ? s : s + 1); }, 1000); return () => clearInterval(timer); }, [running, view]);
   useEffect(() => { secondsRef.current = seconds; }, [seconds]);
   useEffect(() => { typedRef.current = typed; }, [typed]);
   // the reading state outlives the reading panel, so the clock must stop when the learner leaves it
@@ -2051,6 +2055,7 @@ export default function Home() {
   // 认读 only shows the word: its SPACE (or 认识了) moves the card on and answers nothing, so it
   // schedules no review and counts toward no tally (finishWord, the chapter's tally and finish card)
   const recognizeOnly = practiceLang === "zh" && rung === "read";
+  recognizeRef.current = recognizeOnly;
   // Hide meaning: dictation keeps the meaning as the cue for the form, and 认读 promises it on
   // screen. The peek is TAB held in the App input, or a tap — 打拼音 owns TAB for its pinyin.
   // Dictation is inert on the ladder rungs (letterVisible below, and the mode row is not even
@@ -2542,7 +2547,9 @@ export default function Home() {
       const slot = index % Math.max(learnItems.length, 1), left = Math.min(20, remaining.length - chapterSafe * 20);
       // (only when something of this chapter was answered: an untouched chapter emptied this way has no
       // card to show, and the wrap to word 1 counts nothing twice)
-      if (remaining.length && slot >= left && (chDone > 0 || justDone)) { setChElapsed(Math.max(0, secondsRef.current - chapterStart.current)); setFinishedChapter(chapterSafe); setChapterFinished(true); setRunning(false); }
+      // a chapter gone through on 认读 ends with chDone 0 (recognition answers nothing): time spent in it
+      // counts as having been there, or unstarring its last word sent the card back a word
+      if (remaining.length && slot >= left && (chDone > 0 || justDone || secondsRef.current > chapterStart.current)) { setChElapsed(Math.max(0, secondsRef.current - chapterStart.current)); setFinishedChapter(chapterSafe); setChapterFinished(true); setRunning(false); }
       // nothing answered yet: the card shows the chapter's new last word, so the index says so too — left
       // one past the list it rendered that word by wrap-round while the stored position stayed one too far
       else if (remaining.length && slot >= left && left > 0) setIndex(left - 1);
@@ -3490,7 +3497,7 @@ export default function Home() {
         <div className="metrics">
           <Metric value={correct} label={t.words} accent="violet" />
           <Metric value={`${accuracy}%`} label={t.accuracy} accent="mint" />
-          <Metric value={sessionWords && seconds ? Math.round(sessionWords / seconds * 60) : 0} label={TX("词/分", "KPM", "WPM", uiLang)} accent="amber" />
+          <Metric value={sessionWords && seconds - readSecs.current > 0 ? Math.round(sessionWords / (seconds - readSecs.current) * 60) : 0} label={TX("词/分", "KPM", "WPM", uiLang)} accent="amber" />
           <Metric value={`${streakDays} ${enOne(streakDays, "day", t.day)}`} label={t.streak} accent="blue" />
         </div>
         </>}
