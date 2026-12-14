@@ -430,7 +430,8 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
   if (step === "read") {
     return <div className="zh-step">
       <button className="zh-go" onClick={() => { if (paused()) onResume(); else onPass(); }}>
-        {T(uiLang, "认识了，下一个", "Sudah paham, lanjut", "Got it, next")} <i>SPACE</i>
+        {/* the keycap says what the hint under it says: SPASI in Indonesian ("Tekan SPASI untuk lanjut") */}
+        {T(uiLang, "认识了，下一个", "Sudah paham, lanjut", "Got it, next")} <i>{T(uiLang, "SPACE", "SPASI", "SPACE")}</i>
       </button>
       <p className="zh-tip">{zhStepHint("read", uiLang)}</p>
     </div>;
