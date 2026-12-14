@@ -18,7 +18,8 @@ LINES = (("学中文、印尼语或英语", 40, True, TEXT, 200), ("Learn Chines
 for text, size, bold, color, ty in LINES:
     d.text((LEFT, ty), text, font=F(size, bold), fill=color, anchor="lm")
 x, y = LEFT, 400
-for label in ("免费 · Free", "开源 · Open source", f"{TOTAL:,}+ 词 · words"):
+# only the code is open source (MIT); the word lists keep their sources' licenses (public/data/SOURCES.md)
+for label in ("免费 · Free", "代码开源 · Open-source code", f"{TOTAL:,}+ 词 · words"):
     f = F(20, True); w = d.textlength(label, font=f) + 36
     if x + w > RIGHT_LIMIT: x, y = LEFT, y + 56
     d.rounded_rectangle((x, y, x + w, y + 44), 22, fill=PURPLE_SOFT); d.text((x + 18, y + 22), label, font=f, fill=PURPLE, anchor="lm"); x += w + 12
