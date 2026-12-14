@@ -847,6 +847,12 @@ export default function Home() {
       // through a word. Only where the word's next letter is itself a space (a phrase whose box
       // lost its focus to ▶ or Escape) is the SPACE typed, or it would have to be pressed twice
       if (e.key === " " && targetRef.current[typedRef.current.length] !== " ") e.preventDefault();
+      // ...and so is any other key that is not the word's next letter: it starts the run and is not
+      // graded — a wrong one filed the word in the 错词本 and wrote an SRS lapse for the key the veil
+      // had asked for. The next letter itself is typed, as before. The Latin box only: the 输入法 box
+      // hands its keys to the input method and never grades one alone, and a word already typed out
+      // (the done window) carries the key over to the next word
+      else if (input.current?.classList.contains("ghost-input") && e.key.length === 1 && typedRef.current.length < targetRef.current.length && foldTypography(e.key).toLowerCase() !== foldTypography(targetRef.current[typedRef.current.length]).toLowerCase()) e.preventDefault();
     };
     window.addEventListener("pointerdown", down, true);
     window.addEventListener("keydown", onAnyKey);
