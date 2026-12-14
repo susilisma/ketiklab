@@ -1,9 +1,9 @@
-# 数据来源与授权 / Data sources and licences
+# 数据来源与授权 / Data sources and licenses
 
 KetikLab 的源代码采用 MIT 许可证（见仓库根目录 `LICENSE`）。本目录下的数据文件**不**因此改为 MIT，
 各自沿用下列来源的授权。
 KetikLab's source code is MIT-licensed (see `LICENSE` at the repository root). The data files in this
-directory are **not** relicensed by that; each keeps the licence of its source, as listed below.
+directory are **not** relicensed by that; each keeps the license of its source, as listed below.
 
 KetikLab 的词库，除下方单独标注来源的文件外，均来自可自由再分发的开放数据，或由项目自行编写。
 Except where a file below states otherwise, KetikLab's word libraries come from openly
@@ -44,7 +44,7 @@ for business register; only the US pronunciations come from CMUdict.
 **该来源是商业备考课程的配套材料，未附任何再分发授权**，与本文件其余条目不同，不属于开放数据；
 其名称亦使用了考试商标。
 Extracted by `scripts/build-toefl-dict.py` from a third-party TOEFL preparation PDF, the
-companion material of a commercial course. **That source carries no redistribution licence**
+companion material of a commercial course. **That source carries no redistribution license**
 and, unlike everything else listed here, is not open data; its name also uses an
 examination trademark.
 
@@ -109,7 +109,7 @@ The first ~2,200 entries are authored in-house; later entries are generated in b
 ## 阅读材料 / Reading passages
 
 `readings.json` — 收录公共领域（public domain）文本，另有两篇本站原创的印尼语练习短文（`pagi-di-kantor`、`kunjungan-ke-toko`，版权归本站，非公共领域）；每篇的 `note` 字段标注作者、年代、来源与授权状态。
-Public-domain texts plus two KetikLab practice pieces in Indonesian (`pagi-di-kantor`, `kunjungan-ke-toko`, KetikLab copyright, not public domain); each entry's `note` field records author, era, source and licence status.
+Public-domain texts plus two KetikLab practice pieces in Indonesian (`pagi-di-kantor`, `kunjungan-ke-toko`, KetikLab copyright, not public domain); each entry's `note` field records author, era, source and license status.
 
 每篇的 `trans` 字段是逐行译文：中文篇目译成印尼语和英语，印尼语篇目译成中文和英语，英语篇目译成中文和印尼语，与 `lines` 一行对一行，练习时显示在正在输入的那一行下方。译文为本站所作（2026-12）：每批先独立译出两稿，一稿直译、一稿意译；再对照原文逐行定稿；最后逐行复核，改了 46 行。
 The `trans` field holds a line-by-line translation into the two other languages (Chinese pieces into Indonesian and English, Indonesian into Chinese and English, English into Chinese and Indonesian), aligned with `lines` and shown under the line being typed. The translations were made for KetikLab (2026-12): each batch was translated twice independently, one literal and one natural draft, settled line by line against the source, then checked line by line, which changed 46 lines.
