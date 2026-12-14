@@ -154,16 +154,37 @@ const readRetired = (): string[] => { try { const v: unknown = JSON.parse(localS
 const writeRetired = (keys: string[]) => { try { if (keys.length) localStorage.setItem(RETIRED_KEY, JSON.stringify(keys.slice(0, 200))); else localStorage.removeItem(RETIRED_KEY); } catch { /* ignore */ } };
 const retire = (keys: string[]) => writeRetired(Array.from(new Set([...keys, ...readRetired()])));
 const unretire = (key: string) => { const r = readRetired(); if (r.includes(key)) writeRetired(r.filter(k => k !== key)); };
+// Every view the sidebar or its account button opens, by the name ?view= gives it. member is not
+// one: membership stays hidden, so /?view=member opens the learn view as any unknown name does
+const VIEWS: readonly View[] = ["learn", "library", "mistakes", "articles", "plan", "stats", "settings", "account"];
+const isView = (v: string | null): v is View => v !== null && (VIEWS as readonly string[]).includes(v);
+// the view an address names: its ?view=, else the learn view (the bare address)
+const viewOf = (search: string): View => { try { const v = new URLSearchParams(search).get("view"); return isView(v) ? v : "learn"; } catch { return "learn"; } };
+// the address of a view: this one with only ?view= changed (dropped for learn). The path (a
+// landing page's /id/), a campaign ?from= and the hash stay: a sign-in link's hash is cloud.ts's
+// to tidy, and a dead link's is kept there on purpose, so that a reload retries the link
+const viewHref = (v: View): string => {
+  const p = new URLSearchParams(location.search);
+  if (v === "learn") p.delete("view"); else p.set("view", v);
+  const q = p.toString();
+  return location.pathname + (q ? "?" + q : "") + location.hash;
+};
 // The generated landing pages link into the app with ?ui=<lang>, ?lib=<id> and
-// ?view=articles. They are read once here and dropped from the address bar, so a
-// bookmark or a reload does not replay them; the values apply on the first render.
-const ENTRY: { ui: Lang | null; learn: Lang | null; lib: string | null; libLang: Lang | null; step: ZhStep | null; articles: boolean } = (() => {
+// ?view=articles. ?ui=, ?learn=, ?lib= and ?step= are read once here and dropped from the
+// address bar, so a bookmark or a reload does not replay them; the values apply on the first
+// render. ?view= is a view's own address (viewHref) and stays when it names one, so a reload
+// or a bookmark reopens that view; /?view=library|mistakes|settings… used to land on the learn view.
+const ENTRY: { ui: Lang | null; learn: Lang | null; lib: string | null; libLang: Lang | null; step: ZhStep | null; view: View } = (() => {
   try {
     const p = new URLSearchParams(location.search);
     const ui = p.get("ui"), learn = p.get("learn"), lib = p.get("lib"), view = p.get("view"), step = p.get("step");
     // only the keys read here leave the address bar; a campaign tag (?from=) and anything
     // else a link carries stays for whatever reads the URL, instead of the whole query going
-    const consumed = ["ui", "learn", "lib", "view", "step"].filter(k => p.has(k));
+    const consumed = ["ui", "learn", "lib", "step"].filter(k => p.has(k));
+    // ...and a ?view= that opens no view of its own: an unknown name, or learn (the bare address)
+    if (p.has("view") && (!isView(view) || view === "learn")) consumed.push("view");
+    // replaced, never pushed: the entry the page loaded with is the landing view's, so the
+    // first Back from it leaves the site
     if (consumed.length) {
       for (const k of consumed) p.delete(k);
       const rest = p.toString();
@@ -200,9 +221,9 @@ const ENTRY: { ui: Lang | null; learn: Lang | null; lib: string | null; libLang:
       lib,
       libLang,
       step: ZH_STEPS.some(st => st.id === step) ? step as ZhStep : null,
-      articles: view === "articles",
+      view: isView(view) ? view : "learn",
     };
-  } catch { return { ui: null, learn: null, lib: null, libLang: null, step: null, articles: false }; }
+  } catch { return { ui: null, learn: null, lib: null, libLang: null, step: null, view: "learn" }; }
 })();
 // the browser's own bar (meta theme-color): the brand purple of index.html and the manifest in the light theme,
 // the page's background (--bg) in the dark one, where a purple band used to sit over the near-black page
@@ -458,7 +479,31 @@ export default function Home() {
     try { return cleanDayCounts(JSON.parse(localStorage.getItem("ketiklab-days") || "{}")); } catch { return {}; }
   });
 
-  const [view, setView] = useState<View>(ENTRY.articles ? "articles" : "learn");
+  // the view on screen: opened with setView below, restored from the address by Back and Forward
+  const [view, setViewState] = useState<View>(ENTRY.view);
+  // Each view is a history entry: opening one pushes its address (/?view=library; the learn view is
+  // the bare address), so Back returns to the view before it instead of leaving the site, and the
+  // installed app's back gesture no longer closes the app from a sub-page. Only a view moves the
+  // history: a dialog, a list picked or a practice run never does, and opening the view already
+  // on screen adds nothing. replace: a view the landing itself asks for (the account panel a
+  // sign-in link opens) takes over the entry the page loaded with, as ENTRY's own address does,
+  // so the first Back from it still leaves the site
+  const setView = useCallback((next: View, replace = false) => {
+    try {
+      if (viewOf(location.search) !== next) {
+        if (replace) history.replaceState(null, "", viewHref(next));
+        else history.pushState(null, "", viewHref(next));
+      }
+    } catch { /* ignore */ }
+    setViewState(next);
+  }, []);
+  // Back and Forward: the entry's address names its view. Read from the query, not from the
+  // entry's state object, which cloud.ts's replaceState of a sign-in hash drops
+  useEffect(() => {
+    const onPop = () => setViewState(viewOf(location.search));
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
   const [lang, setLang] = useState<Lang>(savedLearn() ?? ENTRY.learn ?? ENTRY.libLang ?? rememberedLearn() ?? "zh");
   // for the storage listener, which is registered once
   const langRef = useRef(lang); langRef.current = lang;
@@ -1309,7 +1354,7 @@ export default function Home() {
   // piece has been restored, or the empty first render would wipe it
   // ...and nothing before the reading view has been opened: the default piece was written for
   // every learner the moment the readings arrived, reading or not
-  const readingSeen = useRef(ENTRY.articles);
+  const readingSeen = useRef(ENTRY.view === "articles");
   useEffect(() => {
     if (!readingId) return;
     if (view === "articles") readingSeen.current = true;
@@ -1380,8 +1425,9 @@ export default function Home() {
   useEffect(() => { try { localStorage.setItem("ketiklab-name", profileName); } catch { /* ignore */ } }, [profileName]);
   useEffect(() => { try { localStorage.setItem("ketiklab-category", category); } catch { /* ignore */ } }, [category]);
   // a password-reset link, a sign-up confirmation link and the reload that follows a
-  // cloud restore all land on the home view; cloud.ts asks for the account panel
-  useEffect(() => onAccountWanted(() => setView("account")), []);
+  // cloud restore all land on the home view; cloud.ts asks for the account panel. It is the
+  // landing view then, so it replaces the entry rather than adding one behind the learn view
+  useEffect(() => onAccountWanted(() => setView("account", true)), [setView]);
   useEffect(() => {
     if (STANDALONE) return;
     try { if (localStorage.getItem("ketiklab-install") === "done") { setInstallDone(true); return; } } catch { /* ignore */ }
