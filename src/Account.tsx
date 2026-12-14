@@ -132,6 +132,14 @@ function humanError(e: unknown, l: Lang): string {
     return T("发信次数达到上限，请等一小时再试。",
              "Batas pengiriman email tercapai. Coba lagi dalam satu jam.",
              "Email sending limit reached. Try again in an hour.", l);
+  // until the project has its own SMTP server, Supabase's built-in one delivers only to the addresses
+  // of the organisation's members: any other address is refused with this code, on a sign-up that
+  // needs a confirmation email and on a password reset. Trying again cannot help, so the line does
+  // not ask for it (it used to fall through to "server trouble, try again later")
+  if (ae.code === "email_address_not_authorized" || m.includes("email address") && m.includes("not authorized"))
+    return T("本站的发信服务还没开通，暂时无法向这个邮箱发邮件。",
+             "Layanan email situs ini belum aktif, jadi belum bisa mengirim email ke alamat ini.",
+             "This site's email service is not set up yet, so no email can be sent to this address.", l);
   if (m.includes("rate limit")) return serverTrouble(typeof ae.status === "number" ? ae.status : ae.code);
   if (m.includes("already registered") || m.includes("already exists"))
     return T("这个邮箱已经注册过了，直接登录即可。",

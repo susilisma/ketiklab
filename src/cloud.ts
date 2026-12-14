@@ -2,8 +2,8 @@
 // is down or the project is unreachable the app keeps working from localStorage.
 import { createClient, type Session } from "@supabase/supabase-js";
 
-export const SUPABASE_URL = "https://spnvuseebxnacjfmfupm.supabase.co";
-export const SUPABASE_KEY = "sb_publishable_tajFpjuBEdX13YwnR-k2nA_-IxP5R14";
+export const SUPABASE_URL = "https://vmfgemksmbcmwipvvyxh.supabase.co";
+export const SUPABASE_KEY = "sb_publishable_VpcThUaQF-oMgpeLu02bXw_zf-KnkRd";
 
 // detectSessionInUrl: the password-reset email links back here with the tokens in
 // the hash, and auth-js only turns them into a session when it is allowed to look.
@@ -337,6 +337,17 @@ const PROGRESS_KEYS = ["ketiklab-state", "ketiklab-days", "ketiklab-fav"];
  *  to sign in; a different id means someone else's data, which must not. */
 const SYNC_UID_KEY = "ketiklab-sync-uid";
 export function linkedUid(): string | null { try { return localStorage.getItem(SYNC_UID_KEY); } catch { return null; } }
+// The link is a uid of the project it was made in. The first project is gone (frozen 2026-11-28) and
+// the second started empty, so a device linked back then holds the uid of an account that exists
+// nowhere: signing in to a new one met "the progress on this device belongs to another account", and
+// 只用云端记录 on that card dropped the learner's own progress for an empty row. The first start-up
+// against another project forgets the link, once: the progress stays where it is, and the next
+// sign-in merges it as on a device that was never linked.
+const BACKEND_KEY = "ketiklab-backend";
+try {
+  const ref = new URL(SUPABASE_URL).hostname.split(".")[0];
+  if (localStorage.getItem(BACKEND_KEY) !== ref) { localStorage.removeItem(SYNC_UID_KEY); localStorage.setItem(BACKEND_KEY, ref); }
+} catch { /* ignore */ }
 
 /** Progress from another device may predate the topic-word key namespace, so the
  *  one-time key migration in App.tsx has to run again after it is written here. */
