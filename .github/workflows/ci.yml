@@ -45,9 +45,21 @@ jobs:
             echo "no type errors"
             exit 0
           fi
-          grep -E '^[^(]+\([0-9]+,[0-9]+\): error ' tsc.log | head -50 \
-            | sed -E -e 's/%/%25/g' \
-                     -e 's/^([^(]+)\(([0-9]+),([0-9]+)\): error (.*)$/::warning file=\1,line=\2,col=\3::\4/' || true
+          # path(line,col): error TS...: the path runs up to the first "(line,col): error TS",
+          # so a path that holds "(" (src/(group)/x.ts) is annotated as well as counted,
+          # and "%", ":" and "," are escaped in the file property, where a bare ","
+          # ended the path early
+          python3 - tsc.log <<'PY' || true
+          import re, sys
+          diag = re.compile(r"^(.+?)\((\d+),(\d+)\): error (TS\d+:.*)$")
+          shown = 0
+          for line in open(sys.argv[1], encoding="utf-8", errors="replace"):
+              m = diag.match(line.rstrip("\r\n"))
+              if m and shown < 50:
+                  shown += 1
+                  path = m[1].replace("%", "%25").replace(":", "%3A").replace(",", "%2C")
+                  print(f"::warning file={path},line={m[2]},col={m[3]}::{m[4].replace('%', '%25')}")
+          PY
           # a global diagnostic (a bad compilerOptions value, a missing tsconfig or extends
           # target, no inputs) has no file(line,col) prefix: it was swallowed and the step
           # said "0 type error(s)" while nothing had been checked
