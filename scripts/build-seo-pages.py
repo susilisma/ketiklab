@@ -37,16 +37,20 @@ ENTRIES_PER_PAGE = 150
 esc = html.escape
 
 # {trio} {nlibs} {exam} {total} {readings} {classics} are filled from public/data at build time (see counts()).
+# Only the code is open source (MIT): the data keeps its sources' licences (public/data/SOURCES.md), so no
+# string here calls the site or the app open source as a whole.
 T = {
+    # at most 60 characters with the site name, key phrase first (main() checks): /en/ and /id/ ran to 90
+    # and 93, and a results page cut off the site name and the tail
     "title": {
-        "zh": "打字背单词：学中文、印尼语或英语 — 免费开源 | KetikLab",
-        "id": "Latihan mengetik Mandarin (pinyin), Inggris, atau Indonesia — gratis & open source | KetikLab",
-        "en": "Typing practice for Chinese (pinyin), English or Indonesian — free, open source | KetikLab",
+        "zh": "打字背单词：学中文、印尼语或英语 — 免费 · 代码开源 | KetikLab",
+        "id": "Latihan mengetik: Mandarin, Inggris, Indonesia | KetikLab",
+        "en": "Typing practice: Chinese, English or Indonesian | KetikLab",
     },
     "desc": {
-        "zh": "KetikLab：免费开源的打字背单词网站。学中文、印尼语或英语，释义用你最熟悉的语言。中文按认读→打拼音→选汉字→输入法四步练习；{trio} 个主题词汇、{nlibs} 个考试词库、{classics} 篇经典朗读，艾宾浩斯间隔复习。",
-        "id": "KetikLab: latihan mengetik dan kosakata gratis dan open source. Belajar Mandarin, Inggris, atau Indonesia — artinya dalam bahasa yang paling kamu pahami. Tangga pinyin empat langkah, {trio} kosakata tematik, {nlibs} kamus ujian, {classics} bacaan klasik, pengulangan berjarak.",
-        "en": "KetikLab: free, open-source typing and vocabulary practice. Learn Chinese, English or Indonesian, with meanings in the language you know best. A four-step pinyin ladder, {trio} words by topic, {nlibs} exam libraries, {classics} classic readings, spaced repetition.",
+        "zh": "KetikLab：免费的打字背单词网站，代码开源。学中文、印尼语或英语，释义用你最熟悉的语言。中文按认读→打拼音→选汉字→输入法四步练习；{trio} 个主题词汇、{nlibs} 个考试词库、{classics} 篇经典朗读，艾宾浩斯间隔复习。",
+        "id": "KetikLab: latihan mengetik dan kosakata gratis; kode sumbernya terbuka. Belajar Mandarin, Inggris, atau Indonesia — artinya dalam bahasa yang paling kamu pahami. Tangga pinyin empat langkah, {trio} kosakata tematik, {nlibs} kamus ujian, {classics} bacaan klasik, pengulangan berjarak.",
+        "en": "KetikLab: free typing and vocabulary practice; its code is open source. Learn Chinese, English or Indonesian, with meanings in the language you know best. A four-step pinyin ladder, {trio} words by topic, {nlibs} exam libraries, {classics} classic readings, spaced repetition.",
     },
     "h1": {
         "zh": "打字背单词：学中文、印尼语或英语",
@@ -54,9 +58,9 @@ T = {
         "en": "Typing and vocabulary practice: Chinese, English or Indonesian",
     },
     "para": {
-        "zh": "KetikLab：免费开源的打字背单词网站。学中文、印尼语或英语，释义用你最熟悉的语言。{trio} 个主题词汇（日常、学习与政策、商务、印尼生活四类），{nlibs} 个考试词库共 {exam} 词（全站 {total} 词），{classics} 篇经典朗读。中文按“认读 → 打拼音 → 选汉字 → 输入法”四步阶梯练习，拼音印在汉字上方；艾宾浩斯间隔复习、错词本、收藏、学习日历与云端同步。浏览器打开即用，可安装到手机。",
-        "id": "KetikLab: latihan mengetik dan kosakata gratis dan open source. Belajar Mandarin, Inggris, atau Indonesia — artinya dalam bahasa yang paling kamu pahami. Ada {trio} kosakata tematik (harian, belajar & kebijakan, bisnis, hidup di Indonesia), {nlibs} kamus ujian dengan {exam} kata ({total} kata di seluruh situs), dan {classics} bacaan klasik. Bahasa Mandarin dilatih lewat tangga empat langkah — baca, ketik pinyin, pilih hanzi, ketik dengan IME — dengan pinyin di atas hanzi; ada pengulangan berjarak, buku kesalahan, favorit, kalender belajar, dan sinkronisasi cloud. Langsung di browser, bisa dipasang di HP.",
-        "en": "KetikLab: free, open-source typing and vocabulary practice. Learn Chinese, English or Indonesian, with meanings in the language you know best. There are {trio} words by topic (daily, study & policy, business, life in Indonesia), {nlibs} exam libraries with {exam} words ({total} across the site), and {classics} classic readings. Chinese is practised on a four-step ladder — read, type the pinyin, pick the character, type it with your IME — with the pinyin printed above the character; spaced repetition, a mistakes book, favourites, a learning calendar and cloud sync. Runs in the browser and installs on your phone.",
+        "zh": "KetikLab：免费的打字背单词网站，代码开源。学中文、印尼语或英语，释义用你最熟悉的语言。{trio} 个主题词汇（日常、学习与政策、商务、印尼生活四类），{nlibs} 个考试词库共 {exam} 词（全站 {total} 词），{classics} 篇经典朗读。中文按“认读 → 打拼音 → 选汉字 → 输入法”四步阶梯练习，拼音印在汉字上方；艾宾浩斯间隔复习、错词本、收藏、学习日历与云端同步。浏览器打开即用，可安装到手机。",
+        "id": "KetikLab: latihan mengetik dan kosakata gratis; kode sumbernya terbuka. Belajar Mandarin, Inggris, atau Indonesia — artinya dalam bahasa yang paling kamu pahami. Ada {trio} kosakata tematik (harian, belajar & kebijakan, bisnis, hidup di Indonesia), {nlibs} kamus ujian dengan {exam} kata ({total} kata di seluruh situs), dan {classics} bacaan klasik. Bahasa Mandarin dilatih lewat tangga empat langkah — baca, ketik pinyin, pilih hanzi, ketik dengan IME — dengan pinyin di atas hanzi; ada pengulangan berjarak, buku kesalahan, favorit, kalender belajar, dan sinkronisasi cloud. Langsung di browser, bisa dipasang di HP.",
+        "en": "KetikLab: free typing and vocabulary practice; its code is open source. Learn Chinese, English or Indonesian, with meanings in the language you know best. There are {trio} words by topic (daily, study & policy, business, life in Indonesia), {nlibs} exam libraries with {exam} words ({total} across the site), and {classics} classic readings. Chinese is practised on a four-step ladder — read, type the pinyin, pick the character, type it with your IME — with the pinyin printed above the character; spaced repetition, a mistakes book, favourites, a learning calendar and cloud sync. Runs in the browser and installs on your phone.",
     },
     "open": {"zh": "打开练习", "id": "Buka latihan", "en": "Open the trainer"},
     # the share image's alt text, in the page's language (copied from index.html it stayed Chinese on /id/ and /en/)
@@ -494,6 +498,9 @@ def main():
     index_path = os.path.join(DIST, "index.html")
     if not os.path.exists(index_path):
         sys.exit(f"build-seo-pages: {index_path} not found (run after vite build)")
+    long_titles = {l: t for l, t in T["title"].items() if len(t) > 60}
+    if long_titles:
+        sys.exit(f"build-seo-pages: landing page titles over 60 characters: {long_titles}")
     index_html = read(index_path)
     manifest = load_json("manifest.json")
     words = load_json("words.json")

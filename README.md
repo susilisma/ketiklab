@@ -1,6 +1,6 @@
 # KetikLab
 
-**Free, open-source typing and vocabulary practice. Learn Chinese, English or Indonesian, with meanings in the language you know best.**
+**Free typing and vocabulary practice; its code is open source. Learn Chinese, English or Indonesian, with meanings in the language you know best.**
 Type words and classic readings; the site teaches you the vocabulary while you type.
 
 🌐 **https://ketiklab.com** · [中文](https://ketiklab.com/zh/) · [Bahasa Indonesia](https://ketiklab.com/id/) · [English](https://ketiklab.com/en/)
@@ -34,7 +34,7 @@ Data sources and licences for every library are listed in [public/data/SOURCES.m
 
 ## 中文
 
-**免费开源的打字背单词网站。学中文、印尼语或英语，释义用你最熟悉的语言。** 一边打字，一边把词记住。
+**免费的打字背单词网站，代码开源。学中文、印尼语或英语，释义用你最熟悉的语言。** 一边打字，一边把词记住。
 
 - **3,700+** 个主题词汇，分日常、学习与政策、商务、印尼生活四类
 - 每个词只显示一行释义，语言由你选：中文、印尼语或英语，也可以不显示释义、只练打字；英文定义或其他语言是可选的附加行，释义也可以先隐藏、需要时再看
@@ -53,7 +53,7 @@ Data sources and licences for every library are listed in [public/data/SOURCES.m
 
 ## Bahasa Indonesia
 
-**Latihan mengetik dan kosakata gratis dan open source. Belajar Mandarin, Inggris, atau Indonesia — artinya dalam bahasa yang paling kamu pahami.** Sambil mengetik, kata-katanya ikut hafal.
+**Latihan mengetik dan kosakata gratis; kode sumbernya terbuka. Belajar Mandarin, Inggris, atau Indonesia — artinya dalam bahasa yang paling kamu pahami.** Sambil mengetik, kata-katanya ikut hafal.
 
 - **3.700+** kata Kosakata Tematik dalam empat tema: harian, belajar & kebijakan, bisnis, hidup di Indonesia
 - Satu baris arti per kata, dalam bahasa pilihanmu: Mandarin, Indonesia, atau Inggris, atau tanpa arti untuk latihan mengetik saja. Definisi Inggris atau bahasa lain bisa ditambahkan, dan arti bisa disembunyikan sampai kamu mengintip
