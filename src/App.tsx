@@ -2199,6 +2199,12 @@ export default function Home() {
   // a 错词本 key still waiting for its language's dictionaries (the effect above is fetching them):
   // the list says it is loading rather than that there is nothing to list
   const dictsPending = view === "mistakes" && mistakes.some(k => { const lg = splitId(k)[0], info = lookupKey(k); return (!info || info.legacy) && !dictTried.current.has(lg) && dicts.some(d => d.lang === lg && !dictCache.current.has(d.id)); });
+  // every list in a missed word's language was fetched (none failed, the manifest is in): a word
+  // none of them names is in no list at all, and 开始复习 retires it (resolveReviewRefs reports
+  // the check complete). The empty 错词本 says so rather than send the learner to open a list
+  // that does not exist; while a list is missing (the manifest on its way, a fetch that failed)
+  // it says the list has not loaded
+  const mistakesListless = view === "mistakes" && dicts.length > 0 && mistakes.every(k => { const lg = splitId(k)[0]; return dicts.every(d => d.lang !== lg || dictCache.current.has(d.id)); });
   const dueEntries: { key: string; info: KeyInfo }[] = (() => {
     if (view !== "mistakes") return [];
     const all = mistakes.map(k => ({ key: k, info: lookupKey(k) })).filter((x): x is { key: string; info: KeyInfo } => !!x.info);
@@ -3490,7 +3496,8 @@ export default function Home() {
             clean run with no missed word, have no entry here but are still due above */}
         <div className="mistake-list">{dueEntries.length ? dueEntries.map((x,i)=><button key={x.key} onClick={()=>jumpToKey(x.key)}><span>{i+1}</span><b lang={htmlLang(x.info.lang)}>{x.info.text}</b><em className={x.info.note ? "meaning-missing" : undefined} lang={langAttr(x.info.meaningLang)}>{defTag(x.info.label)}{x.info.meaning}</em><i>{TX("练习 →", "Latih →", "Practice →", uiLang)}</i></button>)
           : dictsPending ? <div className="empty"><b aria-hidden="true">⏳</b><h2>{t.loading}</h2></div>
-          : srs.due || mistakes.length ? <div className="empty"><b aria-hidden="true">◎</b><h2>{TX("错词本里没有可显示的词", "Belum ada yang bisa ditampilkan di sini", "Nothing to list here", uiLang)}</h2><p>{srs.due ? TX(`有 ${srs.due} 个词到期，点上方“开始复习”。`, `${srs.due} kata perlu diulang — tekan “Mulai mengulang” di atas.`, `${srs.due} ${srs.due === 1 ? "word is" : "words are"} due: press “Start review” above.`, uiLang) : TX("错过的词在别的词库里，打开那个词库后会显示。", "Kata yang salah ada di daftar lain; buka daftar itu untuk melihatnya.", "The missed words belong to another list; open it to see them here.", uiLang)}</p></div>
+          : srs.due || mistakes.length ? <div className="empty"><b aria-hidden="true">◎</b><h2>{TX("错词本里没有可显示的词", "Belum ada yang bisa ditampilkan di sini", "Nothing to list here", uiLang)}</h2><p>{srs.due ? TX(`有 ${srs.due} 个词到期，点上方“开始复习”。`, `${srs.due} kata perlu diulang — tekan “Mulai mengulang” di atas.`, `${srs.due} ${srs.due === 1 ? "word is" : "words are"} due: press “Start review” above.`, uiLang) : mistakesListless ? TX("错过的词已不在任何词库里，点上方“开始复习”时会从这里移除。", "Kata yang salah itu sudah tidak ada di daftar kata mana pun dan akan dihapus dari sini saat kamu menekan “Mulai mengulang” di atas.", `The missed ${enOne(mistakes.length, "word is", "words are")} no longer in any word list and will be removed from here when you press “Start review” above.`, uiLang)
+            : TX("错过的词所在的词库还没有加载出来，请稍后再试。", "Daftar kata yang memuat kata yang salah belum termuat; coba lagi nanti.", "The word list holding the missed words hasn't loaded; try again later.", uiLang)}</p></div>
           : <div className="empty"><b aria-hidden="true">✓</b><h2>{t.noDueTitle}</h2><p>{t.noDueNote}</p></div>}</div>
       </Panel>}
 
