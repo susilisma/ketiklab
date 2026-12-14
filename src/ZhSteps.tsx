@@ -162,6 +162,11 @@ export const pinyinCarry = { current: "" };
 // when the App's window ENTER handler last refocused a box to continue a paused card: an ENTER
 // that reaches the box within 320 ms of it is the same gesture bouncing, not a skip
 export const resumeFocus = { at: 0 };
+// what a paused 打拼音 card would take as its next letter: the App's window handler lets that one key
+// through to the box it refocuses (typed, as the Latin veil types a matching letter) and holds back
+// any other. Swallowing every key turned a fluent "shixian" typed straight after a pause into misses:
+// the s was dropped, and h and i were graded against the empty box
+export const pinyinNext = { takes: (_k: string) => false };
 // the letters typed into the 打拼音 box so far, with the misses counted on them: the learn view
 // unmounts with its ZhSteps, so 词库 and back emptied the box ("sh" of 实现 gone, the pinyin revealed
 // after two misses hidden again) while the App's own box, whose letters are App state, kept them.
@@ -231,6 +236,12 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
   // how the focused control got its focus (a ref: the effect below re-runs on every render)
   const byPointer = pointerFocus;
   const target = normWord(plain);
+  // set on every render, so the App reads this card's letters as they stand (see pinyinNext above);
+  // the same ve/ue fold and the same one-key-at-a-time l/n + v allowance as grade below
+  pinyinNext.takes = step !== "pinyin" ? () => false : (k: string) => {
+    const f = foldPinyin(typed + k).replace(/([ln])ve/g, (m, c: string, at: number) => target.startsWith("ue", at + 1) ? c + "ue" : m);
+    return f.length > typed.length && (target.startsWith(f) || (/[ln]v$/.test(f) && target.startsWith(f.slice(0, -1) + "ue")));
+  };
   // the App holds the card paused (暂停, Escape, a click away from the box) and its clock stopped: the
   // rungs take no answer then, and the learner's gesture only continues the run, as the status line
   // says (按空格继续, 选汉字继续, 按任意键继续). SPACE passed the 认读 card and a pick or a letter was
@@ -429,7 +440,9 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
 
   if (step === "read") {
     return <div className="zh-step">
-      <button className="zh-go" onClick={() => { if (paused()) onResume(); else onPass(); }}>
+      {/* SPACE on this button belongs to the window handler above, which prevents its keydown: Firefox
+          still clicks a focused button on the keyup, so one SPACE continued a paused card and then passed it */}
+      <button className="zh-go" onKeyUp={e => { if (e.key === " ") e.preventDefault(); }} onClick={() => { if (paused()) onResume(); else onPass(); }}>
         {/* the keycap says what the hint under it says: SPASI in Indonesian ("Tekan SPASI untuk lanjut") */}
         {T(uiLang, "认识了，下一个", "Sudah paham, lanjut", "Got it, next")} <i>{T(uiLang, "SPACE", "SPASI", "SPACE")}</i>
       </button>

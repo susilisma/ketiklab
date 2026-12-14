@@ -4,7 +4,7 @@ import { recordReview, getStats, getDueKeys, deleteRecords, renameRecords, reset
 import { keyClick, errorBeep, successChime, setSoundProfile, initSoundPref, type SoundProfile } from "./sounds";
 import { Account } from "./Account";
 import { onAccountWanted, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
-import { ZhSteps, ZH_STEPS, dropPinyinCarry, keptPinyinLetters, leftForControl, pinyinCarry, resumeFocus, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
+import { ZhSteps, ZH_STEPS, dropPinyinCarry, keptPinyinLetters, leftForControl, pinyinCarry, pinyinNext, resumeFocus, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
 // first Chinese senses that were re-glossed since topic words were keyed by the hanzi typed
 // (old sense → English headword): a hanzi-era row like zh:直走 names no current word, and
 // without this map it was retired as an orphan by 开始复习. Grows with each re-gloss.
@@ -904,7 +904,8 @@ export default function Home() {
       // ...and a paused 打拼音 card takes no answer at all, as the other rungs take none (ZhSteps paused):
       // the key only continues the run, as ENTER does. Its letter was graded, a wrong one filing a lapse
       // and a 错词本 entry on a card the learner had stopped
-      else if (paused && box && !input.current) e.preventDefault();
+      // — except the word's next pinyin letter, which is typed into the box the focus above just resumed
+      else if (paused && box && !input.current && !pinyinNext.takes(e.key)) e.preventDefault();
     };
     window.addEventListener("pointerdown", down, true);
     window.addEventListener("keydown", onAnyKey);
