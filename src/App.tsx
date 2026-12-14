@@ -101,9 +101,15 @@ const CATEGORY_META: Record<WordCategory, Record<Lang, string>> = {
   study: { zh: "学习与政策", id: "Belajar & Kebijakan", en: "Study & Policy" },
 };
 
-// shown in place of the meaning when the chosen language has none for this word,
-// written in that language rather than falling back to a different one
-const MEANING_MISSING: Record<Lang, string> = { zh: "这个词暂无中文释义", id: "Belum ada arti Indonesia", en: "No English meaning yet" };
+// shown in place of the meaning when the chosen language has none for this word, rather than
+// falling back to a different one. Written in the interface language like the rest of the card
+// (an English reader with Indonesian meanings read "Belum ada arti Indonesia · tap for the
+// Chinese meaning"), so it names the meaning language it is about. [written in][meaning language]
+const MEANING_MISSING: Record<Lang, Record<Lang, string>> = {
+  zh: { zh: "这个词暂无中文释义", id: "这个词暂无印尼语释义", en: "这个词暂无英文释义" },
+  id: { zh: "Belum ada arti bahasa Mandarin", id: "Belum ada arti bahasa Indonesia", en: "Belum ada arti bahasa Inggris" },
+  en: { zh: "No Chinese meaning yet", id: "No Indonesian meaning yet", en: "No English meaning yet" },
+};
 // [written in][language]
 const LANG_NAME: Record<Lang, Record<Lang, string>> = { zh: { zh: "中文", id: "印尼语", en: "英语" }, id: { zh: "Mandarin", id: "Indonesia", en: "Inggris" }, en: { zh: "Chinese", id: "Indonesian", en: "English" } };
 // [written in][meaning language], for the notes that say what a list carries
@@ -1753,24 +1759,28 @@ export default function Home() {
     return [...glosses, ...(r?.def || LANGS.some(l => same(it.glosses?.[l])) ? [] : def), ...example];
   };
   // A list with nothing at all in the chosen language says which languages it has instead
-  // of "no meaning yet" on every card. Written in w: the learner's meaning language on a
-  // card, the interface language on the list's own card.
-  const onlyNote = (d: DictInfo, w: Lang) => {
-    const cov = d.coverage, has = cov ? LANGS.filter(l => l !== d.lang && cov[l] > 0).map(l => MEANING_NAME[w][l]).join(" / ") : "";
-    return has
-      ? TX(`这个词库只有${has}`, `Daftar ini hanya punya ${has.replace(/Arti/g, "arti")}`, `This list has ${has} only`, w)
-      : TX("这个词库没有释义", "Daftar ini tidak punya arti", "This list has no meanings", w);
+  // of "no meaning yet" on every card, in the interface language. On a word, ml (the meaning
+  // language chosen for it) is named too: the note used to be written in that language, and
+  // that was all that said which one was missing. The list's own card names only what it has.
+  const onlyNote = (d: DictInfo, ml?: Lang) => {
+    const w = uiLang, cov = d.coverage, has = cov ? LANGS.filter(l => l !== d.lang && cov[l] > 0).map(l => MEANING_NAME[w][l]).join(" / ") : "";
+    if (!has) return TX("这个词库没有释义", "Daftar ini tidak punya arti", "This list has no meanings", w);
+    const hasId = has.replace(/Arti/g, "arti");
+    return ml
+      ? TX(`这个词库没有${MEANING_NAME.zh[ml]}，只有${has}`, `Daftar ini tidak punya ${MEANING_NAME.id[ml].replace(/Arti/g, "arti")}, hanya ${hasId}`, `This list has no ${MEANING_NAME.en[ml]}, only ${has}`, w)
+      : TX(`这个词库只有${has}`, `Daftar ini hanya punya ${hasId}`, `This list has ${has} only`, w);
   };
   const missingNote = (it: Pick<PracticeItem, "dictId">, ml: Lang) => {
     const d = it.dictId ? dicts.find(x => x.id === it.dictId) : undefined;
-    return d && d.coverage && !d.coverage[ml] ? onlyNote(d, ml) : MEANING_MISSING[ml];
+    return d && d.coverage && !d.coverage[ml] ? onlyNote(d, ml) : MEANING_MISSING[uiLang][ml];
   };
   // the one line a reference list prints: the meaning, a legacy favourite's snapshot, a muted
   // note when the chosen language has none, or nothing for "none" and for no choice yet
   // A line that is really the English definition (an idtrans gap) carries its label, as the
   // practice card does: unlabelled, it read as one more Indonesian or Chinese gloss.
   // lang: the language the line is written in (the English definition is English whatever
-  // language it is labelled in); a legacy favourite's snapshot has none to name
+  // language it is labelled in); a legacy favourite's snapshot has none to name, and a note
+  // is in the interface language, which the page already declares
   type MeaningLine = { text: string; note: boolean; label?: string; lang?: Lang };
   const listMeaning = (it: Pick<PracticeItem, "lang" | "glosses" | "def" | "meaning" | "dictId">): MeaningLine => {
     const r = resolveMeaning(it);
@@ -1782,7 +1792,7 @@ export default function Home() {
     // opening an English list): the card offers the picker, and the grid and the 错词本 used to
     // print an empty cell beside it — the cell now says what the card says
     if (!ml) return { text: TX("选择释义语言", "Pilih bahasa arti", "Choose a meaning language", uiLang), note: true };
-    return { text: missingNote(it, ml), note: true, lang: ml };
+    return { text: missingNote(it, ml), note: true };
   };
   const defTag = (label?: string) => label ? <i className="meaning-def">{label} · </i> : null;
   const langAttr = (l?: Lang) => l ? htmlLang(l) : undefined;
@@ -1793,7 +1803,7 @@ export default function Home() {
     if (!cov) return d.lang === "zh" ? TX("英文 / 印尼语释义", "arti Inggris / Indonesia", "EN / ID glosses", uiLang) : d.lang === "en" && uiLang === "id" ? "arti Mandarin / Indonesia" : TX("中文释义", "arti Mandarin", "Chinese glosses", uiLang);
     if (ml === "none") return TX("不显示释义", "Tanpa arti", "No meanings shown", uiLang);
     if (!ml) return LANGS.filter(l => l !== d.lang && cov[l] > 0).map(l => MEANING_NAME[uiLang][l]).join(" / ");
-    if (!cov[ml]) return onlyNote(d, uiLang);
+    if (!cov[ml]) return onlyNote(d);
     if (cov[ml] >= d.length) return MEANING_NAME[uiLang][ml];
     // the rest of a partly covered list: the English definition where the list has one, else the
     // other language the card offers behind a tap — "none" used to be said of 697 TOEFL words
@@ -2010,7 +2020,7 @@ export default function Home() {
   // a word this list has no meaning for in the chosen language: another gloss it does have waits
   // behind a tap, unless "All languages" already lists it; not for a list that lacks the language outright
   const missNote = itemMeaningLang && itemMeaningLang !== "none" && !itemMeaning ? missingNote(item, itemMeaningLang) : "";
-  const missOther = missNote && itemMeaningLang && itemMeaningLang !== "none" && missNote === MEANING_MISSING[itemMeaningLang] && !(extraMeanings === "all" && extrasShown)
+  const missOther = missNote && itemMeaningLang && itemMeaningLang !== "none" && missNote === MEANING_MISSING[uiLang][itemMeaningLang] && !(extraMeanings === "all" && extrasShown)
     ? LANGS.find(l => l !== itemMeaningLang && !!item.glosses?.[l]) : undefined;
   // mousedown keeps focus where it is: the pinyin box or the App input
   const peekButton = (label: React.ReactNode) => <button type="button" className="meaning-peek" onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); setMeaningPeek(true); }}>{label}</button>;
@@ -3320,9 +3330,9 @@ export default function Home() {
               // a favourite saved before glosses existed has its text, with no language to name
               : !itemMeaning && (item.glosses || !item.meaning)
                 ? (itemMeaningLang
-                  ? (missOther && meaningPeek ? <><span className="meaning-missing" lang={htmlLang(itemMeaningLang)}>{missNote}</span><span lang={htmlLang(missOther)}><small>{LANGUAGE_META[missOther].label}</small>{item.glosses?.[missOther]}</span></>
-                    : missOther ? peekButton(<><span lang={htmlLang(itemMeaningLang)}>{missNote}</span>{` · ${TX(`点一下看${LANG_NAME.zh[missOther]}释义`, `ketuk untuk arti ${LANG_NAME.id[missOther]}`, `tap for the ${LANG_NAME.en[missOther]} meaning`, uiLang)}`}</>)
-                    : <span className="meaning-missing" lang={htmlLang(itemMeaningLang)}>{missNote}</span>)
+                  ? (missOther && meaningPeek ? <><span className="meaning-missing">{missNote}</span><span lang={htmlLang(missOther)}><small>{LANGUAGE_META[missOther].label}</small>{item.glosses?.[missOther]}</span></>
+                    : missOther ? peekButton(<><span>{missNote}</span>{` · ${TX(`点一下看${LANG_NAME.zh[missOther]}释义`, `ketuk untuk arti ${LANG_NAME.id[missOther]}`, `tap for the ${LANG_NAME.en[missOther]} meaning`, uiLang)}`}</>)
+                    : <span className="meaning-missing">{missNote}</span>)
                   // the dialog sets the current learning language; a review word from another one picks in place
                   : item.lang === lang ? <button type="button" className="meaning-pick" onClick={e => { e.stopPropagation(); setShowLangSetup(true); }}>{TX("选择释义语言", "Pilih bahasa arti", "Choose a meaning language", uiLang)}</button>
                   : <select className="meaning-pick" value="" aria-label={TX("释义语言", "Bahasa arti", "Meaning language", uiLang)} onClick={e => e.stopPropagation()} onChange={e => changeMeaning(e.target.value as MeaningLang, item.lang)}><option value="" disabled>{TX("选择释义语言", "Pilih bahasa arti", "Choose a meaning language", uiLang)}</option>{LANG_CARDS.filter(c => c.code !== item.lang).map(c => <option key={c.code} value={c.code} lang={htmlLang(c.code)}>{c.name}</option>)}<option value="none">{TX("不显示释义", "Tanpa arti", "No meaning", uiLang)}</option></select>)
