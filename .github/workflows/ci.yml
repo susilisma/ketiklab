@@ -9,8 +9,10 @@ on:
     branches-ignore: [main, maintenance-log]
   workflow_dispatch:
 
+# Read-only by default; the build job asks for write because its last step pushes
+# the regenerated lockfile back to the branch.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: build-check-${{ github.ref }}
@@ -19,8 +21,14 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # the last step pushes the regenerated lockfile
     steps:
       - uses: actions/checkout@v5
+        with:
+          # npm packages, tsc and Vite run below: the token that can push is handed to
+          # git in the last step instead of sitting in .git/config for all of them
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -67,9 +75,13 @@ jobs:
 
       - name: Commit the regenerated lockfile
         if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "ketiklab-bot"
           git config user.email "bot@users.noreply.github.com"
+          # the checkout kept no credentials: git gets the token here, for this push alone
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           # the branch may have moved since checkout (a second push while this ran). A
           # rejected push regenerates the lockfile on the new tip and tries again, as
           # site.yml's bot push does, rather than ending the run red with nothing pushed.
@@ -80,10 +92,12 @@ jobs:
             fi
             git add package-lock.json
             git commit -m "chore(deps): sync package-lock.json with package.json"
-            git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git push "$remote" "HEAD:${GITHUB_REF_NAME}" && exit 0
             sleep $((attempt * 10))
-            git fetch origin "$GITHUB_REF_NAME"
-            git reset --hard "origin/$GITHUB_REF_NAME"
-            npm install --no-audit --no-fund
+            git fetch "$remote" "$GITHUB_REF_NAME"
+            git reset --hard FETCH_HEAD
+            # the token is in this step's environment, so no package script may run
+            # here; only the lockfile is wanted from this install
+            npm install --no-audit --no-fund --ignore-scripts
           done
           exit 1

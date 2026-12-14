@@ -6,8 +6,9 @@ name: Rebuild English word libraries
 on:
   workflow_dispatch:
 
+# Read-only by default; the rebuild job asks for write because it pushes the libraries.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: rebuild-en-dicts
@@ -16,6 +17,8 @@ concurrency:
 jobs:
   rebuild:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # pushes the rebuilt libraries
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6

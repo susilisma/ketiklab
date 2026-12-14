@@ -18,10 +18,11 @@ on:
         type: number
         default: 999
 
+# Read-only by default. Only promote pushes and only deploy publishes, so the npm
+# packages, Vite and the scripts that the build job runs never hold a token that
+# can write.
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 jobs:
   # Promotion and the build sit in different concurrency groups. A group holds one
@@ -38,6 +39,8 @@ jobs:
     # unchanged main; only a rebuild that ran on main has something for Pages.
     if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'))
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # pushes the promoted content
     concurrency:
       group: promote
       cancel-in-progress: false
@@ -107,6 +110,9 @@ jobs:
           # the branch tip rather than github.sha, so the commit the promote job
           # just pushed is what gets built
           ref: ${{ github.ref }}
+          # npm packages, Vite and the page generator run in this job, which pushes
+          # nothing: no token is left behind in .git/config for them
+          persist-credentials: false
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -119,9 +125,6 @@ jobs:
         run: npm run build
       - name: Generate language landing pages, library pages and sitemap
         run: python3 scripts/build-seo-pages.py dist
-      - uses: actions/configure-pages@v6
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -129,6 +132,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write      # configure-pages and deploy-pages
+      id-token: write   # deploy-pages proves the deployment comes from this workflow
     concurrency:
       group: site
       cancel-in-progress: false
@@ -136,5 +143,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # here rather than in build, which holds no Pages permission: configure-pages
+      # reads the Pages settings and, with enablement, may try to switch Pages on,
+      # which takes pages: write
+      - uses: actions/configure-pages@v6
+        with:
+          enablement: true
       - id: deployment
         uses: actions/deploy-pages@v5

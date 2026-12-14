@@ -19,8 +19,9 @@ on:
         type: number
         default: 100
 
+# Read-only by default; the generate job asks for write because it pushes the batch.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: daily-words
@@ -29,6 +30,8 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # pushes the batch to queue/words.json
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
