@@ -10903,9 +10903,9 @@
    "fingerprint": "signin-backend-frozen",
    "title": "Supabase 项目 spnvuseebxnacjfmfupm 冻结，登录 / 同步不可用；Backend keepalive 每日红",
    "priority": "P0",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "只有主人能恢复或新建（supabase/schema.sql）；非新发现",
+   "status": "fixed",
+   "commit": "16de090",
+   "reason": "12-14 主人在自己的 Supabase 账号下新建项目 vmfgemksmbcmwipvvyxh（新加坡，免费档）；supabase/schema.sql 在 SQL 编辑器执行并回读核对（两张表 RLS 开、两条本人行策略、两个触发器、只给 authenticated 授 select/insert/update，匿名 key 被拒 42501）；Site URL 设 https://ketiklab.com，回跳白名单 https://ketiklab.com/；src/cloud.ts 换新 URL/KEY 入 main 16de090；Backend keepalive #5 首次变绿（auth 200，database 401/42501 属预期）；线上页面内实测 auth health 200、错误登录返回 invalid_credentials。旧项目的账号与云端记录无法迁移，需重新注册；各设备本机记录不受影响",
    "date": "2026-12-12"
   },
   {
@@ -11086,6 +11086,33 @@
    "status": "fixed",
    "commit": "aadc753, 7a42da0",
    "reason": "12-14 qwerty 对照批（主人授权，参考 qwertylearner.ai 的思路、不抄代码）：卡片显示「学到第 n / m 章」与细进度条，读 ketiklab-chapters，复查后补读 ketiklab-position（打过但还在第 1 章的词库也显示）；没打开过的词库不显示；已入 main 8e8e55f",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "backend-switch-stale-device-link",
+   "title": "换后端后，在旧项目登录过的设备被当成「属于另一个账号」，选「只用云端记录」会清掉本机记录",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "16de090",
+   "reason": "12-14 随后端重建一并处理：ketiklab-sync-uid 存的是旧项目的 uid，新项目里不存在；src/cloud.ts 在首次对着另一个项目启动时忘掉这条关联一次（ketiklab-backend 记项目 ref），记录原地不动，下次登录按「从未关联的设备」合并；线上用测试档案验证：种入假关联 → 加载后关联被清、进度键长度不变、标记写入；标记已是当前项目时关联保留",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "email-not-authorized-error-sentence",
+   "title": "默认邮件服务拒绝非组织成员邮箱时，界面只说「服务器出了点问题，请稍后再试」",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "16de090",
+   "reason": "12-14：email_address_not_authorized 单独成句（三语）「本站的发信服务还没开通，暂时无法向这个邮箱发邮件」，不再让人重试一件不会成功的事；这条错误没法在不建账号的前提下对线上后端触发，只按错误码与消息两路匹配，Build check 通过",
+   "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "signup-mail-only-to-org-members",
+   "title": "公众注册收不到确认邮件：Supabase 默认邮件服务只发给组织成员邮箱，且每小时 2 封",
+   "priority": "P1",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "12-14 新后端接通后查明（Supabase 文档与后台 Rate Limits 页一致）：「Confirm email」默认开、未配自定义 SMTP，所以目前只有主人自己的邮箱能完成注册，其他邮箱在注册和重置密码时被拒（email_address_not_authorized）。两条路都是主人后台里的设置：关掉 Confirm email（注册立即可用，重置密码邮件仍发不出），或配置自定义 SMTP（注册确认与重置密码都可用）。已问主人，等回复；维护任务不要改代码绕过",
    "date": "2026-12-14"
   }
  ]

@@ -111,3 +111,25 @@
 - `7a42da0` fix(library): a word list typed in but still on its first chapter showed no 学到第 n / m 章 line
 - `055fd28` fix(practice): closing 本章词表 with the mouse made the App forget the click, so SPACE on the ☰ reopened the list while the 认读 rung passed the word
 - `8e8e55f` fix(practice): on phones the session clock vanished whenever the run was paused, to make room for the ☰
+
+## 第三批：登录后端重建（main 16de090，Build check、Build and deploy、Backend keepalive 均成功，0 注解）
+
+主人看到 Backend keepalive 的红叉后说「那你建啊」，登录 Supabase 后由我在其账号里操作；数据库密码与「Create new project」两步由主人自己点。
+
+做了什么：
+- **新项目** `vmfgemksmbcmwipvvyxh`（组织 susilisma's Org，免费档，新加坡区）。建项目时保留 Data API、不勾「自动授予新表 API 权限」、勾上「新表自动开启 RLS」。
+- **建表**：`supabase/schema.sql` 原样（核对过哈希）在 SQL 编辑器执行，再用一条只读查询回读：`profiles`、`progress` 两张表 RLS 均开；两条「本人行」策略只对 authenticated；两个 `updated_at` 触发器；authenticated 有 select / insert / update，匿名 key 读写都被拒（42501）。
+- **认证设置**：Site URL 由默认的 `http://localhost:3000` 改为 `https://ketiklab.com`（确认邮件的链接落在这里），回跳白名单加 `https://ketiklab.com/`（重置密码用）。
+- **代码**（`16de090`）：`src/cloud.ts` 换成新项目的 URL 与 publishable key；在旧项目登录过的设备，本机存的账号关联指向一个已不存在的账号，登录新账号时会看到「这台设备上的学习记录属于另一个账号」，选「只用云端记录」会把本机记录换成空的——现在首次对着新项目启动时忘掉这条关联一次，记录原地不动，下次登录直接合并；`src/Account.tsx` 给 `email_address_not_authorized` 单独一句话；`supabase/schema.sql` 头部写明新项目与重建时要在后台重复的设置。
+
+验证：
+- Backend keepalive #5 第一次变绿：auth HTTP 200，database HTTP 401（匿名 key 被拒，属预期）。
+- 线上包 `index-DhlI4_xv.js` 含新域名、不含旧域名；在线上页面内请求：auth health 200，一次必然失败的登录返回 `invalid_credentials`（界面对应「邮箱或密码不对」，不再是「连不上服务器」）。
+- 关联迁移在线上用测试档案验证：种入假关联 → 加载后被清除、进度键长度不变；标记已是当前项目时关联保留，只跑一次。
+- 没有在线上后端创建任何账号；真实的注册 → 同步往返留给主人做。
+
+没法挽回的：旧项目（`spnvuseebxnacjfmfupm`）的账号和云端记录随冻结一起没了，所有人需要重新注册；各设备上的本机记录不受影响，登录后会上传。
+
+**还要主人拿主意的一件事**：Supabase 的默认邮件服务只给组织成员的邮箱发信，而且每小时 2 封（文档与后台 Rate Limits 页都这么写，升级套餐也不变）。「Confirm email」现在是开的，所以目前只有主人自己的邮箱能完成注册，其他人注册时会被拒。两条路：关掉 Confirm email（注册立刻对所有人可用；重置密码邮件仍发不出）；或配置自定义 SMTP（注册确认与重置密码都可用，需要一个发信服务账号和域名 DNS 记录）。账本记为 `signup-mail-only-to-org-members`（needs-owner）。
+
+每日任务的提示词同日更新：后端一节改为「已重建」，keepalive 变红改记 P0 且仍归主人处理、不许改工作流，其余同步缺陷不再等后端。
