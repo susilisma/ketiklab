@@ -23,30 +23,38 @@ Quality gates, learned the hard way on the English pipeline:
 
 Whether the headword HEADS the synset it is glossed from decides where its row goes:
 
-  it heads one       the libraries, as always. The synsets a word heads are tried first,
-                     in wordnet order, so the sense is the one the word is filed under.
+  it heads one       the libraries. The synsets a word heads are tried first, in wordnet
+                     order, so a word published while heading a synset was required keeps
+                     exactly the sense it had.
   it only belongs    queue/zh-candidates.json, which no page reads.
 
-The second kind used to be thrown away, and that cost more words than it kept. omw-cmn
-stores Chinese DEFINITIONS as lemmas, so the first lemma of a synset is often a phrase no
-one would type: 孩子 lost "child" to 儿子或女儿, 工资 lost "wage" to 作报偿的东西, and of
-the 6000 most frequent words 938 came through while 918 were dropped by that test alone.
+Heading says nothing about the sense. omw-cmn lists the lemmas of a synset in code-point
+order, so the head is whichever synonym sorts first: 以为 heads the synset of 认为 and 变成
+the one of 成为, and 太阳光 and 杀人者 came out ahead of 阳光 and 杀手, all by spelling. The
+rule stays because the rows it publishes are the ones the libraries have carried all along,
+read and corrected batch by batch since (most carry pins below); the words it leaves out
+are unread. Of the 6000 most frequent words 918 fail it, nearly all to a synonym that sorts
+first, now and then to a definition stored as a lemma (孩子 behind 儿子或女儿).
 
-They are kept now, but not published unread. A word that merely belongs to a synset gets
-the same card as every other member of it (姑姑 姨妈 姑妈 婶婶 舅妈 and four more all read
-"aunt, auntie, aunty"), and its sense is the wordnet's first guess: 傻瓜 and nine other
-words come out as "asshole", 遣散 as "displace, fire, can" with the Indonesian for "be able
-to". A candidate enters a library by being read, corrected and moved into the library file
-by hand (name, trans, idtrans, def; the rebuild writes usphone); carry_hand_rows keeps it
-there from then on, and a headword already in a library is never a candidate.
+A word that only belongs to a synset gets the same card as every other member of it, the
+head included (姑姑 姨妈 姑妈 婶婶 舅妈 and four more all read "aunt, auntie, aunty"), and
+nobody has checked that the synset is its sense: 傻瓜 and nine other words come out as
+"asshole", 遣散 as "displace, fire, can" with the Indonesian for "be able to". A candidate
+enters a library by being read, corrected and appended by hand to the END of the library
+file (name, trans, idtrans, def only); the next rebuild (Actions, "Rebuild Chinese word
+libraries", run by hand) writes its usphone and its pinyin-map entry and drops it from the
+candidates. carry_hand_rows keeps it from then on, after the generated rows.
 
-A rebuild leaves the committed libraries exactly as they are: the wordnet rows come out
-again, hand corrections come back from zh-gloss-fixes.json, hand-written rows are carried,
-and a headword in zh-withdrawn.json stays out.
+A rebuild reproduces the committed libraries: the wordnet rows come out again, hand
+corrections come back from zh-gloss-fixes.json, hand-written rows are carried, and a
+headword in zh-withdrawn.json stays out. It stops before writing anything when a published
+line would change, which is what an edit made in a library file without its pin looks like
+(2026-12-11: 49 rows); pin the edit, or pass --allow-changes when the change is meant. It
+also stops when a file it reads does not parse, rather than read it as empty.
 
-Usage: python3 scripts/build-zh-dicts.py
+Usage: python3 scripts/build-zh-dicts.py [--allow-changes]
 """
-import importlib.util, json, os, re, unicodedata, warnings
+import argparse, importlib.util, json, os, re, sys, unicodedata, warnings
 warnings.filterwarnings("ignore")
 
 import wn
@@ -118,23 +126,59 @@ def clean_lemmas(raw):
         out.append(g)
     return list(dict.fromkeys(out))
 
-def load_rows(path):
-    """The committed rows of one list, [] when the file does not exist yet."""
+def load_json(path, missing):
+    """A committed JSON file, or `missing` when it does not exist yet. One that does not parse
+    stops the rebuild: read as empty, it would be overwritten without its contents."""
     try:
         with open(path, encoding="utf-8") as f:
-            rows = json.load(f)
-        return rows if isinstance(rows, list) else []
-    except (OSError, ValueError):
-        return []
+            return json.load(f)
+    except FileNotFoundError:
+        return missing
+    except ValueError as e:
+        sys.exit(f"{path} does not parse ({e}); fix it before rebuilding")
+
+def load_rows(path):
+    """The committed rows of one list, [] when the file does not exist yet. Anything but a list
+    of named rows stops the rebuild: the hand-written rows live in this file and nowhere else."""
+    rows = load_json(path, [])
+    if not isinstance(rows, list) or not all(isinstance(r, dict) and r.get("name") for r in rows):
+        sys.exit(f"{path} is not a list of rows with a name; fix it before rebuilding")
+    return rows
 
 def carry_hand_rows(existing, generated):
-    """The rows of a committed list whose headword the wordnet pass did not produce, in their
-    committed order: hand-written and topic-sourced words are kept where they are instead of
-    being dropped by a rebuild. A headword the pass now generates is left to the generated row."""
-    hand = [r for r in existing if isinstance(r, dict) and r.get("name") and r["name"] not in generated]
-    if hand:
-        print(f"carried {len(hand)} hand-sourced rows that the wordnets do not produce")
-    return hand
+    """The rows of a committed list whose headword the wordnet pass does not head: written by
+    hand or taken from the topic collection. They keep their committed order and follow the
+    generated rows. A headword the pass now heads is left to the generated row."""
+    return [r for r in existing if r["name"] not in generated]
+
+PIN_FIELDS = ("trans", "idtrans", "def")
+
+def load_fixes():
+    """zh-gloss-fixes.json: headword -> the fields corrected by hand. A missing file would put
+    every wordnet gloss back, and a misspelt field would publish a stray key while the field it
+    meant went unpinned, so both stop the rebuild."""
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "zh-gloss-fixes.json")
+    if not os.path.exists(path):
+        sys.exit(f"{path} is missing: a rebuild without it puts back every corrected gloss")
+    fixes = load_json(path, {})
+    bad = []
+    for word, pin in fixes.items():
+        if word.startswith("_"):
+            continue
+        if not isinstance(pin, dict) or not pin:
+            bad.append(f"{word}: {pin!r}")
+            continue
+        for field, value in pin.items():
+            if field in ("trans", "idtrans"):
+                ok = isinstance(value, list) and value and all(isinstance(g, str) and g.strip() for g in value)
+            else:
+                ok = field == "def" and isinstance(value, str)
+            if not ok:
+                bad.append(f"{word}.{field} = {value!r}")
+    if bad:
+        sys.exit(f"{path}: pins must name {', '.join(PIN_FIELDS)} with a list of glosses or a "
+                 f"definition; fix: " + "; ".join(bad[:20]))
+    return {k: v for k, v in fixes.items() if not k.startswith("_")}
 
 def head_lemma(syn):
     lemmas = [l.split("+")[0].strip() for l in syn.lemmas()]
@@ -144,13 +188,14 @@ def load_withdrawn():
     """Headwords taken out of the libraries by hand, with the reason. They are filtered out
     after the bands are cut, so withdrawing one never moves another word across a band."""
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "zh-withdrawn.json")
-    try:
-        with open(path, encoding="utf-8") as f:
-            return {k for k in json.load(f) if not k.startswith("_")}
-    except OSError:
-        return set()
+    return {k for k in load_json(path, {}) if not k.startswith("_")}
 
 def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--allow-changes", action="store_true",
+                    help="write even when a published line would change (a pin changed on purpose)")
+    args = ap.parse_args()
+
     cmn = wn.Wordnet("omw-cmn:1.4")
     eng = wn.Wordnet("oewn:2024")
     idn = wn.Wordnet("omw-id:1.4")
@@ -208,44 +253,87 @@ def main():
     # by hand (不能 fail → cannot, 卧室 bilik → kamar tidur). Applied last, so a rebuild keeps
     # them instead of putting the WordNet sense back (scripts/zh-gloss-fixes.json, keyed by
     # headword only: a word moves between the bands when the frequency list changes)
-    fixes_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "zh-gloss-fixes.json")
-    fixes = json.load(open(fixes_path, encoding="utf-8")) if os.path.exists(fixes_path) else {}
+    fixes = load_fixes()
     for row in kept + pool:
         for field, value in fixes.get(row["name"], {}).items():
             row[field] = value
 
     print(f"scanned {scanned} headwords, kept {len(kept)}, {len(pool)} more by membership only")
 
+    # everything the rebuild reads is read before anything is written, so a file that stops it
+    # leaves the others as they were
     manifest_path = os.path.join(DATA, "manifest.json")
-    with open(manifest_path, encoding="utf-8") as f:
-        manifest = json.load(f)
+    manifest = load_json(manifest_path, None)
+    if not isinstance(manifest, list):
+        sys.exit(f"{manifest_path} is missing or not a list")
     manifest = [m for m in manifest if not m["id"].startswith("zh-")]
-
     pin_path = os.path.join(DATA, "zh-pinyin.json")
-    try:
-        with open(pin_path, encoding="utf-8") as f:
-            pinmap = json.load(f)
-    except Exception:
-        pinmap = {}
-
-    generated = {r["name"] for r in kept}
+    pinmap = load_json(pin_path, {})
+    committed = {band[0]: load_rows(os.path.join(DATA, band[0] + ".json")) for band in BANDS}
     withdrawn = load_withdrawn()
-    live = set()
-    for dict_id, name, blurb, name_id, name_en, blurb_id, blurb_en, lo, hi in BANDS:
-        path = os.path.join(DATA, dict_id + ".json")
-        # rows the wordnets never produced (since 2026-12-07: 739 words taken from the topic
-        # collection or written by hand, see public/data/SOURCES.md) live only in the committed
-        # file; a rebuild used to write the wordnet rows alone and would have deleted them
-        rows = [r for r in kept[lo:hi] + carry_hand_rows(load_rows(path), generated) if r["name"] not in withdrawn]
+    generated = {r["name"] for r in kept}
+
+    bands, live, hand_rows = [], set(), {}
+    for band in BANDS:
+        dict_id, lo, hi = band[0], band[7], band[8]
+        hand = [r for r in carry_hand_rows(committed[dict_id], generated) if r["name"] not in withdrawn]
+        rows = [r for r in kept[lo:hi] if r["name"] not in withdrawn] + hand
+        # every reading comes from pypinyin and pinyin-fixes.json, hand-written rows included:
+        # filled only when missing, a reading pinned later reached the ladder map but not the card
+        for r in rows:
+            r["usphone"] = toned(r["name"])
+        hand_rows.update((r["name"], r) for r in hand)
+        live.update(r["name"] for r in rows)
+        bands.append((band, rows, len(hand)))
+
+    # a rebuild reproduces the published lines. One that would change them has met an edit made
+    # in a library file without its pin (2026-12-11: 49 rows), and writing would throw it away
+    published = {r["name"]: r for rows in committed.values() for r in rows if r["name"] in generated}
+    changes = []
+    for r in kept:
+        old = published.get(r["name"])
+        if old is None or r["name"] in withdrawn:
+            continue
+        for field in PIN_FIELDS:
+            if old.get(field) != r.get(field):
+                how = "pinned" if field in fixes.get(r["name"], {}) else "not pinned: edited in the library file only?"
+                changes.append(f"  {r['name']} {field}: {json.dumps(old.get(field), ensure_ascii=False)} -> "
+                               f"{json.dumps(r.get(field), ensure_ascii=False)} ({how})")
+    if changes:
+        print(f"{len(changes)} published field(s) would change:")
+        print("\n".join(changes[:300]))
+        if not args.allow_changes:
+            sys.exit("stopped before writing anything. Pin each correction in scripts/zh-gloss-fixes.json "
+                     "with the value the library shows, or pass --allow-changes if the change is meant.")
+
+    # pins that reach no output: a hand-written row is its own source (edit the library file),
+    # so a pin on one only records the line, and one that disagrees with the row is stale
+    waiting = [r for r in pool if r["name"] not in live and r["name"] not in withdrawn]
+    waiting_names = {r["name"] for r in waiting}
+    on_hand, stale, idle, out = 0, [], [], []
+    for word, pin in fixes.items():
+        if word in generated and word not in withdrawn or word in waiting_names:
+            continue
+        if word in withdrawn:
+            out.append(word)
+        elif word in hand_rows:
+            on_hand += 1
+            stale += [f"  {word} {f}: pin {json.dumps(v, ensure_ascii=False)} | row "
+                      f"{json.dumps(hand_rows[word].get(f), ensure_ascii=False)}"
+                      for f, v in pin.items() if hand_rows[word].get(f) != v]
+        else:
+            idle.append(word)
+    print(f"pins on {on_hand} hand-written rows record their lines without being applied"
+          + (f"; {len(out)} name a withdrawn word" if out else "")
+          + (f"; {len(idle)} name a word in no list ({', '.join(idle[:12])})" if idle else ""))
+    if stale:
+        print(f"warning: {len(stale)} of those pinned fields disagree with the row they name:")
+        print("\n".join(stale))
+
+    for (dict_id, name, blurb, name_id, name_en, blurb_id, blurb_en, lo, hi), rows, n_hand in bands:
         if not rows:
             continue
-        # a row written by hand leaves its reading to pypinyin and pinyin-fixes.json, like every
-        # generated row: add it without "usphone" and the next rebuild fills the line in
-        for r in rows:
-            if not r.get("usphone"):
-                r["usphone"] = toned(r["name"])
-        live.update(r["name"] for r in rows)
-        with open(path, "w", encoding="utf-8") as f:
+        with open(os.path.join(DATA, dict_id + ".json"), "w", encoding="utf-8") as f:
             json.dump(rows, f, ensure_ascii=False, separators=(",", ":"))
         manifest.append({
             "id": dict_id,
@@ -267,7 +355,7 @@ def main():
             if w not in pinmap or w in FIXES:
                 level = pinmap[w].split("|")[2] if w in pinmap else "4"
                 pinmap[w] = f"{toned(w)}|{plain(w)}|{level}"
-        print(f"{dict_id}: {len(rows)} words")
+        print(f"{dict_id}: {len(rows)} words, {n_hand} of them hand-written")
 
     # a pin on a key that is no dictionary headword (a topic word's first sense, kept in the map
     # by hand) was never revisited: only the bands above are, so pinyin-fixes.json changed the
@@ -281,13 +369,13 @@ def main():
 
     # the words that only belong to their synset wait here until someone has read them: one
     # row to a line, so a correction or a promotion shows up as that line in a diff
-    waiting = [r for r in pool if r["name"] not in live and r["name"] not in withdrawn]
     os.makedirs(os.path.dirname(CANDIDATES), exist_ok=True)
     with open(CANDIDATES, "w", encoding="utf-8", newline="\n") as f:
         f.write("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) for r in waiting) + "\n]\n")
     print(f"candidates: {len(waiting)} words waiting in queue/zh-candidates.json")
     annotate_coverage(manifest)
-    with open(manifest_path, "w", encoding="utf-8") as f:
+    # newline="\n": the committed file has LF, and Windows would otherwise write CRLF
+    with open(manifest_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(manifest, f, ensure_ascii=False, indent=1)
         f.write("\n")  # the committed file ends with a newline; without this every rebuild stripped it
     print(f"pinyin map: {len(pinmap)} entries")

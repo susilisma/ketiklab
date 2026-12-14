@@ -2,11 +2,23 @@ name: Rebuild Chinese word libraries
 
 # Regenerates public/data/zh-*.json (plus the pinyin ladder map and the
 # manifest) from openly-licensed sources, and queue/zh-candidates.json, the
-# words that wait to be read before they are published. Run manually whenever
-# scripts/build-zh-dicts.py changes.
+# words that wait to be read before they are published. Run it by hand after
+# any of these reaches main, none of which takes effect without it:
+#   - a candidate appended to a library file (it gets its usphone and its
+#     pinyin-map entry, and leaves the candidates),
+#   - a pin on a candidate, a withdrawal, a reading pinned in pinyin-fixes.json,
+#   - a change to scripts/build-zh-dicts.py.
+# The build stops before writing anything when a published line would change:
+# that is an edit made in a library file without its pin, which the rebuild
+# would throw away. Pin it, or tick "allow changes" when the change is meant.
 
 on:
   workflow_dispatch:
+    inputs:
+      allow_changes:
+        description: "Let the rebuild change published lines (a pin changed on purpose)"
+        type: boolean
+        default: false
 
 # Read-only by default; the rebuild job asks for write because it pushes the libraries.
 permissions:
@@ -50,7 +62,7 @@ jobs:
           # rebuilds on the new tip, because the manifest is merged into it, rather
           # than failing with the regenerated libraries thrown away.
           for attempt in 1 2 3 4 5; do
-            python scripts/build-zh-dicts.py
+            python scripts/build-zh-dicts.py ${{ inputs.allow_changes && '--allow-changes' || '' }}
             git add public/data queue/zh-candidates.json
             git commit -m "chore(data): rebuild Chinese libraries from open sources" || echo "nothing to commit"
             git push && exit 0
