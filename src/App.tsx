@@ -204,6 +204,9 @@ const ENTRY: { ui: Lang | null; learn: Lang | null; lib: string | null; libLang:
     };
   } catch { return { ui: null, learn: null, lib: null, libLang: null, step: null, articles: false }; }
 })();
+// the browser's own bar (meta theme-color): the brand purple of index.html and the manifest in the light theme,
+// the page's background (--bg) in the dark one, where a purple band used to sit over the near-black page
+const THEME_COLOR = { light: "#7165eb", dark: "#111218" } as const;
 // a phone has no "any key"; the veil and the status line say what the gesture really is
 const COARSE = (() => { try { return matchMedia("(hover: none) and (pointer: coarse)").matches; } catch { return false; } })();
 // Already installed? Then never ask. Chrome reports it through the display mode, iOS through
@@ -1355,8 +1358,11 @@ export default function Home() {
   useLayoutEffect(() => { if (sameWordMoved.current) { sameWordMoved.current = false; return; } setWrongCountWord(0); setReveal(false); setMeaningPeek(false); setLoopIx(0); hadWrong.current = false; lapseRecorded.current = false; slipOn.current = ""; }, [index]);
   useEffect(() => { try { localStorage.setItem("ketiklab-days", JSON.stringify(dayCounts)); } catch { /* ignore */ } }, [dayCounts]);
   // the class on <html> gives the body the dark background too (the rubber-band area
-  // above and below the app on phones), and index.html sets it before the app mounts
-  useEffect(() => { document.documentElement.classList.toggle("dark", dark); }, [dark]);
+  // above and below the app on phones), and index.html sets it before the app mounts; the browser's bar follows
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", dark ? THEME_COLOR.dark : THEME_COLOR.light);
+  }, [dark]);
   // stored only once the learner picks a theme: one that follows the system is no choice to keep,
   // and written on mount, as it used to be, it pinned every visitor to the theme of the first visit
   useEffect(() => { if (savedDark === null) return; try { localStorage.setItem("ketiklab-dark", savedDark ? "1" : "0"); } catch { /* ignore */ } }, [savedDark]);
