@@ -11114,6 +11114,15 @@
    "commit": "",
    "reason": "12-14 新后端接通后查明（Supabase 文档与后台 Rate Limits 页一致）：「Confirm email」默认开、未配自定义 SMTP，所以目前只有主人自己的邮箱能完成注册，其他邮箱在注册和重置密码时被拒（email_address_not_authorized）。两条路都是主人后台里的设置：关掉 Confirm email（注册立即可用，重置密码邮件仍发不出），或配置自定义 SMTP（注册确认与重置密码都可用）。已问主人，等回复；维护任务不要改代码绕过",
    "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "backend-security-advisor-warnings",
+   "title": "新 Supabase 项目的 Security Advisor 有 3 条警告（触发器函数 search_path 未固定；rls_auto_enable 可被 PUBLIC 执行 ×2）",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "27237c5",
+   "reason": "12-14：三条都无法被实际利用（触发器函数与事件触发器函数不能在触发器之外调用），但常年挂着三条警告会淹没第四条。touch_updated_at 加 set search_path = ''；rls_auto_enable() 的 execute 从 public / anon / authenticated 收回（to_regprocedure 守卫，未勾该选项的项目照样能跑）。在 SQL 编辑器执行并回读：只有 owner 可执行，之后新建的表仍自动开启 RLS（探针表同脚本内删除），Advisor 0 错误 0 警告；整份 schema.sql 按现状又完整跑了一遍",
+   "date": "2026-12-14"
   }
  ]
 }
