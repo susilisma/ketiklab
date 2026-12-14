@@ -2,7 +2,10 @@
 """Append today's library size to public/data/history.json.
 
 One row per day (last write wins), so the ops dashboard can draw a growth
-curve without any backend. Runs right after the daily generator.
+curve without any backend. site.yml runs it after every promotion, and with
+--if-changed on its other runs: then a row is written only when the size
+differs from the last recorded day, so words.json edited by hand is counted
+too and an unchanged library adds no row.
 """
 import json, os, sys, datetime
 
@@ -42,6 +45,11 @@ if not isinstance(raw, list):
     give_up(f"history.json holds a {type(raw).__name__}, not the list of daily rows")
 
 hist = [r for r in raw if isinstance(r, dict) and r.get("date")]
+if "--if-changed" in sys.argv[1:] and hist:
+    last = max(hist, key=lambda r: str(r["date"]))
+    if last.get("words") == len(words):
+        print(f"history: unchanged since {last['date']} ({len(words)} words)")
+        sys.exit(0)
 today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
 hist = [r for r in hist if r["date"] != today]
 hist.append({"date": today, "words": len(words)})

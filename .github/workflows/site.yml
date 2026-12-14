@@ -69,8 +69,9 @@ jobs:
       # queue row that failed validation failed the run, the rebuilt libraries stayed
       # undeployed and the run blamed the queue. Promotion belongs to the hourly schedule
       # and to a manual dispatch; a rebuild's run goes straight to the gate (go=true).
+      # A push checks out too, for the library-size step.
       - uses: actions/checkout@v5
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name != 'workflow_run'
       - uses: actions/setup-node@v5
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         with:
@@ -97,6 +98,24 @@ jobs:
             node scripts/promote.mjs
           done
           exit 1
+      # The loop above records the library size only when the queue promoted something,
+      # so words.json edited by hand (a push) never reached history.json and the /ops/
+      # growth curve stopped at the last promotion. This writes a row whenever the size
+      # differs from the last recorded day. Best effort: it never holds up the deploy.
+      - name: Record the library size after a hand edit
+        if: github.event_name != 'workflow_run' && steps.promote.outputs.changed != 'true'
+        continue-on-error: true
+        run: |
+          python3 scripts/snapshot-history.py --if-changed
+          if git diff --quiet -- public/data/history.json; then exit 0; fi
+          git config user.name "ketiklab-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add public/data/history.json
+          git commit -m "chore(content): record the library size"
+          # the build checks out the tip of main, so the row goes out with this run's
+          # deploy (a scheduled run deploys because that new tip has not gone live); a
+          # rejected push is left to the next run, which records the size again
+          git push || echo "::warning title=snapshot-history::push rejected; the next run records the library size"
       - name: Decide whether to deploy
         id: gate
         env:
