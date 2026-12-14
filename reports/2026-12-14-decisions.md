@@ -1,0 +1,93 @@
+# 主人授权自定的决定 · 2026-12-14（Asia/Jakarta）
+
+主人 12-14 的话：「优化，自行解决问题」。账本里没关的 266 条（needs-owner 172、deferred 94）今天逐条处理：
+
+- 今天直接修好并上线的代码与文案问题：见下文「今天上线的修复」。
+- 定下规则、交给每日维护执行的：账本 status = deferred，reason 以「12-14 主人授权自定」开头。
+- 决定保持现状并关闭的：账本 status = refuted，写明理由。
+- 仍需主人本人的只剩 1 条：登录后端（Supabase 项目要用主人自己的账号新建）。
+
+以后 needs-owner 只用于两类事：要用主人自己账号的操作，以及改变产品设计方向的事。其余按下面的规则自己定。
+
+## 定下的规则（已写进每日维护的提示词）
+
+1. **释义候选**：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写的借词不算印尼语。
+2. **印尼语词库**：撤下人名、党派、机构、品牌、地名词头，与全写重复的聊天缩写，以及有标准印尼语形式的纯英文词；按印尼语拼写的 KBBI 借词保留。词典印尼语行用日常印尼语形式。
+3. **英语词库**：撤下日常义为人名、品牌、公司、地名、天体名的词头，侮辱性称呼，和只有粗俗义的词；有常用普通义的同形词（miller、sawyer、adobe、dal 等）保留并按普通义释义。撤行写进构建脚本的排除表或钉值文件，重建后不再回来；同步 manifest 与 SOURCES.md，站内词数文案保持是下限。
+4. **印尼语缩写**：日常就用缩写的词（SIM、KTP、NPWP、KITAS、KITAP、BPJS、STNK、UMP、UMK、APBD、SPT、PKWT、PKWTT）以缩写为正确释义，允许大写与数字。
+5. **中文字段**：只用汉字与「；」的规则不变；标准写法必须带拉丁字母的主题词（p-value、t-test）撤下。形容词的中文首义不带尾随「的」。撤下 zh-upper 的 巴尼。
+6. **语域标记**（〈俚〉等）保留。每日词批量保持暂停，恢复前先修生成器。
+7. **主题词改名与合并**：批准加 en / id 改名表，由现有键迁移执行，种子数据实测后上线，旧键上的进度、收藏、错词迁到新键。
+8. **复习规则**：失误行在 10 分钟重试内答对也升档；到期按本地日界（到期那天 04:00）计，「今日待复习」数到今天结束，完成卡的「明天」按同一日界；错词本条目在之后一次答对时移出，没有到期词时明说；导入备份按键保留较新的行。都要有测试。
+9. **评分**：偷看（TAB）在任何档位都不计分；认读档的空格不是作答，什么都不计（今天已上线）。
+10. **同步**：退出登录只退本机（今天已上线）；同一天两台设备取最大值（保持）。其他同步缺陷批准修，但等接上新后端再做。
+11. 账本里其余 P2 / P3 代码缺陷一律批准，维护任务在能验证的前提下按优先级修，每次 12 项上限不变。
+
+## 保持现状并关闭的（23 条）
+
+同日两设备取最大值；回访学习者保存的语言选择优先于链接参数；18e9867 的章节优先级；默写模式每次默认关；小屏 ü 提示第三次错才显示；星标按拼写；⌨ 字形小是沙箱字体；〈俚〉标记保留；印尼语日常缩写保留（4 条）；三轮车 两行共用首义；已注册邮箱的提示保留；会员页 WhatsApp 按钮（页面隐藏）；过期过程记录 4 条；钉值按词库键的设计注记；与登录后端重复的 2 条。
+
+## 今天上线的修复（第一轮，main 44b1eb3，Build check 与 Build and deploy 均成功、0 注解）
+六个代理各在独立工作区修一类问题，各自配一位对抗复查者；合并到 claude/optimize-2026-12-14 后再按复查意见修了六处，快进到 main。每条的提交号即 main 上的提交号。
+
+### w5 工作流与部署（6 项）
+- `2d77cfa` ci(workflows): every job held a write token, npm and Vite included; read-only by default now
+- `68fb8ae` ci(data): pip installs in three workflows were unpinned; pinned to today's releases
+- `a346582` ci(build-check): tsc errors in a path with ( or , were counted, not annotated; fixed
+- `0db6c44` ci(site): a push could be cancelled or left undeployed by hourly runs; fixed
+- `6e07d21` fix(site): a hand edit to words.json never reached history.json; it is recorded now
+- `3577e4a` docs(site): the README said the hourly job runs every hour; it fires a few times a day
+
+### w4 打包与死代码（4 项）
+- `209b079` fix(membership): pay.json was published in dist with membership wording, moved to src/data
+- `8f3ac17` refactor(css): membership rules shipped to every learner, moved to Membership.css
+- `3ff5c86` refactor(css): 56 font-size declarations the 12px type floor always overrode, removed
+- `6589371` refactor(css): 8 byte-identical repeated declarations in globals.css, removed
+
+### w2 主题、对比度与无障碍（8 项）
+- `d95686c` fix(theme): a first visit ignored the system's dark mode; with nothing saved the theme now follows it
+- `2ad1d5a` fix(theme): the browser bar stayed brand purple over the dark theme; theme-color now follows the theme
+- `10d782e` fix(a11y): purple text and white-on-purple buttons were under 4.5:1; the purple tokens now reach WCAG AA
+- `f631a19` fix(seo-pages): the static pages and the no-JS block printed #7165eb text at 4.12-4.41:1; they use the AA purples
+- `9e966a9` fix(a11y): the "press any key" veil dimmed the pronunciation line and meaning labels to 2.2-2.8:1; now 4.5:1 or more
+- `8b8f39d` fix(a11y): failure banners, the reading load state and the finish summary were silent to screen readers; they are role=status
+- `310b4ab` fix(a11y): a mouse click left a focus ring on 导入 ↑ and the header language control; the ring is for keyboard focus only
+- `2c7f8a2` fix(a11y): the "selected" badge and the veiled meaning lines cleared 4.5:1 only before 8-bit rounding; both keep a margin
+
+### w3 导航与词库视图（3 项）
+- `01944fa` fix(nav): views were not history entries and ?view= knew only articles, fixed
+- `7ddee93` fix(site): a wrong address got GitHub's English-only 404, added a trilingual 404.html
+- `2eddc44` fix(library): the word grid drew up to 300 cards at once (56,000 px on a phone), now 120 plus 显示更多
+
+### w6 判分与暂停（5 项）
+- `afe235c` fix(zh-ladder): TAB on the 打拼音 rung was scored as a miss, now it only reveals
+- `ca82bef` fix(practice): a wrong key on the press-any-key veil was graded as a miss, now it only starts the run
+- `6574d40` fix(zh-ladder): a paused 认读 / 打拼音 / 选汉字 card still took answers, now the gesture only continues it
+- `17a527d` fix(zh-ladder): a 认读 pass counted as a correct answer everywhere, now recognition counts toward nothing
+- `02b5777` fix(cloud): 退出登录 revoked the account's sessions on every device, now it signs out this one only
+
+### w1 文案与三语术语（16 项）
+- `1b17aac` fix(copy): "open source" called the whole site open; it now qualifies the code only, and landing titles fit 60 chars
+- `430466a` fix(copy): word lists had three names per language and "10 exam libraries" counted frequency lists; one term, honest counts
+- `b14678e` fix(copy): README and the landing pages named the ladder rungs differently from the app's pills; they use the pill names now
+- `a93bdbc` fix(i18n): the missing-meaning note was written in the meaning language; it is in the UI language and names that language
+- `4d99f69` fix(i18n): Indonesian sync wording and eyebrow case, and UK/US spelling mixed in English; one form each
+- `b35cd30` fix(i18n): the speed metric read "WPM" in every interface; Chinese and Indonesian get their own label
+- `1aff163` fix(i18n): the review view's eyebrow repeated its h1 in Chinese and Indonesian; it says something of its own
+- `fddada5` fix(i18n): the Indonesian Recognize rung said "Tekan SPASI" beside a SPACE keycap; the keycap reads SPASI
+- `104a38c` refactor(ui): the interface dictionary still carried member, prompt and chapter strings and View had a "member" arm; both removed
+- `de2ed9b` docs(data): SOURCES.md did not list history.json and manifest.json; it names them as metadata with no third-party content
+- `6644c56` fix(copy): an empty 错词本 told the learner to open "the other list" for words no list has; it says they are gone and will be removed
+- `97a31b5` fix(i18n): reading genres and eras printed in each piece's own language; they follow the interface language
+- `50e5d90` fix(copy): the share card listed "开源 · Open source" beside "免费 · Free" as if the product were open; its pill says the code is
+- `bdfb83b` fix(i18n): the Indonesian settings button still read "Reset progres"; it reads "Atur ulang progres"
+- `b580c75` refactor(review): the comment on how the 错词本 folds bare keys sat two declarations above dueEntries; it is back on it
+- `8788a7f` docs(data): SOURCES.md spelled "licence" while the app and README now say "license"; one spelling
+
+### 合并后的复查修复（6 项）
+- `feb333a` fix(nav): a ?view= landing ran the mistakes fetch and the tab-bar effect before the words loaded, and a grown grid kept its count on return
+- `79c2fa3` fix(zh): a paused 打拼音 card swallowed its own next letter, so a word typed straight after a pause was graded against an empty box; and Firefox passed a 认读 card on the SPACE that resumed it
+- `e8f8775` fix(stats): time spent on 认读 lowered the WPM, and unstarring the last word of a recognised chapter sent the card back a word
+- `13c2451` fix(a11y): the :has() focus rings sat beside an unconditional rule with the same declarations, which the CSS optimiser can merge, dropping the chapter select's ring where :has() is unsupported
+- `6748a3b` fix(copy): the landing pages and README called all six English lists exam lists, the README counts were three months old, and the demo video script still said "开源" and "Exam libraries"
+- `44b1eb3` ci(site): a scheduled run that promoted nothing could cancel a push's pending build or deploy while that push was still in flight
