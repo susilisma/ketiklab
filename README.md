@@ -104,7 +104,7 @@ GitHub Actions（`.github/workflows/site.yml`）在每次 push 到 `main` 时构
   - `daily-words.yml`：手动触发（workflow_dispatch）从开放词网中挑选候选词写入 `queue/words.json`，人工校订后由小时任务放出；定时运行已关闭，等生成器的释义质量达标再开。挑不到时明确报错而不是静默通过。
   - `site.yml`：cron 排在每小时第 7 分，但 GitHub 的定时任务不准点，常常几个小时才跑一次（10 月实测约每天 4 次）。`scripts/promote.mjs` 因此按经过的时间放量（约每小时 12 词、每 6 小时 1 篇朗读，词与朗读各有独立时钟，一次最多补 24 小时的量）从 queue 提升到 `public/data/`，每天放出的总量不随运行次数变化；`scripts/snapshot-history.py` 在每次提升后、以及词库规模被手改时记录规模，供 `/ops/` 看板使用。push 到 `main`、手动运行和词库重建完成后一律部署；定时运行只在提升了内容、或 `main` 的最新提交还没上线（没有 `deployed` 状态，比如上次部署失败或被取消）时才部署。
 - 词库重建：`scripts/build-en-dicts.py`、`scripts/build-zh-dicts.py`、`scripts/build-toefl-dict.py`（来源与授权见 `public/data/SOURCES.md`）。
-  - 中文库只发布两种词条：词网里**以该词为首**的义项，和人工词条。只是"属于"某个义项的词（3,418 个）写进 `queue/zh-candidates.json` 候审，不上线：它们和同义项的其他词是同一张卡（九个词的英文行都是 "aunt, auntie, aunty"，另有十个共用同一句粗话），义项也只是词网的第一猜测。候选词核对改好后，手动移进词库文件就算入库（写 `name`、`trans`、`idtrans`、`def` 四项，`usphone` 由重建生成），此后重建原样保留。
+  - 中文库只发布两种词条：词网里**以该词为首**的义项，和人工词条。只是"属于"某个义项的词（三千四百多个）写进 `queue/zh-candidates.json` 候审，不上线：它们和同义项的其他词是同一张卡（九个词的英文行都是 "aunt, auntie, aunty"，另有十个共用同一句粗话），义项也只是词网的第一猜测。候选词核对改好后，手动移进词库文件、再跑一次重建就算入库（只写 `name`、`trans`、`idtrans`、`def` 四项；`usphone` 和拼音阶梯表 `zh-pinyin.json` 里的那一条由重建补上，缺了它第 2、3 步练不了），此后重建原样保留。
   - 重建不改动已入库的内容：人工改过的释义记在 `scripts/zh-gloss-fixes.json`，撤下的词连同理由记在 `scripts/zh-withdrawn.json`。生成词条的改动只写进词库文件、不记进这两处，下一次重建就会被冲掉（2026-12-11 的 54 条裁定就这样漏了 49 行，12-14 补记）；人工词条以词库文件本身为准。
 
 ### License
