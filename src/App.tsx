@@ -3395,12 +3395,16 @@ export default function Home() {
   }
 
   // 学到第 n / m 章 on a word list's card in the library: the chapter ketiklab-chapters holds for the
-  // list (its id is the key setChapterTo and the other writers use), read as savedChapter reads it, so
-  // a list never moved in shows nothing. m counts its 20-word chapters as chapterCount does, from the
+  // list (its id is the key setChapterTo and the other writers use), read as savedChapter reads it; a list
+  // typed in but never moved on from its first chapter is in ketiklab-position only, under the same id,
+  // and showed nothing while a list whose 下一章 was pressed once showed 第 2 章. A list never opened shows
+  // nothing. m counts its 20-word chapters as chapterCount does, from the
   // loaded list when there is one, and n is clamped to it should the list have shrunk since
   const listChapters: Record<string, unknown> = view === "library" ? readChapters() : {};
+  const listPositions: Record<string, unknown> = view === "library" ? readPositions() : {};
   const listAt = (d: DictInfo) => {
-    const raw = listChapters[d.id];
+    const p = listPositions[d.id];
+    const raw = d.id in listChapters ? listChapters[d.id] : p && typeof p === "object" ? (p as { ch?: unknown }).ch : undefined;
     const ch = typeof raw === "number" || (typeof raw === "string" && raw.trim() !== "") ? Math.floor(Number(raw)) : NaN;
     if (!Number.isFinite(ch)) return null;
     const m = Math.max(1, Math.ceil((dictCache.current.get(d.id)?.length ?? d.length) / 20));
