@@ -63,7 +63,8 @@ const EYEBROW: Record<string, Record<Lang, string>> = {
   // a tagline, as the other views have: 词汇库 / Koleksi Kosakata / WORD COLLECTIONS was a second name
   // for the word lists, and their one name (词库 / Daftar Kata / Word Lists) is already the h1
   library: { zh: "挑一份来练", id: "Pilih yang Mau Dilatih", en: "PICK WHAT TO PRACTICE" },
-  mistakes: { zh: "间隔复习", id: "Pengulangan Berjarak", en: "SPACED REPETITION" },
+  // not the h1 again (间隔复习 / Pengulangan Berjarak): English already pairs SPACED REPETITION with Spaced Review
+  mistakes: { zh: "按遗忘曲线复习", id: "Ulang Sesuai Kurva Lupa", en: "SPACED REPETITION" },
   articles: { zh: "照着经典打字", id: "Ketik Karya Klasik", en: "TYPE THE CLASSICS" },
   plan: { zh: "适合你的节奏", id: "Ritme yang Pas", en: "A RHYTHM THAT WORKS" },
   stats: { zh: "你的学习信号", id: "Sinyal Belajarmu", en: "YOUR LEARNING SIGNALS" },
