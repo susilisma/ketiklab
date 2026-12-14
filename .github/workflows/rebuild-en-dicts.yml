@@ -28,9 +28,13 @@ jobs:
         uses: actions/cache@v5
         with:
           path: ~/.wn_data
-          key: wn-oewn2024-cmn14-id14
+          # carries the wn version, so a wn upgrade starts from a fresh database
+          # instead of one written by the previous version
+          key: wn1.1.1-oewn2024-cmn14-id14
       - name: Install generator dependencies
-        run: pip install wn wordfreq cmudict
+        # exact versions, the latest on PyPI on 2026-12-14: a new release cannot change
+        # the output unannounced. Bump wn together with the cache key above.
+        run: pip install wn==1.1.1 wordfreq==3.1.1 cmudict==1.1.3
       - name: Download open wordnets
         run: |
           python -m wn download oewn:2024 || true
