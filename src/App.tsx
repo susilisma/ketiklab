@@ -875,13 +875,16 @@ export default function Home() {
   }, [lang, favorites, reviewKeys]);
   const { map: zhMap, settled: zhMapSettled, failed: zhMapFailed } = useZhMap(DATA, zhNeeded);
   useEffect(() => { try { localStorage.setItem("ketiklab-zh-step", zhStep); } catch { /* ignore */ } }, [zhStep]);
+  // how the focused control got its focus (as ZhSteps' pointerFocus does): a button the learner tabbed
+  // to keeps its SPACE, one that was merely clicked still lets SPACE mean "any key". A ref, not a variable
+  // of the effect: the effect re-subscribes when 本章词表 opens or closes, and a flag inside it forgot
+  // that the ☰ the focus came back to had been clicked, so SPACE there reopened the list instead of
+  // starting the card while ZhSteps, remembering the click, passed a 认读 word on the same key
+  const keyByPointer = useRef(false);
   useEffect(() => {
-    // how the focused control got its focus (as ZhSteps does): a button the learner tabbed
-    // to keeps its SPACE, one that was merely clicked still lets SPACE mean "any key"
-    let byPointer = false;
-    const down = () => { byPointer = true; };
+    const down = () => { keyByPointer.current = true; };
     const onAnyKey = (e: KeyboardEvent) => {
-      if (e.key === "Tab") { byPointer = false; return; }
+      if (e.key === "Tab") { keyByPointer.current = false; return; }
       // with the language dialog or 本章词表 open its buttons hold focus; a key must not reach the word
       // behind it (start, continue or skip it)
       if (view !== "learn" || showLangSetup || chapterListOpen) return;
@@ -889,7 +892,7 @@ export default function Home() {
       if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable)) return;
       // SPACE on a keyboard-focused button is that button's activation (下一章, 暂停, ★, a
       // ladder pill): swallowed here it did nothing, and ENTER was the only way to press it
-      if (e.key === " " && el && el !== document.body && el.closest("button, a, [role=button]") && !byPointer) return;
+      if (e.key === " " && el && el !== document.body && el.closest("button, a, [role=button]") && !keyByPointer.current) return;
       // ENTER skips, as the card says, also after Escape or a control click took the focus
       // out of the box; a focused button or link keeps its own ENTER, and the zh rungs
       // without the App box handle theirs
