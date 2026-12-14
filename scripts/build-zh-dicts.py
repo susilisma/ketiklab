@@ -15,11 +15,26 @@ Glosses come from the open wordnets, linked through ILI:
 
 Quality gates, learned the hard way on the English pipeline:
   1. two to four characters — single characters are too polysemous to gloss,
-  2. at most three senses, and the headword must head its first sense,
+  2. at most three senses,
   3. both an English and an Indonesian gloss must exist for the SAME synset,
   4. the Indonesian gloss is picked by Indonesian corpus frequency, because
      Wordnet Bahasa lemma order is not meaningful,
   5. proper nouns and multi-word lemmas are dropped.
+
+Gate 2 used to add "and the headword must head its first sense", which threw away
+more words than it kept: of the 6000 most frequent Chinese words, 938 came through
+and 918 were dropped by that rule alone. omw-cmn stores Chinese DEFINITIONS as
+lemmas, so lemmas[0] is often a phrase no one would type — 孩子 lost "child" to
+儿子或女儿, 官员 lost "official" to 做负责人或行使特殊使命的人, 工资 lost "wage" to
+作报偿的东西 — and 国家, 政府, 孩子, 城市, 市场, 自由, 技术, 电影 and 认为 were all
+missing from a site that teaches Chinese. The rule contradicted gate 4, which
+already states that wordnet lemma order is not meaningful.
+
+Membership in the synset is now enough, so near-synonyms both come through:
+妈妈 and 母亲, 老师 and 教师, 以为 and 认为. They share a leading gloss, which is
+fine — the practice card prints the answer (src/App.tsx letterVisible), so two
+cards cueing alike are still never ambiguous, and scripts/check-gloss-collisions.py
+reports such overlaps without blocking a word.
 
 Usage: python3 scripts/build-zh-dicts.py
 """
@@ -110,7 +125,7 @@ def main():
         chosen = None
         for syn in senses:
             lemmas = [l.split("+")[0].strip() for l in syn.lemmas()]
-            if not lemmas or lemmas[0] != word:      # must HEAD the synset
+            if not lemmas:                           # a synset with no lemma is broken
                 continue
             ili = syn.ili if isinstance(syn.ili, str) else (syn.ili.id if syn.ili else None)
             if not ili:

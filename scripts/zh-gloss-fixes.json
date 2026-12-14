@@ -17840,5 +17840,81 @@
    "mengkhayalkan"
   ],
   "def": "form a mental image of something"
+ },
+ "必须": {
+  "trans": [
+   "must",
+   "have to"
+  ],
+  "idtrans": [
+   "harus",
+   "wajib"
+  ],
+  "def": "be obliged to do something"
+ },
+ "重要": {
+  "trans": [
+   "important",
+   "significant"
+  ],
+  "idtrans": [
+   "penting",
+   "utama"
+  ],
+  "def": "mattering a great deal"
+ },
+ "只有": {
+  "trans": [
+   "only"
+  ],
+  "idtrans": [
+   "hanya",
+   "cuma"
+  ],
+  "def": "and nothing or no one else"
+ },
+ "学习": {
+  "trans": [
+   "study",
+   "learn"
+  ],
+  "idtrans": [
+   "belajar",
+   "mempelajari"
+  ],
+  "def": "take in knowledge or a skill"
+ },
+ "合作": {
+  "trans": [
+   "cooperate",
+   "cooperation"
+  ],
+  "idtrans": [
+   "kerja sama",
+   "bekerja sama"
+  ],
+  "def": "work together towards one end"
+ },
+ "严重": {
+  "trans": [
+   "serious",
+   "severe"
+  ],
+  "idtrans": [
+   "serius",
+   "parah"
+  ],
+  "def": "grave in degree or consequence"
+ },
+ "相信": {
+  "trans": [
+   "believe",
+   "trust"
+  ],
+  "idtrans": [
+   "percaya",
+   "mempercayai"
+  ],
+  "def": "accept something as true"
  }
 }
