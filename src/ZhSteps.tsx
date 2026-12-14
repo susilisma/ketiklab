@@ -4,6 +4,7 @@ import { errorBeep, keyClick } from "./sounds";
 export type ZhStep = "read" | "pinyin" | "choose" | "hanzi";
 export type UiLang = "zh" | "id" | "en";
 
+// the pill names; README.md and scripts/build-seo-pages.py name the rungs with these same words
 export const ZH_STEPS: { id: ZhStep; num: string; zh: string; idn: string; en: string }[] = [
   { id: "read", num: "1", zh: "认读", idn: "Kenali", en: "Recognize" },
   { id: "pinyin", num: "2", zh: "打拼音", idn: "Ketik pinyin", en: "Type pinyin" },

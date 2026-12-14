@@ -19,7 +19,7 @@ Counts as of 2026-09-15. New words are generated in batches, reviewed by hand, a
 | Meanings | One meaning line per word, in the language you pick: Chinese, Indonesian or English, or none for typing only. An English definition or the other languages are opt-in extras, and meanings can be hidden until you peek |
 | Word lists | **10 lists, nearly 18,000 words** (21,700+ across the site together with Words by Topic): 6 English exam lists — core / intermediate / advanced / academic (by Zipf frequency band), Business English and TOEFL — and 4 frequency lists: Chinese core / intermediate / advanced and Indonesian |
 | Readings | **160** texts in Chinese, Indonesian or English, typed line by line: public-domain classics plus two KetikLab practice pieces |
-| Chinese ladder | 认读 (read, pinyin printed **above** the character) → 打拼音 (type the pinyin) → 选汉字 (pick the character) → 输入法 (type it with your IME) |
+| Chinese ladder | **Recognize** (pinyin printed above the character) → **Type pinyin** → **Pick hanzi** → **IME typing** |
 | Memory | Spaced repetition on a 1 / 2 / 4 / 7 / 15 / 30 / 60 / 120-day ladder, a mistakes book, favourites, a learning calendar |
 | Account | Optional; progress lives in the browser. Stats, calendar, favourites, chapters and settings can be synced through an account; the review schedule travels by export / import |
 | Platform | A PWA: runs in any modern browser, installs to the home screen, works offline for the parts you have opened |
@@ -59,7 +59,7 @@ Data sources and licences for every word list are listed in [public/data/SOURCES
 - Satu baris arti per kata, dalam bahasa pilihanmu: Mandarin, Indonesia, atau Inggris, atau tanpa arti untuk latihan mengetik saja. Definisi Inggris atau bahasa lain bisa ditambahkan, dan arti bisa disembunyikan sampai kamu mengintip
 - **10 daftar kata, hampir 18.000 kata** (lebih dari 21.700 kata di seluruh situs): 6 daftar kata ujian bahasa Inggris — inti / lanjutan / tingkat atas / akademik (per pita frekuensi Zipf), Inggris bisnis, dan TOEFL — serta 4 daftar kata frekuensi: Mandarin inti / lanjutan / tingkat atas dan bahasa Indonesia
 - **160** bacaan yang diketik baris demi baris: karya klasik domain publik ditambah dua teks latihan buatan KetikLab
-- Tangga Mandarin empat langkah: **baca** (pinyin di atas hanzi) → **ketik pinyin** → **pilih hanzi** → **ketik dengan IME**
+- Tangga Mandarin empat langkah: **Kenali** (pinyin di atas hanzi) → **Ketik pinyin** → **Pilih hanzi** → **Ketik hanzi**
 - Pengulangan berjarak (1/2/4/7/15/30/60/120 hari), daftar kata yang salah, favorit, kalender belajar
 - Progres tersimpan di browser dan bisa diekspor/diimpor; akun dan sinkronisasi cloud bersifat opsional
 - PWA: langsung di browser, bisa dipasang di HP, bagian yang pernah dibuka bisa dipakai offline
