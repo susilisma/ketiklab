@@ -176,6 +176,10 @@
    "teknik",
    "cara",
    "metode"
+  ],
+  "trans": [
+   "technique",
+   "proficiency"
   ]
  },
  "公安": {
@@ -471,6 +475,11 @@
    "peringatan",
    "teguran",
    "nasihat"
+  ],
+  "trans": [
+   "warning",
+   "admonition",
+   "monition"
   ]
  },
  "发热": {
@@ -526,6 +535,11 @@
    "puncak",
    "titik puncak",
    "titik tertinggi"
+  ],
+  "trans": [
+   "peak",
+   "vertex",
+   "apex"
   ]
  },
  "和睦": {
@@ -1292,6 +1306,11 @@
   "idtrans": [
    "melonjak",
    "meningkat tajam"
+  ],
+  "trans": [
+   "surge",
+   "soar",
+   "zoom"
   ]
  },
  "吝啬": {
@@ -1320,6 +1339,11 @@
   "idtrans": [
    "kereta dorong",
    "troli"
+  ],
+  "trans": [
+   "cart",
+   "handcart",
+   "pushcart"
   ]
  },
  "掺和": {
@@ -1337,6 +1361,10 @@
   "idtrans": [
    "pemeriksa",
    "inspektur"
+  ],
+  "trans": [
+   "inspector",
+   "examiner"
   ]
  },
  "节俭": {
@@ -4830,6 +4858,10 @@
   "idtrans": [
    "jenius",
    "bakat"
+  ],
+  "trans": [
+   "genius",
+   "brilliance"
   ]
  },
  "宿舍": {
@@ -5566,6 +5598,11 @@
    "gejolak",
    "kekacauan",
    "pergolakan"
+  ],
+  "trans": [
+   "turmoil",
+   "agitation",
+   "excitement"
   ]
  },
  "理智": {
@@ -5573,6 +5610,11 @@
    "akal sehat",
    "rasional",
    "nalar"
+  ],
+  "trans": [
+   "reason",
+   "rationality",
+   "reasonableness"
   ]
  },
  "荒谬": {
@@ -5717,6 +5759,10 @@
   "idtrans": [
    "kekebalan",
    "imunitas"
+  ],
+  "trans": [
+   "immunity",
+   "unsusceptibility"
   ]
  },
  "出场": {
@@ -8459,6 +8505,11 @@
  "恶作剧": {
   "idtrans": [
    "kejahilan"
+  ],
+  "trans": [
+   "prank",
+   "antic",
+   "joke"
   ]
  },
  "技师": {
@@ -8768,6 +8819,11 @@
    "suvenir",
    "cendera mata",
    "kenang-kenangan"
+  ],
+  "trans": [
+   "souvenir",
+   "keepsake",
+   "token"
   ]
  },
  "铃声": {
@@ -9613,6 +9669,11 @@
   "idtrans": [
    "apotek",
    "toko obat"
+  ],
+  "trans": [
+   "pharmacy",
+   "drugstore",
+   "chemist's"
   ]
  },
  "迁居": {
@@ -9797,6 +9858,11 @@
  "跳伞": {
   "idtrans": [
    "terjun payung"
+  ],
+  "trans": [
+   "parachute",
+   "chute",
+   "jump"
   ]
  },
  "逃生": {
@@ -10278,6 +10344,11 @@
   "idtrans": [
    "berlalu",
    "berlalunya waktu"
+  ],
+  "trans": [
+   "pass",
+   "elapse",
+   "lapse"
   ]
  },
  "赛道": {
@@ -10525,6 +10596,11 @@
  "下马": {
   "idtrans": [
    "turun dari kuda"
+  ],
+  "trans": [
+   "dismount",
+   "unhorse",
+   "light"
   ]
  },
  "从属": {
@@ -10927,7 +11003,11 @@
    "berlawanan arah",
    "kebalikan"
   ],
-  "def": "in the opposite or reverse direction"
+  "def": "in the opposite or reverse direction",
+  "trans": [
+   "reverse",
+   "invert"
+  ]
  },
  "哮喘": {
   "idtrans": [
@@ -10998,6 +11078,11 @@
   "idtrans": [
    "pertanda",
    "firasat"
+  ],
+  "trans": [
+   "sign",
+   "augury",
+   "foretoken"
   ]
  },
  "下雪": {
@@ -12284,6 +12369,10 @@
   "idtrans": [
    "melambaikan tangan",
    "melambai"
+  ],
+  "trans": [
+   "wave",
+   "beckon"
   ]
  },
  "豆类": {
@@ -12473,6 +12562,11 @@
    "harum",
    "wangi",
    "semerbak"
+  ],
+  "trans": [
+   "fragrance",
+   "aroma",
+   "perfume"
   ]
  },
  "凶恶": {
@@ -12783,6 +12877,11 @@
    "pabrik senjata",
    "gudang senjata",
    "arsenal"
+  ],
+  "trans": [
+   "arsenal",
+   "armory",
+   "armoury"
   ]
  },
  "卷发": {
@@ -12818,6 +12917,10 @@
   "idtrans": [
    "pramuniaga",
    "penjaga toko"
+  ],
+  "trans": [
+   "clerk",
+   "salesclerk"
   ]
  },
  "大灾难": {
@@ -13740,6 +13843,11 @@
   "idtrans": [
    "unggul",
    "mendominasi"
+  ],
+  "trans": [
+   "dominate",
+   "predominate",
+   "rule"
   ]
  },
  "反光": {
@@ -15692,6 +15800,11 @@
   "idtrans": [
    "membesar-besarkan",
    "melebih-lebihkan"
+  ],
+  "trans": [
+   "exaggerate",
+   "overstate",
+   "overdraw"
   ]
  },
  "收买": {
@@ -16518,6 +16631,11 @@
    "bayangan semu",
    "ilusi",
    "fatamorgana"
+  ],
+  "trans": [
+   "phantom",
+   "apparition",
+   "phantasm"
   ]
  },
  "波段": {
@@ -16690,7 +16808,11 @@
   ]
  },
  "对立面": {
-  "def": "the opposite or antithesis of something"
+  "def": "the opposite or antithesis of something",
+  "trans": [
+   "opposite",
+   "inverse"
+  ]
  },
  "喷出": {
   "idtrans": [
@@ -16824,6 +16946,11 @@
    "miskin",
    "melarat",
    "papa"
+  ],
+  "trans": [
+   "deprivation",
+   "privation",
+   "want"
   ]
  },
  "涉猎": {
@@ -17796,6 +17923,11 @@
   "idtrans": [
    "khalayak",
    "massa"
+  ],
+  "trans": [
+   "public",
+   "populace",
+   "world"
   ]
  },
  "优先": {
@@ -17803,6 +17935,11 @@
    "prioritas",
    "utama",
    "keutamaan"
+  ],
+  "trans": [
+   "priority",
+   "precedence",
+   "precedency"
   ]
  },
  "思索": {
@@ -17916,5 +18053,1644 @@
    "mempercayai"
   ],
   "def": "accept something as true"
+ },
+ "看到": {
+  "trans": [
+   "spot",
+   "descry",
+   "espy"
+  ]
+ },
+ "相当": {
+  "trans": [
+   "correspond",
+   "equate"
+  ]
+ },
+ "名称": {
+  "trans": [
+   "designation",
+   "appellation",
+   "denomination"
+  ]
+ },
+ "预测": {
+  "trans": [
+   "forecast",
+   "prognosis"
+  ]
+ },
+ "补充": {
+  "trans": [
+   "replenishment",
+   "refilling",
+   "replacement"
+  ]
+ },
+ "配合": {
+  "trans": [
+   "cooperate",
+   "collaborate"
+  ]
+ },
+ "黑色": {
+  "trans": [
+   "black",
+   "lightlessness",
+   "blackness"
+  ]
+ },
+ "候选人": {
+  "trans": [
+   "candidate",
+   "campaigner",
+   "nominee"
+  ]
+ },
+ "典型": {
+  "trans": [
+   "example",
+   "exemplar",
+   "model"
+  ]
+ },
+ "对手": {
+  "trans": [
+   "opponent",
+   "adversary",
+   "antagonist"
+  ]
+ },
+ "恐惧": {
+  "trans": [
+   "dread",
+   "apprehension",
+   "apprehensiveness"
+  ]
+ },
+ "人性": {
+  "trans": [
+   "humanity",
+   "humanness",
+   "manhood"
+  ]
+ },
+ "机器人": {
+  "trans": [
+   "robot",
+   "automaton",
+   "golem"
+  ]
+ },
+ "陷入": {
+  "trans": [
+   "sink",
+   "slump"
+  ]
+ },
+ "赶紧": {
+  "trans": [
+   "hurry",
+   "haste",
+   "rush"
+  ]
+ },
+ "技巧": {
+  "trans": [
+   "technique",
+   "proficiency"
+  ]
+ },
+ "秩序": {
+  "trans": [
+   "order",
+   "orderliness"
+  ]
+ },
+ "揭露": {
+  "trans": [
+   "reveal",
+   "unwrap",
+   "disclose"
+  ]
+ },
+ "青少年": {
+  "trans": [
+   "teenager",
+   "adolescent",
+   "stripling"
+  ]
+ },
+ "遗产": {
+  "trans": [
+   "legacy",
+   "bequest"
+  ]
+ },
+ "灾难": {
+  "trans": [
+   "disaster",
+   "catastrophe"
+  ]
+ },
+ "过度": {
+  "trans": [
+   "excess",
+   "surfeit",
+   "overabundance"
+  ]
+ },
+ "玩具": {
+  "trans": [
+   "toy",
+   "plaything"
+  ]
+ },
+ "大厅": {
+  "trans": [
+   "hall",
+   "anteroom",
+   "antechamber"
+  ]
+ },
+ "注重": {
+  "trans": [
+   "heed",
+   "attentiveness",
+   "regard"
+  ]
+ },
+ "意志": {
+  "trans": [
+   "will",
+   "volition"
+  ]
+ },
+ "罪犯": {
+  "trans": [
+   "offender",
+   "wrongdoer"
+  ]
+ },
+ "露出": {
+  "trans": [
+   "reveal",
+   "unwrap",
+   "disclose"
+  ]
+ },
+ "港口": {
+  "trans": [
+   "harbor",
+   "seaport",
+   "haven"
+  ]
+ },
+ "看出": {
+  "trans": [
+   "spot",
+   "descry",
+   "espy"
+  ]
+ },
+ "酒吧": {
+  "trans": [
+   "bar",
+   "barroom",
+   "saloon"
+  ]
+ },
+ "缺少": {
+  "trans": [
+   "shortage",
+   "dearth",
+   "famine"
+  ]
+ },
+ "公约": {
+  "trans": [
+   "convention",
+   "conventionality",
+   "conventionalism"
+  ]
+ },
+ "灾害": {
+  "trans": [
+   "disaster",
+   "calamity",
+   "catastrophe"
+  ]
+ },
+ "毕业生": {
+  "trans": [
+   "graduate",
+   "alum",
+   "grad"
+  ]
+ },
+ "海岸": {
+  "trans": [
+   "coast",
+   "seashore",
+   "seacoast"
+  ]
+ },
+ "指南": {
+  "trans": [
+   "guide",
+   "guidebook"
+  ]
+ },
+ "支出": {
+  "trans": [
+   "spending",
+   "outgo",
+   "expenditure"
+  ]
+ },
+ "代表团": {
+  "trans": [
+   "delegation",
+   "deputation",
+   "commission"
+  ]
+ },
+ "一口": {
+  "trans": [
+   "bite",
+   "morsel",
+   "bit"
+  ]
+ },
+ "暗示": {
+  "trans": [
+   "imply",
+   "entail",
+   "mean"
+  ]
+ },
+ "精确": {
+  "trans": [
+   "precision",
+   "preciseness"
+  ]
+ },
+ "轰炸": {
+  "trans": [
+   "bomb",
+   "bombard"
+  ]
+ },
+ "制造业": {
+  "trans": [
+   "manufacturing",
+   "fabrication",
+   "manufacture"
+  ]
+ },
+ "夸张": {
+  "trans": [
+   "exaggerate",
+   "overstate",
+   "overdraw"
+  ]
+ },
+ "找出": {
+  "trans": [
+   "spot",
+   "descry",
+   "espy"
+  ]
+ },
+ "牧师": {
+  "trans": [
+   "minister",
+   "curate",
+   "parson"
+  ]
+ },
+ "社长": {
+  "trans": [
+   "chief",
+   "foreman",
+   "gaffer"
+  ]
+ },
+ "预备": {
+  "trans": [
+   "preparation",
+   "readiness",
+   "preparedness"
+  ]
+ },
+ "走过": {
+  "trans": [
+   "pass",
+   "surpass"
+  ]
+ },
+ "模范": {
+  "trans": [
+   "model",
+   "exemplar",
+   "example"
+  ]
+ },
+ "遗体": {
+  "trans": [
+   "corpse",
+   "cadaver",
+   "stiff"
+  ]
+ },
+ "泄露": {
+  "trans": [
+   "disclose",
+   "unwrap",
+   "reveal"
+  ]
+ },
+ "门槛": {
+  "trans": [
+   "threshold",
+   "doorsill",
+   "doorstep"
+  ]
+ },
+ "沿岸": {
+  "trans": [
+   "coast",
+   "seashore",
+   "seacoast"
+  ]
+ },
+ "回避": {
+  "trans": [
+   "evade",
+   "elude",
+   "bilk"
+  ]
+ },
+ "亲吻": {
+  "trans": [
+   "kiss",
+   "snog",
+   "buss"
+  ]
+ },
+ "康复": {
+  "trans": [
+   "recovery",
+   "convalescence",
+   "recuperation"
+  ]
+ },
+ "空白": {
+  "trans": [
+   "blank",
+   "lacuna"
+  ]
+ },
+ "楼梯": {
+  "trans": [
+   "staircase",
+   "stairway"
+  ]
+ },
+ "插入": {
+  "trans": [
+   "insert",
+   "tuck"
+  ]
+ },
+ "复苏": {
+  "trans": [
+   "revive",
+   "resuscitate"
+  ]
+ },
+ "报仇": {
+  "trans": [
+   "revenge",
+   "retaliation"
+  ]
+ },
+ "声誉": {
+  "trans": [
+   "reputation",
+   "repute"
+  ]
+ },
+ "滋味": {
+  "trans": [
+   "flavor",
+   "relish",
+   "flavour"
+  ]
+ },
+ "寒冷": {
+  "trans": [
+   "cold",
+   "coldness",
+   "frigidity"
+  ]
+ },
+ "冒犯": {
+  "trans": [
+   "offend",
+   "pique"
+  ]
+ },
+ "飞弹": {
+  "trans": [
+   "missile",
+   "projectile"
+  ]
+ },
+ "接吻": {
+  "trans": [
+   "kiss",
+   "snog",
+   "buss"
+  ]
+ },
+ "路过": {
+  "trans": [
+   "pass",
+   "surpass"
+  ]
+ },
+ "囚禁": {
+  "trans": [
+   "imprisonment",
+   "captivity",
+   "incarceration"
+  ]
+ },
+ "负债": {
+  "trans": [
+   "liability",
+   "indebtedness"
+  ]
+ },
+ "扩充": {
+  "trans": [
+   "extend",
+   "widen",
+   "broaden"
+  ]
+ },
+ "玩弄": {
+  "trans": [
+   "trifle",
+   "frivol"
+  ]
+ },
+ "复仇": {
+  "trans": [
+   "revenge",
+   "retaliation"
+  ]
+ },
+ "开花": {
+  "trans": [
+   "flowering",
+   "blossoming",
+   "florescence"
+  ]
+ },
+ "膝盖": {
+  "trans": [
+   "knee",
+   "stifle"
+  ]
+ },
+ "遗留": {
+  "trans": [
+   "leave",
+   "bequeath",
+   "will"
+  ]
+ },
+ "力争": {
+  "trans": [
+   "strive",
+   "endeavor",
+   "endeavour"
+  ]
+ },
+ "淹没": {
+  "trans": [
+   "flood",
+   "deluge",
+   "inundate"
+  ]
+ },
+ "关押": {
+  "trans": [
+   "imprisonment",
+   "captivity",
+   "incarceration"
+  ]
+ },
+ "审视": {
+  "trans": [
+   "survey",
+   "surveil",
+   "follow"
+  ]
+ },
+ "慰问": {
+  "trans": [
+   "comfort",
+   "consolation",
+   "solace"
+  ]
+ },
+ "突袭": {
+  "trans": [
+   "raid",
+   "foray",
+   "maraud"
+  ]
+ },
+ "辞去": {
+  "trans": [
+   "resign",
+   "vacate",
+   "renounce"
+  ]
+ },
+ "力求": {
+  "trans": [
+   "strive",
+   "endeavor",
+   "endeavour"
+  ]
+ },
+ "精度": {
+  "trans": [
+   "precision",
+   "preciseness"
+  ]
+ },
+ "耳机": {
+  "trans": [
+   "headphone",
+   "earphone",
+   "earpiece"
+  ]
+ },
+ "误导": {
+  "trans": [
+   "mislead",
+   "misinform"
+  ]
+ },
+ "诽谤": {
+  "trans": [
+   "slander",
+   "aspersion",
+   "calumny"
+  ]
+ },
+ "慈悲": {
+  "trans": [
+   "mercy",
+   "clemency",
+   "mercifulness"
+  ]
+ },
+ "画像": {
+  "trans": [
+   "image",
+   "effigy",
+   "simulacrum"
+  ]
+ },
+ "精密": {
+  "trans": [
+   "precision",
+   "preciseness"
+  ]
+ },
+ "融化": {
+  "trans": [
+   "melt",
+   "thaw",
+   "thawing"
+  ]
+ },
+ "多样性": {
+  "trans": [
+   "diversity",
+   "diverseness",
+   "multifariousness"
+  ]
+ },
+ "辣椒": {
+  "trans": [
+   "pepper",
+   "capsicum"
+  ]
+ },
+ "宽恕": {
+  "trans": [
+   "mercy",
+   "clemency",
+   "mercifulness"
+  ]
+ },
+ "摔倒": {
+  "trans": [
+   "tumble",
+   "topple",
+   "tip"
+  ]
+ },
+ "流感": {
+  "trans": [
+   "flu",
+   "influenza",
+   "grippe"
+  ]
+ },
+ "专长": {
+  "trans": [
+   "specialty",
+   "forte",
+   "metier"
+  ]
+ },
+ "颠倒": {
+  "trans": [
+   "reverse",
+   "reversion",
+   "reversal"
+  ]
+ },
+ "迷路": {
+  "trans": [
+   "stray",
+   "digress",
+   "divagate"
+  ]
+ },
+ "特长": {
+  "trans": [
+   "specialty",
+   "forte",
+   "metier"
+  ]
+ },
+ "目击者": {
+  "trans": [
+   "witness",
+   "spectator",
+   "viewer"
+  ]
+ },
+ "遵照": {
+  "trans": [
+   "compliance",
+   "conformity",
+   "conformation"
+  ]
+ },
+ "店员": {
+  "trans": [
+   "clerk",
+   "salesclerk"
+  ]
+ },
+ "接替": {
+  "trans": [
+   "replace",
+   "supplant",
+   "supersede"
+  ]
+ },
+ "斩首": {
+  "trans": [
+   "behead",
+   "decapitate",
+   "decollate"
+  ]
+ },
+ "孵化": {
+  "trans": [
+   "incubation",
+   "brooding"
+  ]
+ },
+ "陷害": {
+  "trans": [
+   "frame",
+   "ensnare",
+   "entrap"
+  ]
+ },
+ "扣留": {
+  "trans": [
+   "detain",
+   "confine"
+  ]
+ },
+ "扣除": {
+  "trans": [
+   "deduction",
+   "subtraction"
+  ]
+ },
+ "装作": {
+  "trans": [
+   "pretend",
+   "feign",
+   "sham"
+  ]
+ },
+ "额头": {
+  "trans": [
+   "forehead",
+   "brow"
+  ]
+ },
+ "暴政": {
+  "trans": [
+   "tyranny",
+   "absolutism",
+   "despotism"
+  ]
+ },
+ "涌入": {
+  "trans": [
+   "influx",
+   "inflow"
+  ]
+ },
+ "痊愈": {
+  "trans": [
+   "recover",
+   "recuperate",
+   "convalesce"
+  ]
+ },
+ "神明": {
+  "trans": [
+   "god",
+   "deity",
+   "divinity"
+  ]
+ },
+ "篡改": {
+  "trans": [
+   "manipulate",
+   "fudge",
+   "fake"
+  ]
+ },
+ "健身房": {
+  "trans": [
+   "gym",
+   "gymnasium"
+  ]
+ },
+ "冒充": {
+  "trans": [
+   "pretend",
+   "feign",
+   "sham"
+  ]
+ },
+ "名气": {
+  "trans": [
+   "reputation",
+   "repute"
+  ]
+ },
+ "撒尿": {
+  "trans": [
+   "pee",
+   "peeing",
+   "pissing"
+  ]
+ },
+ "墓碑": {
+  "trans": [
+   "tombstone",
+   "gravestone",
+   "headstone"
+  ]
+ },
+ "散播": {
+  "trans": [
+   "dissemination",
+   "dispersion",
+   "dispersal"
+  ]
+ },
+ "达成协议": {
+  "trans": [
+   "settle",
+   "reconcile",
+   "conciliate"
+  ]
+ },
+ "小便": {
+  "trans": [
+   "pee",
+   "peeing",
+   "pissing"
+  ]
+ },
+ "胸罩": {
+  "trans": [
+   "bra",
+   "brassiere",
+   "bandeau"
+  ]
+ },
+ "夜店": {
+  "trans": [
+   "nightclub",
+   "cabaret",
+   "club"
+  ]
+ },
+ "乐曲": {
+  "trans": [
+   "composition",
+   "opus",
+   "piece"
+  ]
+ },
+ "混杂": {
+  "trans": [
+   "mixture",
+   "assortment",
+   "miscellany"
+  ]
+ },
+ "阻断": {
+  "trans": [
+   "block",
+   "obstruct"
+  ]
+ },
+ "压倒": {
+  "trans": [
+   "overwhelm",
+   "overpower",
+   "overmaster"
+  ]
+ },
+ "逝去": {
+  "trans": [
+   "pass",
+   "elapse",
+   "lapse"
+  ]
+ },
+ "揭穿": {
+  "trans": [
+   "expose",
+   "debunk"
+  ]
+ },
+ "闹事": {
+  "trans": [
+   "riot",
+   "rioting"
+  ]
+ },
+ "先导": {
+  "trans": [
+   "forerunner",
+   "antecedent"
+  ]
+ },
+ "药房": {
+  "trans": [
+   "pharmacy",
+   "drugstore",
+   "chemist's"
+  ]
+ },
+ "汗水": {
+  "trans": [
+   "sweat",
+   "perspiration",
+   "sudor"
+  ]
+ },
+ "漩涡": {
+  "trans": [
+   "vortex",
+   "whirl",
+   "swirl"
+  ]
+ },
+ "嗜好": {
+  "trans": [
+   "preference",
+   "predilection",
+   "orientation"
+  ]
+ },
+ "旅店": {
+  "trans": [
+   "inn",
+   "hostel",
+   "hostelry"
+  ]
+ },
+ "迟疑": {
+  "trans": [
+   "hesitation",
+   "reluctance",
+   "hesitancy"
+  ]
+ },
+ "激增": {
+  "trans": [
+   "surge",
+   "soar",
+   "zoom"
+  ]
+ },
+ "咆哮": {
+  "trans": [
+   "roar",
+   "bellow"
+  ]
+ },
+ "弯腰": {
+  "trans": [
+   "bend",
+   "crouch",
+   "stoop"
+  ]
+ },
+ "悬浮": {
+  "trans": [
+   "hover",
+   "levitate"
+  ]
+ },
+ "考古学家": {
+  "trans": [
+   "archaeologist",
+   "archeologist"
+  ]
+ },
+ "选购": {
+  "trans": [
+   "shop",
+   "patronize",
+   "patronise"
+  ]
+ },
+ "盛宴": {
+  "trans": [
+   "feast",
+   "banquet"
+  ]
+ },
+ "冲浪": {
+  "trans": [
+   "surf",
+   "surfboard"
+  ]
+ },
+ "夜总会": {
+  "trans": [
+   "nightclub",
+   "cabaret",
+   "club"
+  ]
+ },
+ "消遣": {
+  "trans": [
+   "recreation",
+   "refreshment"
+  ]
+ },
+ "汇合": {
+  "trans": [
+   "merging",
+   "confluence",
+   "conflux"
+  ]
+ },
+ "穿衣": {
+  "trans": [
+   "dress",
+   "attire",
+   "garb"
+  ]
+ },
+ "剥离": {
+  "trans": [
+   "stripping",
+   "denudation",
+   "uncovering"
+  ]
+ },
+ "体格": {
+  "trans": [
+   "build",
+   "soma",
+   "figure"
+  ]
+ },
+ "不复存在": {
+  "trans": [
+   "disappear",
+   "vanish"
+  ]
+ },
+ "讲台": {
+  "trans": [
+   "podium",
+   "dais",
+   "pulpit"
+  ]
+ },
+ "鬼魂": {
+  "trans": [
+   "phantom",
+   "apparition",
+   "phantasm"
+  ]
+ },
+ "酒馆": {
+  "trans": [
+   "bar",
+   "barroom",
+   "saloon"
+  ]
+ },
+ "婚约": {
+  "trans": [
+   "engagement",
+   "betrothal",
+   "troth"
+  ]
+ },
+ "考古学": {
+  "trans": [
+   "archaeology",
+   "archeology"
+  ]
+ },
+ "储藏": {
+  "trans": [
+   "storage",
+   "repositing",
+   "reposition"
+  ]
+ },
+ "死尸": {
+  "trans": [
+   "corpse",
+   "cadaver",
+   "stiff"
+  ]
+ },
+ "不孕": {
+  "trans": [
+   "infertility",
+   "sterility"
+  ]
+ },
+ "锐利": {
+  "trans": [
+   "sharpness",
+   "acuteness",
+   "acuity"
+  ]
+ },
+ "藻类": {
+  "trans": [
+   "algae",
+   "alga"
+  ]
+ },
+ "振作": {
+  "trans": [
+   "rouse",
+   "bestir"
+  ]
+ },
+ "缄默": {
+  "trans": [
+   "quiet",
+   "quieten",
+   "hush"
+  ]
+ },
+ "阻隔": {
+  "trans": [
+   "block",
+   "obstruct"
+  ]
+ },
+ "前额": {
+  "trans": [
+   "forehead",
+   "brow"
+  ]
+ },
+ "抚慰": {
+  "trans": [
+   "comfort",
+   "consolation",
+   "solace"
+  ]
+ },
+ "杂乱": {
+  "trans": [
+   "disorder",
+   "disorderliness"
+  ]
+ },
+ "拍手": {
+  "trans": [
+   "clap",
+   "applaud",
+   "spat"
+  ]
+ },
+ "颓废": {
+  "trans": [
+   "decadence",
+   "degeneracy",
+   "degeneration"
+  ]
+ },
+ "海藻": {
+  "trans": [
+   "algae",
+   "alga"
+  ]
+ },
+ "胸膛": {
+  "trans": [
+   "chest",
+   "thorax",
+   "pectus"
+  ]
+ },
+ "沙丁鱼": {
+  "trans": [
+   "sardine",
+   "pilchard"
+  ]
+ },
+ "海鸥": {
+  "trans": [
+   "seagull",
+   "gull"
+  ]
+ },
+ "经得起": {
+  "trans": [
+   "withstand",
+   "defy",
+   "hold"
+  ]
+ },
+ "蕴涵": {
+  "trans": [
+   "imply",
+   "entail",
+   "mean"
+  ]
+ },
+ "阴间": {
+  "trans": [
+   "underworld",
+   "netherworld"
+  ]
+ },
+ "游艺": {
+  "trans": [
+   "recreation",
+   "refreshment"
+  ]
+ },
+ "无序": {
+  "trans": [
+   "disorder",
+   "disorderliness"
+  ]
+ },
+ "石灰": {
+  "trans": [
+   "lime",
+   "quicklime",
+   "calx"
+  ]
+ },
+ "高耸": {
+  "trans": [
+   "tower",
+   "loom",
+   "predominate"
+  ]
+ },
+ "旅社": {
+  "trans": [
+   "inn",
+   "hostel",
+   "hostelry"
+  ]
+ },
+ "不育": {
+  "trans": [
+   "infertility",
+   "sterility"
+  ]
+ },
+ "引证": {
+  "trans": [
+   "citation",
+   "quotation",
+   "quote"
+  ]
+ },
+ "中伤": {
+  "trans": [
+   "slander",
+   "aspersion",
+   "calumny"
+  ]
+ },
+ "避风港": {
+  "trans": [
+   "haven",
+   "seaport",
+   "harbor"
+  ]
+ },
+ "砍头": {
+  "trans": [
+   "behead",
+   "decapitate",
+   "decollate"
+  ]
+ },
+ "蠕动": {
+  "trans": [
+   "wriggle",
+   "writhe",
+   "wrestle"
+  ]
+ },
+ "敌手": {
+  "trans": [
+   "opponent",
+   "adversary",
+   "antagonist"
+  ]
+ },
+ "塌陷": {
+  "trans": [
+   "sink",
+   "slump"
+  ]
+ },
+ "大锅": {
+  "trans": [
+   "cauldron",
+   "caldron"
+  ]
+ },
+ "流汗": {
+  "trans": [
+   "sweating",
+   "perspiration",
+   "diaphoresis"
+  ]
+ },
+ "虚荣心": {
+  "trans": [
+   "vanity",
+   "conceit",
+   "self-love"
+  ]
+ },
+ "扭伤": {
+  "trans": [
+   "twist",
+   "wrench",
+   "pull"
+  ]
+ },
+ "文胸": {
+  "trans": [
+   "bra",
+   "brassiere",
+   "bandeau"
+  ]
+ },
+ "裂纹": {
+  "trans": [
+   "crack",
+   "crevice",
+   "cranny"
+  ]
+ },
+ "议价": {
+  "trans": [
+   "bargain",
+   "dicker"
+  ]
+ },
+ "地府": {
+  "trans": [
+   "underworld",
+   "netherworld"
+  ]
+ },
+ "甘露": {
+  "trans": [
+   "nectar",
+   "ambrosia"
+  ]
+ },
+ "闪避": {
+  "trans": [
+   "evade",
+   "elude",
+   "bilk"
+  ]
+ },
+ "猛增": {
+  "trans": [
+   "surge",
+   "soar",
+   "zoom"
+  ]
+ },
+ "鲜美": {
+  "trans": [
+   "delicious",
+   "delectable",
+   "luscious"
+  ]
+ },
+ "亲嘴": {
+  "trans": [
+   "kiss",
+   "snog",
+   "buss"
+  ]
+ },
+ "烦扰": {
+  "trans": [
+   "bother",
+   "annoyance",
+   "botheration"
+  ]
+ },
+ "准确度": {
+  "trans": [
+   "precision",
+   "preciseness"
+  ]
+ },
+ "抹掉": {
+  "trans": [
+   "erasure",
+   "expunction",
+   "expunging"
+  ]
+ },
+ "抽筋": {
+  "trans": [
+   "cramp",
+   "spasm"
+  ]
+ },
+ "擦掉": {
+  "trans": [
+   "erasure",
+   "expunction",
+   "expunging"
+  ]
+ },
+ "旅舍": {
+  "trans": [
+   "inn",
+   "hostel",
+   "hostelry"
+  ]
+ },
+ "门厅": {
+  "trans": [
+   "hall",
+   "anteroom",
+   "antechamber"
+  ]
+ },
+ "戏谑": {
+  "trans": [
+   "joke",
+   "antic",
+   "prank"
+  ]
+ },
+ "肃静": {
+  "trans": [
+   "quiet",
+   "quieten",
+   "hush"
+  ]
+ },
+ "歇息": {
+  "trans": [
+   "rest",
+   "respite",
+   "relief"
+  ]
+ },
+ "流连": {
+  "trans": [
+   "linger",
+   "tarry"
+  ]
+ },
+ "营业员": {
+  "trans": [
+   "clerk",
+   "salesclerk"
+  ]
+ },
+ "娱乐活动": {
+  "trans": [
+   "recreation",
+   "diversion"
+  ]
+ },
+ "越轨": {
+  "trans": [
+   "aberration",
+   "aberrance",
+   "aberrancy"
+  ]
+ },
+ "无菌": {
+  "trans": [
+   "sterility",
+   "asepsis",
+   "antisepsis"
+  ]
+ },
+ "烟熏": {
+  "trans": [
+   "smoke",
+   "fume"
+  ]
+ },
+ "炮手": {
+  "trans": [
+   "gunner",
+   "cannoneer"
+  ]
+ },
+ "打搅": {
+  "trans": [
+   "bother",
+   "annoy",
+   "rag"
+  ]
+ },
+ "机库": {
+  "trans": [
+   "hangar",
+   "airdock"
+  ]
+ },
+ "驼背": {
+  "trans": [
+   "hunchback",
+   "kyphosis",
+   "humpback"
+  ]
+ },
+ "棚子": {
+  "trans": [
+   "hut",
+   "hovel",
+   "hutch"
+  ]
+ },
+ "假造": {
+  "trans": [
+   "fake",
+   "fudge",
+   "manipulate"
+  ]
+ },
+ "前厅": {
+  "trans": [
+   "hall",
+   "anteroom",
+   "antechamber"
+  ]
+ },
+ "望见": {
+  "trans": [
+   "spot",
+   "descry",
+   "espy"
+  ]
+ },
+ "镣铐": {
+  "trans": [
+   "chains",
+   "irons"
+  ]
+ },
+ "前驱": {
+  "trans": [
+   "forerunner",
+   "antecedent"
+  ]
+ },
+ "因数": {
+  "trans": [
+   "factor",
+   "divisor"
+  ]
+ },
+ "裂口": {
+  "trans": [
+   "crack",
+   "crevice",
+   "cranny"
+  ]
+ },
+ "浸水": {
+  "trans": [
+   "flood",
+   "deluge",
+   "inundate"
+  ]
+ },
+ "盗窃罪": {
+  "trans": [
+   "theft",
+   "larceny",
+   "thievery"
+  ]
+ },
+ "发臭": {
+  "trans": [
+   "stink",
+   "reek"
+  ]
+ },
+ "安静下来": {
+  "trans": [
+   "quiet",
+   "quieten",
+   "hush"
+  ]
+ },
+ "茅屋": {
+  "trans": [
+   "hut",
+   "hovel",
+   "hutch"
+  ]
+ },
+ "音乐作品": {
+  "trans": [
+   "composition",
+   "opus",
+   "piece"
+  ]
+ },
+ "迷失方向": {
+  "trans": [
+   "stray",
+   "digress",
+   "divagate"
+  ]
+ },
+ "反叛者": {
+  "trans": [
+   "rebel",
+   "insurgent",
+   "insurrectionist"
+  ]
+ },
+ "透射": {
+  "trans": [
+   "transmission",
+   "transmittance"
+  ]
  }
 }
