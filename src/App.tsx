@@ -3415,7 +3415,7 @@ export default function Home() {
     [<kbd>ESC</kbd>, TX("暂停，离开打字框", "Jeda dan keluar dari kotak ketik", "Pause and leave the typing box", uiLang)],
     [<kbd>ENTER</kbd>, TX("跳过正在打的词：记为答错，10 分钟后进入间隔复习", "Lewati kata yang sedang diketik: dihitung salah, masuk Pengulangan Berjarak 10 menit lagi", "Skip the word you are typing: counted as missed, due in Spaced Review 10 minutes later", uiLang)],
     [<kbd>TAB</kbd>, TX("按住：显示隐藏的答案、发音或释义", "Tahan: tampilkan jawaban, lafal, atau arti yang disembunyikan", "Hold: show a hidden answer, pronunciation or meaning", uiLang)],
-    [<kbd>CTRL+SPACE</kbd>, TX("在打字框里重听发音（打拼音除外）", "Dengar lafal lagi di kotak ketik (kecuali Ketik pinyin)", "Hear the pronunciation again in the typing box (not on Type pinyin)", uiLang)],
+    [<kbd>CTRL+SPACE</kbd>, TX("重听发音", "Dengar lafal lagi", "Hear the pronunciation again", uiLang)],
     ...(zhNeeded ? [
       [<><kbd>{TX("SPACE", "SPASI", "SPACE", uiLang)}</kbd> <kbd>ENTER</kbd></>, TX("认读：认识了，下一个", "Kenali: sudah paham, lanjut", "Recognize: got it, next", uiLang)],
       [<><kbd>1</kbd>–<kbd>4</kbd></>, TX("选汉字：选对应位置的选项", "Pilih hanzi: pilih opsi di urutan itu", "Pick hanzi: choose the option in that position", uiLang)],

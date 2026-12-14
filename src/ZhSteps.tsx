@@ -341,6 +341,8 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
     const on = (e: KeyboardEvent) => {
       if (e.key === "Tab") return;
       if (e.key !== " " && e.key !== "Enter") return;
+      // Ctrl/Cmd+Space is the replay, not the pass (see the pinyin box below)
+      if (e.key === " " && (e.ctrlKey || e.metaKey) && !e.repeat) { e.preventDefault(); onSpeak(); return; }
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
       const t = e.target instanceof HTMLElement ? e.target : null;
       // fields, dialogs and a control the learner tabbed to keep their own keys;
@@ -428,6 +430,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
   useEffect(() => {
     if (step !== "choose" || !active) return;
     const onKey = (e: KeyboardEvent) => {
+      if (e.key === " " && (e.ctrlKey || e.metaKey) && !e.repeat) { e.preventDefault(); onSpeak(); return; }
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.key < "1" || e.key > "4") return;
       const el = document.activeElement as HTMLElement | null;
       if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable || el.closest("[role=dialog]"))) return;
@@ -522,6 +525,9 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
         // a Chinese input method on had the ENTER that committed a candidate skip the word with a
         // lapse, and TAB reveal the answer and count a miss
         if (e.nativeEvent.isComposing || e.key === "Process" || e.keyCode === 229) return;
+        // Ctrl/Cmd+Space replays the word, as in the App's box: a read the learner asked for, so autoSpeak
+        // does not gate it. With auto-play off these rungs had no keyboard way to hear the word
+        if (e.key === " " && (e.ctrlKey || e.metaKey)) { e.preventDefault(); onSpeak(); return; }
         // Shift+TAB and Escape leave the box, so the page stays reachable by keyboard
         // TAB only shows the answer, as it does in the App's box at 输入法 and on Latin words: a peek is
         // never scored. It used to count as a miss here — an SRS lapse, a 错词本 entry and the word
