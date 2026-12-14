@@ -143,7 +143,7 @@ td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 
     <section class="card wide">
       <h2>创始会员席位</h2>
-      <p class="note">数字来自 public/data/pay.json，卖出一席改一次即可</p>
+      <p class="note">数字来自 src/data/pay.json，卖出一席改一次即可</p>
       <div id="seats"></div>
     </section>
   </div>
@@ -305,11 +305,11 @@ async function load() {
     return;
   }
 
-  // the queue is repo-only so GitHub is its only source; each of these degrades to
-  // "unknown" on its own card rather than failing the load
+  // the queue and pay.json are repo-only, so GitHub is their only source; each of these
+  // degrades to "unknown" on its own card rather than failing the load
   const [queue, pay, hist] = await Promise.all([
     getJson(null, "queue/words.json").catch(() => null),
-    getJson("pay.json", "public/data/pay.json").catch(() => ({})),
+    getJson(null, "src/data/pay.json").catch(() => ({})),
     getJson("history.json", "public/data/history.json").catch(() => []),
   ]);
   const seats = pay.seatsTaken || 0, SEATS = 300, PRICE = 249000;

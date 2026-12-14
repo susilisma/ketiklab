@@ -148,9 +148,6 @@ self.addEventListener("fetch", (e) => {
     })));
     return;
   }
-  // Payment details are edited in place between deploys and must never be served
-  // stale, so they skip the worker entirely (the page fetches them with no-store)
-  if (url.pathname.endsWith("/pay.json")) return;
   // a cache-busting query wants the network copy; caching each would store a fresh ~1MB words.json
   if (url.pathname.includes("/data/") && url.search) return;
   // Content JSON: stale-while-revalidate (instant + refreshes in background)
