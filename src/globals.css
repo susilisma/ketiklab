@@ -234,65 +234,6 @@
 .word-card.zh-compact .zh-pinbox{gap:13px}
 .word-card.zh-compact .ime-input{margin-top:14px}
 .word-card.zh-compact .hint{margin-top:14px}
-/* ---- membership & referral ---- */
-.member-view{display:flex;flex-direction:column;gap:14px;max-width:940px;margin:0 auto}
-.member-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 26px;box-shadow:var(--shadow)}
-.member-card.offer{border-color:color-mix(in srgb,var(--purple) 35%,var(--line));background:linear-gradient(180deg,var(--purple-soft) 0,var(--surface) 130px)}
-.offer-head{display:flex;align-items:center;gap:14px}
-.offer-head .crown{width:44px;height:44px;border-radius:13px;background:var(--purple);color:#fff;display:grid;place-items:center;font-size:19px}
-.offer-head b{display:block;font-size:19px}
-.offer-head small{color:var(--muted);font-size:12px}
-.offer-price{display:flex;align-items:baseline;gap:10px;margin:20px 0 12px}
-.offer-price b{font-size:38px;letter-spacing:-1px}
-.offer-price span{color:var(--muted);font-size:12px}
-.seat-bar{height:7px;border-radius:6px;background:var(--line);overflow:hidden}
-.seat-bar i{display:block;height:100%;background:var(--purple);border-radius:6px;transition:width .4s}
-.seat-note{font-size:12px;color:var(--muted);margin:8px 0 18px}
-.feature-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:9px 20px}
-.feature-list li{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;line-height:1.5}
-.feature-list i{font-style:normal;color:var(--purple);font-weight:800;flex:0 0 auto}
-.offer-cta{margin-top:22px;width:100%;border:0;border-radius:13px;background:var(--purple);color:#fff;padding:14px;font-size:15px;font-weight:700;box-shadow:0 10px 22px color-mix(in srgb,var(--purple) 32%,transparent)}
-.offer-hint{font-size:12px;color:var(--muted);margin:10px 0 0;text-align:center}
-.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
-.card-head b{display:block;font-size:16px}
-.card-head small{color:var(--muted);font-size:12px}
-.pill{background:var(--purple-soft);color:var(--purple);border-radius:999px;padding:5px 12px;font-size:11px;font-weight:700;white-space:nowrap}
-.ref-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:14px}
-.ref-grid label small{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
-.copy-row{display:flex;gap:8px}
-.copy-row input{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;padding:10px 12px;font-size:13px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.copy-row button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;padding:0 15px;font-size:12px;font-weight:650;white-space:nowrap}
-.copy-row button:hover{border-color:var(--purple);color:var(--purple)}
-.ref-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
-.ref-stats .stat{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:14px}
-.ref-stats .stat i{font-style:normal;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:15px;background:#e5f8ef;color:#278360}
-.ref-stats .stat.amber i{background:#fdf1dc;color:#a1690f}
-.ref-stats .stat.blue i{background:#e6effc;color:#2f6bbd}
-.dark .ref-stats .stat i{background:#1f3a2e}
-.dark .ref-stats .stat.amber i{background:#3a2f14}
-.dark .ref-stats .stat.blue i{background:#1c2a40}
-.ref-stats .stat b{display:block;font-size:17px;letter-spacing:-.3px}
-.ref-stats .stat small{color:var(--muted);font-size:11px}
-.rule-table{width:100%;border-collapse:collapse}
-.rule-table td{padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-.rule-table td:last-child{text-align:right;font-weight:650}
-.rule-table tr:last-child td{border-bottom:0}
-.rule-note{font-size:12px;color:var(--muted);line-height:1.7;margin:14px 0 0}
-.empty-records{border:1px dashed var(--line);border-radius:13px;padding:34px;text-align:center;color:var(--muted);font-size:13px}
-.checkout{margin-top:16px;border:1px solid var(--line);border-radius:15px;padding:18px;background:var(--surface)}
-.checkout-ref{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px dashed color-mix(in srgb,var(--purple) 45%,var(--line));border-radius:12px;padding:12px 14px;background:var(--purple-soft)}
-.checkout-ref small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
-.checkout-ref b{font-size:16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.5px}
-.checkout-ref button,.pay-row button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:9px;padding:7px 13px;font-size:12px;font-weight:650;white-space:nowrap}
-.checkout-ref button:hover,.pay-row button:hover{border-color:var(--purple);color:var(--purple)}
-.checkout-lead{font-size:12.5px;color:var(--muted);line-height:1.7;margin:12px 0 4px}
-.pay-method{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
-.pay-method>small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:9px}
-.pay-method img{max-width:230px;width:100%;border-radius:12px;border:1px solid var(--line)}
-.pay-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 0;font-size:14px}
-.pay-row b{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:16px;letter-spacing:.5px}
-.pay-row span{color:var(--muted);font-size:13px}
-.wa-cta{display:block;margin-top:16px;text-align:center;text-decoration:none;background:#25d366;color:#fff;border-radius:12px;padding:13px;font-size:14px;font-weight:700}
 /* ---- focus mode: while typing, strip everything except the word ---- */
 /* idle width while sliding out: --sidebar-w is 0 in focus, and a 0-width box is a padding-wide sliver, not a slide */
 .app.focused .sidebar{visibility:hidden;opacity:0;transform:translateX(-100%);width:var(--sidebar-idle)}
@@ -492,7 +433,7 @@ select.meaning-pick{border:1.5px solid color-mix(in srgb,var(--purple) 45%,var(-
 /* 8px more for the header title: "Business & Work · 614" was 3px short of its count */
 .header-actions{gap:6px}
 /* 16px so iOS Safari does not zoom the page on focus; the invisible ghost input and the two selects trigger it too (.chapter-nav outranks the 12px floor below) */
-.ghost-input,.toolbar input,.acct-field input,.copy-row input,.reading-input-wrap textarea,.language select,.chapter-nav .chapter-select,select.meaning-pick{font-size:16px}
+.ghost-input,.toolbar input,.acct-field input,.reading-input-wrap textarea,.language select,.chapter-nav .chapter-select,select.meaning-pick{font-size:16px}
 }
 /* a fine-pointer window of 320–360px (a narrow desktop window, not a phone: the hint is the keyboard one) shows "Tekan tombol apa saja untuk mulai" beside the two 40px arrows, the select and the timer: the label had 65px at 320 with a 151-chapter list (105 at 360), the three lines "TEKAN TOMBOL / APA SAJA / UNTUK MULAI" need 113 with the live dot, and the clamp cut the fourth and fifth line ("…UNTUK" and no "MULAI"). No iOS zoom to guard against here, so the select text drops to 12px ("1/151" 65px, not 79), the two gaps close by 2px each, the label loses its .4px letter-spacing and the 13px dot (100px at 320 with 151 chapters: three lines of Inter), and with a wider system font (no webfont is shipped) it may take a fourth 12px line instead of losing words (48px: the row grows 8px only then). The bound is 371px, not 360: with a 130- or 151-chapter list the 16px select still crowded the label at 361–371 and "mulai" stayed cut; 372px and up are untouched */
 @media(max-width:371px) and (pointer:fine){.chapter-nav .chapter-select{font-size:12px}.session-meta{gap:6px}.session-meta .chapter-nav{gap:2px}.session-meta .live{display:none}.session-meta>span:first-child{letter-spacing:0;line-height:1;-webkit-line-clamp:4}}
@@ -512,7 +453,7 @@ select.meaning-pick{border:1.5px solid color-mix(in srgb,var(--purple) 45%,var(-
 .chart-card+.chart-card{margin-top:14px}
 @media(min-width:1280px){.panel:has(>.stats-top){display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.panel:has(>.stats-top)>.panel-head,.panel:has(>.stats-top)>.stats-top,.panel:has(>.stats-top)>.backup-row{grid-column:1/-1}.panel:has(>.stats-top)>.stats-top{margin-bottom:0}.panel:has(>.stats-top)>.chart-card,.panel:has(>.stats-top)>.backup-row{margin-top:0}}
 @media(max-width:1023px){.reading-layout{display:block}.reading-library{position:static;max-height:none;margin-bottom:12px}.reader-top,.passage-preview,.line-practice,.reader-footer{padding-left:20px;padding-right:20px}}
-@media(max-width:899px){.plan-layout,.feature-list,.ref-grid,.ref-stats{grid-template-columns:1fr}.member-card{padding:20px 16px}.offer-price b{font-size:clamp(28px,4vh,38px)}}
+@media(max-width:899px){.plan-layout{grid-template-columns:1fr}}
 @media(max-width:640px){
 .panel,.reading-panel{padding:16px var(--page-x) 32px}
 .toolbar input{flex:1 1 100%}
@@ -520,15 +461,14 @@ select.meaning-pick{border:1.5px solid color-mix(in srgb,var(--purple) 45%,var(-
 .reading-input-wrap{flex-wrap:wrap;gap:5px}.reading-input-wrap textarea{flex:1 1 100%}.reading-input-wrap button{flex:1}
 .review-summary{grid-template-columns:1fr 1fr}.review-summary .metric:last-child{grid-column:1/-1}
 .mistake-list>button{grid-template-columns:32px minmax(0,1fr);gap:2px 12px}.mistake-list>button span{grid-row:1/3}.mistake-list>button b,.mistake-list>button em{grid-column:2}.mistake-list>button b,.mistake-list>button em{white-space:normal;overflow-wrap:anywhere}.mistake-list>button i{display:none}
-.rule-table td:last-child{white-space:nowrap}
 }
 /* touch targets: pointer:coarse is about the input device, the width gate covers phones that misreport it */
 @media(pointer:coarse),(max-width:640px){
-.chapter,.round,.language,.primary,.chapter-nav button,.chapter-select,.mode-row button,.zh-ladder button,.zh-skip,.speech-unlock,.skip-btn,.reading-filters button,.category-tabs button,.global-toggle,.fav-source,.reader-top>button,.reading-input-wrap button,.review-banner button,.review-cta button,.chapter-actions button,.reading-complete>button,.setting button,.setting select,.acct-tabs button,.acct-link,.acct-btn,.acct-typo,.checkout-ref button,.pay-row button,.copy-row button,.backup-btns button,.import-btn,.lang-modal-cancel,.lang-modal-save{min-height:var(--touch)}
+.chapter,.round,.language,.primary,.chapter-nav button,.chapter-select,.mode-row button,.zh-ladder button,.zh-skip,.speech-unlock,.skip-btn,.reading-filters button,.category-tabs button,.global-toggle,.fav-source,.reader-top>button,.reading-input-wrap button,.review-banner button,.review-cta button,.chapter-actions button,.reading-complete>button,.setting button,.setting select,.acct-tabs button,.acct-link,.acct-btn,.acct-typo,.backup-btns button,.import-btn,.lang-modal-cancel,.lang-modal-save{min-height:var(--touch)}
 .chapter-nav button,.lang-modal-close{width:var(--touch);height:var(--touch)}.chapter-nav button{border-radius:10px}.session-meta .chapter-select{min-width:var(--touch)}.acct-link{display:inline-flex;align-items:center}.profile>span{width:40px;height:40px}
 }
 /* 12px type floor: existing letter-spacing stays; vocabulary.css (imported later) carries its own */
-.chapter small,.session-meta,.sound,.hint,.meanings small,.word-card.zh-compact .meanings small,.metric span,.mini-progress span,.profile small,.panel-head span,.vocab-card>span,.vocab-card p,.mistake-list i,.reading-heading>div:first-child>span,.reading-filters button,.reading-library-title span,.piece-language,.reading-list small,.reading-list em,.reader-top>div>span,.reader-top p,.reader-top>button,.passage-preview p>span,.line-meta,.reading-input-wrap button,.typing-help,.reader-footer>p,.reader-footer>div,.reading-complete>small,.reading-complete p,.reading-complete>div small,.reading-complete>button,.goal-card>span,.week span,.week small,.setting p,.nav-badge,.review-cta small,.lang-card small,.lang-card span,.zh-go i,.zh-skip,.zh-ladder button i,.mode-group>span,.mode-row button,.mode-row em,.chapter-nav b,.chapter-select,.finish-wrong small,.heat-legend,.backup-row small,.reading-group-head span,.reading-group-head em,.reading-chevron,.res-src,.dict-card p,.dict-card small,.library-section-title span,.offer-price span,.pill,.ref-grid label small,.ref-stats .stat small,.checkout-ref small,.pay-method>small,.acct-field span,.acct-who small,.type-veil b,.speech-unlock,.bars small{font-size:12px}
+.chapter small,.session-meta,.sound,.hint,.meanings small,.word-card.zh-compact .meanings small,.metric span,.mini-progress span,.profile small,.panel-head span,.vocab-card>span,.vocab-card p,.mistake-list i,.reading-heading>div:first-child>span,.reading-filters button,.reading-library-title span,.piece-language,.reading-list small,.reading-list em,.reader-top>div>span,.reader-top p,.reader-top>button,.passage-preview p>span,.line-meta,.reading-input-wrap button,.typing-help,.reader-footer>p,.reader-footer>div,.reading-complete>small,.reading-complete p,.reading-complete>div small,.reading-complete>button,.goal-card>span,.week span,.week small,.setting p,.nav-badge,.review-cta small,.lang-card small,.lang-card span,.zh-go i,.zh-skip,.zh-ladder button i,.mode-group>span,.mode-row button,.mode-row em,.chapter-nav b,.chapter-select,.finish-wrong small,.heat-legend,.backup-row small,.reading-group-head span,.reading-group-head em,.reading-chevron,.res-src,.dict-card p,.dict-card small,.library-section-title span,.acct-field span,.acct-who small,.type-veil b,.speech-unlock,.bars small{font-size:12px}
 
 /* The first-visit dialog is taller than a phone screen (1209px against 812px on a 375x812
    screen), so its Save button sat 349px below the fold — and it is disabled until the meaning
