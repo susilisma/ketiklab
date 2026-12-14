@@ -22,10 +22,10 @@
    "fingerprint": "trio-gloss-quality",
    "title": "build-trio-queue.py 释义错误率 8–22%（09-15 第一次运行已改脚本并校订在线数据）",
    "priority": "P1",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "c215271, c6a6b33, d490583",
-   "reason": "脚本门槛两次收紧后，沙箱实跑的批次仍约 1/5 错（lack→kemauan、resemble→bersamaan、eminent→terbilang）；候选池也只剩 27 词。日程已停，手动跑后需人工审 queue/words.json。在线词条门槛复核清单见 reports/gloss-candidates-2026-09-15.md ｜ 11-05 复验仍在：Daily word batch 保持暂停，今日未 dispatch ｜ 11-15 复验仍在：Daily word batch 保持暂停，今日未 dispatch",
-   "date": "2026-09-15"
+   "reason": "12-14 主人授权自定：每日词批量保持暂停；恢复之前先把生成器修好。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "seo-url-params-ignored",
@@ -195,17 +195,17 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "已确认只影响云端且下一次推送自愈；彻底修需 version 列（schema 变更，主人定） ｜ 11-04 复验仍在：D 代码 ｜ 11-05 复验仍在：D 代码 ｜ 11-06 复验仍在：D 代码 ｜ 11-09 复验仍在：D 代码 cloud.ts:474–488 ｜ 11-11 复验仍在：D s24 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D h11 ｜ 11-15 复验仍在：D：代码 + 手动推送场景（见 manual-push-no-generation-guard） ｜ 11-17 复验仍在：D ｜ 11-19 复验仍在：D s04：标签 A 过期读写掉 C 的收藏 ｜ 11-20 复验仍在：D s04 b 两设备 ｜ 11-22 复验仍在：D ｜ 11-24 复验仍在：D：代码未变 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D autopush：B 设备在 A 读取期间写的星在 A upsert 后丢失 ｜ 12-02 复验：D 代码读，未变 ｜ 12-03 复验仍在：D cloud.ts 读-合并-写无版本；2026-12-04 复验仍在 ｜ 12-05 复验仍在：D 代码 cloud.ts:606→619 无版本检查 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：D（mock 10 脚本 403 检查）",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "site-yml-shared-concurrency-group",
    "title": "build 与 deploy 同在并发组 site，pending build 理论上可被挤掉",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "理论风险、无实证；改 workflow 结构建议主人确认 ｜ 11-14 复验仍在：E ｜ 11-15 复验仍在：E：site.yml:101-103 / 132-134 ｜2026-11-21 复验仍在 ｜ 11-25 复验仍在 ｜ 12-06 复验仍在",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "0db6c44",
+   "reason": "12-14 优化批（opt/w5-workflows）修复，已入 main 44b1eb3：2e045e3. build and deploy now have separate groups, site-build and site-deploy, each shared by every run. Builds run one at a time and check out main's tip, so a build that replaces a pending one always builds a newer main that includes the replaced run's commit. Deploys enter their group in build order. In the old shared site group, a deploy that became ready could cancel a newer run's pending bu",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "readings-duplicate-jingyesi",
@@ -292,10 +292,10 @@
    "fingerprint": "dead-ui-strings-member-chapter",
    "title": "UI 字典残留 member/chapter/prompt 与 View 'member'",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "无渲染影响，本次未动 ｜ 10-15 F2 复验仍在：member 导航字符串「会员 / Anggota / Membership」与 View 类型仍在 bundle 中（不渲染） ｜ 11-04 复验仍在：B ｜ 11-05 复验仍在：B：bundle 会员 / Anggota / Membership 各 1，不渲染 ｜ 11-06 复验仍在：B ｜ 11-09 复验仍在：B bundle 会员 / Anggota / Membership 各 1 不渲染 ｜ 11-11 复验仍在：B ｜ 11-14 复验仍在：B ｜ 11-15 复验仍在：B：bundle 会员 / Anggota / Membership 各 1 不渲染 ｜ 11-17 复验仍在：B ｜ 11-19 复验仍在：B/F：View 含 member，UI.member/prompt/chapter 无读取，bundle 各 1 处 ｜ 11-20 复验仍在：B 代码/复现 ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：B ｜ 11-23 复验仍在：F：member 三语仍在字典与 bundle，未渲染 ｜ 11-24 复验仍在：F：UI.member 仍打进 bundle，Membership.tsx 无引用 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：B/F 复验 ｜ 12-01 复验仍在：F bundle 含 UI.member 未渲染 ｜ 12-03 复验仍在：F dist 会员/Membership/Anggota 各 1，不渲染；2026-12-04 复验仍在 ｜ 12-05 复验仍在：B / F：View \"member\"、bundle 会员 / Anggota / Membership 各 1 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "104a38c",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：3e06988: removed member, prompt and chapter from UI.zh, UI.id and UI.en, and \"member\" from the View type, after checking that nothing reads t.member, t.prompt or t.chapter or uses \"member\" as a view. The three language arms still have the same 44 keys. NAV stays Exclude<View, \"account\">. Membership.tsx is untouched and still never mounted.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "touch-targets-contrast",
@@ -319,10 +319,10 @@
    "fingerprint": "recognize-step-counts-as-correct",
    "title": "认读步骤按空格算已学词与正确率",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "「已学词语」是否该计入认读由主人定；改法 1 行（line 895 包 if (!recognizeOnly)） ｜ 11-24 复验仍在：C：20 次 SPACE → 20 答对、150 WPM、0 SRS 行 ｜ 11-25 复验仍在 ｜ 11-28 复验仍在：C 复验",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "17a527d",
+   "reason": "12-14 优化批（opt/w6-grading）修复，已入 main 44b1eb3：Same commit 5c358a9, chapter side. advanceOrFinishChapter takes an 'answered' flag. The chapter tally (chDone) leaves out recognised-only words everywhere it is counted: the finishWord timer, both favourites done-window paths, the dictionary hand-over write, and the pending count in the position write. When nothing was answered, the finish card hides the words/misses line and the accuracy figure a",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "url-error-description-echo",
@@ -508,9 +508,9 @@
    "fingerprint": "due-today-means-due-now",
    "title": "「今日待复习」实为「此刻到期」（srs.ts getStats）",
    "priority": "P3",
-   "status": "needs-owner",
-   "reason": "改文案或按当天结束计算，由主人定｜10-07 F3 场景 I 再复现（22:00 练 08:00 开为 0） ｜2026-11-21 复验仍在 ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：C 复验 ｜ 12-07 复验仍在：C（165 检查）",
-   "date": "2026-11-25",
+   "status": "deferred",
+   "reason": "12-14 主人授权自定：到期按本地日界计：到期那天的 04:00。昨晚答的词今早就能复习；「今日待复习」数到今天结束；完成卡的「明天」按同一日界。改 srs.ts 并写测试。",
+   "date": "2026-12-14",
    "commit": ""
   },
   {
@@ -526,9 +526,9 @@
    "fingerprint": "reset-progress-never-reaches-cloud",
    "title": "「重置进度」只清本地，云端合并会把进度还回来；文案「仅保存在本设备」登录后不成立",
    "priority": "P3",
-   "status": "needs-owner",
-   "reason": "合并语义下无法删云端；改文案或加「同时清空云端」由主人定 ｜ 11-05 复验仍在：D：resetProgress 仅本地 ｜ 11-15 复验仍在：D：App.tsx:2790 仅本地 ｜ 12-07 复验仍在：D（mock 10 脚本 403 检查）",
-   "date": "2026-09-15",
+   "status": "deferred",
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14",
    "commit": ""
   },
   {
@@ -580,27 +580,27 @@
    "fingerprint": "prefers-color-scheme-ignored",
    "title": "系统深色模式首访仍浅色（只认 ketiklab-dark）",
    "priority": "P3",
-   "status": "needs-owner",
-   "reason": "2 行；是否跟随系统由主人定｜11-12 L 复验仍在 ｜ 11-15 复验仍在：B/L：源与产物 0 处 prefers-color-scheme；colorScheme:dark 模拟仍浅色；无处声称跟随系统 ｜ 11-17 复验仍在：B ｜2026-11-21 复验仍在 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：L ｜ 11-28 复验仍在：F/L 复验 ｜ 11-29 复验仍在 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-25",
-   "commit": ""
+   "status": "fixed",
+   "reason": "12-14 优化批（opt/w2-theme-a11y）修复，已入 main 44b1eb3：2fdda28. App.tsx splits the old state into savedDark (boolean|null from ketiklab-dark) and systemDark (matchMedia), with dark = savedDark ?? systemDark. A matchMedia change listener follows the system until the learner presses ☾/☀. The key is written only once savedDark is set (it used to be written on mount). The index.html inline script and the static SEO pages' inline script use the same rule (",
+   "date": "2026-12-14",
+   "commit": "d95686c"
   },
   {
    "fingerprint": "idle-veil-dims-meaning",
    "title": "「按任意键开始」遮罩期间发音行/释义标签 55% 透明度，对比度 2.18–2.78:1",
    "priority": "P3",
-   "status": "needs-owner",
-   "reason": "设计取舍 ｜ 11-14 复验仍在：E（2.23 / 2.78） ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F/L 复验 ｜ 11-29 复验已变：F：遮罩下释义 / 音标行 opacity .3（1.94 / 1.51 浅、2.55 / 1.66 深），语言标签 .55，比账本记的 55% 更暗 ｜ 12-01 复验仍在：F 2.23 / 2.78（与 11-29 同）",
-   "date": "2026-09-15",
-   "commit": ""
+   "status": "fixed",
+   "reason": "12-14 优化批（opt/w2-theme-a11y）修复，已入 main 44b1eb3：3f74623 + adef8d4. The veil rule is split. .target-word stays at .55 (large text: 3.86 light, 5.67 dark). .phonetic and .meanings>span go from .55 to .93. Muted text (pronunciation line, meaning labels, extra lines) went 2.24→4.63 light and 2.78→5.76 dark on --bg, and is 4.89/5.23 on --surface. Meaning text is 13+:1. The light floor is .919; .92 was raised to .93 because it rounded to 4.501 at 8 b",
+   "date": "2026-12-14",
+   "commit": "9e966a9, 2c7f8a2"
   },
   {
    "fingerprint": "trio-generator-exhausted",
    "title": "生成器扫完 8 万词只剩 27 个候选；耗尽后脚本 exit 1 会让 Daily word batch 变红",
    "priority": "P2",
-   "status": "needs-owner",
-   "reason": "日程已停；候选池需要新来源或人工批次 ｜ 11-28 复验仍在：E 复验",
-   "date": "2026-09-15",
+   "status": "deferred",
+   "reason": "12-14 主人授权自定：每日词批量保持暂停；恢复之前先把生成器修好。",
+   "date": "2026-12-14",
    "commit": ""
   },
   {
@@ -625,10 +625,10 @@
    "fingerprint": "open-source-wording-scope",
    "title": "首页/og/manifest 的「开源」修饰整个网站，而数据（含托福表）非开放授权",
    "priority": "P3",
-   "status": "needs-owner",
-   "reason": "许可措辞属主人；可改为「代码开源」 ｜ 11-05 复验仍在：B：「开源」仍修饰整站 ｜ 11-14 复验仍在：B ｜ 11-17 复验仍在：B ｜2026-11-21 复验仍在 ｜ 11-23 复验仍在：F：同上 ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：F index.html ×6 / manifest / README ×3 / SEO ｜ 12-06 复验仍在",
-   "date": "2026-11-25",
-   "commit": ""
+   "status": "fixed",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：Same commits as the item above (8912329 and 6d8d43a). On the homepage, og meta, web manifest and share image, 开源 / open source now describes only the code (MIT). The generated pages contain no other open-source wording; checked on a scratch dist.",
+   "date": "2026-12-14",
+   "commit": "1b17aac, 50e5d90"
   },
   {
    "fingerprint": "queue-doubtful-glosses",
@@ -940,10 +940,10 @@
    "fingerprint": "indonesian-json-colloquial-loans",
    "title": "indonesian.json 仍含口语英语借词 happy/full/live/nice/bye/list/quote/top/spot/thread/update/website/review/game/cup 等，释义为英文原义",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "是否算印尼语词汇由主人定（KBBI 未收，但印尼日常口语常用）；本次只删了 20 个纯英文词",
-   "date": "2026-09-16"
+   "reason": "12-14 主人授权自定：indonesian.json 撤下人名、党派、机构、品牌、地名词头，与全写重复的聊天缩写，以及有标准印尼语形式的纯英文词；按印尼语拼写的 KBBI 借词保留。词典印尼语行用日常印尼语形式，KBBI 收录但日常不用的马来倾向词照改。撤行同步 manifest 的 length / coverage 与 SOURCES.md。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-dicts-rebuild-for-def-clip",
@@ -967,10 +967,10 @@
    "fingerprint": "signout-global-scope-kills-other-devices",
    "title": "退出登录用 auth-js 默认 scope global，另一台设备一小时内被踢下线且不再自动同步（cloud.ts:98）",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "1 行 scope:\"local\"，但「退出是否退出所有设备」是产品决定 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D s1 ｜2026-11-21 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 12-07 复验仍在：D（mock 10 脚本 403 检查）",
-   "date": "2026-09-16"
+   "status": "fixed",
+   "commit": "02b5777",
+   "reason": "12-14 优化批（opt/w6-grading）修复，已入 main 44b1eb3：3359763: all three supabase.auth.signOut() calls in src/cloud.ts now pass { scope: \"local\" }: the main signOut() and the two deferred finishes of a pending sign-out (on the next load, and after a failed sign-in link). The deferred calls complete the same sign-out on this device, so left global they would still have signed out every device. Everything else is unchanged: the bounded push before sign",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "signout-drops-unpushed-minute",
@@ -994,19 +994,19 @@
    "fingerprint": "same-day-counts-max-not-sum",
    "title": "同一天两台设备各打 12 词，合并取 max=12 而非 24，目标/热力图偏低（cloud.ts:196-199）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "按设备分桶再求和约 20 行，属数据模型改动 ｜ 11-14 复验仍在：D h8（max） ｜2026-11-21 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 12-07 复验仍在：D（mock 10 脚本 403 检查）",
-   "date": "2026-09-16"
+   "reason": "12-14 主人授权自定：保持取最大值：不会多算；要相加得先按设备分开计数。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "first-link-cloud-langs-override-fresh-choice",
    "title": "新设备刚在首访对话框选好语言，登录合并后云端的 ketiklab-langs 覆盖之（cloud.ts:258）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "3 行：未绑定路径保留本机 ketiklab-langs ｜ 10-15 F4 单测复验仍在（cloud.ts:448-449） ｜ 10-16 F4 复验仍在 ｜ 10-23 F4 复验仍在 ｜ 10-24 F4 复验仍在（S2），建议改需要主人：applyMerged 注明「首次绑定取账号设置」，ketiklab-langs 是同步键，新设备都过强制对话框，若本机优先则账号语言永不到新设备；窄修法：仅当云端行无 ketiklab-langs 时取本机｜11-12 D 复验仍在 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D f2 ｜2026-11-21 复验仍在 ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 12-07 复验仍在：D（mock 10 脚本 403 检查）",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "replace-with-no-cloud-row-blanks-device",
@@ -1165,10 +1165,10 @@
    "fingerprint": "pinyin-tab-peek-scored",
    "title": "打拼音档按 TAB 看拼音记为一次错（onMiss → SRS 遗忘 + 错词本），而输入法档的 TAB 不计分（ZhSteps.tsx:198）",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "「不给偷看计分」是设计原则，但打拼音档的 TAB 是看答案；是否例外由主人定；提示文字也未说明 ENTER 跳过与 TAB 计错 ｜ 11-14 复验仍在：C R2 ｜ 11-17 复验仍在：A ｜2026-11-21 复验仍在 ｜ 11-24 复验仍在：C：TAB 后 zh:trio:no step −1，卡片列为错误 ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：C 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：C enter.cjs TAB 后 -1/1 ｜ 12-07 复验仍在：C（165 检查）",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "afe235c",
+   "reason": "12-14 优化批（opt/w6-grading）修复，已入 main 44b1eb3：b58fde3: TAB in the 打拼音 box (src/ZhSteps.tsx onKeyDown) now only calls setPeek(true). It no longer calls onMiss, onResume or the resume-bounce guard, so a peek is unscored and does not start the clock, the same as TAB in the App box at 输入法 and on Latin words. The IME composition guard above it is unchanged.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-tab-peek-stuck-on-blur",
@@ -1336,10 +1336,10 @@
    "fingerprint": "unfavourite-never-syncs",
    "title": "云端合并对 ketiklab-fav 取并集：取消收藏永远回不到云端，账户页永远提示「云端有本机没有的记录」（cloud.ts 207-214, 225-228）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "校验者确认行为，但「本机覆盖云端」会让另一台设备新加的收藏丢失；正确修法需删除墓碑（存储结构改动），与 chapters-max-merge-never-regresses 同类，由主人定 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 12-07 复验仍在：D（mock 10 脚本 403 检查）",
-   "date": "2026-09-17"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "fav-sub-frozen-in-snapshot-language",
@@ -1390,10 +1390,10 @@
    "fingerprint": "dark-white-on-purple-3.25",
    "title": "深色模式白字紫底按钮 3.25:1（认读「认识了」、语言对话框保存、登录、开始复习、导航徽标、档位数字）；浅色 4.41/4.12 也偏低",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "约 13 行 globals.css：拆 --on-purple 令牌、浅色 --purple 改 #6558e6；F6 10-01 复核仍在 ｜ 10-16 F5 复验仍在（.zh-go / .acct-btn.primary / 档位数字 / 计划环 3.25:1，SPACE kbd 2.94:1） ｜ 10-23 L / F5 复验仍在（.zh-go / .acct-btn.primary / 活动档位数字 3.25:1） ｜ 10-24 L 复测 3.25:1 未变 ｜ 11-04 复验仍在：E / L：深色 3.25:1 不变（主人项） ｜ 11-05 复验仍在：B：.zh-go / .acct-btn.primary / .lang-modal-save / .week .today / 档位数字 3.25:1 ｜ 11-06 复验仍在：B：3.25:1 不变 ｜ 11-09 复验仍在：B 深色 .zh-go / .acct-btn.primary / 计划环 / 档位数字 3.25:1 ｜ 11-11 复验仍在：L 令牌不变｜11-12 L / B 复验仍在（3.25:1；.zh-go i 2.94 暗 / 3.90 亮） ｜11-13 L 深色截图可见，未重测 ｜ 11-14 复验仍在：E（暗 3.25 / 光 4.41） ｜ 11-15 复验仍在：B axe：深色 3.25、浅色 4.4，2116 节点无新对比度族 ｜ 11-17 复验仍在：B/L ｜ 11-19 复验仍在：F：深色 3.25、浅色 4.41 不变 ｜ 11-20 复验仍在：F/L：3.25:1 不变 ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：F ｜ 11-23 复验仍在：F：4.41 浅 / 3.25 深 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-28 复验仍在：F/L 复验 ｜ 11-29 复验仍在；2026-12-04 复验仍在 ｜ 12-05 复验仍在：F probe.mjs：深色 .zh-go / .acct-btn.primary / .week .today b #fff on #8a7dff 3.25:1；新增证据 紫字淡紫底选中药丸 浅 3.8 / 深 4.28 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "10d782e",
+   "reason": "12-14 优化批（opt/w2-theme-a11y）修复，已入 main 44b1eb3：Same group as purple-white-dark-contrast (8cd7ee8). Dark #fff on the fill went 3.25→4.51. The SPACE kbd in .zh-go lost its opacity:.9: 2.94→4.51 dark, 3.91→5.24 light. Level numbers (.zh-ladder button.on i), the plan ring (.week .today b) and the nav badge all use --purple-fill. Light --purple moved #7165eb→#6355e9 (same hue: HSL 245.4→245.7).",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "dark-load-flash-and-light-body",
@@ -1426,10 +1426,10 @@
    "fingerprint": "reading-genre-era-raw",
    "title": "阅读列表/阅读器体裁与年代按篇目语言原样显示（英文界面见 七言绝句 · 唐，中文界面见 POETRY · 1609）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "约 20 行 GENRE 映射表，或 2 行加 lang 属性；是否算内容元数据由主人定 ｜ 11-09 复验仍在：B App.tsx:2972/2982 ｜ 11-11 复验仍在：B App.tsx:2991/3001｜11-12 B 复验仍在（组头 lang 子项已修 e057e8a） ｜11-13 L 复验仍在（probe-meta） ｜ 11-15 复验仍在：B/L：GURINDAM · 1847（zh）/ 五言绝句 · 唐（en） ｜ 11-17 复验仍在：B ｜ 11-19 复验仍在：B/L：en 界面 五言绝句 · 唐，zh 界面 POETRY · 1609 ｜ 11-20 复验仍在：B 代码/复现 ｜ 11-22 复验仍在：B；11-26 复验仍在 ｜ 11-27 复验仍在：F；2026-12-04 复验仍在 ｜ 12-05 复验仍在：B s7 / F：en 界面 五言绝句 · 唐；App.tsx:3321 / 3331 ｜ 12-07 复验仍在：L / B（124 格；320 宽与横屏不在今日格内，代码未变）",
-   "date": "2026-11-22"
+   "status": "fixed",
+   "commit": "97a31b5",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：3558c77: READING_GENRE (16 entries) and READING_ERA (10 entries) cover every genre and every non-year era in readings.json; a script check confirmed none missing or unused. readingLabel prints the UI-language form inside <span lang={uiLang}> within the piece's own lang. Each piece's own-language entry equals the raw value, so pieces in the UI language look as before. Unknown values and bare years ",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "readme-floors-stale",
@@ -1444,10 +1444,10 @@
    "fingerprint": "pinyin-fixes-candidates",
    "title": "校验者另提：因子 yīn zi→zǐ、算子 suàn zi→zǐ（现汉数学义），查找者未提、未改",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "两方未同时认可，留主人",
-   "date": "2026-09-17"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "id-review-wording-critique-register",
@@ -1651,10 +1651,10 @@
    "fingerprint": "import-overwrites-newer-srs-rows",
    "title": "导入备份 bulkPut 无条件覆盖：旧备份把本机更新的 SRS 行倒退",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "10-14 F3 t4 复验仍在（本机 s5 r9 被文件 s3 r4 覆盖） ｜ 10-15 F3 复现：本机 step 5/reps 9 导入旧备份 → step 1/reps 2；renameRecords 会合并而导入不合并；修法（同事务 get 后按 updatedAt 取新或用 renameRecords 规则，约 6 行）待主人决定导入=合并还是回滚 ｜ 10-16 F3 复验仍在（本机 step 2 reps 3 被 11 天前备份行覆盖为 step 0 reps 1） ｜ 11-14 复验仍在：C srs-unit ｜ 11-17 复验仍在：C ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：C 复验",
-   "date": "2026-10-16"
+   "reason": "12-14 主人授权自定：导入备份按键保留较新的那一行（比较最后作答时间），旧备份不能把本机进度倒退。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-pinyin-dead-nonpinyin-keys",
@@ -1662,8 +1662,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "清理 13 键（重建脚本不会再生成）；对用户无影响 ｜ 11-04 复验仍在：E：13 个不变 ｜ 11-05 复验仍在：E：13 不变 ｜ 11-06 复验仍在：E：13 ｜ 11-09 复验仍在：E 13 不变 ｜ 11-11 复验仍在：E / C 13 不变｜11-12 E/C 复验仍在（13 键） ｜ 11-14 复验仍在：C/E 13 ｜ 11-15 复验仍在：C/E：13 键不变 ｜ 11-17 复验仍在：C/E ｜ 11-19 复验仍在：E：13 个非汉字键不变 ｜ 11-20 复验仍在：E/C：13 键不变 ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：C ｜ 11-24 复验仍在：E：13 不变 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：E 复验 ｜ 12-03 复验仍在：E 13 不变 ｜ 12-05 复验仍在：C / E：13 个非纯汉字键不变 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "review-start-rewrites-saved-rung",
@@ -1741,10 +1741,10 @@
    "fingerprint": "dictation-tab-peek-full-credit",
    "title": "默写全隐藏按 TAB 看字后打对记为 correct+SRS 正确，而打拼音档 TAB 计错",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "与 pinyin-tab-peek-scored 同属「偷看是否计分」，由主人定 ｜ 11-25 复验仍在 ｜ 11-28 复验仍在：A 复验 ｜ 12-01 复验仍在：A t5",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：Owner decision 2026-12-14: peeks are never scored, and dictation keeps full credit after a TAB peek. The inconsistency this item raised is resolved from the other side: the 打拼音 TAB is no longer scored (b58fde3), so all three TAB peeks (dictation, 输入法, 打拼音) now behave the same. No code change for dictation.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "pinyin-box-enter-no-composition-guard",
@@ -1768,10 +1768,10 @@
    "fingerprint": "seo-exam-libraries-count-includes-freq-lists",
    "title": "生成页「10 exam libraries」把印尼语与中文词频表也算作考试词库",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "与应用内「考试词库」栏目名一致，非虚假计数；改措辞由主人定 ｜ 10-15 F5 复验仍在；「考试词库」是全站对词典集合的既定名称（UI 同名），改名属主人措辞决定｜11-12 B 复验仍在 ｜11-13 B 复验仍在 ｜ 11-14 复验仍在：B ｜ 11-17 复验仍在：B ｜ 11-24 复验仍在：F：10 个考试词库 仍含两张词频表 ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：E/F 复验 ｜ 12-01 复验仍在：F 10 个考试词库 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "430466a",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：40c3f41: counts() now takes both numbers from the manifest it already reads. Exam lists are the rows with lang en (6); frequency lists are the zh and id rows (4). The pages say '6 English exam word lists and 4 Chinese and Indonesian frequency lists' (id and zh say the same), with 18,600+ listed and 22,500+ in total. The README splits the 10 lists the same way. The in-app section that holds all ten",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "dark-feedback-blocks-stay-light",
@@ -1795,10 +1795,10 @@
    "fingerprint": "whatsapp-cta-contrast-latent",
    "title": "会员页 WhatsApp 按钮白字绿底 1.98:1（会员页隐藏，潜在）",
    "priority": "P3",
-   "status": "deferred",
+   "status": "refuted",
    "commit": "",
-   "reason": "会员页不显示；若启用改深字 ｜ 11-09 复验仍在（潜在）：B .wa-cta 在 dist CSS，Membership.tsx 无引用 ｜ 11-11 复验仍在：L（潜在） ｜ 11-14 复验仍在：E（潜在） ｜ 11-17 复验仍在：B ｜ 11-19 复验仍在：F：.wa-cta 仍在 dist CSS ｜ 11-20 复验仍在：F 代码/复现 ｜ 11-22 复验仍在：F ｜ 11-24 复验仍在：F：.wa-cta 仍在 dist CSS ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F 复验 ｜ 12-03 复验仍在（潜在）：F .wa-cta 在 dist CSS；2026-12-04 复验仍在 ｜ 12-05 复验仍在：F / B：.wa-cta 仍在 dist CSS，无渲染 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：会员页隐藏，不修；重新启用时再修。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "plural-one-days-english",
@@ -1831,10 +1831,10 @@
    "fingerprint": "gloss-candidates-unsure-0921",
    "title": "校验者不确定或双方不一致的释义：jury、entrenched（不改）、subsidized lpg（gas melon 口语）、casualty、nan、liwet、soto、oknum、jengkol；昨日 invulnerable/obvious/beloved/x-ray 与 因子/算子 仍待主人",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "见 reports/gloss-candidates-2026-09-21.md",
-   "date": "2026-09-21"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "indonesian-json-uppercase-and-latin-glosses",
@@ -1842,8 +1842,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "2026-12-11 E 复验 PARTLY GONE：释义含拉丁字母 0（原 17）；大写词头余 Jakarta / Bandung / Philip 3 个（专名，主人项）",
-   "date": "2026-12-11"
+   "reason": "12-14 主人授权自定：indonesian.json 撤下人名、党派、机构、品牌、地名词头，与全写重复的聊天缩写，以及有标准印尼语形式的纯英文词；按印尼语拼写的 KBBI 借词保留。词典印尼语行用日常印尼语形式，KBBI 收录但日常不用的马来倾向词照改。撤行同步 manifest 的 length / coverage 与 SOURCES.md。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "words-json-uppercase-ids",
@@ -1912,10 +1912,10 @@
    "fingerprint": "replace-keeps-other-accounts-srs",
    "title": "「只用云端记录」只清 localStorage 同步键，上一账号的 SRS 阶梯（IndexedDB）留给新账号：徽标、复习、备份、重置都当作自己的",
    "priority": "P2",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "校验者复现；SRS 行从不上云，清掉即毁掉上一账号唯一的一份，留着则归新账号——阶梯按设备还是按账号由主人定；若按按钮字面意思清空，1 行 resetAll()｜10-07 F3 场景 E 再复现：只用云端记录 后 IndexedDB 行与徽标仍是上一账号的 ｜ 11-14 复验仍在：D h10 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 12-07 复验仍在：D（mock 10 脚本 403 检查）",
-   "date": "2026-10-07"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "trio-gloss-corrections-0923",
@@ -2128,28 +2128,28 @@
    "fingerprint": "id-word-list-terminology-drift",
    "title": "印尼语词库页 Daftar Kata / Koleksi Kosakata / Kamus ujian 三种叫法（约 15 处 + 生成页 + README）",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "kamus 不算错，统一与否是风格；若统一用 daftar kata 需一次改齐 ｜ 11-17 复验仍在：B；11-26 复验仍在 ｜ 12-06 复验仍在",
-   "date": "2026-09-23"
+   "status": "fixed",
+   "commit": "430466a",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：40c3f41: Indonesian uses Daftar Kata (daftar kata inside a sentence) everywhere in App.tsx, the generated pages (nav label 'Daftar Kata', 'Latih daftar kata ini', 'Daftar ini hanya punya ...') and the README. The Koleksi Kosakata eyebrow is now a tagline, Pilih yang Mau Dilatih, because the list name is already the h1. Kosakata Tematik (topic collection) is unchanged.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "append-batch-accepts-lookup-failure-gloss",
    "title": "append-batch.mjs / 生成器不拒绝「无法找到 / 未找到 / 找不到」类释义，查找失败句可再上线",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "是否加门槛由主人定；ikn/egianus 已改 ｜ 11-28 复验仍在：E 复验 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-09-23"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-candidates-unsure-0923",
    "title": "校验者不同意或不确定：nasty、interlude（保留）、regulatory capture penangkapan regulator、appeasement 首义顺序、marmot en/id 不对应、wan/wobo/zafran/sejauh",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "见 reports/gloss-candidates-2026-09-23.md",
-   "date": "2026-09-23"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "review-exit-keeps-stale-chapter-via-library",
@@ -2461,28 +2461,28 @@
    "fingerprint": "build-job-keeps-write-token-during-npm-install",
    "title": "site.yml 工作流级 contents: write 与持久化的 checkout 凭据到达跑 npm install/Vite 的 build 与 ci job：被投毒的 npm postinstall 可推 main",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "改 job 级 permissions + persist-credentials:false 属工作流结构；校验者：promote 保留 write 与凭据则小时任务不受影响，build 需 pages: write（configure-pages enablement）；由主人定 ｜ 10-10 F5/VS 复核仍在；VS 给出不破坏部署的精确 YAML（promote contents:write；build contents:read + pages:write，configure-pages 要 pages 读；deploy pages:write + id-token:write；ci.yml 锁文件提交用 step 级 GH_TOKEN） ｜ 11-14 复验仍在：E",
-   "date": "2026-10-10"
+   "status": "fixed",
+   "commit": "2d77cfa",
+   "reason": "12-14 优化批（opt/w5-workflows）修复，已入 main 44b1eb3：3cb765a. Each touched workflow now sets top-level permissions to contents: read, and write scopes go only to the jobs that push or deploy. In site.yml: promote gets contents: write; build keeps contents: read only and checks out with persist-credentials: false; deploy gets pages: write and id-token: write (plus contents: read). configure-pages moved from build to deploy so the npm/Vite job holds n",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "indonesian-json-english-loans-new",
    "title": "indonesian.json 另有 8 个纯英文词头按英文义释义（simple、real、link、mixer、topping、international、cafe、auto）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "与 indonesian-json-colloquial-loans 同题：是否算印尼语词汇由主人定",
-   "date": "2026-09-24"
+   "reason": "12-14 主人授权自定：indonesian.json 撤下人名、党派、机构、品牌、地名词头，与全写重复的聊天缩写，以及有标准印尼语形式的纯英文词；按印尼语拼写的 KBBI 借词保留。词典印尼语行用日常印尼语形式，KBBI 收录但日常不用的马来倾向词照改。撤行同步 manifest 的 length / coverage 与 SOURCES.md。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-candidates-unsure-0924",
    "title": "校验者不同意或不确定：street level bureaucracy、flat tire、berinisial、dirinya/keluarganya（保留）；headphones id、en-core wild（不确定）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "见 reports/gloss-candidates-2026-09-24.md",
-   "date": "2026-09-24"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "reader-smart-punctuation-untypable",
@@ -2641,19 +2641,19 @@
    "fingerprint": "copy-consistency-id-en",
    "title": "「Akun & sinkron」/「MASUK & SINKRON CLOUD」全大写、「Belum ada arti Indonesia」、UK/US 拼写混用（licence vs favorites）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "sinkronisasi；Title Case；arti bahasa Indonesia；统一英式或美式 ｜ 10-16 F2 复验仍在（favourites/favorites、practise/practice、licence、Word Lists / WORD COLLECTIONS / Exam libraries 混用） ｜ 10-23 F2 复验仍在（favourite 28 / favorite 19、practise 13 / practice 58） ｜ 10-24 F2 复验仍在（favourite 27 / favorite 33，practise 13 / practice 88） ｜ 11-04 复验仍在：B：另有 Tersinkron. / Sinkron terakhir / Reset progres；favourite 45 vs favorite 35、practise 21 vs practice 20 ｜ 11-05 复验仍在：B：favourite 48 / favorite 21、practise 7 / practice 27 ｜ 11-06 复验仍在：B：MASUK & SINKRON CLOUD 全大写、favourites / favorites、practise / practice 混用 ｜ 11-09 复验仍在：B favourite 49 / favorite 21、practise 7 / practice 28 ｜ 11-11 复验仍在：B favorites 4 / favourites 3、practise 4 / practice 14｜11-12 B 复验仍在 ｜ 11-14 复验仍在：B ｜ 11-15 复验仍在：B：MASUK & SINKRON CLOUD 仍渲染；favourite 56/favorite 39、practise 32/practice 103、licence 2/license 1 ｜ 11-17 复验仍在：B ｜ 11-19 复验仍在：F：Akun & sinkron、MASUK & SINKRON CLOUD、EYEBROW 大小写、favourite/favorite 3/4 ｜ 11-20 复验仍在：F 代码/复现 ｜ 11-22 复验仍在：F ｜ 11-24 复验仍在：F：favourites ×25 / favorites ×21 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：D/F 复验 ｜ 12-03 复验仍在：F favourite 52 / favorites 21、practise 30 / practice 70、licence 2 / license 1；2026-12-04 复验仍在 ｜ 12-05 复验仍在：F：Akun & sinkron :3054、Belum ada arti Indonesia :104 仍在；MASUK & SINKRON CLOUD 已不在 Account.tsx（部分 GONE） ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "4d99f69, a93bdbc, bdfb83b, 8788a7f",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：6496baa: 'Akun & sinkron' becomes 'Akun & sinkronisasi' (twice). The account eyebrow 'MASUK & SINKRON CLOUD' becomes 'Masuk & Sinkronisasi Cloud' (Title Case like the other id eyebrows). 'Tersinkron.' becomes 'Sudah disinkronkan.' (3 places) and 'Sinkron terakhir' becomes 'Terakhir disinkronkan'. English UI now uses US spelling throughout (practised, practise, favourites x2, licence(s) in App.tsx ",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "history-snapshot-only-on-promotion",
    "title": "snapshot-history.py 只在 promote 有变化时跑，手改 words.json 从不快照；history.json 停在 2026-09-15（计数未变所以暂无偏差）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "2575ff6 + 471dcc3",
-   "reason": "已修好并验证（作者脚本 + 独立校验者 before/after）：VX1：新步只在非 push 且未 promote 时跑；两次运行幂等；gate/promote/build/deploy 步字节不变；补丁 471dcc3：坏 history.json → 警告 exit 0；在分支 claude/daily-2026-10-01（Build check #41–#48 成功、0 注解），受每次 12 项上限未合入 main，下次合入 ｜ 10-16 F5 复验仍在（history.json 停在 09-15） ｜ 10-29 E 代码复验仍在，history.json 无漂移 ｜ 11-05 复验仍在：E：无漂移；10-01 分支补丁未合 ｜ 11-06 复验仍在：E：history 停在 09-15，计数未变 ｜ 11-11 复验仍在：E site.yml:70-78 无偏差｜11-12 E 复验仍在（history.json 末行 3879 = 现值，尚未漂移） ｜11-13 E 复验仍在 ｜ 11-14 复验仍在：E（无漂移） ｜ 11-15 复验仍在：E：site.yml:78 仅在 push 步内；无偏差 3879=3879 ｜ 11-17 复验仍在：E ｜ 11-19 复验仍在：E：site.yml:78 唯一调用点，history.json 停在 09-15 / 3879 ｜ 11-20 复验仍在：E：site.yml:78 仅 promote 时跑；history 末行 3879 未偏差 ｜ 11-22 复验仍在：E ｜ 11-24 复验仍在：E：history.json 停在 09-15 = 3879；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验 ｜ 12-02 复验：E：history 停 09-15 = 3879，无偏差；2026-12-04 复验仍在 ｜ 12-05 复验仍在：E：site.yml:78 仅在 push promoted 步内；history 最后 09-15 = 3879 无漂移 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：E check.py 441 检查 ｜ 12-09 E 复验仍在：site.yml:78 只在 promote 步跑；history.json 停在 09-15 = 现值，无漂移",
-   "date": "2026-11-24"
+   "status": "fixed",
+   "commit": "6e07d21",
+   "reason": "12-14 优化批（opt/w5-workflows）修复，已入 main 44b1eb3：a8d1474. The owner's rule was to fix this only if trivial; the fix is one flag plus one best-effort step. snapshot-history.py --if-changed writes a row only when the size differs from the latest recorded day; without the flag it behaves as before. site.yml's promote job now also checks out on pushes. On every run that promoted nothing, a continue-on-error step runs the script with the flag and com",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "public-sitemap-stub-tracked",
@@ -2778,44 +2778,44 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "无用户影响；重建脚本或手动清理 ｜ 11-04 复验仍在：E：无引用汉字键 45（昨 43）+ 仅次义 22（昨 19） ｜ 11-05 复验仍在：E：无引用 45 + 仅次义 22；今日改义后再钉 6 个旧首义（常见 侦查 诉讼案件 招待 装潢 拐带） ｜ 11-06 复验仍在：E：45 + 22 ｜ 11-09 复验已变：E 无引用汉字键 46（+编织布），仅次义 23（+公用事业账单）；今日改义后 体温计 / 太 成为仅次义 / 无引用键 ｜ 11-11 复验已变：E / C 无引用汉字键 47 + 仅次义 26（今日改义再钉 7 个旧首义 褶皱 巴迪衫 困境 肚子 直流发电机 紧身内衣 丹宁酸；腹部 转为活首义）｜11-12 E 复验仍在 ｜ 11-15 复验仍在：C：无首义/词典引用汉字键 74、完全无引用 47、仅次义 221（今日 +懒惰、令人痛苦 两个旧首义） ｜ 11-17 复验仍在：C/E ｜ 11-19 复验仍在：C/E：78 汉字键无首义/词典引用，49 无任何引用 ｜ 11-20 复验仍在：E/C：无引用汉字键 49（今日改义后 服务抵扣 / 轮胎没气 / 结果是 再成孤键） ｜ 11-22 复验已变（增）：E 无引用汉字键 52（28 为 zh-renames 键）+ 仅次义 30 + 非汉字 13 = 95；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：已变，E 复验 ｜ 11-29 复验仍在：E：108 → 112（唤拜声 / 份量 / 车辆登记证 / 心 退场） ｜ 12-01 复验仍在：E 4f 112 不变（13 非汉字） ｜ 12-03 复验：E 孤键 114 → 120（今日 10 个退场首义保留） ｜ 12-05 复验仍在：E：无首义无词头的汉字键 61（含 c1e4fd3 退场的 讯息 / 可事实上 / 收尾整改清单；今日再 +3 月度纳税申报 / 一致 / 冷湿）+ 仅次义 49 ｜ 12-06 复验仍在：死汉字键 62 → 63（今日改义留下 炭烤 / 愚勇，减去 烤 / 鲁莽的 新引用） ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "dictation-mode-not-persisted",
    "title": "默写模式每次刷新回到 关，而隐藏发音/纠错/重复次数都持久化（可能是设计）",
    "priority": "P3",
-   "status": "deferred",
+   "status": "refuted",
    "commit": "",
-   "reason": "若要持久化：ketiklab-dictation + BACKUP/SYNCED_KEYS；是否持久化由主人定 ｜ 10-15 F2 复验仍在（纠错/重复/音效/隐藏发音都持久化，仅默写模式不） ｜ 10-16 F2 复验仍在 ｜ 11-09 复验仍在：A ｜ 11-15 复验仍在：A：Hide all → 刷新 → Off ｜ 11-17 复验仍在：A ｜ 11-19 复验仍在：A/B：Hide all → 刷新 → Off ｜ 11-22 复验仍在：A ｜ 11-27 复验仍在：A ｜ 11-28 复验仍在：A 复验 ｜ 12-05 复验仍在：A / B：无 ketiklab-dictation 键，:422 useState(\"off\") ｜ 12-07 复验仍在：A（9 脚本 173 检查）",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：保持：默写是一次练习的模式，不是长期设置，每次默认关。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-zh-dict-generator-first-synset",
    "title": "en-*.json / zh-*.json 生成器取词元第一个 WordNet 义（en-core 约 10% 行如 years 年老、made 成功、check 支票…，另 ~190 行见 gloss-candidates-2026-09-25.md）且 idtrans 含马来西亚拼写（ubat、polis、wang…；各库 1–3%）",
    "priority": "P2",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "今日 61 行已用 scripts/en-gloss-fixes.json 钉住；彻底修需改 build-en-dicts.py / build-zh-dicts.py 的义项选择（按词元频率）与 MY→ID 替换表，属生成器改造，请主人定 | 09-29 F8 计数：idtrans 马来西亚用法 28 处（en-core budak/bilik/pusing/boleh/pejabat/comel、en-plus kereta/bilik/pejabat/boleh、en-academic percuma、en-toefl boleh、zh-core/plus/upper budak/pejabat/bilik/kereta/pusing/boleh/tandas），indonesian.json 与 en-business/en-upper 0 处",
-   "date": "2026-09-25"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "twelve-fix-cap-backlog",
    "title": "每次 12 项上限：今日分支上已验证未合入的修复 41 个（5 个昨日 + 36 个今日），按当前节奏要 3–4 天才能全部上线",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "09-29：分支 09-25 上 12 项（3 P1 + 9 P2）已合入并部署，剩 27 项（29 个提交）；今日新增 13 个已验证修复在分支 claude/daily-2026-09-29，合计 40 项未上线，按 12 项/日仍要 3–4 天；是否临时提高上限由主人定",
-   "date": "2026-09-29"
+   "reason": "12-14 主人授权自定：过期的过程记录，关闭。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-candidates-unsure-0925",
    "title": "校验者不同意/不确定：words.json regulatory capture（penangkapan regulator）；indonesian.json mui（保留 印尼伊斯兰教士理事会）、wan（建议删除）、sejauh 到目前为止；37 行「印尼人名」体例、~120 行 di- 被动体例、~45 个形容词词头两侧用名词（dental/gigi/牙齿 等）、30 个大写缩写 id、licence/license 拼写、rupiah 印尼卢比 vs 印尼盾",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "见 reports/gloss-candidates-2026-09-25.md",
-   "date": "2026-09-25"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "readings-app-group-label-for-practice-texts",
@@ -2850,8 +2850,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "P3：仅当 ketiklab-source 或 ?lib 指向词典时在学习页显示 ｜ 11-09 复验仍在：A manifest 500 → 主题词学习者也见横幅 ｜ 11-11 复验仍在：A｜11-12 E 复验仍在 ｜ 11-15 复验仍在：A：主题词学习者 manifest 500 → 横幅 ｜ 11-20 复验仍在：A D4 ｜ 11-22 复验仍在：A；11-26 复验仍在；2026-12-04 复验仍在 ｜ 12-05 复验仍在：B s7：主题词 id 学习者 manifest 500 → Exam libraries failed to load",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "pinyin-heteronym-wrong-readings-0929",
@@ -2877,8 +2877,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "折叠 typed 侧的 -- 会让逐字比对错位一格；若要支持需在 typed 侧先把 -- 折成 - 再比对并调整准确率计算，约 3 行；提交只承诺 –/— → - ｜ 11-20 复验仍在：F 代码/复现 ｜ 11-22 复验仍在：F；2026-12-04 复验仍在 ｜ 12-05 复验仍在：F：foldTypography :331 只折 – / —",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "library-count-1-words",
@@ -2992,10 +2992,10 @@
    "fingerprint": "mistake-book-entry-never-clears",
    "title": "错词本条目答对后不清除；无到期词时「开始复习」永远重放同一列表（F1）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "可能是设计（错词本随 30 条上限滚动淘汰）；若要清除：finishWord 答对时 setMistakes 过滤，1 行；由主人定 ｜11-13 C 代码复验仍在 ｜ 11-14 复验仍在：A H16 ｜ 11-17 复验仍在：A ｜ 11-27 复验仍在：A ｜ 11-28 复验仍在：A/C 复验 ｜ 11-29 复验仍在 ｜ 12-07 复验仍在：A（9 脚本 173 检查）",
-   "date": "2026-09-29"
+   "reason": "12-14 主人授权自定：错词本条目在之后一次答对（该行离开失误状态）时移出；没有到期词时「开始复习」要说明没有可复习的词，不再重放同一列表。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "second-tab-writelangs-reverts-choice",
@@ -3028,10 +3028,10 @@
    "fingerprint": "en-gloss-fixes-keyed-by-library",
    "title": "en-gloss-fixes.json 按词库键钉住：wordfreq 升级让词头换档时钉值静默失效（F7 设计注记）",
    "priority": "P3",
-   "status": "deferred",
+   "status": "refuted",
    "commit": "",
-   "reason": "改为按词头全局钉住需改 build-en-dicts.py 套用逻辑，约 5 行 ｜ 11-05 复验仍在：E ｜ 11-06 复验仍在：E ｜ 11-09 复验仍在：E；今日 0 钉值失效 ｜ 11-11 复验仍在：E 0 钉值失效｜11-12 E 复验仍在 ｜ 11-15 复验仍在：E：build-en-dicts.py:223，0 钉值失效 ｜ 11-17 复验仍在：E ｜ 11-20 复验仍在：E 代码/复现 ｜ 11-22 复验仍在：E ｜ 12-05 复验仍在：E：仍按词库键，0 个失效钉",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：设计注记：钉值按词库键是有意的，重建时由维护任务核对。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "skip-button-dead-to-pointer",
@@ -3199,19 +3199,19 @@
    "fingerprint": "link-session-sync-now-precedence",
    "title": "链接会话的「立即同步」与输入密码登录的首次绑定优先级相反：设备默认设置（含挂载写入的 business）覆盖云端设置键，且不把账户进度拉到本机",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "F5 发现、V1 用自建云端状态确认（覆盖 ketiklab-langs / category，补写 input/extra-meanings/meaning-visibility/hide-pron/fav 默认值；进度键 max/union 不丢）。方向属同步语义（既有 first-link-cloud-langs-override-fresh-choice 提的是反方向）；若保持「首次绑定云端优先」，修法是 pushNow 在 !linked 时走 linkThisDevice(uid,\"merge\",profName) ｜11-13 D 复验仍在 ｜2026-11-21 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验",
-   "date": "2026-09-30"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "idsyllables-monosyllables-and-loanwords",
    "title": "18 个单音节印尼词（jam, film, golf, flu…）与 4 个存疑外来词（jangkauan, sains, steik, migrain）仍无 idSyllables",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "单音节无可分：是否写 idSyllables = id 本身；jangkauan KBBI 为 jang·kau·an 而生成器给 jang·ka·u·an（既有行 per·ce·ra·i·an 同款偏差），sains/steik/migrain 是否按单音节处理｜11-12 V2 复验仍在（3801 khas） ｜ 11-28 复验仍在：E 复验 ｜ 11-29 复验仍在 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-09-30"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "langsetup-untouched-default-frozen",
@@ -3343,10 +3343,10 @@
    "fingerprint": "sw-navigation-no-timeout-lie-fi",
    "title": "lie-fi 下导航无限等网络虽然 shell 已缓存（sw.js:91 无超时，25 s 仍白板）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "F6 sw4.js 复现；建议 4 s Promise.race 回退缓存，但会改变网络优先语义，请主人确认 ｜ 10-15 F5 实测：服务器接受不回应时 / 与已缓存 /id/lib/en-core/ 20–30 s 无响应、不回落缓存 ｜ 10-16 F5 复验仍在（sw.js:130 无 AbortSignal） ｜11-13 E 复验仍在（T9） ｜ 11-14 复验仍在：E T9（12 s） ｜ 11-15 复验仍在：E：sw.js:132，T5 缓存壳在手 15 s 无提交 ｜ 11-17 复验仍在：E ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：B/F 复验 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "seo-pages-muted-grey-3.8",
@@ -3390,17 +3390,17 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "清单在今日报告与 scratchpad F9/proposals.md（已抄进报告）；zh-* 需先给 build-zh-dicts.py 加 zh-gloss-fixes.json（主人定） ｜ 11-20 复验仍在：E 代码/复现",
-   "date": "2026-11-20"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "second-run-after-sandbox-suspend",
    "title": "09-26 定时会话被挂起五天后于 10-01 13:14 WIB 恢复，作为 10-01 第二次完整周期运行（先例 09-15-run2）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "本地 09-26 计划作废（分支已被 09-29/09-30/10-01 早班合入）；当日 main 共合入 14 + 12 项代码修复 + 2 个释义提交；主人可定：迟到会话是否仍跑完整周期",
-   "date": "2026-10-01"
+   "reason": "12-14 主人授权自定：过期的过程记录，关闭。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "review-due-total-counts-retired-keys",
@@ -3460,10 +3460,10 @@
    "fingerprint": "sw-host-5xx-served-over-cached-shell",
    "title": "主机 503/404 时装好的 PWA 显示主机错误页：sw.js 只在 fetch 拒绝时回落缓存壳，已缓存的壳在主机「病了」时不用",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "F2 发现、V 用可控服务器确认（503 → 503 页；杀服务器 → 壳）。修法：导航到壳/落地页且 status ≥ 500 时回落缓存壳，保留 || res、未缓存落地页走 toShell()，真 404 不变（V 已测补丁副本）。与 lie-fi 4 s 超时同属「网络优先 → 缓存兜底」语义变化，请主人一并确认 ｜ 11-14 复验仍在：E T10 ｜ 11-15 复验仍在：E：T6 显示 503 页 ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：B/F 复验 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "account-messages-not-announced",
@@ -3514,28 +3514,28 @@
    "fingerprint": "site-schedule-gate-ignores-undeployed-main",
    "title": "site.yml 定时门禁只看「本次是否 promote」：某次 promote 推了内容而 build/deploy 失败后，队列已空的小时运行一律 go=false，main 停在未部署状态直到有人推送/dispatch",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "F3 发现、V 逐事件求值确认（未实际发生，近 30 次全绿；失败运行会变红并可 Re-run failed jobs）。F3 的修法不成立：actions/deploy-pages 记的是触发 sha 而非构建的分支顶端，且 deployments: read 未授权。替代：部署成功后推一个 deployed 轻量引用，定时门禁比较 origin/main 与它（contents: write 已有）。改门禁语义请主人定 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-10-01"
+   "status": "fixed",
+   "commit": "0db6c44",
+   "reason": "12-14 优化批（opt/w5-workflows）修复，已入 main 44b1eb3：2e045e3. The build job outputs the commit it checked out (git rev-parse HEAD). After deploy-pages succeeds, the deploy job sets a commit status deployed=success on that commit (statuses: write; if this fails it only warns). A scheduled run that promoted nothing reads main's combined status via gh api (statuses: read). It deploys unless main's tip has deployed=success, and also deploys if the looku",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "site-promote-group-push-run-cancelled",
    "title": "并发组 promote 由全部事件共享：运行中的 A + 待处理的 push B + 再来一个不部署的 schedule C → B 被取消、该提交要等下一次部署事件",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "F3 发现、V PARTIAL（GitHub 文档语义正确，窗口窄，下次部署自愈）；与 site-yml-shared-concurrency-group 同类（promote 组）；修法 queue: max 或随 site-schedule-gate-ignores-undeployed-main 一起 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-10-01"
+   "status": "fixed",
+   "commit": "0db6c44",
+   "reason": "12-14 优化批（opt/w5-workflows）修复，已入 main 44b1eb3：2e045e3. The promote concurrency group is now an expression: schedule and workflow_dispatch runs share 'promote', and push and workflow_run runs get promote-<run_id>. Push and rebuild runs promote nothing, so they never wait there, and a scheduled run can no longer cancel a pending push (the A running, B push pending, C schedule case). queue: max was not used: I could not confirm GitHub supports t",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "no-404-page",
    "title": "无 public/404.html：错链得到 GitHub 英文通用 404，其他界面全是三语",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "F3 发现、V 确认（SW 对在线 404 原样透传、从不缓存，加静态 404.html 无副作用）。修法：复用 index.html 的语言选择块 + noindex；是否加由主人定 ｜ 10-15 F5 复验仍在（dist/404.html 不存在） ｜ 10-16 F5 复验仍在 ｜ 11-17 复验仍在：B ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：B/F 复验 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "7ddee93",
+   "reason": "12-14 优化批（opt/w3-nav-library）修复，已入 main 44b1eb3：3d41f80, new file public/404.html (LF, UTF-8, no BOM), which becomes dist/404.html. It is a short zh/id/en message. The KL KetikLab header links to /, and each language links to /xx/, /xx/lib/trio/ and /xx/readings/, using the generated pages' labels. All URLs are absolute because GitHub Pages serves this file at any depth. Inline CSS uses the site palette, and an inline (not external) ketiklab-da",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "auth-validate-email-raw-message",
@@ -3552,8 +3552,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "VX2 发现（3 个尾巴）；修法：无 usphone 且为英式拼写时标 English，或 LANGUAGE_META.en.label 与卡片统一；阅读筛选标的是文本语言可保留 ｜ 11-09 复验仍在：B App.tsx:1468/271、阅读筛选 Indonesia :2955；「English · 0.8×」尾巴已消失 ｜ 11-11 复验仍在：B App.tsx:271/1476 ｜ 11-15 复验仍在：B：App.tsx:271/1523，阅读筛选 Indonesia ｜ 11-17 复验仍在：B ｜ 11-20 复验仍在：B 代码/复现 ｜ 11-22 复验仍在：B ｜ 11-24 复验仍在：F：App.tsx:279/1592；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 12-05 复验仍在：B s7：卡片 American English vs 设置 English · 0.8× ｜ 12-07 复验仍在：L / B（124 格；320 宽与横屏不在今日格内，代码未变）",
-   "date": "2026-11-24"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-dicts-rare-sense-likely-rows",
@@ -3561,8 +3561,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "G 10-01 run2 扫描（清单 scratchpad/g/proposals.json 已失效，报告有计数与子模式）；811 行 SURE 已钉入 main e1a1abd；系统性根因（Wordnet Bahasa 马来西亚词元、屈折词头落到无关 synset、小写专名）仍属生成器选义逻辑，见 needs-owner 条目 ｜ 10-20 D 扫描英语库首义定义片段 / 罕见义 61 行 + 马来形式 9 行 → R4 盲读，52 字段一致已改（2fe22fc），18 行结转 ｜ 11-20 复验仍在：E 代码/复现",
-   "date": "2026-11-20"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-toefl-pdf-extraction-residue",
@@ -3676,19 +3676,19 @@
    "fingerprint": "gloss-candidates-owner-2026-10-02",
    "title": "释义待主人定：stranger→orang asing 与 foreigner 冲突；power bank 是否换 bank daya；mixed vegetable salad / post-Ramadan gathering / national principles 词头；kindly kiranya；situate；central tengah→pusat、perpetuate melanggengkan、attempt 试图（校验者 NOT SURE）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "G/VG 10-02；校验者对 handkerchief（KBBI 为 saputangan 一词）、hilarious（令人捧腹是成语）判 KEEP",
-   "date": "2026-10-02"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "toefl-rename-orphans-old-key",
    "title": "en-toefl desertificatio → desertification 改名后旧键的 SRS/收藏行成孤行",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "迁移属主人定（VX3 备注）",
-   "date": "2026-10-02"
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "veil-enter-skips-fresh-word",
@@ -3786,8 +3786,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "F2 发现，当前不触发 ｜ 11-04 复验仍在：D 代码 ｜ 11-05 复验仍在：D：Account.tsx:487/606 ｜ 11-06 复验仍在：D：Account.tsx:487/606 ｜ 11-09 复验仍在：D Account.tsx:487/489/608/611 ｜ 11-11 复验仍在：D Account.tsx:487/489/608/611｜11-12 D 复验仍在 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D h9 ｜ 11-15 复验仍在：D：Account.tsx:490/492/611/614 ｜ 11-17 复验仍在：B/D ｜ 11-19 复验仍在：D/F：Account.tsx:494/496/615/618 ｜ 11-20 复验仍在：D 代码/复现 ｜ 11-22 复验仍在：D；11-26 复验仍在 ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-02 复验：D 仍在（服务端 422 说 8） ｜ 12-03 复验仍在：D Account.tsx minLength=6 两处；2026-12-04 复验仍在 ｜ 12-05 复验仍在：D s12：Account.tsx:544/546/675/678 minLength 6 ｜ 12-07 复验仍在：D（mock 10 脚本 403 检查）",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "idtrans-malay-disagreed-replacements",
@@ -3802,19 +3802,19 @@
    "fingerprint": "gloss-2026-10-05-unsure",
    "title": "释义未改：outbreak 暴发、ulcer tukak、excel unggul（校验者 KEEP）；thinking 首义（NOT SURE，建议 想法）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "校验者不同意或不确定",
-   "date": "2026-10-05"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "parallel-keys-branch-2026-10-05",
    "title": "另一会话今日推了分支 claude/keys-2026-10-05（「key a topic word by the word the learner types」，含 SRS/错词本/收藏迁移），触及主人保留的进度键决定",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "1409fb2",
-   "reason": "非本维护任务所建；未合入、未改动，由主人决定",
-   "date": "2026-10-05"
+   "reason": "12-14 主人授权自定：过期的过程记录，关闭。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "cloud-copy-never-migrated",
@@ -3955,19 +3955,19 @@
    "fingerprint": "purple-white-dark-contrast",
    "title": "深色主题 #fff on --purple #8a7dff 3.25:1（保存设置、认识了下一个、nav 徽标、复习横幅按钮、账号主按钮）；浅色 4.41",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "F4 10-06；需加深深色紫或给按钮文字深色，调色板由主人定 ｜ 11-14 复验仍在：B/E ｜ 11-17 复验仍在：B ｜ 11-23 复验仍在：F：同上 ｜ 11-28 复验仍在：F/L 复验 ｜ 11-29 复验仍在 ｜ 12-06 复验仍在",
-   "date": "2026-11-23"
+   "status": "fixed",
+   "commit": "10d782e",
+   "reason": "12-14 优化批（opt/w2-theme-a11y）修复，已入 main 44b1eb3：8cd7ee8. New --purple-fill token for white text on filled purple: var(--purple) in light, #6d5dff in dark. Every background:var(--purple);color:#fff rule now uses it (.zh-go, .acct-btn.primary, .lang-modal-save, .review-cta .ready, .nav-badge, .week .today b, .reading-complete>button, .chapter-actions .go, .install-hint, .sound.speaking, .zh-ladder on i, and others). White on fill went 3.25→4.51 d",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "light-purple-small-text-contrast",
    "title": "浅色 --purple #7165eb 小字 4.12:1（01/20 计数、panel-head、dict-card small、.pill、打对字母）",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "L 10-06 建议 --purple:#6054e4（一行，顺带把紫字紫底 3.80 提到 4.65）；调色板由主人定 ｜ 11-14 复验仍在：B/E（4.12） ｜ 11-17 复验仍在：B ｜ 11-23 复验仍在：F：--purple 小字 4.12 浅 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F/L 复验 ｜ 11-29 复验仍在 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-23"
+   "status": "fixed",
+   "commit": "10d782e",
+   "reason": "12-14 优化批（opt/w2-theme-a11y）修复，已入 main 44b1eb3：8cd7ee8. Light --purple #7165eb→#6355e9 (OKLab ΔE 4.3, the smallest move that clears every pair). Purple on --bg 4.12→4.90 and on --surface 4.41→5.24. Also .lang-modal-section.wants b 4.04→4.76, .passage-preview current word 4.27→5.07, progress fill vs track 3.61→4.29. Dark --purple #8a7dff→#8f82ff: on surface 5.50, on bg 6.06. All numbers are in the commit message.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-pinyin-missing-levels-trio",
@@ -3975,17 +3975,17 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "2026-12-10 E 复验：缺等级的主题首义 930 / 3829（11-25 为 1233），回落到行内 pinyin；zh-* 词头 3951 全在地图",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "veil-letter-graded-as-miss",
    "title": "遮罩「按任意键开始」时按不匹配字母被判错（SPACE/ENTER 已特判）",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "F1 10-06；改为只当手势还是保留首字母算输入，由主人定 ｜ 11-17 复验仍在：A ｜ 11-28 复验仍在：A 复验 ｜ 11-29 复验仍在",
-   "date": "2026-10-06"
+   "status": "fixed",
+   "commit": "ca82bef",
+   "reason": "12-14 优化批（opt/w6-grading）修复，已入 main 44b1eb3：4cfee13: in the App's window handler (src/App.tsx onAnyKey), a printable key on the veiled Latin box that does not match the word's next letter (same foldTypography + lowercase folding the grader uses) is now preventDefault-ed. It focuses the box, which starts the run, and is not graded. The matching letter is still typed. SPACE and ENTER handling is unchanged. Two exemptions: the 输入法 box (ime-inp",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "entry-ui-overwrites-saved-choice",
@@ -4000,19 +4000,19 @@
    "fingerprint": "berth-def-inconsistent",
    "title": "en-academic berth：def「a bed on a ship or train」与 zh/id 停泊地 两个义项",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "VD 10-06 顺带发现",
-   "date": "2026-10-06"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-2026-10-06-unsure",
    "title": "释义未改：bathtub 浴盆（校验者 KEEP）、amenable（校验者建议 甘愿的，替换词不一致）、毒品 第三项 obat terlarang、处方药 第二项 obat keras、en-toefl share 第二项 pangsa、headphone 外来词",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "G/VG、D/VD 10-06",
-   "date": "2026-10-06"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "old-1001-fixes-still-applicable",
@@ -4081,10 +4081,10 @@
    "fingerprint": "zh-dicts-trans-first-synset-bulk",
    "title": "zh-core/plus/upper 英文释义行约 40% 首项为 WordNet 罕见义（VD 抽样 180 行 ~75 行）",
    "priority": "P1",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "今日只改两人一致的 46 行；根治需 build-zh-dicts.py 换中文优先源（CC-CEDICT CC BY-SA 4.0）并钉住已改行，授权与重生成由主人定；VD 单方另列 ~45 行待独立复核",
-   "date": "2026-10-07"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-dicts-vd-single-voice-rows",
@@ -4180,19 +4180,19 @@
    "fingerprint": "id-terminology-kamus-ujian",
    "title": "印尼语 Kamus ujian / Semua kamus / Cari di semua kamus… / Buku kesalahan 与其它处 daftar kata 不一致",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "F2；建议 Daftar kata ujian / Semua daftar kata / Kata yang salah ｜ 10-08 F2 再复现，另有 README.md:60 与 build-seo-pages.py:62/71/82/90 的「Kamus:」 ｜ 10-16 F2 复验仍在（App.tsx:2103,2201,2204,2213-2226 六处 kamus） ｜ 10-23 F2 复验仍在 ｜ 10-24 F2 复验仍在（Kamus ujian ×3 等） ｜ 11-04 复验仍在：B：6 处 kamus 渲染 ｜ 11-05 复验仍在：B：8 处 kamus + README:60 ｜ 11-09 复验仍在：B App.tsx 2762–2930 十处 kamus ｜ 11-11 复验仍在：B 11 处 kamus｜11-12 B 复验仍在 ｜ 11-15 复验仍在：B：App.tsx 2852–3035 9 处 kamus + SEO/README ｜ 11-17 复验仍在：B ｜ 11-19 复验仍在：F：kamus 11 处 vs Daftar Kata 6 / Koleksi Kosakata 1 ｜ 11-20 复验仍在：F 代码/复现 ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：F ｜ 11-25 复验仍在；11-26 复验仍在；2026-12-04 复验仍在 ｜ 12-05 复验仍在：F：App.tsx:3250/3259/3075/3247、README:60 ｜ 12-06 复验仍在",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "430466a",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：40c3f41: these strings changed. Kamus ujian is now Daftar Kata Ujian & Frekuensi (heading) and 'Daftar kata ujian & frekuensi gagal dimuat' (both banners). Semua kamus is Semua daftar kata; Cari di semua kamus… is Cari di semua daftar kata…; Memuat semua kamus… is Memuat semua daftar kata…. The failed-lists banner and the global-search empty state are updated. Buku kesalahan is Kata yang salah (ap",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "view-switch-not-in-history",
    "title": "侧栏视图不入历史，Back 直接离站 / PWA 硬件返回退出",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "F2；pushState + popstate 约 10 行，是否要由主人定 ｜ 11-14 复验仍在：A H11 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：B ｜ 11-28 复验仍在：B 复验 ｜ 12-07 复验仍在：B（11 脚本 390 检查）",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "01944fa",
+   "reason": "12-14 优化批（opt/w3-nav-library）修复，已入 main 44b1eb3：4903ba6, src/App.tsx. Every sidebar view, plus account, now has its own address: /?view=<name>, with learn as the bare address. The view state is now setViewState, and setView is a useCallback that pushes viewHref(next) only when the view in the URL differs, so clicking the current view adds no entry. A popstate listener restores the view from location.search rather than history.state, because clo",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "cloud-merge-keeps-filtered-junk-keys",
@@ -4227,8 +4227,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D/VD；应用当假值，无害；build-en-dicts.py 可改为省略键 ｜ 10-23：ee36449 合入后下次重建 23 行可得音标，27 行仍空 ｜ 11-04 复验仍在：E：50 行不变 ｜ 11-05 复验仍在：E：50 不变 ｜ 11-06 复验仍在：E：50 ｜ 11-09 复验仍在：E 50 ｜ 11-11 复验仍在：E 50 不变｜11-12 E 复验仍在（50 行） ｜ 11-15 复验仍在：E：50 行不变 ｜ 11-17 复验仍在：E ｜ 11-19 复验仍在：E：50 行 ｜ 11-20 复验仍在：E：50 不变 ｜ 11-22 复验仍在：E；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 12-02 复验：E 50 行仍在 ｜ 12-03 复验仍在：E 50 行；2026-12-04 复验仍在 ｜ 12-05 复验仍在：E：50 行（business 3 / plus 4 / upper 8 / academic 35） ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-toefl-pos-label-spacing",
@@ -4243,10 +4243,10 @@
    "fingerprint": "indonesian-person-party-headwords",
    "title": "indonesian.json 约 35 个人名/党派缩写/公司名词头带百科式释义（pdip、nasdem、pranowo、pertamina、thohir、cnbc…）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "D；与 gloss-candidates-2026-09-25 C.1 同类，是否删除或统一由主人定",
-   "date": "2026-10-07"
+   "reason": "12-14 主人授权自定：indonesian.json 撤下人名、党派、机构、品牌、地名词头，与全写重复的聊天缩写，以及有标准印尼语形式的纯英文词；按印尼语拼写的 KBBI 借词保留。词典印尼语行用日常印尼语形式，KBBI 收录但日常不用的马来倾向词照改。撤行同步 manifest 的 length / coverage 与 SOURCES.md。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "hand-fixed-glosses-unpinned-for-rebuild",
@@ -4297,10 +4297,10 @@
    "fingerprint": "recognize-rung-space-counts-as-answer",
    "title": "认读档 SPACE 计入答对/attempts/今日目标/连续天数（SRS 已排除认读）；20 下 SPACE 完成每日目标",
    "priority": "P2",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "F1 发现、V1 复验 HOLDS；修法 1 行 finishWord `if (lastRep && !recognizeOnly)`（setSessionWords 只喂 WPM）；代码无注释表明有意计数；属「认读计数」待定项 ｜11-13 C 复验仍在（主人项） ｜ 11-17 复验仍在：A ｜2026-11-21 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：C 复验 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：C（165 检查）",
-   "date": "2026-10-08"
+   "status": "fixed",
+   "commit": "17a527d",
+   "reason": "12-14 优化批（opt/w6-grading）修复，已入 main 44b1eb3：5c358a9: recognizeOnly (zh and rung 'read') is hoisted to render scope. finishWord now updates correct, attempts, sessionWords (WPM) and bumpToday (today's goal, streak, total, active days, heat map, week) only for answered rungs. SRS already excluded recognition. One exception: a word that slipped on another rung and is then only recognised still counts its miss as one attempt, like skipWord, so ",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "hanzi-era-srs-rows-not-migrated",
@@ -4333,28 +4333,28 @@
    "fingerprint": "reset-progress-not-pushed",
    "title": "清除全部学习进度 不推送云端，下次 pushProgress 把云端最大值合回来，横幅常驻",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "F3 代码读；绑定时推送 replace 或在确认文案里说明，主人定",
-   "date": "2026-10-08"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "pause-inert-on-ladder-rungs",
    "title": "阶梯档按暂停后打拼音/选汉字仍收答案，通过后 finishWord setRunning(true) 静默取消暂停",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "C 2026-12-04 精确复验：暂停后 认读 SPACE / ENTER / 按钮推进并重开时钟，选汉字 错选记 .no + lapse 并重开，打拼音 首字母重聚焦并判分——而拉丁输入框暂停后同样在首键重开并判分，行为已对称，仅差阶梯档无 veil。若主人要「暂停后首个手势只恢复」：ZhSteps.tsx:321 与 :380 按 canFocus 判断 paused 先 onResume 再 return，但状态行 按 SPACE 继续 / 选汉字继续（App.tsx:1781-1784）需两次手势且与拉丁框不一致——交主人定",
-   "date": "2026-12-04"
+   "status": "fixed",
+   "commit": "6574d40",
+   "reason": "12-14 优化批（opt/w6-grading）修复，已入 main 44b1eb3：61a44ab: ZhSteps treats a card as paused when the App's pause flags are set (canFocus false) and the clock is stopped (isRunning false). On a paused card, SPACE/ENTER and the 认识了 button on 认读, and a pick or 1-4 on 选汉字, only call onResume. A paused 打拼音 key reaches the App window handler because the box is blurred; the handler reads the pause before focusing the box and preventDefaults the key, so t",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "pinyin-rung-tab-records-lapse",
    "title": "打拼音档 TAB 看答案调 onMiss → noteSlip：写 SRS 遗忘 + 错词本并把该词判错；App 输入框 TAB 只 reveal 不计错；提示只说「TAB 看答案」",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "10-14 F3 t2 复验仍在（TAB 市场 → s-1 l1 + 错词本） ｜11-13 C 复验仍在（主人项） ｜ 11-17 复验仍在：A ｜2026-11-21 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：C 复验 ｜ 11-29 复验仍在",
-   "date": "2026-10-14"
+   "status": "fixed",
+   "commit": "afe235c",
+   "reason": "12-14 优化批（opt/w6-grading）修复，已入 main 44b1eb3：Same commit b58fde3. onMiss was the only path from TAB to noteSlip, so TAB no longer writes an SRS lapse or a 错词本 entry and no longer marks the word wrong. A word peeked and then typed correctly finishes as a clean pass. The hint text '按 TAB 看答案' is already accurate, so it was not changed.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "reading-filters-768-wrap",
@@ -4450,28 +4450,28 @@
    "fingerprint": "learn-param-ignored-on-returning-device",
    "title": "?learn= 在已有 ketiklab-langs 的设备上被保存的学习语言覆盖：/zh/lib/trio/ 的 练这个词库 与 /ig /xhs 回访落到保存的语言（bc9b439 明确决定保存的语言优先）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "F2 复现；若要链接生效需改 ?learn= 语义或让主题页 CTA 走 ?lib=trio&learn=id 路线 ｜ 11-14 复验仍在：A H10（按文档行为） ｜ 11-17 复验仍在：A ｜2026-11-21 复验仍在 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：B ｜ 11-28 复验仍在：B 复验 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：B（11 脚本 390 检查）",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：保持：回访学习者自己保存的语言选择优先（bc9b439）。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "ladder-rung-names-differ-readme-seo",
    "title": "README/SEO 页写 read → type the pinyin → pick the character，App 药丸为 Recognize / Type pinyin / Pick hanzi / IME typing",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "F2；改 README.md:22,62 与 build-seo-pages.py:58-59 对齐药丸名 ｜ 10-15 F2 复验仍在：README/SEO「read / pick the character / type it with your IME」vs 药丸 Recognize / Pick hanzi / IME typing（id：baca / ketik dengan IME vs Kenali / Ketik hanzi） ｜ 10-16 F5 复验仍在 ｜ 11-09 复验仍在：B README:22/62、build-seo-pages.py:58–59 ｜ 11-11 复验仍在：B README 22/62、build-seo-pages.py 58-59｜11-12 B 复验仍在 ｜ 11-14 复验仍在：B ｜ 11-15 复验仍在：B：README:22/62、build-seo-pages.py vs ZhSteps.tsx:8–12 ｜ 11-17 复验仍在：B ｜ 11-19 复验仍在：C/F：README:22 / build-seo-pages.py:58-59 与 ZhSteps 药丸名不一致 ｜ 11-20 复验仍在：F 代码/复现 ｜ 11-22 复验仍在：F ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F 复验；2026-12-04 复验仍在 ｜ 12-05 复验仍在：F：README:22 顺序 认读 → 打拼音 → 选汉字 → 输入法 与 SEO 不同 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "b14678e",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：f3ffca2: the README (en table, zh and id lists) and the /id/ and /en/ landing paragraphs now use the pill names from ZH_STEPS: Recognize / Type pinyin / Pick hanzi / IME typing and Kenali / Ketik pinyin / Pilih hanzi / Ketik hanzi (zh was already 认读 / 打拼音 / 选汉字 / 输入法). Comments in ZhSteps.tsx and the generator point to each other.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "site-cron-fires-4x-daily",
    "title": "site.yml 的每小时 cron 实际约每天 4 次（GitHub 调度不均），promote 追赶上限 24 h 会一次放出最多 96 词",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "F4 用 Actions 记录证实；可降 MAX_CATCHUP_HOURS 或改 README 的节奏说明 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-10-09"
+   "status": "fixed",
+   "commit": "3577e4a",
+   "reason": "12-14 优化批（opt/w5-workflows）修复，已入 main 44b1eb3：92eea09, docs only. The README line and a new comment on site.yml's cron entry now say GitHub fires this hourly cron irregularly (about 4 times a day when measured in October). They also say promote.mjs releases by elapsed time, so how often it fires changes the batch size (about 72 words at a 6 h gap, at most 288 after 24 h or more), not the daily total. MAX_CATCHUP_HOURS stays at 24 on purpose: ",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "pinyin-fixes-dead-keys",
@@ -4488,17 +4488,17 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "VH 指出；仅带宽；可加注释或建词头索引 ｜ 10-15 F3 实测：一个裸汉字错词或一行 zh:<汉字> → 3 请求 534 KiB；英语学习者一行 en:<topic> → 6 文件 1754 KiB；每设备一次 ｜ 11-09 复验仍在：D 代码 App.tsx:1251–1260 ｜ 11-11 复验仍在：D s27 一个 zh:你好 错词 → 3 个 zh 词典文件 ｜ 11-15 复验仍在：C：迁移期间 3 个 zh 词典请求 ｜ 11-17 复验仍在：C ｜ 11-20 复验仍在：C 代码/复现 ｜ 11-22 复验仍在：B；11-26 复验仍在 ｜ 11-28 复验仍在：B 复验；2026-12-04 复验仍在 ｜ 12-05 复验仍在：B s5：id 学习者带一行 zh:实现 → 拉 zh-core / plus / upper ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：B（11 脚本 390 检查）",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "first-link-chapter-precedence",
    "title": "首次绑定时本机章节位置覆盖云端（18e9867 有意：重开列表要生效；代价：新设备签到前点到第 2 章会把账号的第 15 章改成 2）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "VC；替代方案：首次绑定云端优先、之后本机优先 ｜ 11-27 复验仍在：D",
-   "date": "2026-10-09"
+   "reason": "12-14 主人授权自定：保持：18e9867 有意为之。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "fav-order-false-cloud-write",
@@ -4531,10 +4531,10 @@
    "fingerprint": "library-word-grid-56k-tall",
    "title": "375 px 词库页一次渲染分类全部 614 词（2,100 节点），页高 56,466 px",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "L 观察；可分页或限高，产品决定 ｜ 11-27 复验仍在：L ｜ 11-28 复验仍在：B/L 复验 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：L / B（124 格；320 宽与横屏不在今日格内，代码未变）",
-   "date": "2026-10-09"
+   "status": "fixed",
+   "commit": "2eddc44",
+   "reason": "12-14 优化批（opt/w3-nav-library）修复，已入 main 44b1eb3：f456627. All three library grids (topic words, dictionary/favourites, and 🌐 results) now draw LIB_CHUNK = 120 cards. A .lib-more button labelled 显示更多 / Tampilkan lagi / Show more adds 120 per press. The count is held in libShown {key, n}, declared with the other state at line 559, above the loading return. The key is JSON.stringify([globalSearch, source, category, lang, search]), and any other key",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "stale-slipon-cross-dictionary-pending-index",
@@ -4621,10 +4621,10 @@
    "fingerprint": "header-lang-change-skips-meaning-dialog",
    "title": "顶栏切换到没有释义默认值的学习语言时不开对话框（卡内选择器兜底），但下次刷新 restore effect 打开完整语言设置对话框，每次刷新都开直到选定（App.tsx changeLanguage/restore effect）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "F2 复现（en-US、ui=en、learn zh→en）；二选一：changeLanguage 在 !defByLearn[next] && !defaultDef 时 setShowLangSetup(true)，或 ketiklab-langs 已存在时 restore effect 不开对话框 ｜ 11-17 复验仍在：A ｜2026-11-21 复验仍在 ｜ 11-24 复验仍在：B：bbd14fc 路径行为正常（慢 manifest 改名后只问释义语言） ｜ 11-25 复验仍在 ｜ 11-28 复验仍在：B 复验 ｜ 12-07 复验仍在：B（11 脚本 390 检查）",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "start-then-click-away-enter-skips",
@@ -4801,10 +4801,10 @@
    "fingerprint": "pinyin-box-ime-composition-passes-mid-compose",
    "title": "打拼音 盒子无 isComposing 守卫：中文 IME 组合中途 shixian 即判过，commit 落到下一词被吞",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "F3 10-11 CDP 复现；修法 onChange 忽略 nativeEvent.isComposing，compositionend 判分 ｜ 10-15 F1：修法会让开着中文输入法的人永远过不了打拼音；改为需要主人（保持 / 或检测 compositionstart 提示关闭输入法） ｜ 12-08：其中「逐音节提交把正确词记为 lapse」的误判部分已由 5fc380b 修掉（见 pinyin-box-ime-commit-files-false-lapse）；整词组合中途即通过的宽松行为保留，是否加「请关闭输入法」提示仍由主人定",
-   "date": "2026-10-15"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "linked-list-missing-banner-persists",
@@ -5001,8 +5001,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "V3 公式：srs.due - (complete ? unresolved.length : 0) - (keys.length - refs.length - (complete ? 0 : unresolved.length))；旧行续到期属保留旧键设计 ｜ 10-15 F3 复验仍在：id:achieve 在 indonesian.json 取不到时每次复习再出现，词典到达一次后 renameRecords 合并自愈；公式两分支算术正确但只是外观 ｜ 10-16 F3 复验仍在（2 / 3） ｜ 10-23 F3 复验仍在 ｜ 10-24 F3 复验仍在（复习模式 · 2 / 3） ｜ 10-25 F3 复验仍在（横幅 2 / 3）；无安全小修法：旧行只有词典说它不是词头才能合并，而缺的正是词典 ｜ 11-09 复验仍在：D 代码 App.tsx:2625 / :2767（代码公式比账本记的简单） ｜ 11-11 复验已变窄：D s28 indonesian.json 不可达 + 3 行到期 → 页眉「Review mode · 2」无「/ 3」，旧行仍挂着 ｜ 11-15 复验仍在：C：未能可靠复验（SW 从缓存给出 indonesian.json，500 路由被绕过）；代码未变，按 11-11 D 的收窄形态视为仍在 ｜ 11-17 复验仍在：C ｜ 11-19 复验仍在：A/C 代码未复现 ｜ 11-20 复验仍在：A：2 / 3 横幅复现 ｜ 11-22 复验仍在：B；11-26 复验仍在；2026-12-04 复验仍在 ｜ 12-05 复验仍在：A 代码 :2921；B s7 indonesian.json 500 → Review mode · 2 / 3",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "single-dict-fail-generic-banner",
@@ -5035,10 +5035,10 @@
    "fingerprint": "orphan-mistake-key-misleading-copy",
    "title": "错词本里任何列表都没有的键提示「去打开那个列表」，开始复习又静默删除",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "VA：报告式删除会在打开页面时就退休 toefl 改名旧键（主人项），或只改文案 ｜ 11-09 复验仍在：D c13 ｜ 11-11 复验仍在：D s25｜11-12 A 复验仍在 ｜ 11-15 复验仍在：A：en:zzqq-nothing 在 开始复习 静默退休、文案未变 ｜ 11-17 复验仍在：B ｜ 11-19 复验仍在：A 代码 ｜ 11-20 复验仍在：A 代码/复现 ｜ 11-22 复验仍在：D；2026-12-04 复验仍在 ｜ 12-05 复验仍在：A review.cjs / B s7：en:zzqq-nothing 静默退场，文案 :3289 未变",
-   "date": "2026-11-22"
+   "status": "fixed",
+   "commit": "6644c56, b580c75",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：6af7de6: new non-hook value mistakesListless = manifest loaded and every list in each missed key's language present in dictCache (the same condition as resolveReviewRefs' complete). When true, the empty 错词本 says the words are no longer in any word list and will be removed when you press 开始复习 / Mulai mengulang / Start review above, which is what startReview does. Otherwise it says the list holding ",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "browser-locale-ms-jv-zh-ui",
@@ -5091,8 +5091,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "V4：currentSession 3s 回退返回 pending 或读存储显示「仍在登录」提示 ｜ 10-15 F4 复验仍在：0.5–9 s 显示登录表单，期间 6 次 refresh 重试 ｜ 10-16 F4 复验仍在（12 s 内 7 次 refresh） ｜ 11-04 复验仍在：D s4.js：3.4 s 显示登录表单，20 s 内 7 次 refresh ｜ 11-05 复验仍在：D h3：3.6 s 显示登录表单 ｜ 11-06 复验仍在：D：3.07 s ｜ 11-09 复验仍在：D s4 3.39 s 5 次 refresh ｜ 11-11 复验仍在：D s06 3.39 s｜11-12 D 复验仍在 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D h6b ｜ 11-15 复验仍在：D：3.70 s 显示登录表单，12 s 内 5 次 refresh ｜ 11-17 复验仍在：D ｜ 11-19 复验仍在：D s11 a：3.49 s 后登录表单，会话仍在，7 次刷新退避 ｜ 11-20 复验仍在：D 代码/复现 ｜ 11-22 复验仍在：D s4，沙箱里 refresh 立即失败故 5 ms 即显登录表单（账上 3.3 s），症状同 ｜ 11-24 复验仍在：D s5/s8：缓存刷新失败后 currentSession null，登录表单显示而 token 仍在存储 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D silent_refresh：4.3 s 出登录表单 ｜ 12-02 复验：D s3-hang 仍在；新变体 valid-token-inside-90s-margin-hanging-refresh-shows-form；2026-12-04 复验仍在 ｜ 12-05 复验仍在：D s5：3.5 s 出表单，12 s 内 7 次 refresh ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：D（mock 10 脚本 403 检查）",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "reading-titles-cut-1024-1439",
@@ -5143,37 +5143,37 @@
    "fingerprint": "indonesian-json-texting-abbreviations",
    "title": "indonesian.json 32 个网络缩写（tdk、sdh、blm、dgn、wkwk…）当词教，25 个与全写重复",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "V5：内容决定；删除会让保存的章节位置后移最多 32 词，标注（如 wkwkw 已做）更安全",
-   "date": "2026-10-12"
+   "reason": "12-14 主人授权自定：indonesian.json 撤下人名、党派、机构、品牌、地名词头，与全写重复的聊天缩写，以及有标准印尼语形式的纯英文词；按印尼语拼写的 KBBI 借词保留。词典印尼语行用日常印尼语形式，KBBI 收录但日常不用的马来倾向词照改。撤行同步 manifest 的 length / coverage 与 SOURCES.md。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "renamed-topic-headwords-lose-progress",
    "title": "09-23 改名的主题词（marmot→guinea pig、typhus→typhoid、as far as→so far、demographic bonus→demographic dividend）旧 id: 键与 SRS 行被退休",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "V3：en-renames 表由 planKeyMoves 读取可救，需主人决定",
-   "date": "2026-10-12"
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "toll-road-zh-renames-conflict",
    "title": "toll road 首义两方同意改 收费公路；高速公路，但 zh-renames 把 收费公路 映射到 toll",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "今日未改；先定 zh-renames 该行去留；11-26 复验仍在 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-10-12"
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "vulgar-headwords-mildest-gloss",
    "title": "en-plus 含 faggot、fag、dyke、retard、tit、boob、pussy 等词头，按最温和义项释义",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "G2 提出；是否保留这些词头属主人内容决定",
-   "date": "2026-10-12"
+   "reason": "12-14 主人授权自定：撤下侮辱性称呼（faggot、作蔑称的 fag / dyke、作名词的 retard）和只有粗俗义的词（shite）；主义项中性的词（tit 山雀 等）保留，并按中性义释义。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "sw-channel-pages-offline-error",
@@ -5314,19 +5314,19 @@
    "fingerprint": "readings-cta-first-visit-language",
    "title": "/id/readings/ 与 /en/readings/ 的 打开练习（/?ui=id&view=articles，无 learn=）首访打开中文诗 登鹳雀楼，关对话框仍留在上面",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "F2-3 发现，V1 PARTIAL：与状态一致（首访学习语言默认 zh，生成页列三种语言篇目）；修法可行但会让学习者刚确认学中文却看到印尼语篇目；主人定：首访 ui=id 的读者该读印尼语还是所学语言，或由 build-seo-pages.py 在 readings CTA 加 learn=（#431 先例） ｜ 11-14 复验仍在：B ｜ 11-17 复验仍在：B ｜ 11-28 复验仍在：B 复验",
-   "date": "2026-10-13"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "dict-idtrans-malay-only-remaining-d2",
    "title": "词典印尼语行仍含马来语倾向词（KBBI 收录但日常印尼语不同：bilik/cawan/sejuk/kesan/rantau/kilang/petang/kapal terbang/lapangan terbang/askar/syiling/bas/kongsi/laluan 等 15 行；words.json evening=petang）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "10-14 G 复验仍在（aeroplane kapal terbang 今日随 8c566db 去掉，余 15 行待主人）",
-   "date": "2026-10-14"
+   "reason": "12-14 主人授权自定：indonesian.json 撤下人名、党派、机构、品牌、地名词头，与全写重复的聊天缩写，以及有标准印尼语形式的纯英文词；按印尼语拼写的 KBBI 借词保留。词典印尼语行用日常印尼语形式，KBBI 收录但日常不用的马来倾向词照改。撤行同步 manifest 的 length / coverage 与 SOURCES.md。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "toefl-buck-ascii-bracket",
@@ -5467,10 +5467,10 @@
    "fingerprint": "actions-pinned-to-major-tags",
    "title": "5 个工作流 17 处 uses: 全部钉在可变的 @v5/@v6 大版本标签而非提交 SHA，且无 dependabot",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "F5-2 发现；SHA 在沙箱内无法解析（API 只开本仓库），且改动触及部署链，由主人定 ｜2026-11-21 复验仍在 ｜ 11-28 复验仍在：E 复验 ｜ 11-29 复验仍在",
-   "date": "2026-10-14"
+   "reason": "12-14 主人授权自定：The owner's decision: official actions/* stay on their major tags (accepted risk), and only actions outside actions/ get SHA pins. All 19 uses: lines across the 6 workflows are actions/* (checkout, setup-node, setup-python, cache, configure-pages, upload-pages-artifact, deploy-pages), so there was nothing to pin and no API lookups were needed. No Dependabot config was added because it was not requ",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "idsyllables-57-ai-au-ks-rows",
@@ -5494,10 +5494,10 @@
    "fingerprint": "link-switch-loses-previous-account-unpushed-minute",
    "title": "同一标签页打开另一账号的邮件链接：auth-js 直接换会话，A 账号未推送的最后一分钟既不推云端也随 只用云端记录 被清掉（cloud.ts:104-125 链接路径无 signOut 的 5 s 有界推送）",
    "priority": "P2",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "10-15 F4-1 发现并复现（n3_link_switch：链接后只有 u2 的 GET，u1 云端 correct 5，replace 后本机 u2）；修法：fromLink 时保留旧会话 token，首个他人 SIGNED_IN 时用一次性 client 做一次有界合并写入；是否应由链接替前账号推送属主人决定 ｜ 10-16 F4 复验仍在（5 s 有界推送超时后 u2 只用云端记录 → u1 行停在 50）；需要主人 ｜ 11-28 复验仍在：D 复验",
-   "date": "2026-10-16"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "post-signout-push-without-user-token",
@@ -5557,10 +5557,10 @@
    "fingerprint": "words-id-values-with-capitals-and-digit",
    "title": "words.json 30 个 id 值含大写/数字（KITAS、NPWP、Idulfitri、mahasiswa S1…）违反「只小写字母、空格、连字符」规则；均为正确的缩写/专名，判分不分大小写",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "10-15 D-1 integrity FAIL；规则取舍属主人（保留专名大写还是改规则） ｜ 10-16 D 复验仍在（恰 30，全为专名/缩写）｜11-12 E/V2/VG 复验仍在（30 行，主人项） ｜11-13 E 复验仍在（恰 30，无新增）；R1/R2 都标 2101 BPJS Kesehatan，VG 判 OWNER ｜ 11-14 E/C 复验仍在（恰 30）；R1/R2 本轮都标 1862 SPT masa / 1880 UMP / 1203 subsidi BBM / 1144 Hari Kemerdekaan（R2 另标 791 surat pengantar RT），展开形见 gloss-changes-2026-11-14.md，VG 判 OWNER ｜ 11-15 复验仍在：R1/R2：1881 UMK 标 OWNER-CAPS ｜ 11-17 复验仍在：E ｜2026-11-21 复验仍在 ｜ 11-25 复验仍在 ｜ 11-28 复验仍在：E 复验 ｜ 12-01 复验仍在：E 2h 30 ｜ 12-06 复验仍在",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：日常就用缩写的印尼语词（SIM、KTP、NPWP、KITAS、KITAP、BPJS、STNK、UMP、UMK、APBD、SPT、PKWT、PKWTT）以缩写为正确释义，这类值里允许大写与数字。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "app-comment-stale-975-trio-first-senses",
@@ -5577,8 +5577,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "今日 4 个旧首义键保留（结束 亦为词典词头），新首义补了 4 条；无引用汉字键仍 39 + 4 ｜ 11-04 复验仍在：E；今日再钉 3 个旧首义 ｜ 11-05 复验仍在：E：同上 ｜ 11-06 复验仍在：E：45 集合不变 ｜ 11-09 复验已变：E 46 + 23（见 orphan 项） ｜ 11-11 复验仍在：E｜11-12 E 复验仍在：47 汉字无引用 + 26 仅次义 + 13 非汉字；今日改义后 导油棉 / 城市行政村 / 小房间 / 居住 / 海贝 转为无首义引用（renames 钉住） ｜ 11-14 复验仍在：C（无首义无词头引用汉字键 74，其中 47 无任何义引用） ｜ 11-15 复验仍在：C：同 orphan 项 74 / 47 / 221 ｜ 11-17 复验仍在：C/E ｜ 11-20 复验仍在：E/C：同上 49 + 仅次义 29 ｜ 11-22 复验仍在：E ｜ 11-23 复验仍在：C：pinyin-fixes 29 键不在 zh-pinyin.json ｜ 11-24 复验仍在：E：无首义 / 词头引用键 96（含 13 非汉字）；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：已变，E 复验 ｜ 11-29 复验仍在 ｜ 12-05 复验仍在：E：同上，孤键 61 + 次义 49（已增长） ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-11-24"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "fav-unstar-from-other-tab-wraps-list",
@@ -5676,8 +5676,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "10-16 V2 指出，既有竞态 ｜ 10-29 V1：经 online 重试也可到达，双 POST 均为 A∪B，数据一致 ｜ 11-04 复验仍在：D：路径未变 ｜ 11-05 复验仍在：D 代码 ｜ 11-06 复验仍在：D 代码 ｜ 11-09 复验仍在：D k3 ｜ 11-11 复验仍在：D s23｜11-12 D 复验仍在 ｜ 11-15 复验仍在：D 代码 ｜ 11-17 复验仍在：D ｜ 11-19 复验仍在：D s10 b：两次 upsert、提示「已合并」 ｜ 11-20 复验仍在：D 代码/复现 ｜ 11-22 复验仍在：D；11-26 复验仍在 ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在；2026-12-04 复验仍在 ｜ 12-05 复验仍在：D 代码 cloud.ts:717 / Account.tsx:223,331 未变",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "ime-recommit-on-kept-prefix-never-passes",
@@ -5737,10 +5737,10 @@
    "fingerprint": "open-source-claim-covers-product",
    "title": "index.html / 生成页标题描述 / README 把产品称为\"免费开源\"，而 SOURCES.md 说数据各保留来源许可、en-toefl 无许可（规则：开源只说代码）",
    "priority": "P2",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "10-16 F2 发现（index.html:19/26/37/52/64-66，build-seo-pages.py:42-49/57-59，README.md:3/37/56）；建议三语改为\"代码开源\"措辞（约 8 行）；属主人文案｜11-12 B 复验仍在（主人项） ｜11-13 B 复验仍在 ｜ 11-14 复验仍在：B ｜ 11-17 复验仍在：B ｜2026-11-21 复验仍在 ｜ 11-23 复验仍在：F：README 与 SEO 描述「免费开源」措辞不变 ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F 复验 ｜ 11-29 复验仍在 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "1b17aac, 50e5d90",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：8912329: index.html (meta description, og/twitter description, JSON-LD, crawlable zh/id/en paragraphs), public/manifest.webmanifest, the README taglines and the build-seo-pages.py titles, descriptions and paragraphs now say the site is free and its code is open source: 免费的打字背单词网站，代码开源 / gratis; kode sumbernya terbuka / free ...; its code is open source. Nothing calls the data open. 6d8d43a: the og",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "snapshot-history-corrupt-json-aborts-push",
@@ -5773,10 +5773,10 @@
    "fingerprint": "workflow-actions-pinned-by-major-tag",
    "title": "17 处 uses: 只钉主版本标签",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "10-16 F5 加固建议（钉 SHA 或开 Dependabot）；无 secrets 引用；此前 待定项「工作流 action 钉 SHA」同一事｜11-12 E 复验仍在 ｜11-13 E 复验 18 处 ｜ 11-14 复验仍在：E 18 处 ｜ 11-15 复验仍在：E：18/18 按大版本标签 ｜ 11-17 复验仍在：E ｜ 11-24 复验仍在：E：18/18 大版本标签 ｜ 11-25 复验仍在 ｜ 11-28 复验仍在：E 复验 ｜ 11-29 复验仍在 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：Same finding as actions-pinned-to-major-tags. The owner accepted the risk for actions/* major tags, and no action from outside actions/ is used anywhere (19 of 19 uses: lines are actions/*), so no SHA pin applies.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "chapter-select-clipped-320",
@@ -5809,19 +5809,19 @@
    "fingerprint": "words-json-secondary-sense-is-another-rows-headword",
    "title": "64 行 words.json 次义恰是另一行的首义（immigration 移民 = immigrant …），释义行印出另一张卡的练习词；build-trio-queue.py 对生成行会去掉此类次义",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "10-16 D INFO（清单 run-b5dd199.txt words.zh-secondary-vs-first）；是否追溯适用由主人定 ｜11-13 E 复验 58 行 ｜ 11-28 复验仍在：已变，E 复验 ｜ 11-29 复验仍在：E：60 → 61（6f5d565 后） ｜ 12-01 复验仍在：E 2p 61 不变 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-10-16"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-academic-vulgar-headword-shite",
    "title": "en-academic #1307 词头 shite（英式粗俗）；build-en-dicts.py 无脏词过滤",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "10-16 D 发现；主人定",
-   "date": "2026-10-16"
+   "reason": "12-14 主人授权自定：撤下侮辱性称呼（faggot、作蔑称的 fag / dyke、作名词的 retard）和只有粗俗义的词（shite）；主义项中性的词（tit 山雀 等）保留，并按中性义释义。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-gloss-sample-doubts-1016",
@@ -5847,8 +5847,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "10-20 F1 B11 残留；V1 2J/2K 场景已通过；留作观察 ｜ 11-09 复验仍在（代码）：A favListChanged :1968–2040 未变 ｜ 11-11 复验仍在：A 代码｜11-12 D 未重跑（代码自 365c2f9 未变，视为仍在） ｜ 11-15 复验仍在：A 代码 :2046-2108 未变 ｜ 11-19 复验仍在：A：残余窄竞态未复现 ｜ 11-20 复验仍在：A 代码/复现 ｜ 11-22 复验仍在：A；11-26 复验仍在 ｜ 11-28 复验仍在：A 复验 ｜ 12-05 复验仍在：A 代码 :2252-2316 未变",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "library-tabs-open-scrolled-first-tab-cut",
@@ -5899,10 +5899,10 @@
    "fingerprint": "entry-step-ignored-once-langs-saved",
    "title": "?step= 在 ketiklab-langs 已保存后被忽略（App.tsx:524 saved wins），关于打拼音的帖子链接把老学习者落在自己保存的档",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "10-20 F2 TRACE-ONLY；与 ?ui=/?learn= 同一「保存优先」规则；链接的档是否只对本次访问生效由主人定；11-26 复验仍在 ｜ 11-27 复验仍在：B ｜ 11-28 复验仍在：B 复验 ｜ 11-29 复验仍在",
-   "date": "2026-10-20"
+   "reason": "12-14 主人授权自定：保持：回访学习者自己保存的语言选择优先（bc9b439）。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "words-police-report-gloss",
@@ -5917,10 +5917,10 @@
    "fingerprint": "words-too-much-headword-loose",
    "title": "words.json #1906 too much · terlalu · 太：id/zh 都是「太」，英文词头偏松；改 en 会改进度键",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "10-20 D 样本；词头属进度键，主人定",
-   "date": "2026-10-20"
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "words-heart-hati-vs-jantung",
@@ -5946,8 +5946,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "10-20 F3 观察，未计入；可接受 ｜ 11-05 复验仍在：C：3 次选错无跳过 ｜ 11-06 复验仍在：C：3 次选错无跳过 ｜ 11-09 复验仍在：C 3 次选错无跳过 ｜ 11-11 复验仍在：C 3 次选错无跳过｜11-12 C 复验仍在 ｜ 11-14 复验仍在：C R3 ｜ 11-15 复验仍在：C：3 次选错无跳过 ｜ 11-17 复验仍在：A/C ｜ 11-19 复验仍在：A/C：三次错选无 .skip-btn，仅 1 lapse ｜ 11-20 复验仍在：C 代码/复现 ｜ 11-22 复验仍在：C；11-26 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：C 复验 ｜ 11-29 复验仍在 ｜ 12-02 复验：C 仍在 ｜ 12-03 复验仍在：C choose.cjs 3 次选错无跳过；2026-12-04 复验仍在 ｜ 12-05 复验仍在：A deferred-choose / C choose：3 次错选无跳过按钮 ｜ 12-07 复验仍在：C（165 检查）",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "chapter-select-two-digit-chapter-clipped-320",
@@ -6034,10 +6034,10 @@
    "fingerprint": "han-only-rule-blocks-p-value-t-test",
    "title": "words.json #719 p-value 概率值、#759 t-test 均值检验：两位盲读者一致判错且替换一致（p值 / t检验），但 zh 字段只允许汉字与 ；",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "10-21 R2/R3 一致；需主人决定：放宽 zh 字符规则允许拉丁字母，或改词头/释义为纯汉字（如 显著性概率值） ｜ 11-15 复验仍在：VG：719 p-value 概率值 再被读者标 UNSURE，唯一正确形 p值 仍被规则挡住 ｜ 11-28 复验仍在：E 复验 ｜ 12-06 复验仍在：759 两读者分歧 t检验 / 均值差异检验；zh-pinyin.json 已含 t检验 / P值 / X光 键",
-   "date": "2026-10-21"
+   "reason": "12-14 主人授权自定：zh 只用汉字与「；」的规则不变；标准写法必须带拉丁字母的主题词（p-value、t-test）撤下，不用错误的纯汉字词顶替。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "heart-hati-vs-cardiac-jantung",
@@ -6052,10 +6052,10 @@
    "fingerprint": "learn-link-with-unsaved-foreign-list",
    "title": "无 ketiklab-langs 时 ?lib= 关掉对话框留下 ketiklab-source=zh-core，再用 /?learn=en 链接进入：select en、对话框 English，卡片却是中文列表（没有 / Core Chinese）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "10-23 F2-N1 probe.cjs P4 两建一致；链接的语言是否应丢弃未保存的列表属产品决定 ｜ 11-17 复验仍在：A ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：B/V1 同机制另一入口 grid-foreign-dict-select-stays（词库格点他语词典）另立一项 ｜ 11-27 复验仍在：B ｜ 11-28 复验仍在：B 复验 ｜ 12-07 复验仍在：B（11 脚本 390 检查）",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "strict-flash-lockout-drops-fast-keys",
@@ -6063,8 +6063,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "10-23 F3 量测（t4c-fast.cjs）；疑为红闪设计，快打者会丢键；是否缩短闪烁或缓冲按键由主人定 ｜ 10-24 F1 复验仍在（if (wrongFlash) return） ｜ 11-04 复验仍在：A ｜ 11-05 复验仍在：A：x 后 60 ms 的 hello 被丢 ｜ 11-06 复验仍在：A：x 后 60 ms 打 hello 全丢 ｜ 11-09 复验仍在：A x 后 60 ms 打 hello 框空 ｜ 11-11 复验仍在：A｜11-12 A 复验仍在 ｜ 11-15 复验仍在：A：x 后 60 ms 的 hello 被丢（01/20 框空） ｜ 11-17 复验仍在：A/C ｜ 11-19 复验仍在：A audit.log：错键后 30 ms 整词被丢 ｜ 11-20 复验仍在：A D1 ｜ 11-22 复验仍在：A；11-26 复验仍在 ｜ 11-27 复验仍在：A ｜ 11-28 复验仍在：A 复验 ｜ 12-01 复验仍在：A t14 ｜ 12-03 复验仍在：A handleType if (wrongFlash) return，闪 350 ms；2026-12-04 复验仍在 ｜ 12-05 复验仍在：A deferred.cjs D1：x 后 60 ms 打 hello 全丢",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "export-anki-help-creates-dir",
@@ -6097,10 +6097,10 @@
    "fingerprint": "zh-upper-bani-romanian-coin-headword",
    "title": "zh-upper 词头 巴尼（trans ban，def 100 bani equal 1 leu in Romania）是罗马尼亚货币单位音译，不是学习者该打的中文词",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "10-23 D 旁注；删除改 manifest length，属重建 / 主人",
-   "date": "2026-10-23"
+   "reason": "12-14 主人授权自定：撤下 巴尼：外币单位音译，不是学习者该打的中文词。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "seo-lib-pinyin-cell-no-lang",
@@ -6160,10 +6160,10 @@
    "fingerprint": "words-lagged-variable-loanword-lag",
    "title": "#840 lagged variable · variabel tertunda 两位读者一致 variabel lag，但 lag 非 KBBI 词（英语借词）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "10-24 R6(10-23) + R5；借词属主人决定",
-   "date": "2026-10-24"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-library-first-senses-2026-10-24",
@@ -6250,10 +6250,10 @@
    "fingerprint": "zh-dict-def-wrong-pos-48",
    "title": "zh-core 35 / zh-plus 13 个 def 是 WordNet 名词义或错义挂在动词 / 形容词词头（无力 = 阳痿、潜力 = 性能力、证据 = 数学证明、一天 = 行星自转、经营 = 大企业…）；目前 def 只对英语项显示，不可见",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "D + R7 10-25 都判错，英文定义自由文本措辞不同；根因 build-zh-dicts.py 选同义词集不按词性；主人定 (a) 改 builder 本机重建 或 (b) 钉 D 的 48 条建议（reports/gloss-candidates-2026-10-25-D-scan.md / -R7-verdicts.md）",
-   "date": "2026-10-25"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "words-uniqueness-blocked-pairs-2026-10-25",
@@ -6270,8 +6270,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "今日 R5 裁定后：ignorance id / metabolic / excel / headline / spectator / binge / evangelical 已改（c193b5b）；其余见 reports/gloss-candidates-2026-10-26.md",
-   "date": "2026-10-26"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "public-data-queue-report-correction",
@@ -6342,17 +6342,17 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "校验者 V3 复现；修法需给 linkThisDevice 加存活回调，或超时提示改为「请求仍可能在后台完成」；低价值 ｜ 10-29 V1 复验仍在（15.7 s 错误后 23.5 s 落地） ｜ 11-04 复验仍在：D s5.js：15.3 s 没有响应 → 22.3 s 已从云端恢复 ｜ 11-05 复验仍在：D k1：15.1 s 报错 → 21.7 s reload ｜ 11-06 复验仍在：D：15.4 s → 19.6 s ｜ 11-09 复验仍在：D k1 15.05 s 提示 / 19.17 s 落地 ｜ 11-11 复验仍在：D s19｜11-12 D 复验仍在 ｜ 11-15 复验仍在：D：15.5 s 报错 → 19.6 s reload+已恢复 ｜ 11-17 复验仍在：D ｜ 11-19 复验仍在：D s10 c：首绑路径 15.2 s 报未响应、18 s 释放后仍 reload「已恢复」；pullNow 路径不落地 ｜ 11-20 复验仍在：D 代码/复现 ｜ 11-22 复验仍在：D；11-26 复验仍在 ｜ 11-29 复验仍在；2026-12-04 复验仍在 ｜ 12-05 复验仍在：D s14：15.4 s 报未响应 → 20.4 s 落地重载 restored",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "mistakes-panel-eyebrow-repeats-title",
    "title": "zh / id 界面 间隔复习 视图眉题与 h1 同字（间隔复习 / Pengulangan Berjarak），en 不同",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "主人文案；建议眉题「按遗忘曲线复习」/「Ulang Sesuai Kurva Lupa」 ｜ 11-14 复验仍在：B ｜ 11-17 复验仍在：B ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：B/F 复验 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：L / B（124 格；320 宽与横屏不在今日格内，代码未变）",
-   "date": "2026-10-26"
+   "status": "fixed",
+   "commit": "1aff163",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：e62dc15: EYEBROW.mistakes is now zh 按遗忘曲线复习 and id Ulang Sesuai Kurva Lupa, which no longer repeat the h1 (间隔复习 / Pengulangan Berjarak). English stays SPACED REPETITION over Spaced Review.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-uniqueness-blocked-2026-10-26",
@@ -6369,8 +6369,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "见 reports/gloss-candidates-2026-10-26.md；明日送下一位读者或主人",
-   "date": "2026-10-26"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "position-restored-into-another-chapter",
@@ -6468,8 +6468,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "未改项已并入 reports/gloss-candidates-2026-10-28.md（今日 R5 第三次裁定：student pelajar、bubbling bergelembung、productivity 生产率、insubordinate zh 不服从 已改；其余仍留）",
-   "date": "2026-10-27"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-uniqueness-blocked-2026-10-27",
@@ -6549,8 +6549,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "C 浏览器复现，无误判；与 strict-flash-lockout-drops-fast-keys 同类 ｜ 10-29 C 复验仍在 ｜ 11-04 复验仍在：C ｜ 11-05 复验仍在：C：100 ms 丢、600 ms 过 ｜ 11-06 复验仍在：C：100 ms 再提交丢弃，350 ms 后通过 ｜ 11-09 复验仍在：C 100 ms 丢 350 ms 过 ｜ 11-11 复验仍在：C 100 ms 丢、350 ms 过｜11-12 A 复验仍在 ｜11-13 C 复验仍在 ｜ 11-14 复验仍在：C R4 ｜ 11-15 复验仍在：C：100 ms 再提交丢弃 ｜ 11-17 复验仍在：A/C；11-18 复验仍在，非琐碎 P3，留账 ｜ 11-19 复验仍在：A/C：错提交后 100 ms 的正确提交不判分 ｜ 11-20 复验仍在：A D5 / C s5：100 ms 丢、重打过（与今日 14360e7 修的「答对后窗口」不同族） ｜ 11-22 复验仍在：A；11-26 复验仍在 ｜ 11-27 复验仍在：A ｜ 11-28 复验仍在：A 复验；2026-12-04 复验仍在 ｜ 12-05 复验仍在：A D3 / C ime-flash：100 ms 内的正确提交被丢，600 ms 后通过",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "reload-in-done-window-replays-counted-word",
@@ -6574,10 +6574,10 @@
    "fingerprint": "learn-library-error-banners-not-announced",
    "title": "学习 / 词库 / 错词本 的 ⚠ .review-banner 无 role / aria-live（App.tsx:2457-2461、2562-2563、2575、2592）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "与 account-messages-not-announced 同类；是否加 role=status 由主人定 ｜ 11-05 复验仍在：B ｜ 11-06 复验仍在：B：8 处 .review-banner 无 role / aria-live（主人项 role=status） ｜ 11-09 复验仍在：B 8 处 .review-banner ｜ 11-11 复验仍在：B 8 处 .review-banner 无 role / aria-live｜11-12 B 复验仍在 ｜11-13 B 复验仍在 ｜ 11-14 复验仍在：B 8 处 ｜ 11-15 复验仍在：B：8 处 .review-banner 无 role（2852/2853/2854/2857/3005/3006/3018/3040） ｜ 11-17 复验仍在：B ｜ 11-19 复验仍在：A：.review-banner 4 处无 role/aria-live ｜ 11-20 复验仍在：B 代码/复现 ｜ 11-22 复验仍在：F ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F 复验 ｜ 11-29 复验仍在 ｜ 12-02 复验：F 仍在 ｜ 12-03 复验仍在：F a11y.cjs role/aria-live 皆空；今日新增 zh 等级表横幅同样式、同无 role（主人定）；2026-12-04 复验仍在 ｜ 12-05 复验仍在：B / F：9 个 .review-banner 0 role（role=status 待主人） ｜ 12-07 复验仍在：F",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "8b8f39d",
+   "reason": "12-14 优化批（opt/w2-theme-a11y）修复，已入 main 44b1eb3：27710f6. role=status on all 8 ⚠ .review-banner rows: learn ×4 (dictsError, dictLoadError, zhMapFailed, linkedMissing), library ×3 (dictsError, dictLoadError, globalFailed) and 错词本 ×1 (reviewLoadFailed). The 9th banner, ◎ review progress, is not a warning and is unchanged. No user-facing strings were added, so the three language arms are unchanged.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "session-hint-id-third-line-cut-375",
@@ -6592,10 +6592,10 @@
    "fingerprint": "offline-signout-never-revokes-server-side",
    "title": "离线时 退出登录：auth-js 在 logout 请求失败时自行丢弃本地会话并发 SIGNED_OUT，ketiklab-signing-out 被清，服务端会话永不撤销（cloud.ts:168-186/115）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "D 浏览器复现；设备侧结果正确；撤销需保留 refresh token（185dcde 否定）；signout-global-scope 的姊妹项｜11-12 D 复验仍在 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D r5 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验",
-   "date": "2026-10-28"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "first-link-hanging-read-says-nothing",
@@ -6610,37 +6610,37 @@
    "fingerprint": "signup-existing-email-enumerated",
    "title": "用已注册邮箱注册时页面把 GoTrue 的无身份占位用户译成 这个邮箱已经注册过了（Account.tsx:274-277），等于自行泄露邮箱是否注册",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "设计取舍；与 signup-existing-email-overwrites-typed-uid 相邻 ｜11-13 D 复验仍在 ｜ 11-14 复验仍在：D h9 ｜ 11-24 复验仍在：D s7：这个邮箱已经注册过了 ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 12-07 复验仍在：D（mock 10 脚本 403 检查）",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：保持：告诉用户邮箱已注册更有用，小站被枚举的风险低。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "purple-on-purple-soft-selected-3.80",
    "title": "--purple 文字在 --purple-soft 底上：浅色 3.80:1、深色 4.28:1（nav.active、mode-row active、zh-ladder on、global-toggle on、acct-tabs on、lang-card.active span 3.61:1）",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "调色板决定；与 purple-white-dark-contrast 同组 ｜ 11-14 复验仍在：B/E（3.80 光 / 4.28 暗） ｜ 11-17 复验仍在：B/L ｜ 11-23 复验仍在：F：3.80 浅 / 4.28 深 ｜ 11-28 复验仍在：F/L 复验 ｜ 11-29 复验仍在 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-23"
+   "status": "fixed",
+   "commit": "10d782e, 2c7f8a2",
+   "reason": "12-14 优化批（opt/w2-theme-a11y）修复，已入 main 44b1eb3：8cd7ee8 + adef8d4. --purple on --purple-soft: light 3.80→4.51, dark 4.28→4.50 (4.505, exact 8-bit hex pair). The .lang-card.active 'selected' badge tint went from 16% to 10%: light 3.60→4.57, dark 4.13→4.78. adef8d4 took it from 11% to 10% because 11% fell to 4.49 when the blend is truncated to 8 bits.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "words-online-motorbike-taxi-duplicate-rows",
    "title": "words.json #1110 online motorcycle taxi · 网约摩的 与 #1682 online motorbike taxi · 网约摩托 / ojol 是同一概念两行；1682 的 网约摩的 被 1110 占",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "两位独立裁定者都要把 1682 改为 网约摩的；去留由主人定 ｜ 11-14 R1/R2 再标 1682 ojol → ojek daring（与 #1110 同概念两行），VG OWNER；11-26 复验仍在 ｜ 11-28 复验仍在：E 复验 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-10-28"
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-candidates-2026-10-28",
    "title": "释义候选：被唯一性 / 主人项挡住 969 零售价、1682 网约摩的 / ojek online、840 variabel lag、852 cotton bud、3609 membangkang、1982 jantung；读者分歧 947 / 841 / 895；R5 UNSURE 约 30 字段",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "见 reports/gloss-candidates-2026-10-28.md ｜ 11-29：1982 heart 今日改 心脏；心（6f5d565）；其余照旧",
-   "date": "2026-11-29"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "enter-skip-swallowed-first-320ms-after-navigation",
@@ -6709,10 +6709,10 @@
    "fingerprint": "first-link-in-other-tab-reloads-practising-tab",
    "title": "未绑定设备：标签 2 密码登录完成首次绑定（null → uid）时 cloud.ts:562 的 storage 监听让正在练习的标签 1 立即刷新，打到一半的词丢失",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "10-29 D 复现 1/1；restored 路径的刷新保护合并副本，仅凭 storage 事件分不清两种情形，需新信号；主人定 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验",
-   "date": "2026-10-29"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "seo-readings-language-cell-no-lang",
@@ -6745,10 +6745,10 @@
    "fingerprint": "import-label-ring-stays-after-mouse-click",
    "title": "导入 ↑ 鼠标点击后焦点环留在 label（:focus-within，与页眉 .language 同）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "10-29 V3 注；抛光，与 .language 一致 ｜ 11-04 复验仍在：D 代码 globals.css:187 ｜ 11-05 复验仍在：D：globals.css:187 ｜ 11-06 复验仍在：D 代码 ｜ 11-09 复验仍在：D globals.css:187 ｜ 11-11 复验仍在：D s26｜11-12 D 复验仍在（该行在统计页） ｜ 11-15 复验仍在：D：globals.css:188 :focus-within ｜ 11-19 复验仍在：D s11 d：鼠标点击后 label 留焦点环 ｜ 11-20 复验仍在：D 代码/复现 ｜ 11-22 复验仍在：D；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：L 复验 ｜ 12-03 复验仍在：F globals.css :focus-within；2026-12-04 复验仍在 ｜ 12-05 复验仍在：F：globals.css:190 focus-within 未变",
-   "date": "2026-11-22"
+   "status": "fixed",
+   "commit": "310b4ab",
+   "reason": "12-14 优化批（opt/w2-theme-a11y）修复，已入 main 44b1eb3：377c089. .import-btn:focus-within became .import-btn:has(input:focus-visible). The header .language:focus-within (same pattern) became its own rule, .language:has(select:focus-visible), taken out of the shared list so a browser without :has() keeps the .toolbar input/.chapter-select rings. An @supports not selector(:has(a)) block keeps the old :focus-within ring on both labels in those browsers. S",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "words-contamination-curriculum-first-sense-blocked",
@@ -6765,8 +6765,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "见 reports/gloss-candidates-2026-10-29.md；1407/1411 仍被唯一性挡住，其余主人项",
-   "date": "2026-10-30"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "pinyin-box-shift-tab-keeps-focus-mode",
@@ -6844,10 +6844,10 @@
    "fingerprint": "late-auth-answer-signs-in-after-timeout",
    "title": "登录请求 15 s 超时后改用另一账号登录成功，迟到的第一个 token 仍由 auth-js 保存并切换账号（外来账号先问，不静默合并）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "接受现状（与同步迟到答复一致）或给 createClient 传可中断 fetch；V3 实测 ｜ 11-28 复验仍在：D 复验",
-   "date": "2026-10-30"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-candidates-2026-10-30",
@@ -6855,17 +6855,17 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "见 reports/gloss-candidates-2026-10-30.md；明日送第三位读者或主人 ｜ 11-14 1792 sell-in：R1、R2 与 10-30 R5 三方独立收敛于 渠道出货，VG 仍判主人领域项",
-   "date": "2026-10-30"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "id-acronym-glosses-1600-1999",
    "title": "11 行印尼语释义为大写缩写（SIM、KPR、kode QR、APBD、kode HS、SPT masa/tahunan、PKWT、PKWTT、UMP、UMK）：保留缩写还是改全称（既知 30 行大写组内）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "两位读者只标格式；学习者打不出大写 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-10-30"
+   "reason": "12-14 主人授权自定：日常就用缩写的印尼语词（SIM、KTP、NPWP、KITAS、KITAP、BPJS、STNK、UMP、UMK、APBD、SPT、PKWT、PKWTT）以缩写为正确释义，这类值里允许大写与数字。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "fav-dict-source-tag-frozen-in-saving-ui-language",
@@ -6943,10 +6943,10 @@
    "fingerprint": "zh-tip-hidden-until-third-miss-on-phone",
    "title": "≤640 px 的 .zh-tip{display:none} 直到第三次错（globals.css:463），今日加的 ü 注在手机上三错前看不到",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "是否始终显示提示或至少 ü 注（V3 注） ｜ 11-27 复验仍在：L ｜ 11-28 复验仍在：已变，C/F/L 复验 ｜ 12-07 复验仍在：F",
-   "date": "2026-10-31"
+   "reason": "12-14 主人授权自定：保持：小屏只在第三次错时显示 ü 提示，避免挤占练习区。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "pinyin-box-loses-letters-on-view-switch",
@@ -6961,37 +6961,37 @@
    "fingerprint": "missing-meaning-note-language-mixes",
    "title": "缺释义灰注写在释义语言：英文界面 + 印尼语释义读到「Belum ada arti Indonesia · tap for the Chinese meaning」",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "onlyNote 注释说明有意；是否改随界面语言（B） ｜ 11-14 复验仍在：B ｜ 11-17 复验仍在：B ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F 复验",
-   "date": "2026-10-31"
+   "status": "fixed",
+   "commit": "a93bdbc",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：c652796: MEANING_MISSING is now [interface language][meaning language], so the note is in the UI language and still names the language that is missing: 'No Indonesian meaning yet', '这个词暂无印尼语释义', 'Belum ada arti bahasa Indonesia'. On a word, onlyNote also names the chosen language: 'This list has no English meanings, only Chinese meanings'. On a list's own card it still names only what the list has",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "id-ladder-hint-spasi-vs-space-keycap",
    "title": "印尼语阶梯提示「Tekan SPASI untuk lanjut」旁键帽印 SPACE（ZhSteps.tsx:16 vs :278）",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "外观；SPACE 是键帽（B） ｜ 11-17 复验仍在：B ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：C/F 复验 ｜ 12-06 复验仍在",
-   "date": "2026-10-31"
+   "status": "fixed",
+   "commit": "fddada5",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：3039089: on the read rung the keycap is <i>{T(uiLang, \"SPACE\", \"SPASI\", \"SPACE\")}</i>, so in Indonesian it matches 'Tekan SPASI untuk lanjut'.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-candidates-2026-10-31",
    "title": "words.json 2000–2399 双读后的未改候选：唯一性挡住 2024 free / 2085 / 2133 dong / 2134 deh / 2139 soalnya / 2142 pod / 2366 memorial / 2370 marry；替换词不同 2130 id / 2175 / 2188 / 2291 / 2375；借词 2098 / 2142；2101 BPJS 大写",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "见 reports/gloss-candidates-2026-10-31.md",
-   "date": "2026-10-31"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "id-adjective-de-style-inconsistent",
    "title": "A1/A2 形容词行一部分用「…的」（军事的、医疗的…），与 2018–2041 的无 的 风格不一致",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "R1 备注；是否统一",
-   "date": "2026-10-31"
+   "reason": "12-14 主人授权自定：形容词的中文首义不带尾随「的」（笔直、开朗、干旱、军事、医疗）；去掉会改变意思的才保留。维护任务按此统一。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "start-button-leaves-pinyin-box-unfocused",
@@ -7080,8 +7080,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "V4 备注，两版相同；持久化需写 localStorage，非最小改动 ｜ 11-04 复验仍在：A 代码复验 ｜ 11-05 复验仍在：A：收藏 please 03/6 复习 ★ 刷新 → thank 03/7 ｜ 11-06 复验仍在：A：please 03/6 → ★ → 刷新 → thank 03/7 ｜ 11-09 复验仍在：A please 03/6 → thank 03/7 ｜ 11-11 复验仍在：A please 03/6 → thank 03/7｜11-12 A 复验仍在 ｜ 11-15 复验仍在：A 代码 :620 wordBeforeReview 仍为 ref ｜ 11-17 复验仍在：A ｜ 11-19 复验仍在：A/B/C 代码：wordBeforeReview 仍为 ref ｜ 11-20 复验仍在：A 代码/复现 ｜ 11-22 复验仍在：A；11-26 复验仍在 ｜ 11-28 复验仍在：A 复验；2026-12-04 复验仍在 ｜ 12-05 复验仍在：A 代码 :651 useRef；B s10 please 03/6 → ★ → 重载 thank 03/7",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "start-button-on-settings-starts-clock-no-card",
@@ -7096,19 +7096,19 @@
    "fingerprint": "first-link-read-vs-other-device-push-last-writer-wins",
    "title": "设备 2 首绑的行读取在途时设备 1 挂载推送写入 → 设备 2 整行 upsert 盖掉设备 1 的 3 个错词与当日计数；设备 1 的 autoPush 因 canon==lastPushed 不补推，直到下次进面板",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "D 发现（s4）：整行 upsert 无并发检查，自愈但设备 1 在此前被清空则永久丢失；需版本列 / If-Match，属两设备合并族 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验",
-   "date": "2026-11-01"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "regloss-old-senses-zh-dict-headwords-keep-dict-name",
    "title": "e2db4c3 的 15 个旧首义中 坚信/塑像/必需品/鼓掌（zh-plus）与 名作（zh-upper）是词典词头：zh:<旧义> 行按词典豁免保留词典名，主题词进度从零",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "V1 发现；改义前这些行已经由词典先行解析为词典词，不新增丢失；是否合并属 renamed-topic-headwords-lose-progress 同一决定 ｜ 11-14 V2：冒烟 是 zh-upper 词头，迁移按词典豁免把 zh:冒烟 留在词典名下（错词本列 冒烟 · smoke; smoking）；去掉词典行后钉入生效（zh:trio:smoky 保留 step/reps）；229 个钉项中 19 个是词典词头",
-   "date": "2026-11-01"
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-2400-2799-no-consensus",
@@ -7305,53 +7305,53 @@
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "见 reports/gloss-changes-2026-11-03.md 未改表；2175 送第三位读者 ｜ 11-04 2175 regulatory capture 经 R1 / R2 / VG 一致改为 kooptasi regulator（13479d8）",
-   "date": "2026-11-03"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "words-merge-retail-selling-price-into-retail-price",
    "title": "#969 retail selling price 与 #2087 retail price 现已同为 零售价，建议删 #969 留 #2087（删行丢 zh:trio:<en> 键）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "G 提议，主人定 ｜ 11-28 复验仍在：E 复验 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-11-03"
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "lapse-retry-within-10-min-keeps-the-lapse",
    "title": "srs.ts 早答分支也作用于 step −1 的 10 分钟行：错后 1 分钟答对仍 −1 / +10 min，练习错词 既不升档也不被完成卡计入",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "C 复现；一行修法 prevStep >= 0；是否算「回忆」由主人定 ｜ 11-04 复验仍在：C 单测 + 浏览器确认现行为（主人项） ｜ 11-17 复验仍在：A ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：C 复验 ｜ 11-29 复验仍在",
-   "date": "2026-11-03"
+   "reason": "12-14 主人授权自定：失误行（step −1）在 10 分钟重试内答对也升档，「练习错词」就是设计好的重试。改 srs.ts 并写测试。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "due-time-is-answer-time-plus-24h",
    "title": "dueAt = 答题时刻 + 24 h：23:30 答对的词次日 07:00 不到期",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "C 追踪 + 单测；若改为按日历日，noteScheduled 的 12–36 h 窗口须同改 ｜ 11-04 复验仍在：C 确认现行为（主人项） ｜ 11-17 复验仍在：A ｜ 11-24 复验仍在：C：新答对行 +24 h ｜ 11-28 复验仍在：C 复验 ｜ 12-07 复验仍在：C（165 检查）",
-   "date": "2026-11-24"
+   "reason": "12-14 主人授权自定：到期按本地日界计：到期那天的 04:00。昨晚答的词今早就能复习；「今日待复习」数到今天结束；完成卡的「明天」按同一日界。改 srs.ts 并写测试。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "dark-ignores-prefers-color-scheme",
    "title": "只认 ketiklab-dark，系统深色且未设置时渲染浅色",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "L 复现；可能是有意；修法 index.html + dark 初值各一行 ｜ 11-17 复验仍在：B ｜ 11-23 复验仍在：L：仅 ketiklab-dark=1 生效 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：L ｜ 11-28 复验仍在：F/L 复验 ｜ 11-29 复验仍在 ｜ 12-06 复验仍在",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "d95686c",
+   "reason": "12-14 优化批（opt/w2-theme-a11y）修复，已入 main 44b1eb3：Same fix as prefers-color-scheme-ignored (2fdda28). With no ketiklab-dark saved and a dark system, the page now paints dark before mount (index.html) and stays dark after mount (App.tsx). Both toggles (the header round button and Settings → Theme) call setSavedDark(!dark), which writes '1' or '0' as before.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "library-300-cards-one-column-phone",
    "title": "375 宽词库单列 300 卡，文档高 5.6 万 px",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "L 观察；可考虑 60 卡首页 + 显示更多 ｜ 11-04 复验仍在：L：375 宽 300 卡单列，文档高 55.7–56.6 k px ｜ 11-05 复验仍在：L：375 宽文档高 56.5 k px ｜ 11-06 复验仍在：L：375 宽 300 卡单列，文档高 56.5 k px ｜ 11-09 复验仍在：L 375 宽 300 卡 56.5 k px ｜ 11-11 复验仍在：L｜11-12 L 复验仍在（56 466 px） ｜11-13 L 复验仍在（56 466 px） ｜ 11-14 复验仍在：L ｜ 11-15 复验仍在：L：375 宽 300 卡单列，文档高 56 466 px ｜ 11-17 复验仍在：L ｜ 11-19 复验仍在：B/L：375 宽 300 卡单列，高 56 466–56 598 px ｜ 11-20 复验仍在：L：375 宽文档高 56 466–56 634 px ｜ 11-22 复验仍在：L ｜ 11-23 复验仍在：L：未重报，账上 ｜ 11-24 复验仍在：B/L：375 宽 300 卡，文档 56.5 k px ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：L ｜ 11-28 复验仍在：B/L 复验 ｜ 11-29 复验仍在 ｜ 12-02 复验：L 仍在（375 文档高 55.6–56.6 k px） ｜ 12-03 复验仍在：L 375 宽 300 卡单列，文档高 56.5 k px；2026-12-04 复验仍在 ｜ 12-05 复验仍在：L deferred-library.cjs：375×812 en-core 300 卡单列，文档高 56,466 px ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：L / B（124 格；320 宽与横屏不在今日格内，代码未变）",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "2eddc44",
+   "reason": "12-14 优化批（opt/w3-nav-library）修复，已入 main 44b1eb3：f456627, same change. The old LIB_CAP = 300 is gone: Show more keeps adding cards until every match is drawn, so a word past the 300th no longer needs a search. While not every match is drawn, the toolbar counter shows drawn/total (\"120 / 614\"), as it showed \"300 / 614\" under the cap. The 🌐 counter shows \"120 / 240+\". The 🌐 search keeps its existing 240-result relevance cap, chunked the same way. ",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "reading-note-footer-english-only-in-zh-ui",
@@ -7366,10 +7366,10 @@
    "fingerprint": "no-live-region-for-status-messages",
    "title": "全站无 aria-live / role=status（账号同步行、阅读失败横幅、完成卡）",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "B 普查；与既有「横幅 role=status」主人项同组 ｜11-13 B 复验仍在 ｜ 11-14 复验仍在：B ｜ 11-17 复验仍在：B ｜ 11-25 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：已变，F 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：F live=0 除账号页 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "8b8f39d",
+   "reason": "12-14 优化批（opt/w2-theme-a11y）修复，已入 main 44b1eb3：27710f6. role=status went on these elements: the reading view's load/failure box (div.empty, which persists while ⏳ Loading turns into ⚠ failed, so the change is announced), the finish card summary <p> ('20 words · 2 missed'), and the Account panel's two message wrappers holding 同步中…/已同步。/errors (previously aria-live=polite, now role=status; they contain only message paragraphs). No view-level con",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "ready-gate-loading-screen-on-switch-to-zh",
@@ -7386,35 +7386,35 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "A 追踪；按打字文本去重需同步 wordValue 的用处 ｜ 11-04 复验仍在：A；A 的补丁（typedValue 去重）会让 full / very / because 的平行行退出练习（en 3879 → 3876），改为需主人决定 ｜ 11-05 复验仍在：A：full / full (after eating) 仍两张卡，需主人 ｜ 11-06 复验仍在：A：en 格仍列 full 与 full (after eating) ｜ 11-09 复验仍在：A full / full (after eating) 两卡同打 ｜ 11-11 复验仍在：A 3 对｜11-12 A 复验仍在 ｜11-13 生成器侧已堵（e44d7d4）；practisedOnce 侧照旧 ｜ 11-15 复验仍在：A：full / full (after eating)、very、because 三对仍按原值去重 ｜ 11-19 复验仍在：A：full / full (after eating) 等 3 对复习各服一次 ｜ 11-20 复验仍在：A 代码/复现 ｜ 11-22 复验仍在：A ｜ 11-23 复验仍在：E：去注后重复 3 对（full/very/because） ｜ 11-24 复验仍在：E：because / full / very 3 对 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：A ｜ 11-28 复验仍在：A/B/E 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：E 2d 三对不变 ｜ 12-03 复验仍在：E/A full / very / because 三对；2026-12-04 复验仍在 ｜ 12-05 复验仍在：A / E：full / very / because 三对 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：A（9 脚本 173 检查） ｜ 12-09 K1：id 列 0 对（消去）；en 仍 3 对 full / very / because",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "review-dedupe-merges-dict-and-topic-same-spelling",
    "title": "复习把到期的词典行 en:achieve 与主题行 en:trio:achieve 合为一项，第二项下轮送出（基线打两遍）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "V1 备注：按练习值去重的直接结果，是否接受由主人定 ｜2026-11-21 复验仍在 ｜ 11-23 复验仍在：B：徽标 3 vs 会话 2 ｜ 11-24 复验仍在：B：en:achieve + en:trio:achieve 到期 → 复习 1 / 2 ｜ 11-25 复验仍在 ｜ 11-28 复验仍在：A/C 复验 ｜ 11-29 复验仍在",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "star-shared-across-sources-same-spelling",
    "title": "★ 按 lang:text：同一拼写的词典词与主题词（或两本词典）共用一颗星",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "V1b 备注；593c742/b1144b4 的设计结果 ｜ 11-28 复验仍在：A 复验",
-   "date": "2026-11-03"
+   "reason": "12-14 主人授权自定：保持：星标按拼写，同一拼写收藏一次。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "link-tokens-stay-in-browser-history",
    "title": "邮件链接 #access_token 留在后退栈与全局历史（hashchange 监听会在回退时擦除）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "D 追踪；唯一修法 flowType pkce，取舍属主人｜11-12 D 复验仍在（主人项） ｜ 11-14 复验仍在：D 代码 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-07 复验仍在：D（mock 10 脚本 403 检查）",
-   "date": "2026-11-03"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "cloud-row-keeps-fav-with-nonstring-body-banner-sticks",
@@ -7510,10 +7510,10 @@
    "fingerprint": "mistakes-list-shared-word-two-rows",
    "title": "错词本 dueEntries 按键折叠：污染 列两行（pollution / contamination），都开同一卡，复习只服一次（App.tsx:1738）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "A 复现（dups.js）；两行释义不同，按练习值折叠会丢一条释义——列两行还是折叠由主人定 ｜ 11-06 复验仍在：A：错词本 污染 两行 ｜ 11-11 复验仍在：A id:trio:gentle + id:trio:mild 都打 lembut → 错词本两行、复习一次（A 另记 mistakes-list-shows-shared-value-twice，并入此项不另立）｜11-12 复验仍在（主人项） ｜ 11-24 复验仍在：B：pollution + contamination 污染 两行，复习只出一次留一行到期 ｜ 11-28 复验仍在：A/B 复验 ｜ 11-29 复验仍在 ｜ 12-07 复验仍在：A（9 脚本 173 检查）",
-   "date": "2026-11-24"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "late-dictionary-one-frame-stale-index",
@@ -7521,8 +7521,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "A 观察，仅截图可见；useLayoutEffect 可去，价值低 ｜ 11-06 复验仍在：A 代码 ｜ 11-09 复验仍在：A 首帧 07/20 ｜ 11-11 复验仍在：A 代码｜11-12 A 复验仍在 ｜ 11-15 复验仍在：A：en-core 延迟 1 s 首帧 07/20 再 04/20 ｜ 11-17 复验仍在：A ｜ 11-19 复验仍在：A/B 代码：[sourceKey] 仍为被动 effect ｜ 11-20 复验仍在：A 代码/复现 ｜ 11-22 复验仍在：A；11-26 复验仍在；2026-12-04 复验仍在 ｜ 12-05 复验仍在：B s7：en-core 延迟 1 s，t=1061 一帧 07 / 20 being ｜ 12-07 复验仍在：B/A 代码未变（[sourceKey] 仍为被动 effect）",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "seo-language-switcher-links-no-lang",
@@ -7566,17 +7566,17 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "V3 grid-stale-learn.js 观察；基线更差（?learn=en 永不再问 / ?lib 每次都问）；非回归 ｜ 11-06 复验仍在：A 代码 ｜ 11-09 复验仍在：A ｜ 11-11 复验仍在：A｜11-12 A 复验仍在 ｜ 11-15 复验仍在：A 代码 :1029-1041 未变 ｜ 11-17 复验仍在：A ｜ 11-19 复验仍在：B S13：reload1 无对话框、reload2 才开 ｜ 11-20 复验仍在：A 代码/复现 ｜ 11-22 复验仍在：B；2026-12-04 复验仍在 ｜ 12-05 复验仍在：B s8（zh-CN）：重载 1 无对话框，重载 2 才问 ｜ 12-07 复验仍在：B（11 脚本 390 检查）",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-candidates-2026-11-05",
    "title": "3600–3878 双读后 VG KEEP 的 35 行（见 reports/gloss-changes-2026-11-05.md）；V2 对已改 probable → mungkin 有保留（认为 kemungkinan besar 更准）、electric 建议 elektrik 保持唯一",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "全库 0–3878 双读已收尾；是否按 V2 保留意见回改 probable 由主人定",
-   "date": "2026-11-05"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "toggle-groups-no-state-exposed",
@@ -7717,10 +7717,10 @@
    "fingerprint": "gloss-candidates-2026-11-06",
    "title": "抽样 320 行双读后 VG KEEP 的 51 项（见 reports/gloss-changes-2026-11-06.md）：1149 KITAS（大写缩写，主人项）、3200 aba gamis vs abaya、3257 gout asam urat vs pirai、3646 haptic haptik",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "KITAS 等 30 行大写 / 数字 id 仍待主人定；abaya / pirai 由主人定",
-   "date": "2026-11-06"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "fav-regloss-refresh-skips-glossed-favourites",
@@ -7834,19 +7834,19 @@
    "fingerprint": "topic-position-lost-on-language-round-trip",
    "title": "换学习语言后另一语言的章内位置被覆盖（ketiklab-position 按 trio:daily 共键；App.tsx:1049/1131/2320）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "A hunt2.js 复现（en sorry 04/20 → id → en hello 01/20，刷新同）；信心低–中，可能是 change-language-keeps-finish-card 的设计结果；改法 trio/fav 位置按 ${sourceKey}@${lang} 存读约 3 处；先问主人｜11-12 A 复验仍在（主人项） ｜ 11-15 复验仍在：A：ch1 pos3 → id→en 往返后 01/20 food，position {ch:1,pos:0}（App.tsx:2383-2392 setIndex(0)） ｜ 11-17 复验仍在：A ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：B ｜ 11-28 复验仍在：A/B 复验 ｜ 12-07 复验仍在：B（11 脚本 390 检查）",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "lapse-retry-within-10-min-kept",
    "title": "完成卡后立刻 练习错词 打对：lapse 行仍 step −1、11 分钟后再到期（srs.ts:116 早答规则套在 10 分钟重试上）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "C hunt2.cjs 复现；卡片诚实不承诺；改法 1 行 existing.step >= 0 会改变完成卡承诺——设计项｜11-12 C 复验仍在（主人项） ｜ 11-14 复验仍在：C srs-unit ｜ 11-17 复验仍在：A ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：C ｜ 11-23 复验仍在：A Z16b / C：10 分钟内重做保持 step −1 ｜ 11-24 复验仍在：A/C：复习两 lapsed 词答对后仍 step −1 due +10 min，卡片不称明天 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：A/C 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：C srstest / finish.cjs",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：失误行（step −1）在 10 分钟重试内答对也升档，「练习错词」就是设计好的重试。改 srs.ts 并写测试。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "phone-tap-away-keeps-focus-mode-nav-hidden",
@@ -7978,10 +7978,10 @@
    "fingerprint": "gloss-candidates-2026-11-12",
    "title": "今日未改候选：cubby id ruang kecil（V2 倾向改、无一致替换：ceruk 已被 niche 用、loker？）、whisper 低声说（R1 FRAGMENT，VG/V2 KEEP）、dummy variable variabel semu（R2 低信心）、subsidized lpg 词头大小写（词头=进度键，主人项）、clammy / manger / alarmist / resuscitate / jug 偏好项",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "见 reports/gloss-changes-2026-11-12.md",
-   "date": "2026-11-12"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "heading-h2-size-regression",
@@ -7996,10 +7996,10 @@
    "fingerprint": "signout-timeout-commit-message-mark-claim",
    "title": "e6c304a 提交说明称 sign-out 标记让下次载入再试服务端；实际 reload 后无会话、auth-js 发 SIGNED_OUT 并清标记，服务端 token 未撤销（既有行为）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "V1b 指出；行为与既有 offline-signout-never-revokes-server-side 同类，是否撤销由主人定；历史不改写，仅在此记录 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 12-07 复验仍在：D（mock 10 脚本 403 检查）",
-   "date": "2026-11-12"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "append-batch-id-note-duplicate-not-caught",
@@ -8104,19 +8104,19 @@
    "fingerprint": "landing-page-titles-90-chars",
    "title": "/en/ 标题 90 字、/id/ 93 字（build-seo-pages.py:40–42）：SERP 约 60 字截断，站名与「free, open source」尾段不显示",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "B 发现；措辞与 open-source 主人项绑定，建议站名前置（如 KetikLab — Typing practice: Chinese (pinyin), English or Indonesian，66 字） ｜ 11-14 复验仍在：B（/id/ 93、/en/ 90） ｜ 11-17 复验仍在：B ｜2026-11-21 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：E/F 复验 ｜ 11-29 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-13"
+   "status": "fixed",
+   "commit": "1b17aac",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：8912329: the key phrase comes first. /en/ 'Typing practice: Chinese, English or Indonesian | KetikLab' is 58 chars, /id/ 'Latihan mengetik: Mandarin, Inggris, Indonesia | KetikLab' is 57, /zh/ is 39. main() exits if a landing title is over 60. All 41 generated page titles are 60 or less (longest 59).",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-candidates-2026-11-13",
    "title": "今日未改候选：VG OWNER 4 行（2101 health insurance scheme BPJS Kesehatan、1614 backpacker turis ransel、3552 coiling lilitan、3837 probable kemungkinan besar）与 KEEP 8 行",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "见 reports/gloss-changes-2026-11-13.md；V2 对 bathtub bak mandi 与 emerald 第三义 翡翠 持保留意见",
-   "date": "2026-11-13"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-choose-homophone-distractor-unanswerable-without-meaning",
@@ -8176,19 +8176,19 @@
    "fingerprint": "tailwind-unused-utilities-in-bundle",
    "title": "Tailwind v4 扫描器据源码记号（变量 fixed、注释 sticky 等）发出 .absolute .fixed .sticky .isolate .shrink .capitalize .ordinal 共约 330 字节无人使用的工具类",
    "priority": "P3",
-   "status": "deferred",
+   "status": "refuted",
    "commit": "",
-   "reason": "E 发现；可用 @import \"tailwindcss\" source(none) 关闭扫描，但需先证明全站不用任何工具类，330 字节不值得冒险 ｜ 11-15 复验仍在：E：343 字节 ｜ 11-17 复验仍在：E ｜ 11-19 复验仍在：E/F/L：7 类 336 B ｜ 11-20 复验仍在：E/F：7 类 336–343 B；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F 复验；2026-12-04 复验仍在 ｜ 12-05 复验仍在：F：7 条 343 B",
-   "date": "2026-11-20"
+   "reason": "12-14 主人授权自定：The condition is not met.\n\nThe project does use Tailwind v4: the lockfile resolves tailwindcss and @tailwindcss/vite 4.3.3, and globals.css line 1 is @import \"tailwindcss\". But the site uses one Tailwind utility, <body class=\"antialiased\"> in index.html, which the /zh/ /id/ /en/ landing shells also carry (the maintenance reports show BODY.antialiased in the live DOM). No hand-written CSS sets font",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "membership-css-dead-weight-in-bundle",
    "title": "globals.css:228–285 会员页 69 条规则 7 672 字节（CSS 的 9.7 %）随包发给每个学习者，而 Membership.tsx 未挂载",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "E 发现；与「会员功能隐藏」决定绑定：保留以备启用（无事可做）或移入 membership.css 只由 Membership.tsx 引入（Vite 随组件摇掉） ｜ 11-15 复验仍在：E：约 70 条规则 / 7 196 字节（占 78 431） ｜ 11-17 复验仍在：B ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：已变，F/L 复验 ｜ 12-06 复验仍在",
-   "date": "2026-11-14"
+   "status": "fixed",
+   "commit": "8f3ac17",
+   "reason": "12-14 优化批（opt/w4-bundle）修复，已入 main 44b1eb3：cb362d6. Nothing imports Membership.tsx: no static, dynamic or HTML import in src/, index.html or scripts/. All 26 membership classes are rendered only by Membership.tsx; amber and blue elsewhere are Metric accents, and the membership rules qualify them with .ref-stats .stat. Moved 76 selector entries, unchanged and in their original order, to the new src/Membership.css, which Membership.tsx impor",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "fav-upgrade-effect-trioitem-tdz-white-screen-before-ready",
@@ -8257,19 +8257,19 @@
    "fingerprint": "globals-css-type-floor-leaves-53-dead-font-size-declarations",
    "title": "globals.css:507 的 12px 字号下限块重声明约 56 个选择器的 font-size，使前面 53 条 8–11.5px 声明成死码 + 3 条重复 + .meanings>span 14px 被 :374 clamp() 覆盖",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "E css-dupes.py 静态 57 条、计算样式探针确认全部元素 ≥12px（375/1280 × 11 视图 0 条 <12px）；约 56 处单 token 删除、零视觉变化、约 700 字节；价值低，留账 ｜ 11-17 复验仍在：E ｜ 11-19 复验仍在：E/F/L：floor 块 :508，53 条死声明，渲染最小 12 px ｜ 11-20 复验仍在：E：53/53；渲染 0 处 <12px ｜ 11-24 复验仍在：F：运行时 0 个 <12 px 文本节点；11-26 复验仍在 ｜ 11-27 复验仍在：L ｜ 11-28 复验仍在：已变，F/L 复验 ｜ 11-29 复验仍在；2026-12-04 复验仍在 ｜ 12-05 复验仍在：F：下限块现 :516，35 行死声明 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-24"
+   "status": "fixed",
+   "commit": "3ff5c86, 8f3ac17",
+   "reason": "12-14 优化批（opt/w4-bundle）修复，已入 main 44b1eb3：af8684a removed 56 font-size declarations: 53 values of 8-11.5px plus 3 that were already 12px (.speech-unlock, .type-veil b, .offer-price span). That is 50 in globals.css and 6 in Membership.css, whose six membership floor entries moved there in cb362d6. Every one sits in a top-level rule earlier than the unconditional 12px floor. Every selector in its rule appears verbatim in the floor list, non",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-candidates-2026-11-15",
    "title": "320 行双读（seed 20261115）未改候选：VG KEEP 13 行（ceiling fan / satay / lane / pertinent / precedence / unearth / alarmist / gentleman / glorious / systematic / outer / meltdown / customs valuation / difference-in-differences）；OWNER 8 行（p值、UMK、regulatory sandbox、stellar/galactic/oceanic、predilection kegemaran 两读者首次收敛）",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "见 reports/gloss-changes-2026-11-15.md；predilection：R2 WRONG + R1 UNSURE 同指 kegemaran（历史 VG 11-11 / 11-13 KEEP），请主人定 ｜ 11-16 precedence keutamaan → prioritas 两读者收敛后改（23f0c34）；predilection / UMK / p值 / regulatory sandbox 仍待主人",
-   "date": "2026-11-15"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-map-non-map-json-body-rates-every-word-level-4",
@@ -8349,8 +8349,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "A 观察，可能是设计；留账 ｜ 11-19 复验仍在：A：x+hank 填满后无 .skip-btn，ENTER 可跳 ｜ 11-20 复验仍在：A D2 / L probe ｜ 11-22 复验仍在：A ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：A ｜ 11-28 复验仍在：A 复验 ｜ 12-03 复验：A 代码未变；2026-12-04 复验仍在 ｜ 12-05 复验仍在：A D2：xello + 10 键无 .skip-btn ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：A（9 脚本 173 检查）",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "signout-push-no-ticket-stale-mount-write",
@@ -8367,8 +8367,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D s2b 复现；修法需面板推送期间让 autoPush 让路且不能因挂起读取永久阻塞 autoPush，留账；11-18 复验仍在，非琐碎 P3，留账 ｜ 11-19 复验仍在：D s03 c：立即同步 被 autoPush 取代后只剩旧「上次同步」 ｜ 11-20 复验仍在：D s04 a ｜ 11-22 复验仍在：D ｜ 11-24 复验仍在：D：未复跑，照旧 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D superseded：5.6 s 卡片无新文案；2026-12-04 复验仍在 ｜ 12-05 复验仍在：D s13：Syncing… 6.8 s 清空无 Synced",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "push-ticket-per-tab-stale-write",
@@ -8376,8 +8376,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D s5 两构建同；可经 localStorage 共享代计数，彻底修需 version 列（主人项）；11-18 复验仍在，非琐碎 P3，留账 ｜ 11-19 复验仍在：D s04 同一运行 ｜ 11-20 复验仍在：D s04 b ｜ 11-22 复验仍在：D ｜ 11-24 复验仍在：D：未复跑；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D twotab：同机两页签共享 localStorage 故无丢失 ｜ 12-03 复验仍在：D pushGen 按标签页；2026-12-04 复验仍在 ｜ 12-05 复验仍在：D 代码 pushGen 模块级 :725/729 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：D（mock 10 脚本 403 检查）",
-   "date": "2026-11-24"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "cloud-name-cut-only-on-profile-read",
@@ -8394,8 +8394,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "B 发现（App.tsx:3007）；文案诚实，是否改为「按类计」或加注由主人定 ｜ 11-19 复验仍在：A/E：zh 3842 vs 3853（14010e6 后 保护 共享） ｜ 11-20 复验仍在：B：3841 vs 3853 ｜ 11-22 复验仍在，数字变：B 3840 vs 3852（12 个跨类首义；id 学习者 3859 vs 3871） ｜ 11-23 复验仍在：F：id 学习者 3859 / en 3879；C：zh 3839 ｜ 11-24 复验仍在：B/F：zh 3839 vs 3851，id 3859 vs 3871 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-28 复验仍在：B 复验 ｜ 12-02 复验：A / F：id 学习者 3855 vs 3867、zh 3834 vs 3849，皆诚实不相加 ｜ 12-05 复验仍在：A / B / E：zh 3831 vs 3847（16 个首义跨类）；id 3853 vs 3866；en 3879 = 3879 ｜ 12-07 复验仍在：B（11 脚本 390 检查）",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "sound-profile-detail-separator-zh-slash",
@@ -8419,10 +8419,10 @@
    "fingerprint": "workflow-pip-deps-unpinned",
    "title": "三个工作流的 pip install 未钉版本（daily-words / rebuild-* 等）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "E 发现；只影响手动 / 暂停的工作流，钉版本需先确认各包当前版本，留账 ｜ 11-19 复验仍在：E：daily-words.yml:43、rebuild-en-dicts.yml:30、rebuild-zh-dicts.yml:86 ｜ 11-20 复验仍在：E：三处不变 ｜ 11-22 复验仍在：E ｜ 11-24 复验仍在：E：3 行未钉 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验 ｜ 11-29 复验仍在 ｜ 12-02 复验：E 3 处仍在 ｜ 12-03 复验仍在：E 3 处；2026-12-04 复验仍在 ｜ 12-05 复验仍在：E：daily-words.yml:43 / rebuild-en:30 / rebuild-zh:31 未钉 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "68fb8ae",
+   "reason": "12-14 优化批（opt/w5-workflows）修复，已入 main 44b1eb3：376ccf5. daily-words, rebuild-en-dicts and rebuild-zh-dicts now install exact versions: wn==1.1.1, wordfreq==3.1.1, cmudict==1.1.3, pypinyin==0.55.0. Each is the latest release in its pypi.org/pypi/<pkg>/json data (4 anonymous requests). Their requires_python covers the workflows' Python 3.11 and each ships a py3 wheel, so an unpinned install today resolves to exactly these. The wordnet cache key ",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "sw-activate-datacore-fill-uses-http-cache",
@@ -8446,19 +8446,19 @@
    "fingerprint": "globals-css-identical-redeclarations",
    "title": "globals.css 10 条字节相同的重复声明（.profile>span ×3 :357/:367/:443 等）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "E 发现；零视觉，与 type-floor 死声明同类，留账 ｜ 11-19 复验仍在：E/F：同上下文 4 对、忽略上下文 20 条 ｜ 11-20 复验仍在：E：14 对 ｜2026-11-21 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：F；2026-12-04 复验仍在 ｜ 12-05 复验仍在：F css-dupes：.profile>span 40px ×3（:404/:411/:517） ｜ 12-06 复验仍在",
-   "date": "2026-11-20"
+   "status": "fixed",
+   "commit": "6589371",
+   "reason": "12-14 优化批（opt/w4-bundle）修复，已入 main 44b1eb3：fd96499 removed 8 byte-identical repeats.\n\nTwo groups never won:\n- line 2 .type-veil{justify-content:center}; the later top-level .type-veil re-declares it\n- the 640px bottom-bar .profile>span{width:40px;height:40px}; the later (pointer:coarse),(max-width:640px) block re-declares both at every width up to 640px. The emptied rule was removed.\n\nFive restated a top-level value inside the 640px block:",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-candidates-2026-11-17",
    "title": "320 行双读（seed 20261117）未改候选：VG KEEP 18（closed、ceremony、editorial、evolutionary、fetal、causeway zh、embankment、instrumental variable、common support、warrior、senna、treaty、encroach、exclusion、documentary、food cart、rearview mirror、wrench）；SPLIT 1 amenable（mudah diatur / penurut）；OWNER 5（message 讯息→消息 唯一性已解除、defect liability period masa pemeliharaan 四读收敛、vape / headphone 外来词、causeway jalan tambak）",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "见 reports/gloss-changes-2026-11-17.md",
-   "date": "2026-11-17"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "clamp-at-pending-index-branch-not-cleared",
@@ -8475,8 +8475,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "V2 残余；一次性、下次面板访问自愈，留账 ｜ 11-19 复验仍在：D s11 c：100 字名首访显示，面板读取后 3 字 ｜ 11-20 复验仍在：D 代码/复现 ｜ 11-22 复验仍在：D；11-26 复验仍在 ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在；2026-12-04 复验仍在 ｜ 12-05 复验仍在：D s6：100 字名在面板前显示，面板后 Al",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "ci-typecheck-global-diagnostic-reported-as-zero",
@@ -8511,8 +8511,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D-2；修法需在 upsert 上要 count=exact（或 status===201）并在 count≠1 时抛错——沙箱无法对真实 Supabase/PostgREST 核对 POST 的 Content-Range 形状，判断错了会拒绝线上每一次写入（P1 回归）；dbf8d9d 的读取侧同样仍未线上核对，等主人线上确认后一并处理；下次真实数据变化即自愈 ｜ 11-19 复验仍在：D s05 e：无体 200 → 「上次同步」置位、行未写；仍不修（需线上 PostgREST） ｜ 11-20 复验仍在：D s03：POST 无体 200 → 已同步，云端 0 写入，照旧需线上核对 ｜ 11-22 复验仍在：D ｜ 11-23 复验仍在：D：无体 200 读取侧已防，写入侧照旧 ｜ 11-24 复验仍在：D：写入侧未动；读取侧今日 5f849f6 加会话守卫（见 fixed 项） ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D push_errors 200-empty：已同步、不重试 ｜ 12-03 复验仍在：D s5 B；2026-12-04 复验仍在 ｜ 12-05 复验仍在：D s8：空 200 → 上次同步 / Synced，行未变 ｜ 12-06 复验仍在",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-choose-five-glyph-option-wraps-mid-word",
@@ -8554,10 +8554,10 @@
    "fingerprint": "gloss-candidates-2026-11-18",
    "title": "320 行双读（seed 20261118）未改候选：VG KEEP 19 字段（dependent variable、purposive sampling、laundry detergent zh、spill、owe、small food stall 小食摊、galangal、in fact、current、mild、cookie、meltdown、indicative、blooming、extractor、curio、selected 所选、merely）；OWNER 4（Idulfitri 大写、ulcer tukak 第五次收敛、evening petang/傍晚→malam/晚上 会与 night 全同、foray 商务义 涉足 + id 待定）；SPLIT fry 油炸（两读者同三义、领首不同：炸 vs 煎）",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "单读者或主人保留行；见 reports/gloss-changes-2026-11-18.md",
-   "date": "2026-11-18"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-detergen-kbbi-spelling",
@@ -8635,37 +8635,37 @@
    "fingerprint": "ci-tsc-parenthesised-path-counted-not-annotated",
    "title": "ci.yml:40/48 路径含 ( 的 tsc 诊断（src/(group)/x.ts(1,1): error）被计数但正则 ^[^(]+\\( 不注解；路径含 , 时 file= 属性被拆",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "E 发现，潜伏（仓库无含 ( 或 , 的路径）；留账 ｜ 11-20 复验仍在：E ci/run.sh paren-path fixture：计数不注解 ｜ 11-22 复验仍在：E；11-26 复验仍在 ｜ 12-02 复验：E 模拟仍在 ｜ 12-03 复验仍在：E fixture；2026-12-04 复验仍在 ｜ 12-05 复验仍在：E fixture：括号路径计入 n=4 不注解",
-   "date": "2026-11-22"
+   "status": "fixed",
+   "commit": "a346582",
+   "reason": "12-14 优化批（opt/w5-workflows）修复，已入 main 44b1eb3：1e31f46. The grep/sed annotator was replaced by a short python3 filter inside the step. The path is everything before the first '(line,col): error TS<n>:'. In the file property, % , : and , are escaped as %25, %3A and %2C (the @actions/core rules); the message keeps the old % escaping. Still at most 50 annotations, and '|| true' keeps the step warnings-only. Tested by running the step from the wor",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "pay-json-membership-note-shipped-in-dist",
    "title": "dist/data/pay.json（330 B，Membership.tsx 唯一消费者，未挂载）随站点发布，note 字段含「会员页的付款方式…即将开放」会员措辞，可经 URL 访问；sw.js:148 保留其绕过规则",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "F-1；会员隐藏决定覆盖组件，未覆盖该数据文件；是否删除 public/data/pay.json 与 sw.js 规则由主人定 ｜2026-11-21 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F 复验 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-11-19"
+   "status": "fixed",
+   "commit": "209b079",
+   "reason": "12-14 优化批（opt/w4-bundle）修复，已入 main 44b1eb3：ad1e37e. git mv public/data/pay.json -> src/data/pay.json, content unchanged. Membership.tsx now does `import payJson from \"./data/pay.json\"`, the same default-JSON-import pattern App.tsx uses for zh-renames.json, and `const PAY: PayConfig = payJson`. This replaces the runtime fetch hook; the unused `base` prop is removed (it had no callers). The data is not bundled, because Membership.tsx is unre",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "skip-raises-attempts-not-daily-goal",
    "title": "ENTER 跳过一个词计入 attempts 与章节 chDone，但不计入 ketiklab-days（skipWord 不调 bumpToday）：20 词章 1 次跳过的完成卡「20 个词 · 今日目标 19/20」",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "A 观察：代码有意（每日目标 = 打出的词，与累计打词一致）；跳过是否该计入由主人定 ｜ 11-23 复验仍在：A：跳过不计入 ketiklab-days ｜ 11-24 复验仍在：A：2 次跳过 → 今日目标 18/20，attempts 20 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：A 复验 ｜ 12-01 复验仍在：A t3 / t11：19/20 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：A（9 脚本 173 检查）",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-candidates-2026-11-19",
    "title": "320 行双读（seed 20261119）未改候选：OWNER 724 robustness check uji ketahanan → uji kekukuhan（两读者同给 uji kekokohan，kokoh 为 KBBI 非标准形，VG 建议 kekukuhan 与 #918/#921/#3806 一致，第五轮）；SPLIT 2888 assortment 各色物品；混合物（两读者同判 混合物 为 mixture、同加 什锦，领首不一）；KEEP 带旗 84 near 附近（名词领形容词行）、2383 valid 有确实根据（定义短语次义）、2404 wooden 木头（名词次义）、2491 courtesy 彬彬有礼（zh-upper 10-16 已判为形容词）、3573 acrobat 表演特技者 / 马戏演员；其余 KEEP 1817 hamlet、1869 trade promotion、2273 accident、2299 dollar、2913 motel、3596 lyre、3370 dysentery、3460 crevice",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "VG.md §2–4；单读者按规则不改，带旗项下轮优先复读",
-   "date": "2026-11-19"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "reading-default-ignores-linked-list-and-header-language",
@@ -8716,10 +8716,10 @@
    "fingerprint": "view-param-only-articles",
    "title": "?view= 只认 articles：/?view=library|settings|mistakes 静默落到学习页（ENTRY 只读 articles，站内无链接用其它值）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "L 观察，疑为设计（SEO 页只链 view=articles）；若要支持约 3 行 App.tsx:184；留账 ｜2026-11-21 复验仍在 ｜ 11-22 复验仍在：B ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：B ｜ 11-28 复验仍在：B 复验 ｜ 12-02 复验：B s4 仍在 ｜ 12-03 复验仍在：B t7；2026-12-04 复验仍在 ｜ 12-05 复验仍在：B s2：?view=library / settings / mistakes 落 Start Learning ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：B（11 脚本 390 检查）",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "01944fa",
+   "reason": "12-14 优化批（opt/w3-nav-library）修复，已入 main 44b1eb3：4903ba6. ENTRY.articles:boolean became ENTRY.view:View, read through isView over VIEWS = learn, library, mistakes, articles, plan, stats, settings, account. member is left out because membership stays hidden, so ?view=member opens learn. ?ui=, ?learn=, ?lib= and ?step= are still one-shot and still stripped. ?view= now stays in the address while it names a non-learn view; an unknown name or learn i",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-changes-2026-11-20",
@@ -8734,10 +8734,10 @@
    "fingerprint": "gloss-candidates-2026-11-20",
    "title": "320 行双读（seed 20261120）未改候选：OWNER 1416 mahasiswa S1 / 1880 UMP / 1881 UMK（大写集，两读者同给展开式）、1787 vape device + 2098 disposable vape → rokok elektrik（两读者同）、1884 grounded theory → teori dasar（两读者 WRONG 同值）、885 laundry detergent zh 最小改 洗衣液；洗衣粉、3257 gout asam urat → pirai（两读者同，VG 以 11-06 KEEP + wordfreq pirai 0 留主人）；SPLIT 1752 x-ray（VG 愿采 爱克斯光；爱克斯射线；伦琴射线）、3063 ascending（最小改 上升；升序）；KEEP 带旗 ★ 1117 satay 沙嗲、1126 avocado juice avokad、2748 exempt 被豁免、2757 coma 昏睡、2887 omission 疏忽、3178 overdo 做过头（两读者同但会推翻昨日）",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "VG.md §2–§4；带旗项下轮优先复读",
-   "date": "2026-11-20"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-read-space-carry-overrides-pause",
@@ -8797,10 +8797,10 @@
    "fingerprint": "zh-read-steady-cadence-drops-every-sixth-press",
    "title": "认读 携带槽为单布尔：稳定 250 ms 节奏连按时窗口自下一词挂载起算（≈322–325 ms），每 5–6 次有一按落在已持有携带的窗口而被丢（6 按 → 进 5 张）；14360e7 前同节奏丢一半",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "A t1b-timing 实测；提交说明写明「至多携带一次」为设计上限；若要改需携带计数 ≤2 或窗口从原按键起算。主人定是否接受 ｜ 11-22 复验仍在：C ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：C 复验",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "cloud-row-keeps-nonstring-setting-forever",
@@ -8808,35 +8808,35 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D s5 PARTS=e 复现；修法为展开 r.data 时只保留 SYNCED_KEYS 之外的键；触及同步路径且无可见影响，留账 ｜ 11-22 复验仍在：D ｜ 11-23 复验仍在：D：非字符串值仍随行写回（979） ｜ 11-24 复验仍在：D：未动 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在；2026-12-04 复验仍在 ｜ 12-05 复验仍在：D s7：\"ketiklab-loop\":3 被写回",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "sources-md-omits-metadata-files",
    "title": "SOURCES.md 未列 history.json / manifest.json（元数据，无第三方内容）与 pay.json",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "E check.py WARN；非授权缺口，仅当主人希望 SOURCES.md 为完整目录清单时补 ｜ 11-22 复验仍在：E ｜ 11-24 复验仍在：E：仍未列 history / manifest / pay ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验 ｜ 12-01 复验仍在：E 6c ｜ 12-02 复验：E 仍在（history / manifest / pay） ｜ 12-03 复验仍在：E ｜ 12-05 复验仍在：E：history.json / manifest.json / pay.json 未列 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "de2ed9b",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：3c3b0eb: added a '元数据 / Metadata' section. It lists manifest.json (each word list's name, description, language, file, entry count and meaning coverage) and history.json (Words by Topic count by date, written by scripts/snapshot-history.py) as KetikLab-generated metadata with no third-party content. pay.json is deliberately not listed because another change moves it out of public/.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "dup-pairs-partner-unnamed-in-gloss-changes-1103",
    "title": "6 个有意重复对（id kemacetan / lembut；zh 不安的 / 烟弹 / 吧 / 嘛）只在 11-03 日报第 55 行整体记录，gloss-changes-*.md 的表 2 未点名对方词头",
    "priority": "P3",
-   "status": "deferred",
+   "status": "refuted",
    "commit": "",
-   "reason": "E 文档瑕疵；今日报告起 gloss-changes 对共享值点名双方（suci ↔ hallowed） ｜ 11-22 复验部分已变：E 六对中四对已可追溯；kemacetan（traffic jam / congestion）仍无任何报告点名、嘛 仅在 11-03 日报 ｜ 11-29 复验仍在",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：过期的过程记录，关闭。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-candidates-2026-11-21",
    "title": "334 行双读（seed 20261121 + 昨日带旗 14 行）未改候选：OWNER 17 字段——885 laundry detergent id（两读者裸 detergen，与 #492 detergent 同值）/ zh（R2 洗衣粉；洗衣液，最小改 洗衣液；洗衣粉）、907 e-Samsat（R1 e-samsat / R2 samsat elektronik，大写集）、1150 KITAP 与 1881 UMK（两读者同给 kartu izin tinggal tetap / upah minimum kabupaten，大写集）、1533 hotspot（两读者 hotspot，借词规则第 3 轮）、1614 backpacker（两读者 turis ransel，第 3 轮）、1752 x-ray（两读者同三义领首不一，最小改删 放射线）、2522 dental（两读者 gigi，R2 WRONG，借词组）、2887 omission zh+id（R2 遗漏；省略；疏忽 + penghilangan）、2890 legalize（两读者 melegalkan，KBBI 定义 melegalkan = mengesahkan）、3074 rupture（两读者 robekan）、3178 overdo、3268 ulcer（R2 tukak 第 6 读）、3384 liberalize（两读者 meliberalisasi）、3684 thinking（R2 思考；思维；想法，建议领首 想法）；SPLIT 907 zh（电子车辆管理服务）、1481 grill zh（烤 / 烧烤 先后）；KEEP ★ 84 near、699 indemnity、1117 satay、1343 numb、2158 taxable entrepreneur、2170 employment insurance scheme、2706 bomber、3213 consular、3317 angelic、3844 amusement",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "G/VG.md §2–§4；带旗项下轮优先复读",
-   "date": "2026-11-21"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-choose-six-glyph-review-below-568-fold",
@@ -8844,8 +8844,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "2026-12-11 复验：范围缩至 id 界面 2 格、7 px；360×640 起 PASS",
-   "date": "2026-12-11"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-choose-distractor-above-rung-level",
@@ -8862,17 +8862,17 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "2026-12-11 E 复验 +1（无薪假）；惰性",
-   "date": "2026-12-11"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "grid-foreign-dict-select-stays",
    "title": "已保存的英语学习者在词库格点 中文核心词：卡片练中文（没有 / Core Chinese、ketiklab-source=zh-core），页眉 select 与 设置 学习语言 仍显示 English（selectDict App.tsx:2543-2564 不动 lang）；刷新后仍然",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "B grid-foreign-dict.js 复现、V1 t6/t6b HOLDS；与 learn-link-with-unsaved-foreign-list 同根（source 与 lang 不耦合），入口不同（词库格对所有人显示 10 个词库，更易到达）；点他语词典是否应改学习语言（如 changeLanguage 丢弃他语词典那样）由主人定 ｜ 11-23 复验仍在：B 未重报（主人项）；11-26 复验仍在 ｜ 11-27 复验仍在：B ｜ 11-28 复验仍在：A/B 复验 ｜ 12-07 复验仍在：B（11 脚本 390 检查）",
-   "date": "2026-11-23"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-2026-11-22-agree",
@@ -8887,19 +8887,19 @@
    "fingerprint": "gloss-2026-11-22-keep-flags",
    "title": "释义 11-22 带旗 KEEP ★（下轮优先复读）：699 indemnity 赔偿（第 2 轮）、2705 heir ahli waris、3089 bathtub bak rendam（第 2 轮）、3355 inflow 流入（10-14 已判 zh-core 注入 ≠ inflow）、3804 affiliated 附属的（名词挂形容词行）；SPLIT 3877 cuddle（R1 拥抱 领 / R2 搂抱 领，VG 倾向 搂抱；拥抱；依偎）",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "见 reports/gloss-changes-2026-11-22.md；单读者或领首不一，按规则不改；主人点头任一可直接改（机械项已列）",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-1876-pkwt-zh-consistency",
    "title": "#1876 fixed-term contract zh 定期劳动合同 与 11-21 改的 #2168 固定期限合同 / #1877 无固定期限合同 不一致；两读者皆 OK 故今日无查找者",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "VG：最小改 固定期限劳动合同；定期劳动合同（钉入生效、无行内 pinyin、zh-pinyin 加条目）；或将 #1876 并入 #2168（VG 倾向保留两行对齐 zh，因 PKWT/PKWTT 是学习者会遇到的术语）",
-   "date": "2026-11-22"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "paused-status-line-says-start-not-continue",
@@ -8934,26 +8934,26 @@
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "VG 2026-11-23 KEEP 8（4★）/ SPLIT 4；单读者或替换不一致，按规则不改；见 gloss-changes-2026-11-23.md ｜ 11-24：今日处理：699 indemnity → 赔偿（AGREE，已改 799042a）、3877 cuddle → 搂抱（已改）、824 两读者 OK 旗失效、1869 两读者同值 贸易促进；渠道促销（与 11-23 点头值 贸易促销 不同，留主人）；765 领首仍分歧；3576 两读者 ekstraktor（非点头值）；3748 两读者 sering（非点头值 kerap）；2164 单读者借词",
-   "date": "2026-11-24"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-918-robust-loanword-family",
    "title": "918 cluster-robust standard error id：R1 = R2 同给 galat baku robust klaster（形式上 AGREE），但 robust 为英语借词（wordfreq id 0.00）且 kukuh 是本库 robust 家族的既定译法（#3806 robust、#921、#724）——借词 vs kukuh 属家族政策",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "VG 2026-11-23 OWNER：借词规则下扣住；主人若点头 robust 则 #3806/#921/#724 一并改",
-   "date": "2026-11-23"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-1678-sim-vs-388-same-word",
    "title": "1678 driving license id SIM：R2 的全称 surat izin mengemudi 恰是 #388 driver's license 的 id → 两行同词（缩写 / 全称对），与 #1876 PKWT / #2168 同类：合并一行或保留缩写-全称对",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "VG 2026-11-23 OWNER：大写集（STNK / SIM / PKWT）照旧待主人；#865 用全称 perpanjangan surat izin mengemudi 而 #909 用缩写 perpanjangan STNK",
-   "date": "2026-11-23"
+   "reason": "12-14 主人授权自定：日常就用缩写的印尼语词（SIM、KTP、NPWP、KITAS、KITAP、BPJS、STNK、UMP、UMK、APBD、SPT、PKWT、PKWTT）以缩写为正确释义，这类值里允许大写与数字。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "learn-enter-on-paused-card-skips-half-typed-word",
@@ -8986,10 +8986,10 @@
    "fingerprint": "words-grandma-grandmother-full-duplicate",
    "title": "#1000 grandmother 与 #3763 grandma 两个练习字段皆相同（id nenek、首义 奶奶）：11-03 改 zh、11-05 改 id 各自有意，但合起来成为 11-18 裁定拒绝的「整行重复」；英语学习者见两张同释义卡（zh / id 学习者 practisedOnce 只练一次）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "E 发现；grandma / grandmother 在英语里是两个词（口语 / 正式），合并需删一行并失去 trio:grandma 进度键；由主人定：合并、或 grandma id 改回 oma / zh 改 外婆 以区分、或保留 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：A/E 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：E 2r 仍 grandma ｜ 12-05 复验仍在：E nenek / 奶奶 共享，唯一整行重复对 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-keep-flags-2026-11-24",
@@ -8997,8 +8997,8 @@
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "VG 2026-11-24 KEEP 32（17★）/ SPLIT 3；见 gloss-changes-2026-11-24.md ｜ 11-29：974 alat pel 已套用（6f5d565）；其余照旧",
-   "date": "2026-11-29"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "pinyin-box-focus-does-not-resume-clock",
@@ -9024,8 +9024,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D s12 观察，两构建相同；留账 ｜ 11-25 复验仍在；11-26 复验仍在 ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：D silent30：34.4 s 才报 同步没有响应 ｜ 12-02 复验：D 仍在（~30 s 后 同步没有响应） ｜ 12-03 未重跑：D 路径未变；2026-12-04 复验仍在 ｜ 12-05 复验仍在：D 代码：3 s + 15 s + 15 s 串行 ｜ 12-06 复验仍在",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "learn-click-away-veil-says-continue-but-enter-skips",
@@ -9087,17 +9087,17 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "C srs-test/test1.mjs DST 段（TZ=Europe/London）确定复现；1 行修法 setDate(+INTERVALS[step])；与主人项 due-today-means-due-now 相关，若主人取「到期即现在」语义则保持；11-26 复验仍在 ｜ 11-27 复验仍在：C ｜ 11-28 复验仍在：C 复验 ｜ 11-29 复验仍在 ｜ 12-03 复验仍在：C srs-test.cjs TZ=Europe/London 春秋两段；2026-12-04 复验仍在 ｜ 12-05 复验仍在：A / C：srs.ts:126 INTERVALS[step]*DAY；London 3-28 23:30 → 3-30 00:30 BST 仍称明天 ｜ 12-07 复验仍在：C（165 检查）",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：到期按本地日界计：到期那天的 04:00。昨晚答的词今早就能复习；「今日待复习」数到今天结束；完成卡的「明天」按同一日界。改 srs.ts 并写测试。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "wpm-metric-label-single-language",
    "title": "指标行 WPM 标签无 zh / id 臂（App.tsx:3095 label=\"WPM\"），中文界面见 答对次数 / 正确率 / … / WPM",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "F dom.cjs；通用缩写，可接受；若要改 TX(\"每分钟词数\",\"KPM\",\"WPM\")；11-26 复验仍在 ｜ 11-27 复验仍在：F ｜ 11-28 复验仍在：F/L 复验 ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：F keys.mjs 唯一单语标签 ｜ 12-02 复验：F 仍在（App.tsx label=WPM） ｜ 12-03 复验仍在：F；2026-12-04 复验仍在 ｜ 12-05 复验仍在：A / F：:3236 label=\"WPM\" ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-25"
+   "status": "fixed",
+   "commit": "b35cd30",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：32f107e: label={TX(\"词/分\", \"KPM\", \"WPM\", uiLang)}. English keeps WPM.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-keep-flags-2026-11-25",
@@ -9105,17 +9105,17 @@
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "VG 2026-11-25 KEEP 43（14★）/ SPLIT 4；见 gloss-changes-2026-11-25.md 与 vg-2026-11-25.md ｜ 11-29：974 alat pel 已套用（6f5d565）；其余照旧",
-   "date": "2026-11-29"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-candidates-2026-11-25",
    "title": "335 行双读未改候选 OWNER 12：87 closed zh 关门（第 3 读，照旧 11-17 标牌对裁定，点头即改）、724 robustness check id uji kekokohan（第 6 读；VG 建议 uji kekukuhan）、907 zh 最小改 + 907 id e-Samsat → e-samsat（大写集，最小改今两读者，共 3 读）、1614 backpacker turis ransel（借词组，第 7 读）、1793 sell-out zh 终端销售（与 #1792 sell-in 主人项成对；终端动销 为 FMCG 精确术语）、1884 grounded theory id（借词；今两读者分歧 teori beralas / teori dasar）、2170 employment insurance scheme zh 劳工社会保障（昨 SPLIT 今两读者收敛；建议 劳工社会保障；就业保险）、2370 marry id kawin → menikah（两读者语域正确，但 menikah = #1958 get married 的 id 且 zh 结婚 已共享 → 将成整行重复，同 grandma 问题；menikahi 可区分）、3271 dissuade id membujuk agar tidak（11-03 裁定拒绝的短语）、3690 drug zh 药物 / id obat（11-05 裁定 毒品 vs 药物内容决定；#270 medicine = 药 / obat 已存在）",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "VG 2026-11-25；见 vg-2026-11-25.md",
-   "date": "2026-11-25"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "pinyin-rung-enter-on-untouched-card-skips-with-lapse",
@@ -9220,37 +9220,37 @@
    "fingerprint": "pinyin-tone-candidates-low",
    "title": "声调可商榷项（判分不受影响）：值得 / 值得的 zhí de（现汉 zhí·dé 可选）、开塞钻 zuān（工具名多读 zuàn，同库 电钻 / 钻头 zuàn）、轮转互助会 lún zhuàn（词典 lúnzhuǎn）、什么时候 shí hòu 与钉 时候 shí hou 不一致",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": null,
-   "reason": "E 全量异读字扫描（1793 行）仅余这几项；无基础音节错误 ｜ 11-27 复验仍在：E ｜ 11-28 复验仍在：E 复验 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-11-26"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-list-terminology-drift-word-lists-collections-libraries",
    "title": "英文界面同一对象三名：Word Lists / word list（导航、选择器、横幅）、WORD COLLECTIONS（眉题）、library / libraries（Exam libraries、Search all libraries、错误横幅）；印尼语同类项 id-word-list-terminology-drift 已为主人项",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": null,
-   "reason": "与 id 项一并决定统一名词 ｜ 12-06 复验仍在",
-   "date": "2026-11-26"
+   "status": "fixed",
+   "commit": "430466a",
+   "reason": "12-14 优化批（opt/w1-copy）修复，已入 main 44b1eb3：40c3f41: English uses Word Lists / word list everywhere. The WORD COLLECTIONS eyebrow is now PICK WHAT TO PRACTICE. 'Exam libraries' is now 'Exam & Frequency Word Lists' (heading) and '... word lists failed to load' (banners). Search, loading and empty-state text say word lists, with a pluralised count. The generated pages use 'Word Lists:' nav, 'The full word list is in the trainer.' and 'Practic",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "signout-push-failure-unreported",
    "title": "退出推送失败（503 / 断网 / 读取 >5 s 超时）时 signOut 吞掉结果，直接登出到登录表单，不告知最后一分钟仍只在本机（下一账号 只用云端记录 会抹掉）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": null,
-   "reason": "5 s 上限是刻意的；缺一句提示或登出前确认，主人定；D s10 / s1 d 复现 ｜ 11-27 复验仍在：D ｜ 11-28 复验仍在：D 复验 ｜ 11-29 复验仍在 ｜ 12-07 复验仍在：D（mock 10 脚本 403 检查）",
-   "date": "2026-11-26"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-candidates-2026-11-26",
    "title": "337 行双读未改候选 OWNER 5：765 saucepan zh 长柄锅（第 6 读，需 pinyin-fixes cháng）、921 estimator kekar ganda（kukuh 家族）、1682 ojol（与 #1110 重复项，读者分歧 ojek daring / online）、1822 toll road 收费公路（被钉 收费公路 → toll 挡住）、3257 gout pirai（第 5–6 读）；SPLIT 4：1508 size（VG 倾向 尺寸；大小；尺码）、1612 cuisine（VG 维持 菜肴）、1882 neighborhood watch（VG 倾向 邻里守望；社区联防；治安巡逻）、3716 meal id（makanan / makan）",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": null,
-   "reason": "见 vg-2026-11-26.md ｜ 12-01 复验仍在：765 saucepan 今日两读者同串 炖锅；深平底锅，VG 驳（炖锅 为煲）",
-   "date": "2026-11-26"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-keep-flags-2026-11-26",
@@ -9258,8 +9258,8 @@
    "priority": "释义",
    "status": "deferred",
    "commit": null,
-   "reason": "单读者或规则扣留；明日样本带上",
-   "date": "2026-11-26"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "write-429-banner-without-code",
@@ -9283,10 +9283,10 @@
    "fingerprint": "slip-not-in-tally-after-reload",
    "title": "打错（noteSlip 已写 lapse 与错词本）后在词完成前刷新：重打全对时 chWrongKeys 不含该词，完成卡 0 错 / 100% 而错词本与 SRS 持有它（修复前即如此）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": null,
-   "reason": "V t_tally2 C 复现；是否把未完成词的 slip 存入位置记录属设计选择 ｜ 11-27 复验仍在：A ｜ 11-28 复验仍在：A/C 复验 ｜ 12-07 复验仍在：A（9 脚本 173 检查）",
-   "date": "2026-11-26"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "click-resume-no-bounce-guard",
@@ -9418,19 +9418,19 @@
    "fingerprint": "seo-static-pages-purple-text-below-aa",
    "title": "build-seo-pages.py 生成页与 index.html 无 JS 块的 #7165eb 文字 4.12–4.41:1（header i / .cta / td.p / nav.more a / footer a / 频道页 #6b5df6）",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "F contrast.mjs；与 三族对比度 主人项同族（--purple 系）；建议统一改 #5b52c9（≈6.0:1）；颜色属设计，报主人 ｜ 11-28 复验仍在：F 复验 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-27"
+   "status": "fixed",
+   "commit": "f631a19",
+   "reason": "12-14 优化批（opt/w2-theme-a11y）修复，已入 main 44b1eb3：66e78ae. build-seo-pages.py CSS: light --purple #6355e9, dark #8f82ff, and a new --purple-fill (dark #6d5dff) under header i and .cta. Results: header i/.cta 4.41→5.24 light and 3.25→4.51 dark; td.p 4.41→5.24; nav/footer links 4.12→4.90; channel-page #6b5df6→#6355e9 4.31→4.87. In the index.html no-JS block, 4 links went from #7165eb to var(--purple,#6355e9): 4.12→4.90 light, 6.06 dark before mount",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-owner-2026-11-27",
    "title": "释义 OWNER 13 / SPLIT 3（vg-2026-11-27.md）：547 village office 两读者新收敛 村公所 / kantor desa（村 / kelurahan 体系）、1752 x-ray X光（字符规则，替代 爱克斯光）、1822 toll road 收费公路（zh-renames 钉）、765 / 921 / 1139 / 1163 / 1682 / 1793 / 3119 照旧；SPLIT 1489 portion（VG 倾向 分量；一份）、2888 assortment、3824 niche",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "按规则扣留",
-   "date": "2026-11-27"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-pinyin-rebuild-skips-trio-only-keys-for-new-pins",
@@ -9463,10 +9463,10 @@
    "fingerprint": "finish-card-tomorrow-count-restarts-after-mid-chapter-reload",
    "title": "打拼音 章中刷新后完成卡 明天 计数只数刷新后写的行（15 对 20），done / wrong / el 随 ketiklab-position 恢复而 tm 不随（App.tsx:1172 有意：只报本次运行写的行；仅少报）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "C t_tomorrow_count.js 运行 C 观察；是否把 tm 一并写入 ketiklab-position 由主人定（少报不违反「只报 SRS 实写」） ｜ 11-29 复验仍在 ｜ 12-01 复验仍在：A t11：卡 15 / 库 18 ｜ 12-07 复验仍在：A（9 脚本 173 检查）",
-   "date": "2026-11-28"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "restore-records-accepts-empty-word-keys",
@@ -9483,8 +9483,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "F sw-test.mjs 注记；设计为静默更新（无 updatefound 监听）；仅当引入代码分割时需改为等所有客户端关闭再清旧缓存 ｜ 11-29 复验仍在 ｜ 12-02 复验：F upd.test 仍在，单块无害 ｜ 12-03 复验仍在（无害）：F sw.cjs 旧缓存 2.7 s 后删，单块；2026-12-04 复验仍在 ｜ 12-05 复验仍在：F sw-test：旧缓存 2810 ms 后删除（无害） ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-28"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-keep-flags-2026-11-28",
@@ -9499,19 +9499,19 @@
    "fingerprint": "gloss-owner-2026-11-28",
    "title": "释义 OWNER 6 / SPLIT 2（vg-2026-11-28.md）：1877 PKWTT / 1814 APBD 两读者 WRONG 且展开式一致（大写集，第 3 读）、759 t检验 第三次两读者收敛（字符规则）、2804 stelar、2149 facing（借词组第 2 读）、3268 tukak（第 7 读）；SPLIT 1489 portion（VG 倾向 分量；份）、2888 assortment zh（VG 改倾向 花色品种；品类组合；各色物品）",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "按规则扣留",
-   "date": "2026-11-28"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "library-all-grid-shared-first-sense-lists-first-row-only",
    "title": "共享首义后 词库 全部分类 格与 🌐 全库搜索只列 words.json 顺序在前的那一行（决定 → decision 而非 decide，刺激 → stimulus 而非 stimulation）；按类格各列自己的行；打字阶梯不受影响（practisedOnce 设计）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "V v_library.js 两构建对照；哪一行该胜出（级别更低 / daily 优先 / 列两行）由主人定；与 topic-all-count-below-category-sum-for-zh-learners 同根 ｜ 11-29 复验仍在：V：6f5d565 后 🌐 搜 emitter / 发射体 与 advance payment / uang panjar 无主题卡（被 launcher / deposit 行代表），词库计数 3834 / 3855；复习仍按 发射器 / uang muka 出卡",
-   "date": "2026-11-28"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "chapter-select-36px-wide-one-chapter-list-320-360",
@@ -9598,19 +9598,19 @@
    "fingerprint": "theme-color-meta-fixed-purple-in-dark",
    "title": "<meta name=theme-color content=#7165eb> 与 manifest theme_color 在深色主题下不变：浏览器界面保持品牌紫而应用底 #111218",
    "priority": "P3",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "F probe.mjs 观察；是否随主题改写 meta（或加 media=(prefers-color-scheme: dark) 第二条）属设计，归主人 ｜ 12-01 复验仍在：L 92 深色格 #7165eb vs rgb(17,18,24) ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：F",
-   "date": "2026-11-29"
+   "status": "fixed",
+   "commit": "2ad1d5a",
+   "reason": "12-14 优化批（opt/w2-theme-a11y）修复，已入 main 44b1eb3：8cb1f7b. The theme effect in App.tsx rewrites meta[name=theme-color] from a THEME_COLOR constant: #7165eb in light, #111218 (--bg) in dark. The index.html pre-paint script sets #111218 when it applies dark, and the SEO landing pages derived from index.html inherit that. public/manifest.webmanifest theme_color stays #7165eb, as decided.",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "vehicle-registration-family-868-909-keeps-cheliang-dengji",
    "title": "389 改 行驶证 后 #868 pengesahan tahunan STNK 车辆登记年度审验 / #909 perpanjangan STNK 车辆登记续期 仍用 车辆登记；对齐为 行驶证年检 / 行驶证续期 需主人点头（今日未被读者标出）",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "VG 11-29 §1 389 条",
-   "date": "2026-11-29"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-keep-flags-2026-11-29",
@@ -9618,35 +9618,35 @@
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "vg-2026-11-29.md §2 / §6",
-   "date": "2026-11-29"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-split-2026-11-29",
    "title": "SPLIT 4：665 population administration zh（VG 倾向 人口管理；户籍管理）、954 first-level health facility zh（倾向 基层医疗机构；一级医疗机构）、1823 three-wheeler zh（以 机动三轮车 领首）、3561 barracuda zh（倾向 梭鱼；魣；魣 需钉 yú）",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "（原注）｜ 12-02：665 已改 户籍管理；人口行政（04df4a0）；1823 今日两读者皆 OK，旗标消退",
-   "date": "2026-11-29"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-owner-2026-11-29",
    "title": "OWNER 7：1752 x-ray X光（字符规则，连续第二轮两读者 WRONG 同领首）、2890 legalize melegalkan（借词组，第二轮两读者同值）、1618 residential（形容词词头组）、2170 employment insurance scheme（既有）、2888 assortment（两读者同领首 各式各样 但为 10-09 退场且仍钉的键；选项 各式各样；花色品种 或 花色品种 领首）、3517 predilection kegemaran（第二次两读者收敛）、3748 frequent（既有，kerap 第 3 读）",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "vg-2026-11-29.md §3 ｜ 12-01 复验仍在：1752 / 2890 / 1618 / 2170 / 2888 / 3517 / 3748 今日不在样本或两读者 OK",
-   "date": "2026-11-29"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-renames-dropped-pins-legacy-rows-fall-to-new-lead",
    "title": "6f5d565 删除钉 心脏 → cardiac / 鼓掌 → applause（键成活首义）：从未迁移的设备上残留的旧 zh:心脏 / zh:鼓掌 行此后按旧键回退落到 heart / applaud 而非 cardiac / applause（仅 10-08 / 11-01 前写入且至今未打开站点的设备）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "钉键不得为活首义 的不变量所迫；已迁移设备（v4.285）不受影响。是否接受此归属由主人定 ｜ 12-07 复验仍在：E check.py 441 检查",
-   "date": "2026-11-29"
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-changes-2026-11-29",
@@ -9679,10 +9679,10 @@
    "fingerprint": "legacy-paishou-favourite-loses-pinyin-line-after-unpin",
    "title": "6f5d565 后 拍手 不再是首义且为 zh-upper 词头不钉：从未升级过的旧设备上 {key:拍手,lang:zh} 收藏留旧键，卡片仍可练（拍手 / applaud）但发音行为空（基线迁到 trio:applaud 显示 pāi shǒu）；反向 鼓掌 星从 trio:applause 掌声 变为正确的 trio:applaud 鼓掌",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "V t_favlegacy.cjs；收藏按 moves 而非词典豁免的 keyed 迁移，若钉 拍手 → applaud 可只移星不动豁免的 SRS 行，由主人定",
-   "date": "2026-11-29"
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "learn-click-away-leaves-focus-mode-veiled",
@@ -9742,10 +9742,10 @@
    "fingerprint": "header-language-select-enters-focus-mode-and-starts-clock",
    "title": "页眉学习语言 select 一改（未打字）即进专注模式：changeLanguage 30 ms 后 refocus 输入框，onFocus setRunning(true)，侧栏 / 底栏消失、页眉 暂停、时钟开走；375 触屏同（底栏只能靠 暂停 找回）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "B select-focus.js；refocus 为代码有意（注释 this tab's own change refocuses），属设计：select 改动是否该算开始手势由主人定",
-   "date": "2026-12-01"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-keep-star-2026-12-01",
@@ -9753,17 +9753,17 @@
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "（原注）｜ 12-02：★ 1037 → 两读者再度同串 → AGREE 已改 纪念品；伴手礼；☆ 3202 / 3640 → 两读者同值 → 已改；★ 3341 → 单读者 ☆；☆ 954 / 1465 / 3563 / 3804 今日两读者皆 OK，消退；☆ 2070 第 3 轮（04df4a0 / gloss-keep-flags-2026-12-02）",
-   "date": "2026-12-01"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-owner-split-2026-12-01",
    "title": "释义 OWNER 6：765 saucepan 炖锅；深平底锅（今日两读者同串，VG 注 炖锅 为煲）、820 masa pemeliharaan（六读）、3295 ekuatorial / 3531 beraroma lemon（形容词词头组）、3538 situate 安置、3624 cubby bilik（偏马来 ms 5.72 > id 4.01）；SPLIT 3：349 boarding house 出租屋 / 寄宿公寓（VG 倾向 R1，#392 寄宿房租 应同步）、665（第 2 轮，VG 倾向 人口管理；户籍管理）、1823（第 2 轮，VG 倾向 三轮摩托车；机动三轮车）",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "vg-2026-12-01.md；按规则不改 ｜ 12-02：665 两读者同领首 户籍管理（第 11 读）→ AGREE 已改（04df4a0）；349 SPLIT 第 2 轮、其余 OWNER 携带至 gloss-owner-split-2026-12-02",
-   "date": "2026-12-01"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "rung-pill-click-swallowed-by-blur-pause-layout-shift",
@@ -9895,28 +9895,28 @@
    "fingerprint": "gloss-owner-split-2026-12-02",
    "title": "释义 OWNER 新 2：1799 past due zh（两读者同领首 逾期；形容词词头组 + 与 #1055 overdue 首义共享 + id tunggakan 为名词，可选 R2 串 逾期；逾期未付；逾期欠款 或改词头 arrears）、3419 catwalk zh（两读者同 T台，字符规则；纯汉字最小改法 伸展台 单义）；SPLIT 349 boarding house 第 2 轮（寄宿公寓 vs 出租房 领首互换，VG 倾向 出租房；#392 寄宿房租 同步）；既有 OWNER 读数：820 masa pemeliharaan 第 7 读、1533 hotspot 第 4 读、1752 X光 第 3 次两读者 WRONG、2522 gigi 第 5 读、3552 gulungan 第 2 读、3691 id 新候选 sore（与 #2266 afternoon 共享）",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "vg-2026-12-02.md；按规则不改",
-   "date": "2026-12-02"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-keep-flags-2026-12-02",
    "title": "释义 KEEP ☆ 3（单读者，点头即改）：1121 chili paste 辣椒酱；参巴酱（indonesian.json sambal = 辣椒酱）、2070 implementation gap 执行差距；执行落差（第 3 轮）、3341 guidebook buku panduan（★ 降 ☆）；KEEP 其余 6：392、786、795、2590、3233、3704",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "vg-2026-12-02.md；单读者或风格差异",
-   "date": "2026-12-02"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "first-card-miss-then-rung-or-list-change-says-start",
    "title": "e80771f 之后：00:00 失误过的卡换档 / 换学习语言 / 退出复习回到它时又说 开始（resetWordRun 清零 wrongCountWord），lapse 已写",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "V s1 B0 / C0 / s1b；换档换表后是否算新卡属设计（提交说明已声明），若要 继续 需把失误记在词键上而非卡上",
-   "date": "2026-12-02"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "print-dark-accent-literals-not-reset",
@@ -9942,8 +9942,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "D s3-hang.js；与既有留账同根 ｜ 12-03 未重跑：D 路径未变；2026-12-04 复验仍在 ｜ 12-05 复验仍在：D s5：余 60 s 且 refresh 挂起 → 3.5 s 出表单 ｜ 12-07 复验仍在：D（mock 10 脚本 403 检查）",
-   "date": "2026-12-02"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "signedout-note-stays-on-signed-in-card",
@@ -9996,8 +9996,8 @@
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "VG 2026-12-03 KEEP☆ 19；明日样本带上；OWNER 既有 3 行新读数：1614（wisatawan ransel 最印尼）、1884（teori dasar 第 2 次）、3517（kegemaran 偏马来，kesukaan / kecenderungan 更稳）",
-   "date": "2026-12-03"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "words-typhoid-phonetic-is-typhus",
@@ -10059,17 +10059,17 @@
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "VG 2026-12-04 KEEP☆ 12；明日样本带上；1844 / 337 / 491 / 1030 / 1684 / 2103 / 2933 / 3353 / 3479 今日两读者皆 OK 消去 ｜ 12-05 结果：2006 两读者 OK 消去；3403 第二次点头已改（5668863）；594 / 834 / 3612 / 3639-id 续 ☆（见 gloss-keep-star-2026-12-05）；864 / 954 / 1109 / 2245 / 2295 / 2830 两读者 OK 消去",
-   "date": "2026-12-04"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-split-2026-12-04",
    "title": "释义 SPLIT 3（两读者皆否现值、领首不同）：942 punch list id daftar perbaikan akhir（倾向 daftar cacat）、3639 brasserie zh 法式小餐馆；啤酒馆（昨日刚改；倾向 啤酒馆；法式小餐馆）、3796 ignorant id jahil（三次 KEEP 后首次两读者否；倾向 tidak tahu；awam）；OWNER 新读数：3089 bathtub id 两读者 bak mandi（11-23 改动回退请求）、zh 两读者领 浴缸；3268 ulcer 第 8 读 tukak；87 closed 第 4 读 关门；3354 amenable R2 penurut / 顺从的 领首",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "主人择一即改（G/apply.py 流程）",
-   "date": "2026-12-04"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "append-batch-internal-whitespace-bypasses-dedup",
@@ -10129,10 +10129,10 @@
    "fingerprint": "lapse-retry-inside-10-min-stays-lapsed",
    "title": "srs.ts:119/125：失误词在 +10 min 重试到期前答对（完成卡 练习错词 正是如此）走 kept 分支：行留 step -1、dueAt 不变，10 min 内徽标再亮，需第三次答对才到 step 0；完成卡与之一致（不声称）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "C srs-test + pw/finish.cjs 复现；是否「早于重试到期的答对应算通过」为 SRS 设计题；若要，kept 分支排除 prevStep === -1 ｜ 12-06 复验仍在 ｜ 12-07 复验仍在：A（9 脚本 173 检查）",
-   "date": "2026-12-05"
+   "reason": "12-14 主人授权自定：失误行（step −1）在 10 分钟重试内答对也升档，「练习错词」就是设计好的重试。改 srs.ts 并写测试。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-ladder-controls-below-fold-landscape-phone",
@@ -10140,8 +10140,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "2026-12-11 L 复验 STILL（72 格）；根因 max-height:560 令牌 + --strip-h 145 + 卡片 pad 64 + 64 px 底栏；任何修法（横屏隐藏模式行 / 底栏改 sticky）属设计决定 → 需主人；2026-12-13 K 复验 STILL",
-   "date": "2026-12-11"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-keep-star-2026-12-05",
@@ -10149,17 +10149,17 @@
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "明日样本带上复读；见 reports/vg-2026-12-05.md ｜ 12-06 结果：2R 1802 两读者 OK 消去；594 / 834 / 3200 zh / 3566 / 3639 id 两读者 OK 消去；3612 续 ☆ 第 4 轮（见 gloss-keep-star-2026-12-06）",
-   "date": "2026-12-05"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-owner-2026-12-05",
    "title": "释义 OWNER 新读数：1862 / 1863 SPT masa / tahunan 第二次两读者同给 surat pemberitahuan masa / tahunan（#625 已 = surat pemberitahuan tahunan）；2890 legalize melegalkan 第 3 轮两读者；3384 liberalize meliberalisasi 第 2 轮两读者；3552 coiling melingkar 首次两读者；3748 frequent sering 第 6 读；3200 aba abaya 首次两读者；3379 rupiah 印尼盾；印尼卢比；2098 / 3093 / 3271；SPLIT 3639 brasserie zh 第 2 轮（倾向 啤酒馆；法式小餐馆）；2085 suddenly happen 词头本身为缺陷",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "主人择一即改（G/apply.py 流程） ｜ 12-06：3639 brasserie zh 第 3 次单读者 小酒馆（倾向不变）；1877 PKWTT 第 4 读两读者同展开式；3200 abaya R2 再读；见 gloss-owner-2026-12-06",
-   "date": "2026-12-05"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "idsyllables-three-consonant-cluster-wrong-onset",
@@ -10230,17 +10230,17 @@
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "明日样本带上复读；见 reports/vg-2026-12-06.md ｜ 12-07 结果：2112 两读者同串 外包 → 已改（e74ca77）；2759 两读者 OK 消去；3612 续 ☆（R2 pengoplosan，R1 OK，第 5 轮）",
-   "date": "2026-12-06"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-owner-2026-12-06",
    "title": "释义 OWNER 新读数：250 change money 词头读作换钱而释义为找零（两读者，词头 = 进度键：改词头或取 menukar uang / 换钱）；1799 past due zh 第二次两读者同串 逾期；逾期未付 且 id 两读者皆否（路 a 词头改 arrears / 路 b 逾期；逾期未付 + tertunggak）；1468 NPWP → nomor pokok wajib pajak（首次两读者，= #426 的 id）；1877 PKWTT 第 2 次两读者展开式（#1876 同步）；868 STNK 展开（#389 已全称）；759 t检验（zh-pinyin 已有键）；1095 QRIS 仅形式；2522 dental 第 6 读；3200 abaya；3639 brasserie zh 第 3 单读",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "见 reports/vg-2026-12-06.md §4；点头即以 G/apply.py 流程套用",
-   "date": "2026-12-06"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "print-dark-heatmap-ramp-leaks-to-screen",
@@ -10284,8 +10284,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "2026-12-10 K2 复验：words.json 3879 行全带 pinyin（12-07 回填）后，地图 404 时 打拼音 仍是拼音框、认读 注音取自 words.json，IME 回退部分不再复现；余下的只是横幅已说明的等级过滤丢失（设计）。保留 deferred 仅为等级部分",
-   "date": "2026-12-07"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "word-scale-has-no-floor",
@@ -10293,26 +10293,26 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "L d-long-*-synthetic 4 格；假设性，若要护栏 Math.max(fitLetters / longestToken, 12 / baseWordPx) 并允许换行，由主人定",
-   "date": "2026-12-07"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "session-dies-between-visits-no-sentence",
    "title": "两次访问之间会话失效（refresh token 在别处被撤销 / 不再被接受）回来时只见登录表单、无一句话；设备仍链接、autoPush 停；本地进度完好，重新输入密码即恢复",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "D s9 #2 观察；与主人持有的退出登录系列同族（signout-*），是否加提示句由主人定",
-   "date": "2026-12-07"
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-owner-2026-12-07",
    "title": "释义 OWNER 6 + SPLIT 1：1144 hari kemerdekaan（大写集，第 2 次两读者同串）；1149 KITAS → kartu izin tinggal terbatas（第 2 次两读者；与 #1150 同动）；1468 NPWP → nomor pokok wajib pajak（连续第 2 次两读者；= #426 的 id）；1678 SIM → surat izin mengemudi（首次两读者；= #388 的 id）；2522 dental gigi（第 7 读，R2 WRONG）；3397 cortical korteks → kortikal（形容词词头组）；SPLIT 3677 decant zh 倒 — R1 滗 / R2 倒出，VG 倾向 倒出；滗；轻轻倒出；另 611 insect repellent 两释义都是驱蚊，错在词头",
    "priority": "释义",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "见 reports/vg-2026-12-07.md §OWNER / §SPLIT；点头即以 G/apply.py 流程套用",
-   "date": "2026-12-07"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-keep-star-2026-12-07",
@@ -10320,8 +10320,8 @@
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "明日样本带上复读；2R 项第二次两读者同串即改；见 reports/vg-2026-12-07.md §KEEP☆",
-   "date": "2026-12-07"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "def-repeated-sense-twice-in-one-def",
@@ -10372,10 +10372,10 @@
    "fingerprint": "toefl-builder-out-of-sync-with-house-format",
    "title": "scripts/build-toefl-dict.py 重跑会重新产出 538838c 删掉的 3,004 个词性标记、逗号分义与半角括号（en-gloss-fixes.json en-toefl 仅钉 141 行）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "是让构建脚本学会房屋格式（去标记、；分义、全角括号）还是把 en-toefl.json 视为手工维护文件，由主人定；今日未动脚本",
-   "date": "2026-12-08"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-pinyin-missing-325-new-headwords",
@@ -10437,8 +10437,8 @@
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "明日样本带上复读；两读者同串即改；见 vg-2026-12-08.md §KEEP☆ / §VETO",
-   "date": "2026-12-08"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-split-and-x-2026-12-08",
@@ -10446,8 +10446,8 @@
    "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "X 行走「两人独立撰写 + 第三人同意才保留」的授权路线；SPLIT 项明日复读取齐；见 vg-2026-12-08.md §SPLIT",
-   "date": "2026-12-08"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-core-idtrans-unread-1894-rows",
@@ -10473,8 +10473,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "L 观察；是否截短 def 显示由内容侧决定 ｜ 12-09 L 量化：主释义行全站最长 2 行；zh def 作附加行（更多释义=全部）115 行 >3 行、30 行 ≥5 行把 输入法 输入框推到 375×667 折下、5 行 ≥7 行（行星 351 字符 9 行）；默认设置 36/36 PASS",
-   "date": "2026-12-08"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "toefl-idtrans-stale-after-pool-fixes-a321963",
@@ -10534,10 +10534,10 @@
    "fingerprint": "words-although-so-en-headword",
    "title": "words:2193 英文词头 although so 不是英语，两读者皆判应为 even so；en 是进度键 <lang>:trio:<en>，改词头需英文键迁移路线（现只有 zh-renames 的中文首义路线）",
    "priority": "P2",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "VG1 OWNER；连带 en-core 专名词头 trump / tom / christian / harry / bob / republican / jersey 去留、en-core:822 gay 行、en-core:692 posted 标准形（diunggah / dipasang）一并待主人",
-   "date": "2026-12-09"
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-fixes-2026-12-10",
@@ -10581,8 +10581,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "2026-12-11：≤344 px CSS 规则把框抬高 34 px，仍余 19 px；根因是 输入法 档独有的 93 px 模式行（!zhLadder）+ 568 高度；彻底修需 App.tsx 挂载后 scrollBy（rung/practiceLang 在 if(!ready) 之后声明，不能直接做 effect）或横/竖屏设计调整（K2 建议 max-height:600 规则改 --card-pad-t 20 / --air-min 6，L 测 ★/▶ 按钮把 pad-t 下限卡在 ~48）；2026-12-13 K 复验 STILL（2 px）",
-   "date": "2026-12-11"
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "gloss-split-keep-2026-12-10",
@@ -10617,8 +10617,8 @@
    "priority": "P2",
    "status": "deferred",
    "commit": "",
-   "reason": "2026-12-11：en-upper 非主题词头 1699 行的前 850（idx 0–1082）I1 / I2 双盲读完，315 字段改；第 2 批 idx 列表在 G/enupper-batch2-idx.json（随沙箱丢失，按 words.json 词头排除后取 nt[850:] 可重建）；接着 en-academic（主人测 30%）",
-   "date": "2026-12-11"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-renames-key-is-live-first-sense-pibei",
@@ -10689,8 +10689,8 @@
    "priority": "P2",
    "status": "deferred",
    "commit": "",
-   "reason": "按规则不改；明日第三读者取齐；名单与建议值见 vg-2026-12-11.md",
-   "date": "2026-12-11"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-upper-side-issues-2026-12-11",
@@ -10698,8 +10698,8 @@
    "priority": "P2",
    "status": "deferred",
    "commit": "",
-   "reason": "需两读者 + 核验者路线；列入明日读单",
-   "date": "2026-12-11"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-upper-side-issues-2026-12-11",
@@ -10707,62 +10707,62 @@
    "priority": "P2",
    "status": "deferred",
    "commit": "",
-   "reason": "def / trans 需两读者 + 核验者；persona 任务 与 perimeter 笔误近乎机械可改，明日先过",
-   "date": "2026-12-11"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-upper-proper-name-headwords",
    "title": "en-upper 专名 / 缩写 / 无 KBBI 词词头：afghan、capita、gal、morocco、tesla、mil、mack、das（hyrax 无印尼词）；trout 应用 ikan trout；ikan forel（KBBI 无条目，线上 ikan air tawar 明显错）；货币单位 rand / dong / yen / yuan 填裸名",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "是否从 en-upper 删专名行、是否接受 trout 借词、货币行是否加 货币 标注",
-   "date": "2026-12-11"
+   "reason": "12-14 主人授权自定：英语词库撤下日常义为人名、品牌、公司、地名、天体名的词头；有常用普通义的同形词（miller、sawyer、adobe、dal 等）保留，并按普通义释义。撤行要写进构建脚本的排除表或钉值文件，重建后不再回来。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "words-abbreviation-only-id-kitap-sim",
    "title": "words.json 1150 permanent residence card id KITAP、1678 driving license id SIM：仅缩写作印尼释义（两读者 UNSURE，建议 kartu izin tinggal tetap / surat izin mengemudi）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "与 11-20 UMP / UMK、KITAS 同题：缩写是否展开（会改 idSyllables，不改进度键）",
-   "date": "2026-12-11"
+   "reason": "12-14 主人授权自定：日常就用缩写的印尼语词（SIM、KTP、NPWP、KITAS、KITAP、BPJS、STNK、UMP、UMK、APBD、SPT、PKWT、PKWTT）以缩写为正确释义，这类值里允许大写与数字。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-core-while-affect-row-sense",
    "title": "en-core:16 while：def / zh 教名词 a while（一下；一会儿），四位读者都读作连词；今日按本行释义线改 idtrans 为 sebentar；sesaat；sejenak，是否把整行改为连词义（ketika / sementara）；en-core:1541 affect：zh 影响 动词而 def 为心理学名词，idtrans 已改 memengaruhi，def 建议 to have an effect on; to influence；en-core:2106 capture def 为天文学义",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "改 def / trans 属 sense-flag 同题（是否授权两读者 + 核验者路线改 def / trans）",
-   "date": "2026-12-11"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "words-three-wheeler-shares-sanlunche-with-pedicab",
    "title": "words:1823 three-wheeler zh 首义改为 三轮车（原 三轮机动车 技术扩展），与 words:1111 pedicab 的 三轮车 同首义（practisedOnce 练一次；中文学习者主题总数 3829 → 3828）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "881753a",
-   "reason": "按「正确优先于唯一」已应用并写入 zh-renames；若主人更想区分，可取 三轮摩托车 作首义（再一次键迁移）",
-   "date": "2026-12-11"
+   "reason": "12-14 主人授权自定：正确优先于唯一：两行共用 三轮车 可以，practisedOnce 只练一次。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "words-dais-phonetic-vs-cmudict",
    "title": "words:3593 dais 音标 /dˈeɪz/（= daze）改为 /dˈeɪɪs/（两读者 + 词典）；但本地 CMUdict 恰给 D EY1 Z，若将来按 CMUdict 重生成音标会回退，而音标无钉文件",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "881753a",
-   "reason": "是否为 words.json 音标加钉机制（类似 pinyin-fixes.json）",
-   "date": "2026-12-11"
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-adjective-de-suffix-house-rule",
    "title": "words.json 形容词 zh 首义带 的（笔直的、开朗的、干旱的、偷偷摸摸的 等）：A2 判为多余（裸词已是形容词），A1 判 OK；首义改动 = 进度键迁移",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "是否定一条房屋规则（名词派生形容词 住宅的 / 地质的 保留 的，其余去 的）；若定，需成批键迁移",
-   "date": "2026-12-11"
+   "reason": "12-14 主人授权自定：形容词的中文首义不带尾随「的」（笔直、开朗、干旱、军事、医疗）；去掉会改变意思的才保留。维护任务按此统一。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "signin-banner-blames-network",
@@ -10840,19 +10840,19 @@
    "fingerprint": "nav-keyboard-glyph-small-zh",
    "title": "zh 界面 ⌨ 图标字形很小（疑沙箱字体）",
    "priority": "P3",
-   "status": "deferred",
+   "status": "refuted",
    "commit": "",
-   "reason": "低置信，真机待看",
-   "date": "2026-12-12"
+   "reason": "12-14 主人授权自定：沙箱字体问题，真机不复现。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-toefl-cop-register-label",
    "title": "en-toefl cop 中文行带〈俚〉",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "房屋格式是否允许语域标记",
-   "date": "2026-12-12"
+   "reason": "12-14 主人授权自定：保留语域标记，对学习者有用。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-core-idtrans-1300-2589",
@@ -10930,28 +10930,28 @@
    "fingerprint": "en-core-proper-names",
    "title": "en-core 专名词头 bob/jimmy/billy/anna/amazon",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "去留需主人",
-   "date": "2026-12-13"
+   "reason": "12-14 主人授权自定：英语词库撤下日常义为人名、品牌、公司、地名、天体名的词头；有常用普通义的同形词（miller、sawyer、adobe、dal 等）保留，并按普通义释义。撤行要写进构建脚本的排除表或钉值文件，重建后不再回来。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "reading-waiting-line-contrast",
    "title": "阅读待读行亮色对比 3.64:1",
    "priority": "P3",
-   "status": "deferred",
+   "status": "refuted",
    "commit": "",
-   "reason": "有意弱化的视觉设计",
-   "date": "2026-12-13"
+   "reason": "12-14 主人授权自定：Not reproducible in the CSS. The waiting lines are --muted on the passage background (color-mix of --bg 45% with --surface): 5.56:1 light, 6.15:1 dark, both already 4.5:1 or more. The ledger's 3.64 (light) / 7.26 (dark) match --muted on black exactly (3.66 / 7.26). That suggests the probe read the unresolved color-mix background as transparent, i.e. black. Nothing in the source dims these lines, s",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "backend-frozen-2026-12-13",
    "title": "登录后端 spnvuseebxnacjfmfupm 仍冻结",
    "priority": "P2",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "照列",
-   "date": "2026-12-13"
+   "reason": "12-14 主人授权自定：与 signin-backend-frozen 是同一件事，合并到那一条。",
+   "date": "2026-12-14"
   },
   {
    "fingerprint": "en-upper-full-read-2026-12-14",
@@ -10995,16 +10995,16 @@
    "priority": "P2",
    "status": "deferred",
    "commit": "",
-   "reason": "明日第三读者",
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
    "date": "2026-12-14"
   },
   {
    "fingerprint": "en-lists-proper-name-headwords-2026-12-14",
    "title": "en-upper/en-academic 专名缩写词头 24 个（rpm psi lucifer airbus dal andromeda mrna marseille levant somerset das afghan brit veronica amelia meg raj kylie sawyer adobe bach chevy ling rad）",
    "priority": "P3",
-   "status": "needs-owner",
+   "status": "deferred",
    "commit": "",
-   "reason": "与 en-core-proper-names 同一主人项",
+   "reason": "12-14 主人授权自定：英语词库撤下日常义为人名、品牌、公司、地名、天体名的词头；有常用普通义的同形词（miller、sawyer、adobe、dal 等）保留，并按普通义释义。撤行要写进构建脚本的排除表或钉值文件，重建后不再回来。",
    "date": "2026-12-14"
   },
   {
@@ -11013,16 +11013,16 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "条带 overflow-x:auto 为设计，可滚动到达",
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
    "date": "2026-12-14"
   },
   {
    "fingerprint": "backend-frozen-2026-12-14",
    "title": "登录后端 spnvuseebxnacjfmfupm 仍冻结",
    "priority": "P2",
-   "status": "needs-owner",
+   "status": "refuted",
    "commit": "",
-   "reason": "照列",
+   "reason": "12-14 主人授权自定：与 signin-backend-frozen 是同一件事，合并到那一条。",
    "date": "2026-12-14"
   }
  ]
