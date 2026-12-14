@@ -261,8 +261,11 @@
   animation:veil-breathe 2.6s ease-in-out infinite}
 /* the only instruction on the card: it breathes, but never below 4.5:1 */
 @keyframes veil-breathe{0%,100%{opacity:.7}50%{opacity:1}}
-.word-card:has(.type-veil) .target-word,.word-card:has(.type-veil) .phonetic,
-.word-card:has(.type-veil) .meanings>span{opacity:.55;transition:opacity .25s}
+/* the word dims to .55 (large type: 3.86:1 light, 5.67:1 dark); the pronunciation line and the meaning lines only to .92,
+   where their muted text (the pronunciation, the labels over a second meaning, the extra lines) keeps 4.5:1 on --bg:
+   .919 is the light theme's floor, .795 the dark one's */
+.word-card:has(.type-veil) .target-word{opacity:.55;transition:opacity .25s}
+.word-card:has(.type-veil) .phonetic,.word-card:has(.type-veil) .meanings>span{opacity:.92;transition:opacity .25s}
 /* reduced motion: every transition goes, not a named list — 13 rules (.zh-options button, .zh-pinbox .syl, .ime-input, .dict-card, .vocab-card, .reading-list button …) kept a 150 ms transition after the 2026-12-10 list; !important because the rule sits above the later per-element declarations and nothing listens for transitionend */
 @media(prefers-reduced-motion:reduce){.type-veil b{animation:none;opacity:.8}.sound.speaking,.loading-mark,.target-word.shake,.zh-options button.no,.target-line span.cursor{animation:none}.loading-mark{opacity:1}*,*::before,*::after{transition:none!important}}
 .word-card:has(.type-veil) .hint{visibility:hidden}
