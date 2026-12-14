@@ -558,6 +558,15 @@ html.dark,.app.dark{--bg:#fff;--surface:#fff;--text:#171822;--muted:#62657a;--li
 .goal-pick>span{color:var(--muted);font-size:13px}
 .goal-pick .seg>button{padding:0 8px;font-size:13px}
 
+/* 学到第 n / m 章 on a word list's card (App.tsx listAt): a muted line under the count and a thin bar in
+   the list's purple. The text column takes the card's free width so every bar runs to the same edge
+   (its text wraps as before: nothing else is in the row, the ✓ is placed over it); the track is the
+   purple at a sixth, which shows on the card and on the chosen card's purple-soft, light or dark */
+.dict-card>div{flex-grow:1}
+.dict-card .dict-at{color:var(--muted);font-size:12px;margin-top:4px}
+.dict-bar{display:block;height:4px;margin-top:2px;border-radius:9px;background:color-mix(in srgb,var(--purple) 16%,transparent);overflow:hidden}
+.dict-bar>span{display:block;height:100%;min-width:4px;border-radius:inherit;background:var(--purple)}
+
 /* 键盘快捷键 (App.tsx shortcutRows): read-only, across the whole settings grid, its keycaps drawn as the
    ladder's SPACE key is but in the page's own colours. A touch screen without hover has no keyboard
    to list keys for, so the entry is not there */

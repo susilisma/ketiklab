@@ -3336,6 +3336,18 @@ export default function Home() {
     setTimeout(() => readingInput.current?.focus(), 30);
   }
 
+  // 学到第 n / m 章 on a word list's card in the library: the chapter ketiklab-chapters holds for the
+  // list (its id is the key setChapterTo and the other writers use), read as savedChapter reads it, so
+  // a list never moved in shows nothing. m counts its 20-word chapters as chapterCount does, from the
+  // loaded list when there is one, and n is clamped to it should the list have shrunk since
+  const listChapters: Record<string, unknown> = view === "library" ? readChapters() : {};
+  const listAt = (d: DictInfo) => {
+    const raw = listChapters[d.id];
+    const ch = typeof raw === "number" || (typeof raw === "string" && raw.trim() !== "") ? Math.floor(Number(raw)) : NaN;
+    if (!Number.isFinite(ch)) return null;
+    const m = Math.max(1, Math.ceil((dictCache.current.get(d.id)?.length ?? d.length) / 20));
+    return { n: Math.min(Math.max(ch, 0) + 1, m), m };
+  };
   // 键盘快捷键 on the settings page: what each key does on the practice card, as onAnyKey and
   // handleGhostKeys above and ZhSteps take it — no key is listed that they do not handle. The
   // ladder's own keys are listed once Chinese has come into the session (the zhNeeded latch); a
@@ -3569,11 +3581,12 @@ export default function Home() {
         {dicts.length > 0 && <>
           <div className="library-section-title"><b>{TX("考试与高频词库", "Daftar Kata Ujian & Frekuensi", "Exam & Frequency Word Lists", uiLang)}</b><span>{dicts.reduce((a, d) => a + d.length, 0)} {uiLang === "id" ? "kata" : uiLang === "zh" ? "词" : "words"}</span></div>
           <div className="dict-grid">
-            {dictOrder.map(d => <button key={d.id} className={source === d.id ? "dict-card active" : "dict-card"} aria-pressed={source === d.id} onClick={() => selectDict(d)}>
+            {dictOrder.map(d => { const at = listAt(d); return <button key={d.id} className={source === d.id ? "dict-card active" : "dict-card"} aria-pressed={source === d.id} onClick={() => selectDict(d)}>
               <span className={`piece-language ${d.lang}`} lang={htmlLang(d.lang)}>{d.lang === "id" ? "ID" : d.lang === "zh" ? "中" : "EN"}</span>
-              <div><b>{dictName(d)}</b><p>{dictDesc(d)}</p><small>{d.length} {uiLang === "id" ? "kata" : uiLang === "zh" ? "词" : "words"} · {coverageNote(d)}</small></div>
+              <div><b>{dictName(d)}</b><p>{dictDesc(d)}</p><small>{d.length} {uiLang === "id" ? "kata" : uiLang === "zh" ? "词" : "words"} · {coverageNote(d)}</small>
+                {at && <><span className="dict-at">{TX(`学到第 ${at.n} / ${at.m} 章`, `Sampai bab ${at.n} / ${at.m}`, `At chapter ${at.n} / ${at.m}`, uiLang)}</span><span className="dict-bar" aria-hidden="true"><span style={{ width: `${at.n / at.m * 100}%` }} /></span></>}</div>
               {source === d.id && <em>✓</em>}
-            </button>)}
+            </button>; })}
           </div>
         </>}
         <div className="toolbar"><input value={search} onChange={e=>setSearch(e.target.value)} placeholder={globalSearch ? (uiLang === "zh" ? "在全部词库中搜索…" : uiLang === "id" ? "Cari di semua daftar kata…" : "Search all word lists…") : t.search} aria-label={globalSearch ? TX("在全部词库中搜索", "Cari di semua daftar kata", "Search all word lists", uiLang) : t.search.replace(/…$/, "")}/><button className={globalSearch ? "global-toggle on" : "global-toggle"} aria-pressed={globalSearch} onClick={toggleGlobal}>🌐 {TX("全部词库", "Semua daftar kata", "All word lists", uiLang)}</button><span>{globalSearch ? (globalLoading ? "…" : gq ? `${globalResults.length > libLimit ? `${libLimit} / ` : ""}${globalResults.length}${globalTotal > globalResults.length ? "+" : ""}` : `${globalCount}`) : (libMatches > libLimit ? `${libLimit} / ${libMatches}` : libMatches)} {uiLang === "id" ? "kata" : uiLang === "zh" ? "词" : enOne(globalSearch ? (globalLoading ? 2 : gq ? globalResults.length : globalCount) : libMatches, "word", "words")}</span></div>
