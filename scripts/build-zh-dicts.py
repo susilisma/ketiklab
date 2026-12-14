@@ -36,6 +36,14 @@ fine — the practice card prints the answer (src/App.tsx letterVisible), so two
 cards cueing alike are still never ambiguous, and scripts/check-gloss-collisions.py
 reports such overlaps without blocking a word.
 
+A synset the word DOES head is still tried first. Dropping the rule outright left
+the choice of sense to wordnet order, and 302 of the 3213 rows that were already in
+the libraries changed under it: 平民 went from "civilian" to "park", 毒素 from
+"toxin" to "virus", 教授 from "professor" to "teaching", 红色 from "red" to
+"bloom" — and rows whose gloss had been corrected by hand kept the correction but
+took the definition of a different sense. Heading a synset is good evidence of which
+sense a word carries. It was only ever a bad reason to drop the word.
+
 Usage: python3 scripts/build-zh-dicts.py
 """
 import importlib.util, json, os, re, unicodedata, warnings
@@ -109,6 +117,10 @@ def clean_lemmas(raw):
         out.append(g)
     return list(dict.fromkeys(out))
 
+def head_lemma(syn):
+    lemmas = [l.split("+")[0].strip() for l in syn.lemmas()]
+    return lemmas[0] if lemmas else None
+
 def main():
     cmn = wn.Wordnet("omw-cmn:1.4")
     eng = wn.Wordnet("oewn:2024")
@@ -122,10 +134,14 @@ def main():
         senses = cmn.synsets(word)
         if not senses or len(senses) > 4:
             continue
+        # the synsets this word heads first, then the ones it only belongs to; the sort is
+        # stable, so each group keeps wordnet order and a word that heads a usable synset
+        # gets exactly the sense it had while heading one was required
+        heads = {id(syn): head_lemma(syn) for syn in senses}
+        senses = sorted(senses, key=lambda syn: heads[id(syn)] != word)
         chosen = None
         for syn in senses:
-            lemmas = [l.split("+")[0].strip() for l in syn.lemmas()]
-            if not lemmas:                           # a synset with no lemma is broken
+            if heads[id(syn)] is None:               # a synset with no lemma is broken
                 continue
             ili = syn.ili if isinstance(syn.ili, str) else (syn.ili.id if syn.ili else None)
             if not ili:
