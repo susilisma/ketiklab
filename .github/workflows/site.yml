@@ -225,3 +225,26 @@ jobs:
             -f description="Live on GitHub Pages" \
             -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > /dev/null \
             || echo "::warning title=deployed status::could not mark $SHA as deployed; the next hourly run deploys main again"
+
+  # The owner's rule for the Chinese cards, checked where commits land. Build check runs
+  # it on every branch, but the daily maintenance pushes main itself, and a branch run
+  # that checks out after main took its commit compares the libraries with themselves.
+  # This compares main with the tip the push replaced. It fails the run without holding
+  # up the deploy: the site goes out, and the red run names the cards that now collide.
+  glosses:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check leading-gloss overlaps against the tip this push replaced
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = 0000000000000000000000000000000000000000 ] \
+             || ! git fetch --no-tags --depth=1 origin "$BEFORE"; then
+            echo "::warning title=Leading-gloss check skipped::this push names no earlier tip of main to compare with"
+            exit 0
+          fi
+          python3 scripts/check-gloss-collisions.py --check --annotate --base-ref "$BEFORE" --lang en
+          python3 scripts/check-gloss-collisions.py --check --annotate --base-ref "$BEFORE" --lang id
+          python3 scripts/check-gloss-collisions.py --check --annotate --base-ref "$BEFORE" --lang zh --strict

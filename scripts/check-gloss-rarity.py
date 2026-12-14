@@ -10,9 +10,10 @@ This does not judge meaning; it ranks rows by how much of a mismatch the gloss's
 English corpus frequency is, so a batch has somewhere to start. Three kinds come out:
 
   REORDER  a commoner gloss is already on the row and no other card leads with it --
-           promoting it is free
-  TAKEN    a commoner gloss is on the row, but another card already leads with it:
-           promoting it would make two cards share a leading gloss, which the Chinese
+           promoting it is free. The commonest such gloss is offered; a still commoner
+           one that another card leads with is named beside it
+  TAKEN    the row carries commoner glosses, but another card already leads with each:
+           promoting one would make two cards share a leading gloss, which the Chinese
            libraries do not allow (check-gloss-collisions.py). Leave the order, or find
            another right gloss; the commoner word keeps the plain one
   REWRITE  every gloss on the row is rare -- the sense itself needs looking at
@@ -96,22 +97,29 @@ def main():
         gap = best - lead
         if gap < args.min_gap:
             continue
-        holders = [n for n in led_by.get(norm(best_word), []) if n != r["name"]] if gap > 0 else []
-        flagged.append((gap, lib, r["name"], trans, lead, best_word, best, holders))
+        def holders_of(gloss):
+            return [n for n in led_by.get(norm(gloss), []) if n != r["name"]]
+        # the commonest gloss above the lead that no other card leads with: the best one may be
+        # taken while a commoner-than-the-lead one further down is free
+        free = next(((s, t) for s, t in scored if s > lead and not holders_of(t)), None)
+        holders = holders_of(best_word) if gap > 0 else []
+        flagged.append((gap, lib, r["name"], trans, lead, best_word, best, holders, free))
 
     flagged.sort(key=lambda t: (-t[0], t[4]))
     print(f"{len(flagged)} of the zh rows lead with an English gloss below zipf {RARE}; "
           f"worst {min(args.top, len(flagged))} first\n")
-    for gap, lib, name, trans, lead, best_word, best, holders in flagged[:args.top]:
+    for gap, lib, name, trans, lead, best_word, best, holders, free in flagged[:args.top]:
         if gap <= 0:
             kind, note = "REWRITE", "every gloss on the row is rare"
-        elif holders:
-            kind, note = "TAKEN  ", f"-> {best_word} (zipf {best:.2f}) is the lead of {', '.join(holders)}"
+        elif free:
+            kind, note = "REORDER", f"-> {free[1]} (zipf {free[0]:.2f})"
+            if holders:
+                note += f"; {best_word} (zipf {best:.2f}) is the lead of {', '.join(holders)}"
         else:
-            kind, note = "REORDER", f"-> {best_word} (zipf {best:.2f})"
+            kind, note = "TAKEN  ", f"-> {best_word} (zipf {best:.2f}) is the lead of {', '.join(holders)}"
         print(f"{kind}  {name} [{lib}]  {trans}  lead {trans[0]!r} zipf {lead:.2f}  {note}")
-    reorder = sum(1 for f in flagged if f[0] > 0 and not f[7])
-    taken = sum(1 for f in flagged if f[0] > 0 and f[7])
+    reorder = sum(1 for f in flagged if f[0] > 0 and f[8])
+    taken = sum(1 for f in flagged if f[0] > 0 and not f[8])
     print(f"\n{reorder} could be fixed by promoting a gloss the row already carries; "
           f"{taken} carry a commoner gloss that another card already leads with; "
           f"{len(flagged) - reorder - taken} need the sense itself looked at.")

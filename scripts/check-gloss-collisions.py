@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Leading-gloss collisions across the practice libraries.
 
-A Chinese card shows one meaning line (the English line or the Indonesian one,
-whichever meaning language the reader has, by default the interface language) and
-the learner types the Chinese word. Two
+A Chinese card shows one meaning line (the English line or the Indonesian one: the
+meaning language the learner picked, by default the interface language, or the
+browser's when the interface is Chinese too) and the learner types the Chinese word. Two
 cards leading with the same gloss ask for two different answers to one prompt,
 so the owner's rule for the Chinese libraries is that two cards may not share a
 leading gloss. When a rarer word holds the gloss of a commoner one, the rarer
@@ -16,7 +16,7 @@ adds one. So --check compares the libraries with the libraries at the merge base
 of this branch and main, and reports only the overlaps the branch itself adds or
 widens; an overlap main already had stays quiet until someone resolves it.
 
-Collisions are counted per interface language within one headword language, since
+Collisions are counted per meaning line within one headword language, since
 that is what a single card shows: for the zh libraries, trans is the English line
 and idtrans the Indonesian one; for en and id libraries the same two fields carry
 whatever that library's readers are shown. Libraries of different headword
@@ -33,15 +33,17 @@ Usage:
                                                              ... against another commit
   python3 scripts/check-gloss-collisions.py --candidates batch.json
                                                              would these rows share a lead
-                                                             with a row already in?
+                                                             with a row already in, or with
+                                                             each other?
 
 --check and --candidates print what they find and exit 0; with --strict they exit 1 when
 they find something. CI runs --check --annotate --strict on the zh libraries (an overlap
 a branch adds to the Chinese cards fails the build check) and without --strict on the
-others, where it only annotates the commit.
+others, where it only annotates the commit. --annotate puts every overlap of a run in one
+annotation, and in the step summary: the runner shows ten annotations of a kind per step.
 
 A candidates file is a JSON list of rows, each needing at least a name and one of
-trans / idtrans:
+trans / idtrans. A row named like a row already in stands for it, as an edit would:
   [{"name": "认为", "trans": ["think", "believe"], "idtrans": ["menganggap"]}]
 """
 import argparse, json, os, subprocess, sys
@@ -155,6 +157,20 @@ def report(found, by_lang):
     return total
 
 
+def annotation(level, title, text):
+    """One workflow command; % and line breaks are escaped so a long list stays one message."""
+    body = text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    return f"::{level} title={title}::{body}"
+
+
+def step_summary(markdown):
+    """Append to the run's summary page when there is one (GitHub Actions sets the path)."""
+    path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if path:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(markdown + "\n")
+
+
 def check(found, base_found, base_label, annotate, strict=False):
     """Report the overlaps the libraries have and the base did not: a new shared lead, or a
     word joining one. Exits 0 unless --strict."""
@@ -173,21 +189,28 @@ def check(found, base_found, base_label, annotate, strict=False):
             now = current.get(lang, {}).get(field, {})
             resolved += [(lang, field, g) for g in sorted(clash) if g not in now]
 
-    level = "error" if strict else "warning"
-    for lang, field, gloss, members in new:
-        line = f"{lang} {field}[0] {gloss!r} is now led by {', '.join(members)}"
-        print(f"::{level} title=New leading-gloss overlap::{line}" if annotate else f"NEW: {line}")
-    for lang, field, gloss, added, members in grown:
-        line = f"{lang} {field}[0] {gloss!r} gained {', '.join(added)} (now {', '.join(members)})"
-        print(f"::{level} title=Leading-gloss overlap grew::{line}" if annotate else f"GREW: {line}")
+    lines = [f"NEW: {lang} {field}[0] {gloss!r} is now led by {', '.join(members)}"
+             for lang, field, gloss, members in new]
+    lines += [f"GREW: {lang} {field}[0] {gloss!r} gained {', '.join(added)} (now {', '.join(members)})"
+              for lang, field, gloss, added, members in grown]
+    for line in lines:
+        print(line)
     if resolved:
         print(f"{len(resolved)} overlap(s) of {base_label} are resolved here:")
         for lang, field, gloss in resolved:
             print(f"  {lang} {field}[0] {gloss!r}")
     total = sum(len(c) for f in current.values() for c in f.values())
     if new or grown:
-        print(f"\n{len(new)} new and {len(grown)} widened leading-gloss overlap(s) against {base_label}.")
+        head = f"{len(new)} new and {len(grown)} widened leading-gloss overlap(s) against {base_label}"
+        print(f"\n{head}.")
         print(ADVICE)
+        if annotate:
+            # one annotation for the run: the runner keeps ten of a kind per step, so one per
+            # overlap hid the rest, and the widened ones, printed last, never showed
+            shown = lines[:40] + ([f"... {len(lines) - 40} more in the log"] if len(lines) > 40 else [])
+            print(annotation("error" if strict else "warning", "Leading-gloss overlaps",
+                             head + ":\n" + "\n".join(shown) + "\n" + ADVICE))
+            step_summary(f"### {head}\n\n" + "\n".join(f"- {line}" for line in lines) + f"\n\n{ADVICE}\n")
         return 1 if strict else 0
     print(f"no leading-gloss overlap added against {base_label} ({total} shared leads in all, "
           f"each already there)")
@@ -208,20 +231,26 @@ def headword_lang(name, available):
 
 
 def candidates(path, by_lang, annotate, only_lang=None, strict=False):
-    """Which of these rows would share a leading gloss with a row already in, and with which."""
+    """Which of these rows would share a leading gloss with a row already in, or with another
+    row of the batch, and with which. A batch row named like a row already in stands for it:
+    that row's own leads no longer count."""
     with open(path, encoding="utf-8") as fh:
         rows = json.load(fh)
     if isinstance(rows, dict):          # a batch file that wraps its rows
         rows = rows.get("words") or rows.get("rows") or []
-    tables = {lang: {f: dict(leaders(rs, f)) for f in FIELDS} for lang, rs in by_lang.items()}
-    overlapping = unknown = 0
+    batch = {row["name"] for row in rows if isinstance(row, dict) and row.get("name")}
+    tables = {lang: {f: {g: [(n, d) for n, d in m if n not in batch] for g, m in leaders(rs, f).items()}
+                     for f in FIELDS}
+              for lang, rs in by_lang.items()}
+    overlapping = skipped = 0
     for row in rows:
         if not isinstance(row, dict) or not row.get("name"):
+            skipped += 1
             print(f"skipped (no name): {row!r}", file=sys.stderr)
             continue
         lang = only_lang or headword_lang(row["name"], tables)
-        if not lang:
-            unknown += 1
+        if lang not in tables:
+            skipped += 1
             print(f"skipped   {row['name']}: cannot tell which library language this "
                   f"belongs to; pass --lang", file=sys.stderr)
             continue
@@ -230,18 +259,21 @@ def candidates(path, by_lang, annotate, only_lang=None, strict=False):
             values = row.get(field) or []
             if not values:
                 continue
-            # a row already in the libraries does not collide with itself
-            held = [(n, d) for n, d in tables[lang][field].get(norm(values[0]), []) if n != row["name"]]
+            table = tables[lang][field].setdefault(norm(values[0]), [])
+            held = [(n, d) for n, d in table if n != row["name"]]
             if held:
                 hits.append(f"{field}[0] {values[0]!r} held by " + ", ".join(f"{n} [{d}]" for n, d in held))
+            # the rows after this one are checked against it too
+            table.append((row["name"], "this batch"))
         if hits:
             overlapping += 1
             line = f"{row['name']} ({lang}): " + "; ".join(hits)
             print(f"::warning title=Leading-gloss overlap::{line}" if annotate else f"OVERLAP  {line}")
         else:
             print(f"distinct {row['name']} ({lang})")
-    tail = f", {unknown} skipped" if unknown else ""
-    print(f"\n{overlapping} of {len(rows)} candidate rows share a leading gloss with a row already in{tail}.")
+    tail = f", {skipped} skipped" if skipped else ""
+    print(f"\n{overlapping} of {len(rows)} candidate rows share a leading gloss with a row already in "
+          f"or another row of the batch{tail}.")
     if overlapping:
         print(ADVICE)
     return 1 if (overlapping and strict) else 0

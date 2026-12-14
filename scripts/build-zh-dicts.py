@@ -29,7 +29,8 @@ Whether the headword HEADS the synset it is glossed from decides where its row g
   it only belongs    queue/zh-candidates.json, which no page reads.
 
 Heading says nothing about the sense. omw-cmn lists the lemmas of a synset in code-point
-order, so the head is whichever synonym sorts first: 以为 heads the synset of 认为 and 变成
+order (all but 24 of its 19,969 synsets with more than one; 蚝 before 牡蛎 is one), so the
+head is nearly always whichever synonym sorts first: 以为 heads the synset of 认为 and 变成
 the one of 成为, and 太阳光 and 杀人者 came out ahead of 阳光 and 杀手, all by spelling. The
 rule stays because the rows it publishes are the ones the libraries have carried all along,
 read and corrected batch by batch since (most carry pins below); the words it leaves out
@@ -46,11 +47,15 @@ libraries", run by hand) writes its usphone and its pinyin-map entry and drops i
 candidates. carry_hand_rows keeps it from then on, after the generated rows.
 
 A rebuild reproduces the committed libraries: the wordnet rows come out again, hand
-corrections come back from zh-gloss-fixes.json, hand-written rows are carried, and a
-headword in zh-withdrawn.json stays out. It stops before writing anything when a published
-line would change, which is what an edit made in a library file without its pin looks like
-(2026-12-11: 49 rows); pin the edit, or pass --allow-changes when the change is meant. It
-also stops when a file it reads does not parse, rather than read it as empty.
+corrections come back from zh-gloss-fixes.json, hand-written rows are carried, every reading
+comes from pypinyin and pinyin-fixes.json, and a headword in zh-withdrawn.json stays out. It
+stops before writing anything when what the libraries publish would change, which is what an
+edit made in a library file instead of where the rebuild reads it looks like: a gloss or
+definition without its pin (2026-12-11: 49 rows), a reading not pinned in pinyin-fixes.json,
+a generated row deleted instead of withdrawn. Record the edit there, or pass --allow-changes
+when the change is meant (a pin or reading newly added for a published word changes its line
+too, unless the library file is given the same value). It also stops when a file it reads is missing or does not parse,
+rather than read it as empty.
 
 Usage: python3 scripts/build-zh-dicts.py [--allow-changes]
 """
@@ -67,6 +72,15 @@ DATA = os.path.join(ROOT, "public", "data")
 HAN = re.compile(r"^[一-鿿]+$")
 SCAN = 60000
 CANDIDATES = os.path.join(ROOT, "queue", "zh-candidates.json")
+
+def stop(message, annotation=None):
+    """End the rebuild; nothing has been written yet. On Actions the reason is also an
+    annotation, so the run page says why without opening the step's log."""
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        text = annotation or message
+        print("::error title=Rebuild stopped::"
+              + text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"), flush=True)
+    sys.exit(message)
 
 def annotate_coverage(manifest):
     # scripts/manifest-coverage.py has a hyphen in its name, so load it by path
@@ -135,14 +149,17 @@ def load_json(path, missing):
     except FileNotFoundError:
         return missing
     except ValueError as e:
-        sys.exit(f"{path} does not parse ({e}); fix it before rebuilding")
+        stop(f"{path} does not parse ({e}); fix it before rebuilding")
 
 def load_rows(path):
-    """The committed rows of one list, [] when the file does not exist yet. Anything but a list
-    of named rows stops the rebuild: the hand-written rows live in this file and nowhere else."""
-    rows = load_json(path, [])
+    """The committed rows of one list. A missing file, or anything but a list of named rows,
+    stops the rebuild: the hand-written rows live in this file and nowhere else."""
+    rows = load_json(path, None)
+    if rows is None:
+        stop(f"{path} is missing: the hand-written rows live in it and nowhere else. Restore it, "
+             f"or create it as [] to start a new library")
     if not isinstance(rows, list) or not all(isinstance(r, dict) and r.get("name") for r in rows):
-        sys.exit(f"{path} is not a list of rows with a name; fix it before rebuilding")
+        stop(f"{path} is not a list of rows with a name; fix it before rebuilding")
     return rows
 
 def carry_hand_rows(existing, generated):
@@ -159,7 +176,7 @@ def load_fixes():
     meant went unpinned, so both stop the rebuild."""
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "zh-gloss-fixes.json")
     if not os.path.exists(path):
-        sys.exit(f"{path} is missing: a rebuild without it puts back every corrected gloss")
+        stop(f"{path} is missing: a rebuild without it puts back every corrected gloss")
     fixes = load_json(path, {})
     bad = []
     for word, pin in fixes.items():
@@ -176,8 +193,8 @@ def load_fixes():
             if not ok:
                 bad.append(f"{word}.{field} = {value!r}")
     if bad:
-        sys.exit(f"{path}: pins must name {', '.join(PIN_FIELDS)} with a list of glosses or a "
-                 f"definition; fix: " + "; ".join(bad[:20]))
+        stop(f"{path}: pins must name {', '.join(PIN_FIELDS)} with a list of glosses or a "
+             f"definition; fix: " + "; ".join(bad[:20]))
     return {k: v for k, v in fixes.items() if not k.startswith("_")}
 
 def head_lemma(syn):
@@ -188,7 +205,10 @@ def load_withdrawn():
     """Headwords taken out of the libraries by hand, with the reason. They are filtered out
     after the bands are cut, so withdrawing one never moves another word across a band."""
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "zh-withdrawn.json")
-    return {k for k in load_json(path, {}) if not k.startswith("_")}
+    withdrawn = load_json(path, None)
+    if not isinstance(withdrawn, dict):
+        stop(f"{path} is missing or not an object: without it every withdrawn word is published again")
+    return {k for k in withdrawn if not k.startswith("_")}
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -264,14 +284,29 @@ def main():
     # leaves the others as they were
     manifest_path = os.path.join(DATA, "manifest.json")
     manifest = load_json(manifest_path, None)
-    if not isinstance(manifest, list):
-        sys.exit(f"{manifest_path} is missing or not a list")
+    if not isinstance(manifest, list) or not all(isinstance(m, dict) and m.get("id") and m.get("file")
+                                                 for m in manifest):
+        stop(f"{manifest_path} is missing or not a list of libraries with an id and a file")
     manifest = [m for m in manifest if not m["id"].startswith("zh-")]
+    # the coverage pass at the end reads every other library in the manifest after the Chinese
+    # ones are written, so one that is missing or does not parse has to stop the rebuild here
+    for m in manifest:
+        if not isinstance(load_json(os.path.join(DATA, m["file"]), None), list):
+            stop(f"{os.path.join(DATA, m['file'])} is in the manifest but missing or not a list")
+    # the ladder map also holds each word's ladder level and the topic words' entries, which
+    # nothing else records: rebuilt from the libraries alone it would lose them
     pin_path = os.path.join(DATA, "zh-pinyin.json")
-    pinmap = load_json(pin_path, {})
+    pinmap = load_json(pin_path, None)
+    if not isinstance(pinmap, dict):
+        stop(f"{pin_path} is missing or not an object; restore it before rebuilding")
+    malformed = [w for w, v in pinmap.items() if not (isinstance(v, str) and v.count("|") == 2)]
+    if malformed:
+        stop(f"{pin_path}: each entry reads \"toned|plain|level\"; fix " + ", ".join(malformed[:20]))
     committed = {band[0]: load_rows(os.path.join(DATA, band[0] + ".json")) for band in BANDS}
     withdrawn = load_withdrawn()
     generated = {r["name"] for r in kept}
+    # each committed row as it reads now, copied before the bands below rewrite readings in place
+    shown = {r["name"]: dict(r) for rows in committed.values() for r in rows}
 
     bands, live, hand_rows = [], set(), {}
     for band in BANDS:
@@ -286,25 +321,47 @@ def main():
         live.update(r["name"] for r in rows)
         bands.append((band, rows, len(hand)))
 
-    # a rebuild reproduces the published lines. One that would change them has met an edit made
-    # in a library file without its pin (2026-12-11: 49 rows), and writing would throw it away
-    published = {r["name"]: r for rows in committed.values() for r in rows if r["name"] in generated}
+    # a rebuild reproduces what the libraries publish. One that would change it has met an edit
+    # made in a library file instead of where the rebuild reads it (2026-12-11: 49 rows), and
+    # writing would throw that edit away
+    def show(value):
+        return json.dumps(value, ensure_ascii=False)
     changes = []
     for r in kept:
-        old = published.get(r["name"])
-        if old is None or r["name"] in withdrawn:
+        if r["name"] in withdrawn:
+            continue
+        old = shown.get(r["name"])
+        if old is None:
+            changes.append(f"  {r['name']}: in no library file, would be published again "
+                           f"(withdraw it in scripts/zh-withdrawn.json if it was taken out on purpose)")
             continue
         for field in PIN_FIELDS:
             if old.get(field) != r.get(field):
                 how = "pinned" if field in fixes.get(r["name"], {}) else "not pinned: edited in the library file only?"
-                changes.append(f"  {r['name']} {field}: {json.dumps(old.get(field), ensure_ascii=False)} -> "
-                               f"{json.dumps(r.get(field), ensure_ascii=False)} ({how})")
+                changes.append(f"  {r['name']} {field}: {show(old.get(field))} -> {show(r.get(field))} ({how})")
+        dropped = sorted(set(old) - {"name", "usphone", *PIN_FIELDS})
+        if dropped:
+            changes.append(f"  {r['name']}: {', '.join(dropped)} would be dropped (a generated row "
+                           f"carries name, trans, idtrans, def and usphone only)")
+    for _, rows, _ in bands:
+        for r in rows:
+            before = (shown.get(r["name"]) or {}).get("usphone")
+            if before and before != r["usphone"]:
+                how = ("pinned in scripts/pinyin-fixes.json" if r["name"] in FIXES else
+                       "not pinned: edited in the library file only? Pin the reading in scripts/pinyin-fixes.json")
+                changes.append(f"  {r['name']} usphone: {show(before)} -> {show(r['usphone'])} ({how})")
     if changes:
-        print(f"{len(changes)} published field(s) would change:")
+        print(f"{len(changes)} published line(s) would change:")
         print("\n".join(changes[:300]))
         if not args.allow_changes:
-            sys.exit("stopped before writing anything. Pin each correction in scripts/zh-gloss-fixes.json "
-                     "with the value the library shows, or pass --allow-changes if the change is meant.")
+            stop("stopped before writing anything. Pin each gloss or definition in scripts/zh-gloss-fixes.json "
+                 "with the value the library shows and each reading in scripts/pinyin-fixes.json, withdraw "
+                 "a removed row in scripts/zh-withdrawn.json, or pass --allow-changes if the change is meant.",
+                 annotation=f"{len(changes)} published line(s) would change:\n"
+                            + "\n".join(c.strip() for c in changes[:40])
+                            + (f"\n... {len(changes) - 40} more in the log" if len(changes) > 40 else "")
+                            + "\nRecord each edit where the rebuild reads it, or run again with allow "
+                              "changes ticked if the change is meant.")
 
     # pins that reach no output: a hand-written row is its own source (edit the library file),
     # so a pin on one only records the line, and one that disagrees with the row is stale
