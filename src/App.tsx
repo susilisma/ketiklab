@@ -3436,7 +3436,7 @@ export default function Home() {
         <div className="metrics">
           <Metric value={correct} label={t.words} accent="violet" />
           <Metric value={`${accuracy}%`} label={t.accuracy} accent="mint" />
-          <Metric value={sessionWords && seconds ? Math.round(sessionWords / seconds * 60) : 0} label="WPM" accent="amber" />
+          <Metric value={sessionWords && seconds ? Math.round(sessionWords / seconds * 60) : 0} label={TX("词/分", "KPM", "WPM", uiLang)} accent="amber" />
           <Metric value={`${streakDays} ${enOne(streakDays, "day", t.day)}`} label={t.streak} accent="blue" />
         </div>
         </>}
