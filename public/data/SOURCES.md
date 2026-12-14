@@ -70,11 +70,14 @@ selected by Chinese corpus frequency and the glosses are aligned across three op
 through ILI. The 744 hand-sourced rows described below have no wordnet source; a rebuild carries
 them over unchanged.
 
-只发布词网中以该词为首的义项。仅属于某个义项的词（2026-12-14 为 3,415 个）由同一脚本写入仓库根目录的
+只发布词网中以该词为首的义项（omw-cmn 把同一义项的词按码位排序，为首与否只是字形的先后）。
+只属于某个义项、尚未入库的词（2026-12-14 为 3,415 个）由同一脚本写入仓库根目录的
 `queue/zh-candidates.json`，来源与授权同下表，未经核对，不随站点发布。
-Only a sense the headword leads in the wordnet is published. The words that merely belong to a
-synset (3,415 on 2026-12-14) are written by the same script to `queue/zh-candidates.json` at the repository root,
-under the sources and licences in the table below; they are unreviewed and not part of the site.
+Only a sense the headword leads in the wordnet is published (omw-cmn lists a synset's lemmas in
+code-point order, so leading is a matter of spelling). Words that only belong to a synset and are
+not yet in a library (3,415 on 2026-12-14) are written by the same script to
+`queue/zh-candidates.json` at the repository root, under the sources and licences in the table
+below; they are unreviewed and not part of the site.
 
 2026-12-07 起另有 738 个高频词条不是生成的：其中 650 个的英文与印尼语直接取自本站主题词汇中
 对齐好的同一个词，88 个（我们、知道、为什么 等生成器未覆盖的基础词）由两人独立撰写、第三人
