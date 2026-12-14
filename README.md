@@ -11,13 +11,13 @@ Type words and classic readings; the site teaches you the vocabulary while you t
 
 ## What is in it
 
-Counts as of 2026-09-15. New words are generated in batches, reviewed by hand, and released by the hourly job (see *Content pipeline* below).
+Counts as of 2026-12-14. New words are generated in batches, reviewed by hand, and released by the hourly job (see *Content pipeline* below).
 
 | | |
 |---|---|
-| Words by Topic | **3,700+** words in four topics: daily, study & policy, business, life in Indonesia |
+| Words by Topic | **3,800+** words in four topics: daily, study & policy, business, life in Indonesia |
 | Meanings | One meaning line per word, in the language you pick: Chinese, Indonesian or English, or none for typing only. An English definition or the other languages are opt-in extras, and meanings can be hidden until you peek |
-| Word lists | **10 lists, nearly 18,000 words** (21,700+ across the site together with Words by Topic): 6 English exam lists — core / intermediate / advanced / academic (by Zipf frequency band), Business English and TOEFL — and 4 frequency lists: Chinese core / intermediate / advanced and Indonesian |
+| Word lists | **10 lists, 18,600+ words** (22,500+ across the site together with Words by Topic): 6 English lists — core / intermediate / advanced / academic (by Zipf frequency band), Business English and TOEFL — and 4 frequency lists: Chinese core / intermediate / advanced and Indonesian |
 | Readings | **160** texts in Chinese, Indonesian or English, typed line by line: public-domain classics plus two KetikLab practice pieces |
 | Chinese ladder | **Recognize** (pinyin printed above the character) → **Type pinyin** → **Pick hanzi** → **IME typing** |
 | Memory | Spaced repetition on a 1 / 2 / 4 / 7 / 15 / 30 / 60 / 120-day ladder, a mistakes book, favorites, a learning calendar |
@@ -36,9 +36,9 @@ Data sources and licenses for every word list are listed in [public/data/SOURCES
 
 **免费的打字背单词网站，代码开源。学中文、印尼语或英语，释义用你最熟悉的语言。** 一边打字，一边把词记住。
 
-- **3,700+** 个主题词汇，分日常、学习与政策、商务、印尼生活四类
+- **3,800+** 个主题词汇，分日常、学习与政策、商务、印尼生活四类
 - 每个词只显示一行释义，语言由你选：中文、印尼语或英语，也可以不显示释义、只练打字；英文定义或其他语言是可选的附加行，释义也可以先隐藏、需要时再看
-- **10 个词库，近 18,000 词**（连同主题词汇，全站 21,700+ 词）：6 个英语考试词库——核心 / 进阶 / 高阶 / 学术（按 Zipf 词频分档）、商务英语与托福；4 个高频词库——中文核心 / 进阶 / 高阶与印尼语
+- **10 个词库，18,600+ 词**（连同主题词汇，全站 22,500+ 词）：6 个英语词库——核心 / 进阶 / 高阶 / 学术（按 Zipf 词频分档）、商务英语与托福；4 个高频词库——中文核心 / 进阶 / 高阶与印尼语
 - **160** 篇朗读，逐句照着输入：公共领域经典作品，另有两篇本站原创练习短文
 - 中文四步阶梯：**认读**（拼音印在汉字上方）→ **打拼音** → **选汉字** → **输入法**
 - 艾宾浩斯间隔复习（1/2/4/7/15/30/60/120 天）、错词本、收藏、学习日历
@@ -55,9 +55,9 @@ Data sources and licenses for every word list are listed in [public/data/SOURCES
 
 **Latihan mengetik dan kosakata gratis; kode sumbernya terbuka. Belajar Mandarin, Inggris, atau Indonesia — artinya dalam bahasa yang paling kamu pahami.** Sambil mengetik, kata-katanya ikut hafal.
 
-- **3.700+** kata Kosakata Tematik dalam empat tema: harian, belajar & kebijakan, bisnis, hidup di Indonesia
+- **3.800+** kata Kosakata Tematik dalam empat tema: harian, belajar & kebijakan, bisnis, hidup di Indonesia
 - Satu baris arti per kata, dalam bahasa pilihanmu: Mandarin, Indonesia, atau Inggris, atau tanpa arti untuk latihan mengetik saja. Definisi Inggris atau bahasa lain bisa ditambahkan, dan arti bisa disembunyikan sampai kamu mengintip
-- **10 daftar kata, hampir 18.000 kata** (lebih dari 21.700 kata di seluruh situs): 6 daftar kata ujian bahasa Inggris — inti / lanjutan / tingkat atas / akademik (per pita frekuensi Zipf), Inggris bisnis, dan TOEFL — serta 4 daftar kata frekuensi: Mandarin inti / lanjutan / tingkat atas dan bahasa Indonesia
+- **10 daftar kata, 18.600+ kata** (lebih dari 22.500 kata di seluruh situs): 6 daftar kata bahasa Inggris — inti / lanjutan / tingkat atas / akademik (per pita frekuensi Zipf), Inggris bisnis, dan TOEFL — serta 4 daftar kata frekuensi: Mandarin inti / lanjutan / tingkat atas dan bahasa Indonesia
 - **160** bacaan yang diketik baris demi baris: karya klasik domain publik ditambah dua teks latihan buatan KetikLab
 - Tangga Mandarin empat langkah: **Kenali** (pinyin di atas hanzi) → **Ketik pinyin** → **Pilih hanzi** → **Ketik hanzi**
 - Pengulangan berjarak (1/2/4/7/15/30/60/120 hari), daftar kata yang salah, favorit, kalender belajar

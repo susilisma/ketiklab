@@ -40,10 +40,11 @@ T = {
     "langs":  {"zh": "学中文、印尼语或英语", "id": "Belajar Mandarin, Inggris, atau Indonesia", "en": "Learn Chinese, English or Indonesian"},
     "card":   {"zh": "印尼语单词照着打，释义用中文", "id": "Lihat hanzi dan artinya, ketik pinyin-nya", "en": "See the character and its meaning, type the pinyin"},
     "ladder": {"zh": "中文四步阶梯", "id": "Tangga Mandarin empat langkah", "en": "A four-step Chinese ladder"},
-    "steps":  {"zh": ("认读", "打拼音", "选汉字", "输入法"), "id": ("Baca", "Ketik pinyin", "Pilih hanzi", "IME"), "en": ("Read", "Type pinyin", "Pick hanzi", "IME")},
-    "libs":   {"zh": ("主题词汇", "考试词库", "词条总数", "经典朗读"), "id": ("Kosakata Tematik", "Kamus ujian", "Total kata", "Bacaan klasik"), "en": ("Words by Topic", "Exam libraries", "Words in total", "Classic readings")},
+    # the rung names are the app's pill names (ZH_STEPS in src/ZhSteps.tsx); "open source" is the code only
+    "steps":  {"zh": ("认读", "打拼音", "选汉字", "输入法"), "id": ("Kenali", "Ketik pinyin", "Pilih hanzi", "Ketik hanzi"), "en": ("Recognize", "Type pinyin", "Pick hanzi", "IME typing")},
+    "libs":   {"zh": ("主题词汇", "词库", "词条总数", "经典朗读"), "id": ("Kosakata Tematik", "Daftar kata", "Total kata", "Bacaan klasik"), "en": ("Words by Topic", "Word lists", "Words in total", "Classic readings")},
     "srs":    {"zh": "艾宾浩斯间隔复习 · 学习日历", "id": "Pengulangan berjarak · kalender belajar", "en": "Spaced repetition · learning calendar"},
-    "cta":    {"zh": ("免费", "开源", "无广告"), "id": ("Gratis", "Open source", "Tanpa iklan"), "en": ("Free", "Open source", "No ads")},
+    "cta":    {"zh": ("免费", "代码开源", "无广告"), "id": ("Gratis", "Kode terbuka", "Tanpa iklan"), "en": ("Free", "Open-source code", "No ads")},
     "cta2":   {"zh": "浏览器打开就能用 · 可安装到手机", "id": "Langsung di browser · bisa dipasang di HP", "en": "Runs in the browser · installs on your phone"},
 }
 TARGET = "id" if LANG == "zh" else "zh"

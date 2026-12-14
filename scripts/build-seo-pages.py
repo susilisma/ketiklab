@@ -36,7 +36,7 @@ OG_LOCALE = {"zh": "zh_CN", "id": "id_ID", "en": "en_US"}
 ENTRIES_PER_PAGE = 150
 esc = html.escape
 
-# {trio} {nexam} {nfreq} {listed} {total} {readings} {classics} are filled from public/data at build time (see counts()).
+# {trio} {nen} {nfreq} {listed} {total} {readings} {classics} are filled from public/data at build time (see counts()).
 # Only the code is open source (MIT): the data keeps its sources' licenses (public/data/SOURCES.md), so no
 # string here calls the site or the app open source as a whole.
 T = {
@@ -48,9 +48,9 @@ T = {
         "en": "Typing practice: Chinese, English or Indonesian | KetikLab",
     },
     "desc": {
-        "zh": "KetikLab：免费的打字背单词网站，代码开源。学中文、印尼语或英语，释义用你最熟悉的语言。中文按认读→打拼音→选汉字→输入法四步练习；{trio} 个主题词汇、{nexam} 个英语考试词库、{nfreq} 个中文与印尼语高频词库、{classics} 篇经典朗读，艾宾浩斯间隔复习。",
-        "id": "KetikLab: latihan mengetik dan kosakata gratis; kode sumbernya terbuka. Belajar Mandarin, Inggris, atau Indonesia — artinya dalam bahasa yang paling kamu pahami. Tangga pinyin empat langkah, {trio} kosakata tematik, {nexam} daftar kata ujian bahasa Inggris, {nfreq} daftar kata frekuensi Mandarin dan Indonesia, {classics} bacaan klasik, pengulangan berjarak.",
-        "en": "KetikLab: free typing and vocabulary practice; its code is open source. Learn Chinese, English or Indonesian, with meanings in the language you know best. A four-step pinyin ladder, {trio} words by topic, {nexam} English exam word lists, {nfreq} Chinese and Indonesian frequency lists, {classics} classic readings, spaced repetition.",
+        "zh": "KetikLab：免费的打字背单词网站，代码开源。学中文、印尼语或英语，释义用你最熟悉的语言。中文按认读→打拼音→选汉字→输入法四步练习；{trio} 个主题词汇、{nen} 个英语词库（含托福）、{nfreq} 个中文与印尼语高频词库、{classics} 篇经典朗读，艾宾浩斯间隔复习。",
+        "id": "KetikLab: latihan mengetik dan kosakata gratis; kode sumbernya terbuka. Belajar Mandarin, Inggris, atau Indonesia — artinya dalam bahasa yang paling kamu pahami. Tangga pinyin empat langkah, {trio} kosakata tematik, {nen} daftar kata bahasa Inggris (termasuk TOEFL), {nfreq} daftar kata frekuensi Mandarin dan Indonesia, {classics} bacaan klasik, pengulangan berjarak.",
+        "en": "KetikLab: free typing and vocabulary practice; its code is open source. Learn Chinese, English or Indonesian, with meanings in the language you know best. A four-step pinyin ladder, {trio} words by topic, {nen} English word lists (TOEFL among them), {nfreq} Chinese and Indonesian frequency lists, {classics} classic readings, spaced repetition.",
     },
     "h1": {
         "zh": "打字背单词：学中文、印尼语或英语",
@@ -59,9 +59,9 @@ T = {
     },
     # the ladder's rungs by the names the app's pills print in each language (ZH_STEPS in src/ZhSteps.tsx)
     "para": {
-        "zh": "KetikLab：免费的打字背单词网站，代码开源。学中文、印尼语或英语，释义用你最熟悉的语言。{trio} 个主题词汇（日常、学习与政策、商务、印尼生活四类），{nexam} 个英语考试词库与 {nfreq} 个中文、印尼语高频词库共 {listed} 词（全站 {total} 词），{classics} 篇经典朗读。中文按“认读 → 打拼音 → 选汉字 → 输入法”四步阶梯练习，拼音印在汉字上方；艾宾浩斯间隔复习、错词本、收藏、学习日历与云端同步。浏览器打开即用，可安装到手机。",
-        "id": "KetikLab: latihan mengetik dan kosakata gratis; kode sumbernya terbuka. Belajar Mandarin, Inggris, atau Indonesia — artinya dalam bahasa yang paling kamu pahami. Ada {trio} kosakata tematik (harian, belajar & kebijakan, bisnis, hidup di Indonesia), {listed} kata dalam {nexam} daftar kata ujian bahasa Inggris dan {nfreq} daftar kata frekuensi Mandarin dan Indonesia ({total} kata di seluruh situs), dan {classics} bacaan klasik. Bahasa Mandarin dilatih lewat tangga empat langkah, “Kenali → Ketik pinyin → Pilih hanzi → Ketik hanzi”, dengan pinyin di atas hanzi; ada pengulangan berjarak, daftar kata yang salah, favorit, kalender belajar, dan sinkronisasi cloud. Langsung di browser, bisa dipasang di HP.",
-        "en": "KetikLab: free typing and vocabulary practice; its code is open source. Learn Chinese, English or Indonesian, with meanings in the language you know best. There are {trio} words by topic (daily, study & policy, business, life in Indonesia), {listed} words in {nexam} English exam word lists and {nfreq} Chinese and Indonesian frequency lists ({total} across the site), and {classics} classic readings. Chinese is practiced on a four-step ladder, “Recognize → Type pinyin → Pick hanzi → IME typing”, with the pinyin printed above the character; spaced repetition, a mistakes book, favorites, a learning calendar and cloud sync. Runs in the browser and installs on your phone.",
+        "zh": "KetikLab：免费的打字背单词网站，代码开源。学中文、印尼语或英语，释义用你最熟悉的语言。{trio} 个主题词汇（日常、学习与政策、商务、印尼生活四类），{nen} 个英语词库（含托福）与 {nfreq} 个中文、印尼语高频词库共 {listed} 词（全站 {total} 词），{classics} 篇经典朗读。中文按“认读 → 打拼音 → 选汉字 → 输入法”四步阶梯练习，拼音印在汉字上方；艾宾浩斯间隔复习、错词本、收藏、学习日历与云端同步。浏览器打开即用，可安装到手机。",
+        "id": "KetikLab: latihan mengetik dan kosakata gratis; kode sumbernya terbuka. Belajar Mandarin, Inggris, atau Indonesia — artinya dalam bahasa yang paling kamu pahami. Ada {trio} kosakata tematik (harian, belajar & kebijakan, bisnis, hidup di Indonesia), {listed} kata dalam {nen} daftar kata bahasa Inggris (termasuk TOEFL) dan {nfreq} daftar kata frekuensi Mandarin dan Indonesia ({total} kata di seluruh situs), dan {classics} bacaan klasik. Bahasa Mandarin dilatih lewat tangga empat langkah, “Kenali → Ketik pinyin → Pilih hanzi → Ketik hanzi”, dengan pinyin di atas hanzi; ada pengulangan berjarak, daftar kata yang salah, favorit, kalender belajar, dan sinkronisasi cloud. Langsung di browser, bisa dipasang di HP.",
+        "en": "KetikLab: free typing and vocabulary practice; its code is open source. Learn Chinese, English or Indonesian, with meanings in the language you know best. There are {trio} words by topic (daily, study & policy, business, life in Indonesia), {listed} words in {nen} English word lists (TOEFL among them) and {nfreq} Chinese and Indonesian frequency lists ({total} across the site), and {classics} classic readings. Chinese is practiced on a four-step ladder, “Recognize → Type pinyin → Pick hanzi → IME typing”, with the pinyin printed above the character; spaced repetition, a mistakes book, favorites, a learning calendar and cloud sync. Runs in the browser and installs on your phone.",
     },
     "open": {"zh": "打开练习", "id": "Buka latihan", "en": "Open the trainer"},
     # the share image's alt text, in the page's language (copied from index.html it stayed Chinese on /id/ and /en/)
@@ -145,11 +145,12 @@ def floor_num(n, lang):
 
 
 def counts(lang, manifest, dict_entries, words, readings):
-    # the English lists are the exam lists (core to academic by Zipf band, Business English, TOEFL); the
-    # Chinese and Indonesian ones are frequency lists, which "10 exam libraries" used to count as exam lists
-    n_exam = len([r for r in manifest if r["lang"] == "en"])
+    # the English lists (core to academic by Zipf band, Business English, TOEFL) and the Chinese and
+    # Indonesian frequency lists, counted apart. Of them only TOEFL is exam material (SOURCES.md), so
+    # neither count is called an exam count: the Zipf bands and the in-house business list are not
+    n_en = len([r for r in manifest if r["lang"] == "en"])
     listed = sum(len(dict_entries[r["id"]]) for r in manifest)
-    return {"trio": floor_num(len(words), lang), "nexam": n_exam, "nfreq": len(manifest) - n_exam,
+    return {"trio": floor_num(len(words), lang), "nen": n_en, "nfreq": len(manifest) - n_en,
             "listed": floor_num(listed, lang), "total": floor_num(listed + len(words), lang), "readings": len(readings),
             # two of the readings are KetikLab's own practice texts, not classics
             "classics": len([r for r in readings if r.get("author") != "KetikLab"])}
