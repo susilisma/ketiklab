@@ -307,8 +307,9 @@ def meaning_column(lang, row, entries):
     return header, cell, (fmt("only", lang, label=header) + " " + sentence) if only else sentence
 
 
-# the same palette and dark switch as the app (index.html reads ketiklab-dark before paint, globals.css
-# defines html.dark): a dark-mode learner following the in-app library links used to get a white page
+# the same palette and dark switch as the app (index.html reads ketiklab-dark before paint, or with none saved
+# the system's scheme; globals.css defines html.dark): a dark-mode learner following the in-app library links
+# used to get a white page
 CSS = (
     ":root{--bg:#f6f7fb;--surface:#fff;--text:#1c1d26;--muted:#62657a;--line:#e6e6ef;--row:#f0f0f5;--head:#fafafd;--purple:#7165eb;--tag-bg:#f0effd;--tag:#5b52c9}"
     "html.dark{--bg:#111218;--surface:#1b1c24;--text:#f2f2f6;--muted:#9697a4;--line:#2a2c37;--row:#2a2c37;--head:#15161d;--purple:#8a7dff;--tag-bg:#2b284c;--tag:#c9c3ff}"
@@ -339,7 +340,7 @@ def static_page(lang, title, desc, path, body, alt_path_for, lib_rows, n_reading
         f'<meta property="og:url" content="{url}" /><meta property="og:image" content="{SITE}/og.png" /><meta property="og:locale" content="{OG_LOCALE[lang]}" />\n'
         f'<meta name="twitter:card" content="summary_large_image" />\n'
         + hreflang_links(alt_path_for).replace("    <", "<")
-        + '\n<script>try{if(localStorage.getItem("ketiklab-dark")==="1")document.documentElement.classList.add("dark")}catch(e){}</script>'
+        + '\n<script>(function(){var d=null;try{d=localStorage.getItem("ketiklab-dark")}catch(e){}try{if(d==="1"||d!=="0"&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}})()</script>'
         + f"\n<style>{CSS}</style>\n</head>\n"
     )
     libs_nav = lib_list(lang, lib_rows)
