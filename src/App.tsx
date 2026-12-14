@@ -1278,9 +1278,11 @@ export default function Home() {
     const p = v as { ch?: unknown; done?: unknown; wrong?: unknown; el?: unknown };
     if (Number(p.ch) !== ch) return null;
     const done = Math.min(20, Math.max(0, Math.floor(Number(p.done)) || 0));
-    if (!done) return null;
-    const wrong = Array.isArray(p.wrong) ? Array.from(new Set(p.wrong.filter(validMistakeKey))).slice(0, 20) : [];
-    return { done, wrong, el: Math.max(0, Math.floor(Number(p.el)) || 0) };
+    const el = Math.max(0, Math.floor(Number(p.el)) || 0);
+    // a chapter gone through on 认读 comes back with its time alone (the position write keeps it)
+    if (!done && !el) return null;
+    const wrong = done && Array.isArray(p.wrong) ? Array.from(new Set(p.wrong.filter(validMistakeKey))).slice(0, 20) : [];
+    return { done, wrong, el };
   };
   const readSavedReading = (): { id: string; line: number; auto: boolean } | null => {
     try {
@@ -1349,11 +1351,12 @@ export default function Home() {
       // ...and inside the 320 ms done window the word is judged but its count still waits in the
       // advance timer: the position had moved on (nextPos) while done stayed behind, so a reload
       // in the window brought the next word back with the chapter one word short (and a slip on
-      // the judged word missing from its 错词). The judged word counts here as the timer will.
+      // the judged word missing from its 错词). The judged word counts here as the timer will —
+      // that is, not when it was only recognised on 认读 (advanceOrFinishChapter's answered).
       // Its last word ends the chapter: the card writes a fresh start then, as the finish card does
       const pending = !chapterFinished && nextPos.current !== null;
       const endsChapter = pending && nextPos.current === 0;
-      const done = chapterFinished || endsChapter ? 0 : chDone + (pending ? 1 : 0);
+      const done = chapterFinished || endsChapter ? 0 : chDone + (pending && (hadWrong.current || slipOn.current === wordId || !recognizeOnly) ? 1 : 0);
       const wrong = chapterFinished || endsChapter ? [] : pending && (hadWrong.current || slipOn.current === wordId) ? Array.from(new Set([...chWrongKeys, wordId])) : chWrongKeys;
       const cur = m[sourceKey] as { ch?: unknown; pos?: unknown; done?: unknown; wrong?: unknown } | undefined;
       if (cur && typeof cur === "object" && cur.ch === chapter && cur.pos === pos && (cur.done ?? 0) === done && JSON.stringify(cur.wrong ?? []) === JSON.stringify(wrong)) return;
@@ -1363,7 +1366,9 @@ export default function Home() {
       // at word 1, both places lost. The chapter saved last wins its word too; this tab's word stays
       // on its card until it writes a chapter of its own (every in-tab chapter change writes first)
       if (savedChapter(sourceKey) !== chapter) return;
-      m[sourceKey] = done ? { ch: chapter, pos, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current) } : { ch: chapter, pos };
+      // a chapter gone through on 认读 has its clock and no tally (recognition is no answer): its time
+      // is kept with the place too, or a reload half-way lost the time spent before it from the card
+      m[sourceKey] = done || pos ? { ch: chapter, pos, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current) } : { ch: chapter, pos };
       localStorage.setItem("ketiklab-position", JSON.stringify(m));
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -1989,6 +1994,9 @@ export default function Home() {
   // a word with no pinyin at all cannot be passed at 打拼音, so that rung types it through the IME
   const zhLadder = practiceLang === "zh" && rung !== "hanzi" && (rung !== "pinyin" || !!plainPy);
   veiledRef.current = !typingFocus && !zhLadder;
+  // 认读 only shows the word: its SPACE (or 认识了) moves the card on and answers nothing, so it
+  // schedules no review and counts toward no tally (finishWord, the chapter's tally and finish card)
+  const recognizeOnly = practiceLang === "zh" && rung === "read";
   // Hide meaning: dictation keeps the meaning as the cue for the form, and 认读 promises it on
   // screen. The peek is TAB held in the App input, or a tap — 打拼音 owns TAB for its pinyin.
   // Dictation is inert on the ladder rungs (letterVisible below, and the mode row is not even
@@ -2274,7 +2282,10 @@ export default function Home() {
   function bumpToday() {
     setDayCounts(m => ({ ...m, [todayStr(0)]: (m[todayStr(0)] || 0) + 1 }));
   }
-  function advanceOrFinishChapter(wasWrong: boolean) {
+  // answered: false for a word only recognised on 认读, which the chapter's tally does not count — the
+  // finish card said "20 个词 · 0 个错词 · 100%" for a chapter of SPACE presses, and a chapter mixing
+  // rungs had its accuracy raised by every word merely looked at
+  function advanceOrFinishChapter(wasWrong: boolean, answered = true) {
     // the saved dictionary held back while this word was typed opens now, at the boundary,
     // unless a list was chosen in the meantime (the [sourceKey] effect places its word)
     // dropped because another list was chosen meanwhile (a chapter button, a word from the
@@ -2303,7 +2314,7 @@ export default function Home() {
           // and the chapter's finish card on the next visit to the topic words came up short
           try {
             const m = readPositions();
-            const done = chDone + 1, wrong = wasWrong ? Array.from(new Set([...chWrongKeys, wordId])) : chWrongKeys;
+            const done = chDone + (answered ? 1 : 0), wrong = wasWrong ? Array.from(new Set([...chWrongKeys, wordId])) : chWrongKeys;
             m[sourceKey] = { ch: chapter, pos: index % 20 + 1, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current) };
             localStorage.setItem("ketiklab-position", JSON.stringify(m));
           } catch { /* ignore */ }
@@ -2313,7 +2324,7 @@ export default function Home() {
     }
     // a review session keeps its own tally: exitReview clears it, so the summary
     // after 退出复习 never counts words from other lists
-    setChDone(n => n + 1); if (wasWrong) setChWrongKeys(k => Array.from(new Set([...k, wordId])));
+    if (answered) setChDone(n => n + 1); if (wasWrong) setChWrongKeys(k => Array.from(new Set([...k, wordId])));
     // a review that answered its last word used to wrap round to the first one
     // and go on for ever; it ends on the same card a chapter does
     if (atEnd) {
@@ -2361,10 +2372,14 @@ export default function Home() {
     // lapse, logged by noteSlip the moment it happens (this is the fallback); a clean
     // answer counts once the loop is done. 认读 only shows the word, so it is not a
     // recall and schedules none.
-    const recognizeOnly = practiceLang === "zh" && rung === "read";
     if (!cleanRun && !lapseRecorded.current && !slipped) { lapseRecorded.current = true; recordReview(wordId, false, undefined, legacyId).then(refreshSrs).catch(() => {}); }
     else if (lastRep && cleanRun && !recognizeOnly) { const run = tomorrowRun.current; recordReview(wordId, true, undefined, legacyId).then(r => { noteScheduled(r, run); refreshSrs(); }).catch(() => {}); }
-    if (lastRep) { setAttempts(n => n + 1); if (cleanRun) setCorrect(n => n + 1); setSessionWords(n => n + 1); bumpToday(); }
+    // ...nor is it an answer, so it counts toward nothing: not the answers right, the attempts (and so
+    // the accuracy), the WPM, today's goal or the streak — twenty presses of SPACE met the daily goal.
+    // A word missed on another rung and then only recognised keeps its miss as an attempt, as a skip
+    // does: left out, a switch to 认读 would have wiped the miss from the accuracy
+    if (lastRep && !recognizeOnly) { setAttempts(n => n + 1); if (cleanRun) setCorrect(n => n + 1); setSessionWords(n => n + 1); bumpToday(); }
+    else if (lastRep && !cleanRun) setAttempts(n => n + 1);
     // the position moves on now, as the timer will (the chapter's last word ends it: word 1, as
     // the finish card's write says); a review keeps no position, its write effect sits it out
     if (lastRep) { nextPos.current = (index % Math.max(learnItems.length, 1)) === learnItems.length - 1 ? 0 : index % 20 + 1; setJudged(n => n + 1); }
@@ -2389,7 +2404,7 @@ export default function Home() {
       setTyped(""); setLoopIx(0);
       const wasWrong = hadWrong.current || slipOn.current === wordId;
       hadWrong.current = false; lapseRecorded.current = false; slipOn.current = "";
-      advanceOrFinishChapter(wasWrong);
+      advanceOrFinishChapter(wasWrong, wasWrong || !recognizeOnly);
     }, 320);
   }
   function toggleFav() {
@@ -2432,7 +2447,8 @@ export default function Home() {
         // card wrapped back to a word already answered
         if (finishing.current && loopIx + 1 >= loopTimes) {
           const wasWrong = hadWrong.current || slipOn.current === wordId;
-          setChDone(n => n + 1); if (wasWrong) setChWrongKeys(k => Array.from(new Set([...k, wordId])));
+          // (a word only recognised on 认读 is no answer, and the tally leaves it out, as advanceOrFinishChapter does)
+          if (wasWrong || !recognizeOnly) setChDone(n => n + 1); if (wasWrong) setChWrongKeys(k => Array.from(new Set([...k, wordId])));
           setTyped(""); resetWordRun(); autoSpokenWord.current = null;
           const left = Math.min(20, remaining.length - ch * 20);
           if (slot + 1 >= left) { setChElapsed(Math.max(0, secondsRef.current - chapterStart.current)); setFinishedChapter(ch); setChapterFinished(true); setRunning(false); }
@@ -2451,7 +2467,7 @@ export default function Home() {
       // (read before resetWordRun clears the flag: the guard below used to read it after, so a
       // chapter whose only answered word was this one, its last, ended without a card)
       const justDone = finishing.current && loopIx + 1 >= loopTimes;
-      if (justDone) { const wasWrong = hadWrong.current || slipOn.current === wordId; setChDone(n => n + 1); if (wasWrong) setChWrongKeys(k => Array.from(new Set([...k, wordId]))); }
+      if (justDone) { const wasWrong = hadWrong.current || slipOn.current === wordId; if (wasWrong || !recognizeOnly) setChDone(n => n + 1); if (wasWrong) setChWrongKeys(k => Array.from(new Set([...k, wordId]))); }
       // the next favourite slides into this slot: nothing typed so far belongs to it
       setTyped(""); resetWordRun(); autoSpokenWord.current = null;
       unstarredAt.current = performance.now();
@@ -3362,8 +3378,10 @@ export default function Home() {
           <span>✓</span><small>{reviewKeys ? TX("复习完成", "Pengulangan selesai", "Review complete", uiLang) : TX("本章完成", "Bab selesai", "Chapter complete", uiLang)}</small>
           {/* the card replaces the practice word, so its title is the view's h1 */}
           <h1>{reviewKeys ? t.reviewing : uiLang === "zh" ? `第 ${finishedChapter + 1} 章` : uiLang === "id" ? `Bab ${finishedChapter + 1}` : `Chapter ${finishedChapter + 1}`}</h1>
-          <p role="status">{uiLang === "zh" ? `${chDone} 个词 · ${chWrongKeys.length} 个错词` : uiLang === "id" ? `${chDone} kata · ${chWrongKeys.length} salah` : `${chDone} ${enOne(chDone, "word", "words")} · ${chWrongKeys.length} missed`}</p>
-          <div><b>{Math.max(0, Math.round((chDone - chWrongKeys.length) / Math.max(chDone, 1) * 100))}%</b><small>{t.accuracy}</small><b>{String(Math.floor(chElapsed / 60)).padStart(2, "0")}:{String(chElapsed % 60).padStart(2, "0")}</b><small>{t.timeUsed}</small></div>
+          {/* a chapter gone through on 认读 answered nothing (recognition is no answer, advanceOrFinishChapter):
+              the card claims no words, misses or accuracy for it — it said "20 个词 · 0 个错词 · 100%" — only its time */}
+          {chDone > 0 && <p role="status">{uiLang === "zh" ? `${chDone} 个词 · ${chWrongKeys.length} 个错词` : uiLang === "id" ? `${chDone} kata · ${chWrongKeys.length} salah` : `${chDone} ${enOne(chDone, "word", "words")} · ${chWrongKeys.length} missed`}</p>}
+          <div className={chDone > 0 ? undefined : "time-only"}>{chDone > 0 && <><b>{Math.max(0, Math.round((chDone - chWrongKeys.length) / Math.max(chDone, 1) * 100))}%</b><small>{t.accuracy}</small></>}<b>{String(Math.floor(chElapsed / 60)).padStart(2, "0")}:{String(chElapsed % 60).padStart(2, "0")}</b><small>{t.timeUsed}</small></div>
           {/* the one moment the learner has earned a reason to come back: the first correct answer
               schedules a word for tomorrow (srs.ts INTERVALS[0] = 1 day). Only the words answered
               cleanly are promised — a missed word returns in ten minutes, not tomorrow. */}
