@@ -397,6 +397,7 @@ export function collectLocal(): ProgressBlob {
 // app itself writes there: its default is the key's absence, so anything else is no choice at all
 const SETTING_VALUES = new Map<string, readonly string[]>([
   ["ketiklab-font-scale", ["s", "l"]],
+  ["ketiklab-autospeak", ["0"]],
 ]);
 export function storable(k: string, v: string): boolean {
   const allowed = SETTING_VALUES.get(k);

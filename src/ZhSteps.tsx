@@ -210,6 +210,8 @@ type Props = {
   onSkip: () => boolean | void;
   onMiss: () => void;
   onSpeak: () => void;
+  // 自动朗读 in the settings: off, a pass on 打拼音 or 选汉字 does not read the word aloud (absent: on)
+  autoSpeak?: boolean;
   // Escape left the pinyin box on purpose: the App pauses the clock, as it does for its own box
   onLeave: () => void;
   // a key typed into the pinyin box: the App starts (or resumes) the clock, as its own box
@@ -224,7 +226,7 @@ type Props = {
   isRunning?: () => boolean;
 };
 
-export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSkip, onMiss, onSpeak, onLeave, onResume, canFocus, isRunning }: Props) {
+export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSkip, onMiss, onSpeak, autoSpeak = true, onLeave, onResume, canFocus, isRunning }: Props) {
   const keptKey = `${step}\u0000${word}\u0000${plain}`;
   const [typed, setTyped] = useState(() => kept.key === keptKey ? kept.typed : "");
   const [wrong, setWrong] = useState(() => kept.key === keptKey ? kept.wrong : 0);
@@ -280,7 +282,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
       // only the chime, so a learner with the sound on heard nothing until the word passed
       if (v.length > typed.length) keyClick();
       setTyped(v);
-      if (v.length === target.length && v.length > 0) { onSpeak(); end(onPass); }
+      if (v.length === target.length && v.length > 0) { if (autoSpeak) onSpeak(); end(onPass); }
     } else {
       errorBeep();
       onMiss();
@@ -412,7 +414,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
     // ...and on a paused card that is all it does: it continues the run and is not graded (选汉字继续)
     if (wasPaused) return;
     setPicked(o);
-    if (o === word) { onSpeak(); onPass(); }
+    if (o === word) { if (autoSpeak) onSpeak(); onPass(); }
     // the wrong pick's own clear only: a right pick inside the 420 ms lost its green and the
     // guard above reopened, so a further click on the passed card buzzed and flashed red
     else { errorBeep(); onMiss(); setTimeout(() => setPicked(p => (p === o ? null : p)), 420); }
