@@ -1,0 +1,192 @@
+From 6e1d6e93f4f674743cc392187275105f85561fb2 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Tue, 15 Dec 2026 16:08:01 +0000
+Subject: [PATCH] fix(account): a device signed out by the server (password
+ changed elsewhere) stopped syncing without a word
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+A password change makes GoTrue end the account's other sessions. On each of those devices the refresh was
+refused within the hour, auth-js dropped the session and raised SIGNED_OUT, and nothing told the learner:
+the learn view looked the same, the account panel showed a bare sign-in form, and practice from then on
+stayed on the device while the sync had stopped.
+
+cloud.ts now tells that sign-out from one asked for here. The auth fetch notes the refresh token GoTrue
+refused (400/401/403 on grant_type=refresh_token; a gateway's 429 or 5xx is not counted), and a SIGNED_OUT
+is the server's doing only while that is the token this tab's session held (seeded from storage, since
+auth-js refreshes a stored session before the tab hears of it) and no sign-out of ours is pending (OUT_KEY,
+set first by signOut() and by the unfinished sign-out finished at start-up). A sign-out in another tab
+arrives with no refusal and leaves nothing. The server's sign-out leaves ketiklab-session-ended
+(device-local), shown in zh/id/en as a learn-view banner with 重新登录 and on the sign-in form with 知道了,
+across reloads and to other tabs (storage event), until a sign-in or the dismissal. The two App hooks sit
+with onAccountWanted's, before the `if (!ready)` return.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/Account.tsx | 16 ++++++++++++++--
+ src/App.tsx     |  7 ++++++-
+ src/cloud.ts    | 39 +++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 59 insertions(+), 3 deletions(-)
+
+diff --git a/src/Account.tsx b/src/Account.tsx
+index 8e1a72f..4a35404 100644
+--- a/src/Account.tsx
++++ b/src/Account.tsx
+@@ -4,7 +4,7 @@ import {
+   supabase, currentSession, withUser, signIn, signUp, signOut, resetPassword, updatePassword,
+   loadProfile, saveName, pushProgress, linkThisDevice, applyMerged, collectLocal, linkedUid, linkDevice,
+   recoveryPending, finishRecovery, noteAfterReload, takeNote, takeUrlError, sessionTyped, finishPendingRestore, signedInAs, pushTicket, type SyncNote,
+-  resetLinkPending, redeemResetLink, unsyncedProgress,
++  resetLinkPending, redeemResetLink, unsyncedProgress, sessionEnded, onSessionEnded, dismissSessionEnded,
+ } from "./cloud";
+ import { getStats } from "./srs";
+ 
+@@ -252,6 +252,8 @@ export function Account({ uiLang, name, onName }: {
+   const [confirmReplace, setConfirmReplace] = useState<{ unsynced: boolean; reviews: number } | null>(null);
+   const [note, setNote] = useState<SyncNote>("");
+   const [urlErr, setUrlErr] = useState("");
++  // the server ended this device's session (cloud.ts sessionEnded): said on the sign-in form until a sign-in or 知道了
++  const [ended, setEnded] = useState(sessionEnded);
+   const lastUid = useRef<string | undefined>(undefined);
+   const forgetting = useRef(false);
+   // the latest reset request of this panel (forgot): a late answer to an earlier one, or to one a sign-in has passed, says nothing
+@@ -304,7 +306,9 @@ export function Account({ uiLang, name, onName }: {
+     const ue = takeUrlError(); if (ue) setUrlErr(ue);
+     const again = () => { if (linkFailed.current) { linkFailed.current = false; setLinkRetry(k => k + 1); } };
+     window.addEventListener("online", again);
+-    return () => { alive = false; data.subscription.unsubscribe(); window.removeEventListener("online", again); };
++    setEnded(sessionEnded());
++    const offEnded = onSessionEnded(setEnded);
++    return () => { alive = false; data.subscription.unsubscribe(); window.removeEventListener("online", again); offEnded(); };
+   }, []);
+ 
+   // Account mounts afresh on every visit to the tab, so this runs often. It only
+@@ -905,6 +909,14 @@ export function Account({ uiLang, name, onName }: {
+         {T("忘记密码？", "Lupa kata sandi?", "Forgot password?", uiLang)}
+       </button>}
+       <div role="status">
++        {ended && <p className="acct-err">
++          {T("这台设备已被退出登录：账号的密码可能在别的设备上改过，这会让其他设备上的登录失效。从那以后的练习只保存在这台设备上，没有同步；重新登录后会继续同步。",
++             "Perangkat ini sudah dikeluarkan dari akun: kata sandi akun mungkin diganti di perangkat lain, dan itu mengakhiri sesi di perangkat lain. Latihan sejak itu hanya tersimpan di perangkat ini dan tidak disinkronkan; masuk lagi untuk melanjutkan sinkronisasi.",
++             "This device was signed out: the account's password was probably changed on another device, which ends the sign-ins elsewhere. Practice since then is saved only on this device and not synced; sign in again to keep syncing.", uiLang)}
++          <button className="acct-link" style={{ marginTop: 0, marginLeft: 6 }} type="button" onClick={dismissSessionEnded}>
++            {T("知道了", "Mengerti", "Got it", uiLang)}
++          </button>
++        </p>}
+         {noteText && <p className="acct-ok">{noteText}</p>}
+         {msg && <p className="acct-ok">{msg}</p>}
+         {/* the first server (frozen 2026-11-28) was replaced on 2026-12-14 with none of its accounts */}
+diff --git a/src/App.tsx b/src/App.tsx
+index 8ca4bc8..cbb843d 100644
+--- a/src/App.tsx
++++ b/src/App.tsx
+@@ -3,7 +3,7 @@ import type { Lang, MeaningLang, Word, WordCategory, ReadingPiece, DictEntry, Di
+ import { recordReview, getStats, getDueKeys, deleteRecords, renameRecords, resetAll, getAllRecords, restoreRecords, REVIEW_CAP, type SrsStats, type ReviewRecord } from "./srs";
+ import { keyClick, errorBeep, successChime, setSoundProfile, initSoundPref, type SoundProfile } from "./sounds";
+ import { Account } from "./Account";
+-import { onAccountWanted, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
++import { onAccountWanted, sessionEnded, onSessionEnded, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
+ import { ZhSteps, ZH_STEPS, dropPinyinCarry, keptPinyinLetters, leftForControl, pinyinCarry, pinyinNext, resumeFocus, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
+ // first Chinese senses that were re-glossed since topic words were keyed by the hanzi typed
+ // (old sense → English headword): a hanzi-era row like zh:直走 names no current word, and
+@@ -1532,6 +1532,10 @@ export default function Home() {
+   // cloud restore all land on the home view; cloud.ts asks for the account panel. It is the
+   // landing view then, so it replaces the entry rather than adding one behind the learn view
+   useEffect(() => onAccountWanted(() => setView("account", true)), [setView]);
++  // the server signed this device out (a password changed elsewhere, cloud.ts sessionEnded): the learn view says
++  // so until a sign-in or the account panel's 知道了, since the sync stopped without a word
++  const [signedOutByServer, setSignedOutByServer] = useState(sessionEnded);
++  useEffect(() => { setSignedOutByServer(sessionEnded()); return onSessionEnded(setSignedOutByServer); }, []);
+   useEffect(() => {
+     if (STANDALONE) return;
+     try { if (localStorage.getItem("ketiklab-install") === "done") { setInstallDone(true); return; } } catch { /* ignore */ }
+@@ -3471,6 +3475,7 @@ export default function Home() {
+         {zhWaiting ? <div className="empty"><b aria-hidden="true">⏳</b><h2>{t.loading}</h2></div> : <>
+         {/* the ⚠ banners here, in the library and in 错词本 are role=status (polite): one that appears while the
+             learner is typing or reading the list is announced without taking the focus off the word */}
++        {signedOutByServer && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX("这台设备已被退出登录（账号的密码可能在别处改过），练习只保存在本机，没有同步", "Perangkat ini sudah dikeluarkan dari akun (kata sandi mungkin diganti di tempat lain); latihan hanya tersimpan di sini dan tidak disinkronkan", "This device was signed out (the password was probably changed elsewhere); practice is saved here only and not synced", uiLang)}</span><button onClick={() => setView("account")}>{TX("重新登录", "Masuk lagi", "Sign in again", uiLang)}</button></div>}
+         {dictsError && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX("考试与高频词库加载失败", "Daftar kata ujian & frekuensi gagal dimuat", "Exam & frequency word lists failed to load", uiLang)}</span><button onClick={loadManifest}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
+         {dictLoadError && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX(`${dictName(dictLoadError)} 加载失败`, `${dictName(dictLoadError)} gagal dimuat`, `${dictName(dictLoadError)} failed to load`, uiLang)}</span><button onClick={() => selectDict(dictLoadError)}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
+         {/* the level map that sorts the Chinese ladder failed to load (useZhMap): the rung offers every word of
+diff --git a/src/cloud.ts b/src/cloud.ts
+index cce6083..9d9f29b 100644
+--- a/src/cloud.ts
++++ b/src/cloud.ts
+@@ -18,6 +18,12 @@ async function fetchWithGatewayStatus(input: RequestInfo | URL, init?: RequestIn
+   const res = await fetch(input, init);
+   if (res.ok || res.status < 400) return res;
+   const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
++  // GoTrue itself refused this device's refresh token (revoked by a password change or a sign-out of every
++  // device elsewhere): the SIGNED_OUT auth-js raises for it, now or once the access token has run out, is the
++  // server's doing and not the learner's (see sessionEnded below). Not a gateway's 429 or 5xx
++  if (url.includes("/auth/v1/token") && url.includes("grant_type=refresh_token") && [400, 401, 403].includes(res.status)) {
++    try { refusedToken = String(JSON.parse(String(init?.body)).refresh_token || ""); } catch { /* not ours to judge */ }
++  }
+   if (!url.includes("/auth/v1/") || /json/i.test(res.headers.get("content-type") || "")) return res;
+   return new Response(JSON.stringify({ msg: "gateway error " + res.status, error_code: String(res.status) }), {
+     status: res.status,
+@@ -26,6 +32,10 @@ async function fetchWithGatewayStatus(input: RequestInfo | URL, init?: RequestIn
+   });
+ }
+ 
++// the refresh token GoTrue last refused, and the one this tab's session holds: a SIGNED_OUT is the server's
++// doing only while the two are the same (a later sign-in brings a token of its own)
++let refusedToken = "", heldToken = "";
++
+ const ss = {
+   get(k: string) { try { return sessionStorage.getItem(k) || ""; } catch { return ""; } },
+   set(k: string, v: string) { try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch { /* ignore */ } },
+@@ -74,6 +84,9 @@ if (resetLanding !== null || oldKindLink) ss.set(RESET_KEY, resetHash);
+ // so a push that fails or never answers cannot hold the link up twice
+ const AUTH_STORE = `sb-${new URL(SUPABASE_URL).hostname.split(".")[0]}-auth-token`;
+ const HELD_KEY = "ketiklab-link-held";
++// the stored session's refresh token: auth-js refreshes a stored session that has run out during createClient,
++// before this tab hears of it, and a refusal then is this session's (sessionEnded above)
++try { heldToken = String(JSON.parse(localStorage.getItem(AUTH_STORE) || "null")?.refresh_token || ""); } catch { /* none */ }
+ const heldLink = (() => {
+   try {
+     const h = location.hash;
+@@ -135,6 +148,28 @@ let urlError = (() => {
+     return code && !/^[a-z_]{1,40}$/.test(code) ? "link_error" : code;
+   } catch { return ""; }
+ })() || (resetLanding === "" ? "link_error" : "");
++// ---- signed out by the server ----
++// After a password change GoTrue ends the account's other sessions: each of those devices kept practising, its
++// refresh was refused within the hour, auth-js dropped the session and raised SIGNED_OUT, and nothing said so —
++// the sidebar looked the same, and the practice since stayed on the device without a word about the sync that
++// had stopped. That sign-out is told apart from one the learner asked for (signOut() sets OUT_KEY first; another
++// tab's sign-out arrives without a refusal here) and leaves a notice that outlives reloads, until a sign-in or
++// the learner's dismissal. Device-local; the tab that heard the refusal writes it, the others read it (storage)
++const ENDED_KEY = "ketiklab-session-ended";
++const endedWatchers = new Set<(ended: boolean) => void>();
++export function sessionEnded(): boolean { try { return localStorage.getItem(ENDED_KEY) === "1"; } catch { return false; } }
++function setSessionEnded(on: boolean) {
++  if (sessionEnded() === on) return;
++  try { if (on) localStorage.setItem(ENDED_KEY, "1"); else localStorage.removeItem(ENDED_KEY); } catch { /* ignore */ }
++  endedWatchers.forEach(f => f(on));
++}
++export function dismissSessionEnded() { setSessionEnded(false); }
++export function onSessionEnded(f: (ended: boolean) => void): () => void {
++  endedWatchers.add(f);
++  return () => { endedWatchers.delete(f); };
++}
++try { window.addEventListener("storage", e => { if (e.key === ENDED_KEY) endedWatchers.forEach(f => f(sessionEnded())); }); } catch { /* no window */ }
++
+ export function noteAfterReload(n: SyncNote) { ss.set(NOTE_KEY, n); }
+ export function takeNote(): SyncNote { const n = note; note = ""; return n; }
+ export function takeUrlError(): string { const e = urlError; urlError = ""; return e; }
+@@ -254,6 +289,10 @@ supabase.auth.onAuthStateChange((event, s) => {
+   if (event === "SIGNED_IN" || event === "PASSWORD_RECOVERY") keepHash = false;
+   // a sign-out from another tab ends a password recovery too, or the form stayed up
+   // for the next, ordinary sign-in and the sync effect kept returning early
++  // read before the line below clears the mark: a sign-out this device asked for is no news
++  if (event === "SIGNED_OUT") { let asked = false; try { asked = !!localStorage.getItem(OUT_KEY); } catch { /* ignore */ } if (refusedToken && refusedToken === heldToken && !asked) setSessionEnded(true); refusedToken = ""; }
++  // a session again (a sign-in here or in another tab): the notice is over
++  if (session) { heldToken = session.refresh_token; if (refusedToken !== heldToken) refusedToken = ""; setSessionEnded(false); }
+   if (event === "SIGNED_OUT") { finishRecovery(); if (!resetShield) dropResetLink(); try { localStorage.removeItem(TYPED_KEY); localStorage.removeItem(OUT_KEY); } catch { /* ignore */ } }
+   // ...and so does the new password saved in any window: auth-js tells every tab and installed window of the
+   // site about a recovery, and each showed the form, but only the window that saved ended it. The others
+-- 
+2.43.0
+

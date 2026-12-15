@@ -1912,10 +1912,10 @@
    "fingerprint": "replace-keeps-other-accounts-srs",
    "title": "「只用云端记录」只清 localStorage 同步键，上一账号的 SRS 阶梯（IndexedDB）留给新账号：徽标、复习、备份、重置都当作自己的",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "6e42897",
+   "reason": "12-15：替换路径先清 IndexedDB 复习阶梯，清不掉则停下并说明；确认步骤会说明将删除多少个词的复习计划。假 GoTrue 上 3 行 → 0 行、徽标消失",
+   "date": "2026-12-15"
   },
   {
    "fingerprint": "trio-gloss-corrections-0923",
@@ -2796,8 +2796,8 @@
    "priority": "P2",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
-   "date": "2026-12-14"
+   "reason": "12-15 进度：en-core 0–1299 两读者全读 + 第三读者，改 845 处（见 gloss-changes-2026-12-15.md）。剩 en-core 1300–2589、en-plus 全库。12-14 主人授权自定规则照旧",
+   "date": "2026-12-15"
   },
   {
    "fingerprint": "twelve-fix-cap-backlog",
@@ -5494,10 +5494,10 @@
    "fingerprint": "link-switch-loses-previous-account-unpushed-minute",
    "title": "同一标签页打开另一账号的邮件链接：auth-js 直接换会话，A 账号未推送的最后一分钟既不推云端也随 只用云端记录 被清掉（cloud.ts:104-125 链接路径无 signOut 的 5 s 有界推送）",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "db2ea2d",
+   "reason": "12-15：另一账号的链接在建 auth 客户端前暂扣一次，原账号限时 5 s 推送后带回链接重载。假 GoTrue 上原账号行 30/40 → 40/50，随后 B 登录；读请求不答时 5.4 s 后照常登录",
+   "date": "2026-12-15"
   },
   {
    "fingerprint": "post-signout-push-without-user-token",
@@ -10534,10 +10534,10 @@
    "fingerprint": "words-although-so-en-headword",
    "title": "words:2193 英文词头 although so 不是英语，两读者皆判应为 even so；en 是进度键 <lang>:trio:<en>，改词头需英文键迁移路线（现只有 zh-renames 的中文首义路线）",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "1207fd9 e29fbb8",
+   "reason": "12-15：加英语/印尼语改名表（en-renames.json / id-renames.json）由现有键迁移执行；although so → even so。种子数据（三语进度、收藏、错词本、两键并存合并）三次加载与幂等测试通过",
+   "date": "2026-12-15"
   },
   {
    "fingerprint": "gloss-fixes-2026-12-10",
@@ -10993,10 +10993,10 @@
    "fingerprint": "gloss-split-2026-12-14",
    "title": "读者与核验者分歧 26 条（en-upper 11、en-academic 13、en-core defined/attached）+ 印尼项含括号 6 条 + assumed 印尼列 + en-toefl bow 中文行",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "4147409 8828303 98e9c03",
+   "reason": "12-15：两位新读者 + 第三读者重读 61 行：两读一致改 61 处、撤下 18 个专名、三取二再定 heller/tod 撤下与 rad/ling/camper；application 定义等 35 处仍无两读一致，转 gloss-unresolved-2026-12-15",
+   "date": "2026-12-15"
   },
   {
    "fingerprint": "en-lists-proper-name-headwords-2026-12-14",
@@ -11218,27 +11218,27 @@
    "fingerprint": "replace-deletes-other-account-unsynced",
    "title": "共用设备上点「这是我的账号」再选「只用云端记录」，会无确认删掉原账号还没同步的进度",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-15 审计（R6）：退出登录不解除设备关联，退出后练的只在本机；别人在这台设备上用自己的重置链接或邮件登录后选「只用云端记录」，replaceLocal 直接覆盖。修法：替换前确认，或按原 uid 另存一份待原账号手输登录时并回。维护任务按优先级处理",
+   "status": "fixed",
+   "commit": "dae715c",
+   "reason": "12-15：设备记下最后一次推给已关联账号的进度指纹（ketiklab-pushed）；本地与之不符时「只用云端记录」先出三语警告，可取消。假 GoTrue 上复现与修后均验证",
    "date": "2026-12-15"
   },
   {
    "fingerprint": "recovery-flag-dies-with-the-tab",
    "title": "恢复标记只存在打开链接的那个标签，关掉后别的标签已登录却没有地方设新密码",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-15 审计（R7）：已登录卡片没有「修改密码」。修法二选一：加修改密码入口（updateUser），或把恢复标记放 localStorage 并绑 uid、USER_UPDATED/SIGNED_OUT 时清",
+   "status": "fixed",
+   "commit": "d716e57",
+   "reason": "12-15：恢复标记另存 localStorage（ketiklab-recovery-uid，绑定 uid、24 h 过期），他页或重开在 INITIAL_SESSION 同账号时接续表单；保存/先不改/退出均清除。zh/id/en × 两尺寸验证",
    "date": "2026-12-15"
   },
   {
    "fingerprint": "fresh-browser-landing-language",
    "title": "在新设备上点重置链接，界面语言跟浏览器走，首次语言对话框还会盖住表单",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-15 审计（R10）：可让模板或 redirect 带 ui 参数、恢复/重置卡片在时不自动弹语言对话框。注意模板里的链接形状与 supabase/templates/README.md 绑定",
+   "status": "fixed",
+   "commit": "d268a16",
+   "reason": "12-15：带重置链接或恢复中的访问不自动弹首访语言框，离开账号页后再问；模板加 ui=zh|id|en（模板尚未上线，主人接 SMTP 后贴入）。65/65 通过，不写 ketiklab-langs",
    "date": "2026-12-15"
   },
   {
@@ -11247,7 +11247,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-15 审计（R12）：GoTrue 改密码会注销其他会话。修法：区分本机主动退出与刷新失败的 SIGNED_OUT，后者留一条持久提示",
+   "reason": "12-15：修复已写好并在假 GoTrue 上验证（区分服务器吊销与本机退出，三语持久提示），因本轮 12 个代码修复上限未上线；补丁存 patches/2026-12-15-other-devices-signed-out.patch（原工作树提交 6e1d6e9），明日先上",
    "date": "2026-12-15"
   },
   {
@@ -11257,6 +11257,177 @@
    "status": "refuted",
    "commit": "",
    "reason": "12-15 实测 ketikyuk.com 已是主人的另一个站（「Ketikyuk · 我的 HTML 小站」），不再提供 KetikLab，前提不成立",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "srs-due-not-day-boundary",
+   "title": "到期时间按答题时刻 + N×24 h，而非本地 04:00 日界；完成卡「明天」用 12–36 h 窗口",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "ed3a71a",
+   "reason": "12-15 审计 A4：dayBoundary() 本地时间计算，明天 = 下一个 04:00–04:00 日。fake-indexeddb + Asia/Jakarta 固定时钟测试：旧代码失败、新代码通过",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "srs-today-due-counts-to-now",
+   "title": "今日待复习只数到此刻，不数到今天结束；徽标与 开始复习 截止不一致风险",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "e8ed0e4",
+   "reason": "12-15 审计 A5：getStats / getDueKeys 共用 endOfToday 截止；当天到期的词作答即晋级。同上测试",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "srs-lapse-retry-not-promoted",
+   "title": "错词 10 分钟重试内答对不晋级（停在 -1、标 kept）",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "0afad08",
+   "reason": "12-15 审计 A2：上次答错的行不走「提前作答保留」分支。Node 测试 + 无头浏览器（step 0、次日 04:00 到期）",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "mistakes-never-leave-after-correct",
+   "title": "错词本条目答对后从不移除",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "b2e6d9b",
+   "reason": "12-15 审计 A3：最后一遍干净作答时移出；认读不算作答。无头浏览器：答对 hello 后 mistakes 为空，复习页显示无到期",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "backup-import-overwrites-newer",
+   "title": "导入旧备份把更新的复习行覆盖回旧值",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "c3339c6",
+   "reason": "12-15 审计 A1：按 key 比较 updatedAt，只写入新增或更新的行。Node 测试：旧备份不覆盖、更新的备份覆盖",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "append-batch-drops-reading-trans",
+   "title": "append-batch.mjs 追加阅读时丢弃 trans，也不校验行数",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "ac19d5b",
+   "reason": "12-15 审计 B1：保留 trans，缺语言或行数不符即 bad-trans 跳过。dry-run 与副本实写验证；队列当前为空",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "sw-first-visit-list-not-offline",
+   "title": "首访经词库链接（?lib=en-core）打开的词库文件在 SW 接管前取得，离线重载失败",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-15 审计 B2（截图 auditB/shots/serverdown_en-core.png）。本轮已达 12 个代码修复上限；明日修（SW 接管后补取当前词库，或 SW 首次激活时缓存已请求的 data 文件）",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "words-zh-first-sense-trailing-de",
+   "title": "words.json 342 行中文首义以「的」结尾（冷的、好的、自信的）",
+   "priority": "释义",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-15 审计 B3：主人 12-14 规则（形容词首义不带的）。改 zh 即改中文学习者要输入的答案、需重生成拼音并过 zh 首义碰撞检查，且「好的」「真的」等本身是词，须两读者逐行定。明日",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "finish-buttons-overflow-320-en",
+   "title": "320 宽英文界面完成卡两个按钮越出卡片边缘",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-15 审计 B4；代码修复上限",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "status-line-clipped-320-id",
+   "title": "320 宽印尼语界面状态行三行截断（PILIH HANZI UNTUK…）",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-15 审计 B5",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "correction-label-wrap-768",
+   "title": "768 宽 输入法 档 CORRECTION 标签与按钮分行",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-15 审计 B6",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "finish-time-label-lowercase",
+   "title": "完成卡时间标签小写（time / waktu）与 Accuracy 不一致",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-15 审计 B7",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "en-gloss-overlap-annotation-2026-12-15",
+   "title": "今日英语释义修正在 en 词库新增 118 处、扩大 94 处首义重合（Build check 一条 warning 注解）",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-15：均为正确释义与近义词相遇（value/worth、shop/store）。按主人「正确性优先于唯一性」上线；en 检查本为非 strict。日后可给较罕见词换更窄且仍正确的释义",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "gloss-unresolved-2026-12-15",
+   "title": "三位读者仍无两位一致的 35 个字段（en-core 为主，含 application 定义、attached 中文首义）",
+   "priority": "释义",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-15：明日交新读者；逐项（第三读者 / 读者 A / 读者 B 的值）见 reports/gloss-changes-2026-12-15.md 末节",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "idsyllables-au-split",
+   "title": "印尼语音节切分把 au 拆开（walaupun → wa·la·u·pun，KBBI 为 wa·lau·pun）",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-15 观察：全部 idSyllables 与 12-06 现行规则一致；改规则会改全库，需先核对 12-06 定规则的理由",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "daily-words-double-read-paused-12-15",
+   "title": "主题词汇 words.json 每日双读本轮未做",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-15：子代理配额（<15）用于 en-core / indonesian / 第三读者与代码修复",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "encore-0-1299-gloss-sweep",
+   "title": "en-core 0–1299 释义全读",
+   "priority": "释义",
+   "status": "fixed",
+   "commit": "f11ecaa 98e9c03",
+   "reason": "12-15：两读一致 591 处 + 三取二 251 处（中文行、印尼行、定义）",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "indonesian-withdraw-2026-12-15",
+   "title": "indonesian.json 专名、聊天缩写、英语词撤下",
+   "priority": "释义",
+   "status": "fixed",
+   "commit": "64272f2 98e9c03",
+   "reason": "12-15：两读一致撤下 261、三取二再撤 73，共 334；中文首义改 28 处；README 与分享图计数下调为 18,300+ / 22,200+",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "en-proper-noun-headwords-2026-12-15",
+   "title": "英语词库专名 / 侮辱性词头撤下",
+   "priority": "释义",
+   "status": "fixed",
+   "commit": "8828303 98e9c03",
+   "reason": "12-15：20 个（rick、kylie、chevy、fag、welch、andromeda、heller、tod 等），列入 build-en-dicts.py WITHDRAWN",
    "date": "2026-12-15"
   }
  ]
