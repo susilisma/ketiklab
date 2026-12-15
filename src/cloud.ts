@@ -216,7 +216,12 @@ supabase.auth.onAuthStateChange((event, s) => {
   // site about a recovery, and each showed the form, but only the window that saved ended it. The others
   // kept the form (and held back their sync), and the same password typed there again was refused as
   // "新密码不能和原密码相同". The app changes nothing else of the user, so USER_UPDATED is that save
-  if (event === "USER_UPDATED") finishRecovery();
+  // ...and the save ends a reset link the tab still holds, as the start of the recovery does (above): a window
+  // that opened the same link after its press never heard of that recovery (auth-js tells the windows open at
+  // the time), kept its card through the save, and one press there said "已失效" to a learner who had just reset
+  // the password. A link still good (a newer mail's, or another learner's on a shared computer) goes too: the
+  // press alone spends a token, so its mail opens it again
+  if (event === "USER_UPDATED") { finishRecovery(); dropResetLink(); }
   // the link signed in: an unfinished sign-out from before it is over (see below)
   // a link that signs in is a new session: a password recovery an earlier link left
   // unfinished in this tab is not its (the New-password form showed for the next

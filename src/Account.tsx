@@ -285,7 +285,8 @@ export function Account({ uiLang, name, onName }: {
       if (e === "SIGNED_OUT") setRecovering(false);
       // the new password was saved, here or in another window of the site (cloud.ts ends the recovery for both)
       if (e === "USER_UPDATED") { setRecovering(false); setNewPw(""); }
-      // cloud.ts heard the event first (its listener is older) and drops the reset link on a sign-out
+      // cloud.ts heard the event first (its listener is older) and drops the reset link on a recovery, on a saved
+      // password and on a sign-out
       setResetPending(resetLinkPending());
     });
     const n = takeNote(); if (n) setNote(n);
