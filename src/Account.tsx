@@ -438,6 +438,12 @@ export function Account({ uiLang, name, onName }: {
       setPassword("");
     } catch (e2: unknown) {
       setErr(humanError(e2, uiLang));
+      // With "Confirm email" off (since 2026-12-15) GoTrue refuses an address that already has an
+      // account with 422 user_already_exists, where it used to answer with the placeholder above:
+      // the form went on saying 注册 under "just sign in". It turns to 登录 as it did then, with
+      // the address and the password still in their fields.
+      const ae = e2 as { code?: string; message?: string } | null;
+      if (mode === "up" && (ae?.code === "user_already_exists" || /already registered/i.test(String(ae?.message ?? "")))) setMode("in");
     } finally {
       setBusy(false);
     }
