@@ -282,6 +282,8 @@ export function Account({ uiLang, name, onName }: {
       setSession(withUser(s));
       if (e === "PASSWORD_RECOVERY") setRecovering(true);
       if (e === "SIGNED_OUT") setRecovering(false);
+      // the new password was saved, here or in another window of the site (cloud.ts ends the recovery for both)
+      if (e === "USER_UPDATED") { setRecovering(false); setNewPw(""); }
       // cloud.ts heard the event first (its listener is older) and drops the reset link on a sign-out
       setResetPending(resetLinkPending());
     });
@@ -519,6 +521,12 @@ export function Account({ uiLang, name, onName }: {
         // the session effect clears every line when the uid goes: the flag carries this one across
         linkRevoked.current = true; setErr(revokedLinkText(uiLang));
         await supabase.auth.signOut({ scope: "local" }).catch(() => { /* the session is already gone */ });
+      } else if (ae?.code === "same_password") {
+        // the password asked for is the one the account holds: saved a moment ago in another window that showed
+        // the same form, or simply the old one. "新密码不能和原密码相同" sent the learner after a third
+        // password; the recovery ends as on a save, and the line says the password works
+        finishRecovery(); setRecovering(false); setNewPw("");
+        setMsg(T("这个密码已经在用了，可以直接用它登录。", "Kata sandi ini sudah berlaku; kamu bisa masuk dengannya.", "That password is already in use; you can sign in with it.", uiLang));
       } else setErr(humanError(e2, uiLang));
     }
     finally { setBusy(false); }

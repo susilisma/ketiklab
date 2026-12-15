@@ -209,6 +209,11 @@ supabase.auth.onAuthStateChange((event, s) => {
   // a sign-out from another tab ends a password recovery too, or the form stayed up
   // for the next, ordinary sign-in and the sync effect kept returning early
   if (event === "SIGNED_OUT") { finishRecovery(); if (!resetShield) dropResetLink(); try { localStorage.removeItem(TYPED_KEY); localStorage.removeItem(OUT_KEY); } catch { /* ignore */ } }
+  // ...and so does the new password saved in any window: auth-js tells every tab and installed window of the
+  // site about a recovery, and each showed the form, but only the window that saved ended it. The others
+  // kept the form (and held back their sync), and the same password typed there again was refused as
+  // "新密码不能和原密码相同". The app changes nothing else of the user, so USER_UPDATED is that save
+  if (event === "USER_UPDATED") finishRecovery();
   // the link signed in: an unfinished sign-out from before it is over (see below)
   // a link that signs in is a new session: a password recovery an earlier link left
   // unfinished in this tab is not its (the New-password form showed for the next
