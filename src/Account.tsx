@@ -678,6 +678,12 @@ export function Account({ uiLang, name, onName }: {
         </div>
 
         {recovering && <form onSubmit={setNewPassword} style={{ marginBottom: 18 }}>
+          {/* the account the new password belongs to, for password managers: the form had one password field and no
+              username, so the saved password was stored without its account. Present for autofill and not shown, as
+              Chromium's guidance for change-password forms has it; text, not email, so that an address the browser's
+              own pattern rejects cannot block the submit from a field nobody can see; keyed, so an account switched
+              while the form is up brings its own address */}
+          <input type="text" autoComplete="username" defaultValue={session.user.email ?? ""} key={session.user.email ?? ""} style={{ display: "none" }} />
           <label className="acct-field">
             <span>{T("设置新密码", "Kata sandi baru", "New password", uiLang)}</span>
             <input type="password" required minLength={6} autoComplete="new-password" value={newPw}
