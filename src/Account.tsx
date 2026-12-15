@@ -4,7 +4,7 @@ import {
   supabase, currentSession, withUser, signIn, signUp, signOut, resetPassword, updatePassword,
   loadProfile, saveName, pushProgress, linkThisDevice, applyMerged, collectLocal, linkedUid, linkDevice,
   recoveryPending, finishRecovery, noteAfterReload, takeNote, takeUrlError, sessionTyped, finishPendingRestore, signedInAs, pushTicket, type SyncNote,
-  resetLinkPending, redeemResetLink, unsyncedProgress,
+  resetLinkPending, redeemResetLink, unsyncedProgress, sessionEnded, onSessionEnded, dismissSessionEnded,
 } from "./cloud";
 import { getStats } from "./srs";
 
@@ -252,6 +252,8 @@ export function Account({ uiLang, name, onName }: {
   const [confirmReplace, setConfirmReplace] = useState<{ unsynced: boolean; reviews: number } | null>(null);
   const [note, setNote] = useState<SyncNote>("");
   const [urlErr, setUrlErr] = useState("");
+  // the server ended this device's session (cloud.ts sessionEnded): said on the sign-in form until a sign-in or 知道了
+  const [ended, setEnded] = useState(sessionEnded);
   const lastUid = useRef<string | undefined>(undefined);
   const forgetting = useRef(false);
   // the latest reset request of this panel (forgot): a late answer to an earlier one, or to one a sign-in has passed, says nothing
@@ -306,7 +308,9 @@ export function Account({ uiLang, name, onName }: {
     const ue = takeUrlError(); if (ue) setUrlErr(ue);
     const again = () => { if (linkFailed.current) { linkFailed.current = false; setLinkRetry(k => k + 1); } };
     window.addEventListener("online", again);
-    return () => { alive = false; data.subscription.unsubscribe(); window.removeEventListener("online", again); };
+    setEnded(sessionEnded());
+    const offEnded = onSessionEnded(setEnded);
+    return () => { alive = false; data.subscription.unsubscribe(); window.removeEventListener("online", again); offEnded(); };
   }, []);
 
   // Account mounts afresh on every visit to the tab, so this runs often. It only
@@ -907,6 +911,14 @@ export function Account({ uiLang, name, onName }: {
         {T("忘记密码？", "Lupa kata sandi?", "Forgot password?", uiLang)}
       </button>}
       <div role="status">
+        {ended && <p className="acct-err">
+          {T("这台设备已被退出登录：账号的密码可能在别的设备上改过，这会让其他设备上的登录失效。从那以后的练习只保存在这台设备上，没有同步；重新登录后会继续同步。",
+             "Perangkat ini sudah dikeluarkan dari akun: kata sandi akun mungkin diganti di perangkat lain, dan itu mengakhiri sesi di perangkat lain. Latihan sejak itu hanya tersimpan di perangkat ini dan tidak disinkronkan; masuk lagi untuk melanjutkan sinkronisasi.",
+             "This device was signed out: the account's password was probably changed on another device, which ends the sign-ins elsewhere. Practice since then is saved only on this device and not synced; sign in again to keep syncing.", uiLang)}
+          <button className="acct-link" style={{ marginTop: 0, marginLeft: 6 }} type="button" onClick={dismissSessionEnded}>
+            {T("知道了", "Mengerti", "Got it", uiLang)}
+          </button>
+        </p>}
         {noteText && <p className="acct-ok">{noteText}</p>}
         {msg && <p className="acct-ok">{msg}</p>}
         {/* the first server (frozen 2026-11-28) was replaced on 2026-12-14 with none of its accounts */}

@@ -3,7 +3,7 @@ import type { Lang, MeaningLang, Word, WordCategory, ReadingPiece, DictEntry, Di
 import { recordReview, getStats, getDueKeys, deleteRecords, renameRecords, resetAll, getAllRecords, restoreRecords, REVIEW_CAP, dayBoundary, endOfToday, type SrsStats, type ReviewRecord } from "./srs";
 import { keyClick, errorBeep, successChime, setSoundProfile, initSoundPref, type SoundProfile } from "./sounds";
 import { Account } from "./Account";
-import { onAccountWanted, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
+import { onAccountWanted, sessionEnded, onSessionEnded, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
 import { ZhSteps, ZH_STEPS, dropPinyinCarry, keptPinyinLetters, leftForControl, pinyinCarry, pinyinNext, resumeFocus, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
 // first Chinese senses that were re-glossed since topic words were keyed by the hanzi typed
 // (old sense → English headword): a hanzi-era row like zh:直走 names no current word, and
@@ -1579,6 +1579,10 @@ export default function Home() {
   // cloud restore all land on the home view; cloud.ts asks for the account panel. It is the
   // landing view then, so it replaces the entry rather than adding one behind the learn view
   useEffect(() => onAccountWanted(() => setView("account", true)), [setView]);
+  // the server signed this device out (a password changed elsewhere, cloud.ts sessionEnded): the learn view says
+  // so until a sign-in or the account panel's 知道了, since the sync stopped without a word
+  const [signedOutByServer, setSignedOutByServer] = useState(sessionEnded);
+  useEffect(() => { setSignedOutByServer(sessionEnded()); return onSessionEnded(setSignedOutByServer); }, []);
   useEffect(() => {
     if (STANDALONE) return;
     try { if (localStorage.getItem("ketiklab-install") === "done") { setInstallDone(true); return; } } catch { /* ignore */ }
@@ -3539,6 +3543,7 @@ export default function Home() {
         {zhWaiting ? <div className="empty"><b aria-hidden="true">⏳</b><h2>{t.loading}</h2></div> : <>
         {/* the ⚠ banners here, in the library and in 错词本 are role=status (polite): one that appears while the
             learner is typing or reading the list is announced without taking the focus off the word */}
+        {signedOutByServer && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX("这台设备已被退出登录（账号的密码可能在别处改过），练习只保存在本机，没有同步", "Perangkat ini sudah dikeluarkan dari akun (kata sandi mungkin diganti di tempat lain); latihan hanya tersimpan di sini dan tidak disinkronkan", "This device was signed out (the password was probably changed elsewhere); practice is saved here only and not synced", uiLang)}</span><button onClick={() => setView("account")}>{TX("重新登录", "Masuk lagi", "Sign in again", uiLang)}</button></div>}
         {dictsError && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX("考试与高频词库加载失败", "Daftar kata ujian & frekuensi gagal dimuat", "Exam & frequency word lists failed to load", uiLang)}</span><button onClick={loadManifest}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
         {dictLoadError && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX(`${dictName(dictLoadError)} 加载失败`, `${dictName(dictLoadError)} gagal dimuat`, `${dictName(dictLoadError)} failed to load`, uiLang)}</span><button onClick={() => selectDict(dictLoadError)}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
         {/* the level map that sorts the Chinese ladder failed to load (useZhMap): the rung offers every word of

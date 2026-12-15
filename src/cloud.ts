@@ -18,6 +18,12 @@ async function fetchWithGatewayStatus(input: RequestInfo | URL, init?: RequestIn
   const res = await fetch(input, init);
   if (res.ok || res.status < 400) return res;
   const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  // GoTrue itself refused this device's refresh token (revoked by a password change or a sign-out of every
+  // device elsewhere): the SIGNED_OUT auth-js raises for it, now or once the access token has run out, is the
+  // server's doing and not the learner's (see sessionEnded below). Not a gateway's 429 or 5xx
+  if (url.includes("/auth/v1/token") && url.includes("grant_type=refresh_token") && [400, 401, 403].includes(res.status)) {
+    try { refusedToken = String(JSON.parse(String(init?.body)).refresh_token || ""); } catch { /* not ours to judge */ }
+  }
   if (!url.includes("/auth/v1/") || /json/i.test(res.headers.get("content-type") || "")) return res;
   return new Response(JSON.stringify({ msg: "gateway error " + res.status, error_code: String(res.status) }), {
     status: res.status,
@@ -25,6 +31,10 @@ async function fetchWithGatewayStatus(input: RequestInfo | URL, init?: RequestIn
     headers: { "content-type": "application/json" },
   });
 }
+
+// the refresh token GoTrue last refused, and the one this tab's session holds: a SIGNED_OUT is the server's
+// doing only while the two are the same (a later sign-in brings a token of its own)
+let refusedToken = "", heldToken = "";
 
 const ss = {
   get(k: string) { try { return sessionStorage.getItem(k) || ""; } catch { return ""; } },
@@ -74,6 +84,9 @@ if (resetLanding !== null || oldKindLink) ss.set(RESET_KEY, resetHash);
 // so a push that fails or never answers cannot hold the link up twice
 const AUTH_STORE = `sb-${new URL(SUPABASE_URL).hostname.split(".")[0]}-auth-token`;
 const HELD_KEY = "ketiklab-link-held";
+// the stored session's refresh token: auth-js refreshes a stored session that has run out during createClient,
+// before this tab hears of it, and a refusal then is this session's (sessionEnded above)
+try { heldToken = String(JSON.parse(localStorage.getItem(AUTH_STORE) || "null")?.refresh_token || ""); } catch { /* none */ }
 const heldLink = (() => {
   try {
     const h = location.hash;
@@ -135,6 +148,28 @@ let urlError = (() => {
     return code && !/^[a-z_]{1,40}$/.test(code) ? "link_error" : code;
   } catch { return ""; }
 })() || (resetLanding === "" ? "link_error" : "");
+// ---- signed out by the server ----
+// After a password change GoTrue ends the account's other sessions: each of those devices kept practising, its
+// refresh was refused within the hour, auth-js dropped the session and raised SIGNED_OUT, and nothing said so —
+// the sidebar looked the same, and the practice since stayed on the device without a word about the sync that
+// had stopped. That sign-out is told apart from one the learner asked for (signOut() sets OUT_KEY first; another
+// tab's sign-out arrives without a refusal here) and leaves a notice that outlives reloads, until a sign-in or
+// the learner's dismissal. Device-local; the tab that heard the refusal writes it, the others read it (storage)
+const ENDED_KEY = "ketiklab-session-ended";
+const endedWatchers = new Set<(ended: boolean) => void>();
+export function sessionEnded(): boolean { try { return localStorage.getItem(ENDED_KEY) === "1"; } catch { return false; } }
+function setSessionEnded(on: boolean) {
+  if (sessionEnded() === on) return;
+  try { if (on) localStorage.setItem(ENDED_KEY, "1"); else localStorage.removeItem(ENDED_KEY); } catch { /* ignore */ }
+  endedWatchers.forEach(f => f(on));
+}
+export function dismissSessionEnded() { setSessionEnded(false); }
+export function onSessionEnded(f: (ended: boolean) => void): () => void {
+  endedWatchers.add(f);
+  return () => { endedWatchers.delete(f); };
+}
+try { window.addEventListener("storage", e => { if (e.key === ENDED_KEY) endedWatchers.forEach(f => f(sessionEnded())); }); } catch { /* no window */ }
+
 export function noteAfterReload(n: SyncNote) { ss.set(NOTE_KEY, n); }
 export function takeNote(): SyncNote { const n = note; note = ""; return n; }
 export function takeUrlError(): string { const e = urlError; urlError = ""; return e; }
@@ -291,6 +326,10 @@ supabase.auth.onAuthStateChange((event, s) => {
   if (event === "SIGNED_IN" || event === "PASSWORD_RECOVERY") keepHash = false;
   // a sign-out from another tab ends a password recovery too, or the form stayed up
   // for the next, ordinary sign-in and the sync effect kept returning early
+  // read before the line below clears the mark: a sign-out this device asked for is no news
+  if (event === "SIGNED_OUT") { let asked = false; try { asked = !!localStorage.getItem(OUT_KEY); } catch { /* ignore */ } if (refusedToken && refusedToken === heldToken && !asked) setSessionEnded(true); refusedToken = ""; }
+  // a session again (a sign-in here or in another tab): the notice is over
+  if (session) { heldToken = session.refresh_token; if (refusedToken !== heldToken) refusedToken = ""; setSessionEnded(false); }
   if (event === "SIGNED_OUT") { finishRecovery(); if (!resetShield) dropResetLink(); try { localStorage.removeItem(TYPED_KEY); localStorage.removeItem(OUT_KEY); } catch { /* ignore */ } }
   // ...and so does the new password saved in any window: auth-js tells every tab and installed window of the
   // site about a recovery, and each showed the form, but only the window that saved ended it. The others
