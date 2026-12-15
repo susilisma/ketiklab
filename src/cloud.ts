@@ -770,6 +770,28 @@ export function coversProgress(a: ProgressBlob, b: ProgressBlob): boolean {
 }
 
 let lastPushed = "";
+// What this device last put into its linked account, kept across reloads and sign-outs: a sign-out does not
+// unlink the device (so the next sign-in of the same account syncs on), and what is practised here after it
+// stays on this device alone. On a shared computer the next learner's 只用云端记录 deleted it without a word,
+// as nothing remembered whether the device still held progress its account never got. The mark is the
+// account and a fingerprint of the progress (PROGRESS_KEYS, canonical) as the device held it at a push that
+// landed; device-local, never synced.
+const PUSHED_KEY = "ketiklab-pushed";
+function fingerprint(b: ProgressBlob): string {
+  const c = canonical(b), s = JSON.stringify(PROGRESS_KEYS.map(k => c[k] ?? null));
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(36) + "." + s.length;
+}
+function markPushed(uid: string, raw: ProgressBlob) { try { localStorage.setItem(PUSHED_KEY, JSON.stringify({ uid, p: fingerprint(raw) })); } catch { /* ignore */ } }
+/** Whether the device holds progress that never reached the account it is linked to: practice after that
+ *  account signed out here, or before any push of a build that kept the mark (counted as not pushed, so the
+ *  learner is asked rather than told nothing). False for a device with no progress at all. */
+export function unsyncedProgress(): boolean {
+  const uid = linkedUid(), local = collectLocal();
+  if (!uid || fingerprint(local) === fingerprint({})) return false;
+  try { const m = JSON.parse(localStorage.getItem(PUSHED_KEY) || "null"); return !(m && m.uid === uid && m.p === fingerprint(local)); } catch { return true; }
+}
 /** Read the cloud copy, merge this device into it, write it back if that changed
  *  anything. Reports whether the cloud holds progress this device does not.
  *  Throws when either request fails; nothing is written after a failed read. */
@@ -779,7 +801,8 @@ export async function pushProgress(userId: string, own?: ProgressBlob, wait = tr
   const cloud = await normalized(r.data ?? {}, wait);
   // this device's copy goes through the same decision, read after the wait above: while its
   // own migration still waits for a dictionary, the old shape would otherwise be pushed
-  const local = await normalized(own ?? collectLocal(), wait);
+  const raw = own ?? collectLocal();
+  const local = await normalized(raw, wait);
   const merged = mergeProgress(cloud, local);
   // written over the row as read, not in its place: the row is one upsert, and a key this build
   // does not know (a setting a newer build added, pushed by the learner's other device) used to
@@ -789,6 +812,7 @@ export async function pushProgress(userId: string, own?: ProgressBlob, wait = tr
   if (!wanted()) return { merged, cloudHasMore: false };
   if (!sameBlob(merged, cloud) || !sameBlob(cloud, r.data ?? {})) await saveProgress(userId, { ...r.data, ...merged });
   lastPushed = canon(local);
+  markPushed(userId, raw);
   return { merged, cloudHasMore: !coversProgress(local, cloud) };
 }
 
@@ -866,7 +890,7 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   // session was live when the request left), but the device is not tied to an account nobody is
   // signed in to any more — it stayed linked, and on a shared computer the next learner met the
   // "belongs to another account" card. The next typed sign-in links and merges again, idempotently.
-  if (!r.data) { await saveProgress(userId, local); if (!signedInAs(userId)) return "same"; nameHome(); linkDevice(userId); return "uploaded"; }
+  if (!r.data) { await saveProgress(userId, local); markPushed(userId, raw); if (!signedInAs(userId)) return "same"; nameHome(); linkDevice(userId); return "uploaded"; }
   // progress merges with this device on top, as every later push does: with the cloud on
   // top its 30 mistakes came first and the words just missed here were cut by the cap.
   // The settings keys stay the account's choice, as before.
