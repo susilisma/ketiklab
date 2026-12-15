@@ -11150,6 +11150,114 @@
    "commit": "",
    "reason": "12-15：关掉确认邮件后注册已不需要邮件，但重置密码仍要发信。现在对已注册的非成员邮箱，界面会如实说「本站的发信服务还没开通，暂时无法向这个邮箱发邮件。」；对没注册过的邮箱，GoTrue 为防探测照常回 200，界面说「重置链接已发到…」（原有行为）。要修只能由主人在 Supabase 后台 Authentication → Emails → SMTP Settings 接一个自己的发信服务（例如 Resend / Brevo 的免费额度，需要主人的账号和密钥，我不能代填）。接好后可以把「Confirm email」重新打开，期间注册的账号保持已确认。维护任务不要改代码绕过",
    "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "reset-link-burned-by-mail-scanners",
+   "title": "重置邮件的链接被邮箱安全扫描器先打开就作废，学员自己点时已失效",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "9bd416a fe3bd47 f17246d e4e513d 703103e",
+   "reason": "默认模板的 {{ .ConfirmationURL }} 是 GoTrue 的 GET /verify，第一次请求就用掉唯一的恢复令牌；Safe Links 一类扫描器抢先打开，学员只能看到 otp_expired。现在页面认 ?view=account&reset=<TokenHash>：打开不花令牌，账号页出「继续重置密码」卡片，按下才 verifyOtp。代码已上线（main 703103e），本地假 GoTrue 实测 13 项通过；后台模板要等主人配好 SMTP 后换成 supabase/templates/reset-password.html（8425266）。参数名 reset、view=account、按钮文案与模板绑定，改要一起改",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "reset-said-sent-for-any-address",
+   "title": "忘记密码对任何邮箱都说「重置链接已发到 x」，没账号的地址其实什么也收不到",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "cc19652 e4e513d 703103e",
+   "reason": "GoTrue 为防探测对没账号的地址也回 200。改成「如果 x 有 KetikLab 账号，几分钟内会收到重置邮件（也看看垃圾邮件）。只有最新的一封有效。」，下面灰字说明 2026-12-14 之前的账号随旧服务器没了、用同一邮箱重新注册即可。这句灰字等旧账号的人都回来过之后（例如 2027 年中）可以删",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "recovery-form-stays-in-other-windows",
+   "title": "两个窗口开着时，一边存了新密码，另一边还留着「设置新密码」，再填同一个密码被拒",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "fa9c0d4",
+   "reason": "auth-js 把 PASSWORD_RECOVERY 广播给同源所有窗口。现在 USER_UPDATED 在每个窗口结束恢复；same_password 在恢复中按成功处理，提示「这个密码已经在用了，可以直接用它登录。」",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "reset-timeout-said-no-response",
+   "title": "申请重置超过 15 秒就说「服务器没有响应」，其实信可能照样寄到",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "6c5ad9b e4e513d 703103e",
+   "reason": "超时改说「请求没有及时得到回应，但邮件可能仍会寄到…只有最新的一封有效」；迟到的 200 换成正常说明，迟到的失败换成错误；面板上有更新的请求或登录后，旧请求的回答不再出声",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "dead-link-line-stays",
+   "title": "「链接已失效」红字只有手输登录才会消失，重新申请和恢复成功后都还挂着",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "5b12bd4",
+   "reason": "忘记密码、PASSWORD_RECOVERY、卡片按下成功时都清掉",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "new-password-form-no-username",
+   "title": "设置新密码表单没有用户名，密码管理器存的新密码不知道属于哪个账号",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "c7b786c",
+   "reason": "按 Chromium 的改密码表单建议加隐藏的 autocomplete=username 字段，值为当前账号邮箱",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "reset-mail-english-only",
+   "title": "重置邮件是 GoTrue 默认的英文模板，中文和印尼语学员看不懂、容易当成钓鱼信",
+   "priority": "P2",
+   "status": "needs-owner",
+   "commit": "8425266",
+   "reason": "三语模板已写好（supabase/templates/reset-password.html，主题见同目录 README）。免费项目必须先开自定义 SMTP 才能改模板，所以和 password-reset-needs-smtp 一起上线",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "replace-deletes-other-account-unsynced",
+   "title": "共用设备上点「这是我的账号」再选「只用云端记录」，会无确认删掉原账号还没同步的进度",
+   "priority": "P2",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-15 审计（R6）：退出登录不解除设备关联，退出后练的只在本机；别人在这台设备上用自己的重置链接或邮件登录后选「只用云端记录」，replaceLocal 直接覆盖。修法：替换前确认，或按原 uid 另存一份待原账号手输登录时并回。维护任务按优先级处理",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "recovery-flag-dies-with-the-tab",
+   "title": "恢复标记只存在打开链接的那个标签，关掉后别的标签已登录却没有地方设新密码",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-15 审计（R7）：已登录卡片没有「修改密码」。修法二选一：加修改密码入口（updateUser），或把恢复标记放 localStorage 并绑 uid、USER_UPDATED/SIGNED_OUT 时清",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "fresh-browser-landing-language",
+   "title": "在新设备上点重置链接，界面语言跟浏览器走，首次语言对话框还会盖住表单",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-15 审计（R10）：可让模板或 redirect 带 ui 参数、恢复/重置卡片在时不自动弹语言对话框。注意模板里的链接形状与 supabase/templates/README.md 绑定",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "other-devices-silently-signed-out",
+   "title": "改密码后其他设备约一小时内被悄悄登出，之后练的不再同步也没有提示",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-15 审计（R12）：GoTrue 改密码会注销其他会话。修法：区分本机主动退出与刷新失败的 SIGNED_OUT，后者留一条持久提示",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "reset-redirect-ketikyuk-origin",
+   "title": "在 ketikyuk.com 申请的重置会落到 ketiklab.com（另一个源）",
+   "priority": "P2",
+   "status": "refuted",
+   "commit": "",
+   "reason": "12-15 实测 ketikyuk.com 已是主人的另一个站（「Ketikyuk · 我的 HTML 小站」），不再提供 KetikLab，前提不成立",
+   "date": "2026-12-15"
   }
  ]
 }
