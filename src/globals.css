@@ -513,16 +513,12 @@ select.meaning-pick{border:1.5px solid color-mix(in srgb,var(--purple) 45%,var(-
 .ghost-input,.toolbar input,.acct-field input,.reading-input-wrap textarea,.language select,.chapter-nav .chapter-select,select.meaning-pick{font-size:16px}
 }
 /* a fine-pointer window of 320–360px (a narrow desktop window, not a phone: the hint is the keyboard one) shows "Tekan tombol apa saja untuk mulai" beside the two 40px arrows, the select and the timer: the label had 65px at 320 with a 151-chapter list (105 at 360), the three lines "TEKAN TOMBOL / APA SAJA / UNTUK MULAI" need 113 with the live dot, and the clamp cut the fourth and fifth line ("…UNTUK" and no "MULAI"). No iOS zoom to guard against here, so the select text drops to 12px ("1/151" 65px, not 79), the two gaps close by 2px each, the label loses its .4px letter-spacing and the 13px dot (100px at 320 with 151 chapters: three lines of Inter), and with a wider system font (no webfont is shipped) it may take a fourth 12px line instead of losing words (48px: the row grows 8px only then). The bound is 371px, not 360: with a 130- or 151-chapter list the 16px select still crowded the label at 361–371 and "mulai" stayed cut; 372px and up are untouched */
-/* the gaps, the dot and the letter-spacing go on a phone of 320–371px too: there the 44px touch arrows left the 输入法 ladder's Ketuk tombol untuk mulai 86px and three lines, and it showed "KETUK / TOMBOL / UNTUK…" (the select keeps its 16px, which iOS needs) */
-@media(max-width:371px){.session-meta{gap:6px}.session-meta .chapter-nav{gap:2px}.session-meta .live{display:none}.session-meta>span:first-child{letter-spacing:0}}
-@media(max-width:371px) and (pointer:fine){.chapter-nav .chapter-select{font-size:12px}.session-meta>span:first-child{line-height:1;-webkit-line-clamp:4}}
+@media(max-width:371px) and (pointer:fine){.chapter-nav .chapter-select{font-size:12px}.session-meta{gap:6px}.session-meta .chapter-nav{gap:2px}.session-meta .live{display:none}.session-meta>span:first-child{letter-spacing:0;line-height:1;-webkit-line-clamp:4}}
 /* 本章词表's ☰ is one more control in the chapter row: beside it the label fell from 70 to 26px at 320px with a three-digit chapter
    count (its words cut), and at 641–740px it took a second line that grew a fine pointer's 24px row by 10px. Up to 767px the clock
    gives way to it only while it says nothing: before a run (00:00) and on the finish card, which prints its own time. A run paused
    mid-chapter keeps its clock, at the cost of a narrower label with three-digit chapter counts at ≤360px and on 641–740px rows */
 @media(max-width:767px){.app:not(.focused) .session-meta>.chapter-nav~b.clock-idle{display:none}}
-/* ...and up to 413px a paused run gives it way too: beside the clock the label had 53px at 320 (41px on a phone), and the paused hint lost its last words to the clamp — "TEKAN TOMBOL / APA / SAJA…", "LANJU", "CONTI" — while at 372–413px Tekan tombol apa saja untuk lanjut still needed a fourth line. The clock comes back as the run continues (.focused) */
-@media(max-width:413px){.app:not(.focused) .session-meta>.chapter-nav~b{display:none}}
 /* short laptops (1366x768, 1280x800, 1280x720): tighter card, smaller tiles, 40px nav rows */
 /* the "press any key" pill sits 20px + 34px up from the card's bottom edge; with the 12px padding
    and 12px hint margin below it here, the meaning line ends 43px up, so the pill covered its lower half */
