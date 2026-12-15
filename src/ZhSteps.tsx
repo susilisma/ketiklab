@@ -72,11 +72,12 @@ function pinyinHint(ui: UiLang, running: boolean) {
 // request is made through it, which stores what the server revalidates (a 304 costs no transfer).
 // A page the worker controlled from the start needs nothing: its request already went through.
 // The map stays unfetched for learners who never need it.
-function uncontrolled() {
+// App.tsx uses the same pair for the library files a first visit loads (?lib=en-core).
+export function uncontrolled() {
   const sw = typeof navigator !== "undefined" ? navigator.serviceWorker : undefined;
   return !!sw && !sw.controller;
 }
-function keepOffline(url: string, wasUncontrolled: boolean) {
+export function keepOffline(url: string, wasUncontrolled: boolean) {
   const sw = typeof navigator !== "undefined" ? navigator.serviceWorker : undefined;
   if (!sw || !wasUncontrolled) return;
   const again = () => { fetch(url, { cache: "no-cache" }).catch(() => {}); };

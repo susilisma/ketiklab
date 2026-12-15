@@ -4,7 +4,7 @@ import { recordReview, getStats, getDueKeys, deleteRecords, renameRecords, reset
 import { keyClick, errorBeep, successChime, setSoundProfile, initSoundPref, type SoundProfile } from "./sounds";
 import { Account } from "./Account";
 import { onAccountWanted, sessionEnded, onSessionEnded, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
-import { ZhSteps, ZH_STEPS, dropPinyinCarry, keptPinyinLetters, leftForControl, pinyinCarry, pinyinNext, resumeFocus, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
+import { ZhSteps, ZH_STEPS, dropPinyinCarry, keepOffline, keptPinyinLetters, leftForControl, pinyinCarry, pinyinNext, resumeFocus, uncontrolled, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
 // first Chinese senses that were re-glossed since topic words were keyed by the hanzi typed
 // (old sense → English headword): a hanzi-era row like zh:直走 names no current word, and
 // without this map it was retired as an orphan by 开始复习. Grows with each re-gloss.
@@ -43,9 +43,17 @@ const DATA = import.meta.env.BASE_URL + "data/";
 // Dictionary files ship flat under data/; data/dicts/ is the older layout kept as a
 // fallback. Probing dicts/ first cost a 404 on every single load — one for the
 // manifest on every page view, eleven more the first time the library opens.
+// A first visit through a library link (/?lib=en-core) loads that list before the worker is in
+// charge of the page, so the worker never saw the request and an offline reload had the shell but
+// "Core English failed to load". Once the worker controls the page the file that loaded is
+// requested again through it, which stores it — the same handling as zh-pinyin.json in ZhSteps.
 function loadDictFile<T>(name: string): Promise<T> {
-  const ok = (r: Response) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); };
-  return fetch(DATA + name).then(ok).catch(() => fetch(DATA + "dicts/" + name).then(ok));
+  const wasUncontrolled = uncontrolled();
+  const get = (url: string) => fetch(url).then((r: Response) => {
+    if (!r.ok) throw new Error(String(r.status));
+    return r.json().then((d: T) => { keepOffline(url, wasUncontrolled); return d; });
+  });
+  return get(DATA + name).catch(() => get(DATA + "dicts/" + name));
 }
 // What the practice input accepts per language. A headword that fails it (a hanzi
 // row inside the Indonesian list) could never be completed, only skipped as a miss.
