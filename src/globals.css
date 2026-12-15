@@ -170,6 +170,12 @@
 .mode-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px;margin:13px 0 -6px}
 /* a group is a label plus its buttons; it has no box of its own until the phone block turns it into a row */
 .mode-group{display:contents}.mode-group>span{color:var(--muted);letter-spacing:1px;text-transform:uppercase}
+/* ...but above the phone block a group that has to wrap moves to the next line whole: as loose items the row broke inside a group,
+   and at 768px (English, or Indonesian with dictation on) CORRECTION / KOREKSI ended the first line and its buttons began the second.
+   Wrapped, the 1px divider would hang at the end of the first line, so up to 1023px (where the row can wrap) the groups are kept
+   apart by a wider gap instead; from 1024px every language and hint state fits one line, divider included */
+@media(min-width:641px){.mode-group{display:flex;flex-wrap:wrap;align-items:center;gap:6px 7px;min-width:0}}
+@media(min-width:641px) and (max-width:1023px){.mode-row{column-gap:20px}.mode-row .mode-sep{display:none}}
 .mode-row button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:9px;padding:5px 11px;min-width:40px;white-space:nowrap}
 .mode-row button.active{background:var(--purple-soft);color:var(--purple);border-color:color-mix(in srgb,var(--purple) 30%,transparent);font-weight:700}
 .mode-row em{font-style:normal;color:var(--purple);margin-left:4px}
