@@ -5,8 +5,8 @@ import { createClient, type Session } from "@supabase/supabase-js";
 export const SUPABASE_URL = "https://vmfgemksmbcmwipvvyxh.supabase.co";
 export const SUPABASE_KEY = "sb_publishable_VpcThUaQF-oMgpeLu02bXw_zf-KnkRd";
 
-// detectSessionInUrl: the password-reset email links back here with the tokens in
-// the hash, and auth-js only turns them into a session when it is allowed to look.
+// detectSessionInUrl: a reset email sent before the token-hash link below links back here with
+// the tokens in the hash, and auth-js only turns them into a session when it is allowed to look.
 // A gateway's own error page (a 429 "Too Many Requests" or a 5xx HTML page in front of GoTrue) is
 // not JSON: auth-js failed to parse it and threw an AuthUnknownError with neither status nor code,
 // so the sign-in banner said "服务器出了点问题" without the number that the same page shows on a
@@ -25,6 +25,43 @@ async function fetchWithGatewayStatus(input: RequestInfo | URL, init?: RequestIn
   });
 }
 
+const ss = {
+  get(k: string) { try { return sessionStorage.getItem(k) || ""; } catch { return ""; } },
+  set(k: string, v: string) { try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch { /* ignore */ } },
+};
+
+// ---- a password-reset link that waits for a press ----
+// The reset mail used to link to GoTrue's own GET /verify, which spends the account's one recovery
+// token on the first request: a mail scanner (Microsoft Safe Links and the like) opened the link
+// before the learner did, who then landed on #error=access_denied&error_code=otp_expired and could
+// never reset. The mail now carries the token's hash to this page instead — the dashboard's template
+// is {{ .SiteURL }}/?view=account&reset={{ .TokenHash }}, so the parameter's name is fixed on both
+// sides — and opening that spends nothing: the account panel offers one button, which a scanner never
+// presses, and the press redeems the hash (redeemResetLink). The hash is read here, before the client
+// is made and before App reads the address, kept in this tab's sessionStorage alone, and taken out of
+// the address bar at once, so no bookmark, shared address or later request carries a live token.
+const RESET_KEY = "ketiklab-reset";
+// what this load's address brought: the hash, "" for a value that is no token at all, null for none.
+// GoTrue's token hash is hex (sha224, 56 characters, with "pkce_" in front in the PKCE flow): anything
+// else was cut short or edited on its way, and is said as an invalid link (urlError below) instead of
+// being offered
+const resetLanding = (() => {
+  let p: URLSearchParams;
+  try { p = new URLSearchParams(location.search); } catch { return null; }
+  if (!p.has("reset")) return null;
+  const h = p.get("reset") || "";
+  p.delete("reset");
+  const rest = p.toString();
+  try { history.replaceState(null, "", location.pathname + (rest ? "?" + rest : "") + location.hash); } catch { /* ignore */ }
+  return /^[\w-]{16,128}$/.test(h) ? h : "";
+})();
+// a newer link replaces the hash kept from an earlier load of this tab: this one, a malformed one, or
+// one of the old kind opened since (#access_token=…, or #error=… for a dead one), which is not to be
+// offered a stale button beside it
+const oldKindLink = (() => { try { return /^#(access_token=|error)/.test(location.hash); } catch { return false; } })();
+let resetHash = resetLanding ?? (oldKindLink ? "" : ss.get(RESET_KEY));
+if (resetLanding !== null || oldKindLink) ss.set(RESET_KEY, resetHash);
+
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
   // offline, postgrest-js retries a read 3 times (1/2/4 s) before failing: the account page said nothing for 14 s
@@ -36,11 +73,6 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
 export type Profile = { id: string; name: string; member_until?: string | null; ref_code?: string | null };
 export type ProgressBlob = Record<string, unknown>;
 export type SyncNote = "restored" | "merged" | "switched" | "signedout" | "";
-
-const ss = {
-  get(k: string) { try { return sessionStorage.getItem(k) || ""; } catch { return ""; } },
-  set(k: string, v: string) { try { if (v) sessionStorage.setItem(k, v); else sessionStorage.removeItem(k); } catch { /* ignore */ } },
-};
 
 // ---- steering App to the account view ----
 // A recovery link lands on the home view, and so does the reload a restore ends
@@ -64,7 +96,8 @@ const NOTE_KEY = "ketiklab-sync-note";
 let note = ss.get(NOTE_KEY) as SyncNote;
 ss.set(NOTE_KEY, "");
 // the code, never error_description: that text is whatever the link carried, and it used
-// to be printed on the account page as if the site had said it
+// to be printed on the account page as if the site had said it. A reset link whose hash is
+// no token (resetLanding above) is said as an invalid link the same way
 let urlError = (() => {
   try {
     const p = new URLSearchParams(location.hash.slice(1));
@@ -73,11 +106,12 @@ let urlError = (() => {
     const code = p.get("error_code") || p.get("error") || (p.get("error_description") ? "link_error" : "");
     return code && !/^[a-z_]{1,40}$/.test(code) ? "link_error" : code;
   } catch { return ""; }
-})();
+})() || (resetLanding === "" ? "link_error" : "");
 export function noteAfterReload(n: SyncNote) { ss.set(NOTE_KEY, n); }
 export function takeNote(): SyncNote { const n = note; note = ""; return n; }
 export function takeUrlError(): string { const e = urlError; urlError = ""; return e; }
-if (note || urlError) wantAccount();
+// a reset link asks for the panel too: its template names ?view=account, and this holds without it
+if (note || urlError || resetLanding) wantAccount();
 
 // ---- password recovery ----
 // auth-js announces PASSWORD_RECOVERY exactly once, during the initialisation that
@@ -90,6 +124,36 @@ export function finishRecovery() { recovery = false; ss.set(RECOVERY_KEY, ""); }
 export async function updatePassword(password: string) {
   const { error } = await supabase.auth.updateUser({ password });
   if (error) throw error;
+}
+
+/** Whether this tab holds a reset link not used yet (resetLanding above). */
+export function resetLinkPending() { return resetHash !== ""; }
+function dropResetLink() { resetHash = ""; ss.set(RESET_KEY, ""); }
+// a second press while the first request is still out (its 15 s wait over) waits for the same answer:
+// two requests would spend the token with one and report the other as a dead link beside the new form
+let redeeming: Promise<"spent" | "dead"> | null = null;
+/** The reset link's button on the account panel. verifyOtp saves the session and announces
+ *  PASSWORD_RECOVERY before it returns, so the recovery here and the panel's new-password form take
+ *  over as for a link of the old kind, guards and all: the session came from a link, so a device
+ *  linked to another account, or one where this account's password was never typed, keeps its records
+ *  until the learner chooses. "dead": GoTrue no longer knows the token (otp_expired — used, past its
+ *  hour, or voided by a newer mail) and the hash is dropped; spent, it is dropped too. Anything else
+ *  (offline, a 5xx, a 429) is thrown with the hash kept for another press. */
+export function redeemResetLink(): Promise<"spent" | "dead"> {
+  return redeeming ??= (async (): Promise<"spent" | "dead"> => {
+    const token_hash = resetHash;
+    if (!token_hash) return "dead";
+    // the unfinished sign-out this page finishes at start-up (outAtStart below) goes first: answering after the
+    // redeemed session was saved, it would take that session with it, and the one token would be spent for
+    // nothing. Bounded, as signOut() bounds its own push: a revocation that never answers holds nobody here
+    await Promise.race([outAtStart, new Promise(r => setTimeout(r, 5000))]);
+    const { error } = await supabase.auth.verifyOtp({ token_hash, type: "recovery" });
+    // a gateway's own 403 page carries its status as its code (fetchWithGatewayStatus): that link may still be good
+    if (error && (error.code === "otp_expired" || (!error.code && error.status === 403))) { dropResetLink(); return "dead"; }
+    if (error) throw error;
+    dropResetLink();
+    return "spent";
+  })().finally(() => { redeeming = null; });
 }
 
 let session: Session | null = null;
@@ -129,13 +193,22 @@ function tidyUrl() {
 // sb-*-auth-token with "user": null passed, and the account panel's session.user.email then
 // blanked the page on every visit until site data was cleared. A session without a user is none.
 export const withUser = (s: Session | null) => (s && s.user ? s : null);
+// A sign-out ends a reset link not used yet, as it ends a recovery: on a shared computer the next learner
+// must not find someone else's link one press away. Not the sign-outs this page's own start-up makes —
+// auth-js dropping a dead stored session, the unfinished sign-out finished below (outAtStart) — which
+// are older than a link this load brought, and would take it with them before its card ever showed
+let resetShield = !!resetLanding;
+let initialSeen: () => void = () => {};
+const initialSession = new Promise<void>(resolve => { initialSeen = resolve; });
 supabase.auth.onAuthStateChange((event, s) => {
   session = withUser(s);
+  // auth-js reports the stored session after the sign-outs of its own start-up
+  if (event === "INITIAL_SESSION") initialSeen();
   if (event === "PASSWORD_RECOVERY") { recovery = true; ss.set(RECOVERY_KEY, "1"); }
   if (event === "SIGNED_IN" || event === "PASSWORD_RECOVERY") keepHash = false;
   // a sign-out from another tab ends a password recovery too, or the form stayed up
   // for the next, ordinary sign-in and the sync effect kept returning early
-  if (event === "SIGNED_OUT") { finishRecovery(); try { localStorage.removeItem(TYPED_KEY); localStorage.removeItem(OUT_KEY); } catch { /* ignore */ } }
+  if (event === "SIGNED_OUT") { finishRecovery(); if (!resetShield) dropResetLink(); try { localStorage.removeItem(TYPED_KEY); localStorage.removeItem(OUT_KEY); } catch { /* ignore */ } }
   // the link signed in: an unfinished sign-out from before it is over (see below)
   // a link that signs in is a new session: a password recovery an earlier link left
   // unfinished in this tab is not its (the New-password form showed for the next
@@ -156,9 +229,16 @@ supabase.auth.onAuthStateChange((event, s) => {
 // 合并到本机 reloaded the page first — is finished on the next load instead of leaving the
 // account signed in on a shared computer; a sign-in link opened since then wins over it
 // ...on this device only, as signOut() ends it (scope local)
-try {
-  if (localStorage.getItem(OUT_KEY) && !fromLink) void supabase.auth.signOut({ scope: "local" }).catch(() => { /* offline: the mark stays and the next load tries again */ });
-} catch { /* ignore */ }
+// ...and kept, so that a reset link redeemed meanwhile waits for it (redeemResetLink)
+const outAtStart: Promise<unknown> = (() => {
+  try {
+    if (localStorage.getItem(OUT_KEY) && !fromLink) return supabase.auth.signOut({ scope: "local" }).catch(() => { /* offline: the mark stays and the next load tries again */ });
+  } catch { /* ignore */ }
+  return Promise.resolve();
+})();
+// the start-up is over once auth-js has reported the stored session and that sign-out has answered:
+// from then on a sign-out ends a reset link this load brought, as it ends one kept from before
+void Promise.all([initialSession, outAtStart]).then(() => { resetShield = false; });
 
 /** Whether this account is still the one signed in here: a sync that outlives a sign-out from
  *  another tab must not report success, or link the device, over the sign-in form. */
@@ -194,7 +274,10 @@ export async function signIn(email: string, password: string) {
 }
 
 export async function signOut() {
-  finishRecovery();
+  // a reset link not used yet goes too, here and not only on the SIGNED_OUT: a revocation that fails with the
+  // session kept, or never answers, ends in a reload without that event (below), and the next learner would
+  // find the button waiting
+  finishRecovery(); dropResetLink();
   try { localStorage.setItem(OUT_KEY, "1"); } catch { /* ignore */ }
   // the last minute of typing sits on this device until autoPush's next tick; a sign-out
   // followed by "use the cloud copy only" for another account used to drop it. Bounded,

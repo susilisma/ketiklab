@@ -324,6 +324,9 @@ button.profile:hover>i{color:var(--purple)}
 /* ---- account panel ---- */
 .acct{max-width:520px}
 .acct-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px 24px 20px}
+/* the reset link's card above the panel (Account.tsx): one sentence and the button that uses the link */
+.acct-reset{margin-bottom:14px;padding:18px 20px 16px}
+.acct-reset p{font-size:13px;line-height:1.6;margin-bottom:12px}
 .acct-tabs{display:flex;gap:6px;margin-bottom:20px}
 .acct-tabs button{flex:1;border:1px solid var(--line);background:var(--bg);color:var(--muted);
   border-radius:11px;padding:9px;font-size:13px;font-weight:650}

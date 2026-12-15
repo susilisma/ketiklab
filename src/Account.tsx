@@ -4,6 +4,7 @@ import {
   supabase, currentSession, withUser, signIn, signUp, signOut, resetPassword, updatePassword,
   loadProfile, saveName, pushProgress, linkThisDevice, applyMerged, collectLocal, linkedUid, linkDevice,
   recoveryPending, finishRecovery, noteAfterReload, takeNote, takeUrlError, sessionTyped, finishPendingRestore, signedInAs, pushTicket, type SyncNote,
+  resetLinkPending, redeemResetLink,
 } from "./cloud";
 
 type Lang = "zh" | "id" | "en";
@@ -228,6 +229,10 @@ export function Account({ uiLang, name, onName }: {
   const [recovering, setRecovering] = useState(recoveryPending);
   const linkRevoked = useRef(false);
   const [newPw, setNewPw] = useState("");
+  // a reset link opened in this tab and not used yet (cloud.ts), and its button's request
+  const [resetPending, setResetPending] = useState(resetLinkPending);
+  const [redeeming, setRedeeming] = useState(false);
+  const redeemBusy = useRef(false);
   // the data on this device belongs to a different account than the one signed in
   const [foreign, setForeign] = useState(false);
   // signed in through a link on a device that belongs to no account yet: joining
@@ -275,6 +280,8 @@ export function Account({ uiLang, name, onName }: {
       setSession(withUser(s));
       if (e === "PASSWORD_RECOVERY") setRecovering(true);
       if (e === "SIGNED_OUT") setRecovering(false);
+      // cloud.ts heard the event first (its listener is older) and drops the reset link on a sign-out
+      setResetPending(resetLinkPending());
     });
     const n = takeNote(); if (n) setNote(n);
     const ue = takeUrlError(); if (ue) setUrlErr(ue);
@@ -465,6 +472,27 @@ export function Account({ uiLang, name, onName }: {
     finally { forgetting.current = false; }
   }
 
+  // The reset link's button: the press, never the opening of the link, spends its one token (cloud.ts
+  // redeemResetLink), and the PASSWORD_RECOVERY it brings opens the new-password form below, as a link of the
+  // old kind does
+  async function redeemReset() {
+    if (redeemBusy.current) return;
+    redeemBusy.current = true;
+    setErr(""); setMsg(""); setRedeeming(true);
+    let late = false;
+    // the outcome hangs off the request itself and only the report of no answer off the capped wait, as the
+    // name's save does: an answer after the 15 s wait still signs in (or proves the link dead), and takes that
+    // report down with it
+    const done = redeemResetLink().then(r => {
+      if (late) setErr("");
+      // used, past its hour, or voided by a newer mail: the dead link's own sentence (cloud.ts dropped the hash)
+      if (r === "dead") setUrlErr("otp_expired");
+    }, (e2: unknown) => setErr(humanError(e2, uiLang))).finally(() => setResetPending(resetLinkPending()));
+    try { await withinSyncWait(done, AUTH_TIMED_OUT); }
+    catch (e3: unknown) { late = true; setErr(humanError(e3, uiLang)); }
+    finally { redeemBusy.current = false; setRedeeming(false); }
+  }
+
   async function setNewPassword(e: React.FormEvent) {
     e.preventDefault();
     setErr(""); setMsg(""); setBusy(true);
@@ -587,6 +615,18 @@ export function Account({ uiLang, name, onName }: {
     ? T("已在这台设备上退出登录。服务器没有响应，记录仍在本机。", "Sudah keluar dari perangkat ini. Server tidak merespons; datamu masih di perangkat ini.", "Signed out on this device. The server did not respond; your progress is still here.", uiLang)
     : "";
 
+  // the reset link opened in this tab and not used yet, above the panel, signed in or not: one sentence and the
+  // button that spends it. Not while the new-password form is up (a recovery this tab started earlier): that
+  // form is finished or put off first
+  const resetCard = resetPending && !recovering && <div className="acct-card acct-reset">
+    <p>{T("你打开了一封重置密码邮件里的链接。点下面的按钮继续，然后设置新密码。",
+          "Kamu membuka tautan dari email reset kata sandi. Tekan tombol di bawah untuk lanjut, lalu buat kata sandi baru.",
+          "You opened the link from a password-reset email. Press the button below to continue, then set a new password.", uiLang)}</p>
+    <button className="acct-btn primary" type="button" onClick={redeemReset} disabled={redeeming}>
+      {redeeming ? T("处理中…", "Memproses…", "Working…", uiLang) : T("继续重置密码", "Lanjutkan reset kata sandi", "Continue to reset password", uiLang)}
+    </button>
+  </div>;
+
   if (!ready) return <p className="acct-note">{T("加载中…", "Memuat…", "Loading…", uiLang)}</p>;
 
   if (session) {
@@ -598,6 +638,7 @@ export function Account({ uiLang, name, onName }: {
     const untrustedView = foreign || linkOnly;
     const shownName = untrustedView ? profName : name;
     return <div className="acct">
+      {resetCard}
       <div className="acct-card">
         <div className="acct-who">
           <span>{(Array.from(shownName.trim())[0] || session.user.email?.[0] || "?").toUpperCase()}</span>
@@ -713,6 +754,7 @@ export function Account({ uiLang, name, onName }: {
   }
 
   return <div className="acct">
+    {resetCard}
     <div className="acct-card">
       <div className="acct-tabs">
         <button className={mode === "in" ? "on" : ""} aria-pressed={mode === "in"} onClick={() => { setMode("in"); setErr(""); }}>
