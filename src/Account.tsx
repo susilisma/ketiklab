@@ -478,7 +478,17 @@ export function Account({ uiLang, name, onName }: {
                `Kalau ${addr} punya akun KetikLab, email reset akan sampai dalam beberapa menit (cek juga folder spam). Hanya email terbaru yang berlaku.`,
                `If ${addr} has a KetikLab account, a reset email will arrive within a few minutes (check spam too). Only the newest one works.`, uiLang));
       setOldServerNote(true);
-    } catch (e2: unknown) { setMsg(""); setErr(humanError(e2, uiLang)); }
+    } catch (e2: unknown) {
+      setMsg("");
+      // GoTrue sends the mail inside this request, so one that has not answered within the wait may still send it, or
+      // have sent it: "服务器没有响应" sent the learner to ask again at once, into the 60-second limit, or past it to a
+      // second mail that voided the first. The wait's own error says to wait for the mail instead
+      setErr(e2 instanceof Error && e2.message === AUTH_TIMED_OUT
+        ? T("请求没有及时得到回应，但邮件可能仍会寄到。请等几分钟，也看看垃圾邮件；再申请一次的话，只有最新的一封有效。",
+            "Permintaan tidak dijawab tepat waktu, tapi emailnya mungkin tetap sampai. Tunggu beberapa menit dan cek juga folder spam; kalau meminta lagi, hanya email terbaru yang berlaku.",
+            "The request got no answer in time, but the email may still arrive. Wait a few minutes and check spam too; if you ask again, only the newest email will work.", uiLang)
+        : humanError(e2, uiLang));
+    }
     finally { forgetting.current = false; }
   }
 
