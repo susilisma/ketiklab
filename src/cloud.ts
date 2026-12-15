@@ -63,6 +63,33 @@ const oldKindLink = (() => { try { return /^#(access_token=|error)/.test(locatio
 let resetHash = resetLanding ?? (oldKindLink ? "" : ss.get(RESET_KEY));
 if (resetLanding !== null || oldKindLink) ss.set(RESET_KEY, resetHash);
 
+// ---- a sign-in link of another account, opened over this tab's session ----
+// auth-js takes the link's session during createClient below and writes it over the stored one: the account
+// signed in here lost its last minute of practice, which autoPush had not sent yet (the tab unloading for the
+// link's page cannot finish a push), and the device then belonged to an account that never got it. signOut()
+// pushes first, bounded; a link did not. So when the stored session is another account's than the link's, and
+// this device is linked to that account, the link is held back for one load: taken out of the address before
+// the client is made, the stored session pushes (5 s at most, as signOut's push), and the page reloads with
+// the link put back, which then signs in as before. Only once per link (the tag in this tab's sessionStorage),
+// so a push that fails or never answers cannot hold the link up twice
+const AUTH_STORE = `sb-${new URL(SUPABASE_URL).hostname.split(".")[0]}-auth-token`;
+const HELD_KEY = "ketiklab-link-held";
+const heldLink = (() => {
+  try {
+    const h = location.hash;
+    if (!h.includes("access_token=")) return "";
+    const tok = new URLSearchParams(h.slice(1)).get("access_token") || "";
+    const tag = tok.slice(-24);
+    if (!tag || ss.get(HELD_KEY) === tag) return "";
+    const sub: unknown = JSON.parse(atob(tok.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub;
+    const stored: unknown = JSON.parse(localStorage.getItem(AUTH_STORE) || "null")?.user?.id;
+    if (typeof stored !== "string" || !stored || stored === sub || localStorage.getItem("ketiklab-sync-uid") !== stored) return "";
+    ss.set(HELD_KEY, tag);
+    history.replaceState(null, "", location.pathname + location.search);
+    return h;
+  } catch { return ""; }
+})();
+
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
   // offline, postgrest-js retries a read 3 times (1/2/4 s) before failing: the account page said nothing for 14 s
@@ -381,7 +408,7 @@ export async function signOut() {
     const res = await Promise.race([supabase.auth.signOut({ scope: "local" }), new Promise<{ error: unknown }>(r => setTimeout(() => r({ error: new Error("timeout") }), 15000))]);
     failed = !!res.error;
   } catch { failed = true; }
-  const key = `sb-${new URL(SUPABASE_URL).hostname.split(".")[0]}-auth-token`;
+  const key = AUTH_STORE;
   // ...and the reload comes back to the account panel, where the sign-in form says what happened: it used
   // to land on the learn view, and nothing told the learner that the sign-out they waited 15 s for took
   try { if (failed && localStorage.getItem(key)) { localStorage.removeItem(key); ss.set(NOTE_KEY, "signedout"); location.reload(); } } catch { /* ignore */ }
@@ -961,3 +988,18 @@ try {
   });
 } catch { /* no window: nothing to guard */ }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") void autoPush(); });
+// the link held back above: the account signed in here pushes, under signOut's flag and ticket (autoPush stands
+// aside, and a push the panel starts meanwhile shares the ticket), then the link comes back and signs in
+if (heldLink) void (async () => {
+  const push = (async () => {
+    await initialSession;
+    const uid = (session as Session | null)?.user.id;
+    if (!uid || linkedUid() !== uid) return;
+    const wanted = pushTicket();
+    signOutPush = true;
+    try { await pushProgress(uid, undefined, false, wanted); } finally { signOutPush = false; }
+  })().catch(() => { /* not pushed: the practice stays on this device, and 只用云端记录 asks before deleting it */ });
+  await Promise.race([push, new Promise(r => setTimeout(r, 5000))]);
+  try { history.replaceState(null, "", location.pathname + location.search + heldLink); } catch { /* ignore */ }
+  location.reload();
+})();
