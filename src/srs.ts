@@ -139,7 +139,9 @@ export async function recordReview(en: string, correct: boolean, now = Date.now(
     // badge counted a word the session never found; the string was also written back untouched
     // ..."before it is due" means due on a later day: a word due today is counted by 今日待复习 and
     // served by 开始复习, so answering it is a recall whatever the hour (kept, it stayed due all day)
-    else if (existing && Number.isFinite(Number(existing.dueAt)) && Number(existing.dueAt) >= endOfToday(now)) { step = prevStep; dueAt = Number(existing.dueAt); kept = true; }
+    // ...and a word missed last time is never kept: its 10-minute retry answered right climbs to the
+    // first rung (the owner's review rule); kept at -1 and due in minutes, it had to be answered a third time
+    else if (existing && existing.lastResult !== "wrong" && Number.isFinite(Number(existing.dueAt)) && Number(existing.dueAt) >= endOfToday(now)) { step = prevStep; dueAt = Number(existing.dueAt); kept = true; }
     else { step = Math.min(prevStep + 1, INTERVALS.length - 1); dueAt = dayBoundary(now, INTERVALS[step]); }
     written = {
       en,
