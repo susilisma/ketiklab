@@ -1,6 +1,7 @@
 // Supabase-backed accounts. Everything here degrades gracefully: if the network
 // is down or the project is unreachable the app keeps working from localStorage.
 import { createClient, type Session } from "@supabase/supabase-js";
+import { resetAll } from "./srs";
 
 export const SUPABASE_URL = "https://vmfgemksmbcmwipvvyxh.supabase.co";
 export const SUPABASE_KEY = "sb_publishable_VpcThUaQF-oMgpeLu02bXw_zf-KnkRd";
@@ -881,6 +882,10 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
     if (profileName) next["ketiklab-name"] = profileName;
     // signed out (another tab) while the row was being read: the device stays as it is
     if (!signedInAs(userId)) return "same";
+    // the review ladder (IndexedDB, never synced) is this device's practice of the previous account as much as
+    // the keys above: left in place, its due words became the new account's badge, review session, backup and
+    // reset. It goes first, so a refusal leaves the device as it was rather than half replaced
+    try { await resetAll(); } catch { throw new Error("review store refused"); }
     replaceLocal(next); linkDevice(userId);
     if (linkedUid() !== userId) return "same";
     noteAfterReload("switched"); location.reload();

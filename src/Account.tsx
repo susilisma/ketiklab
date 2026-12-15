@@ -6,6 +6,7 @@ import {
   recoveryPending, finishRecovery, noteAfterReload, takeNote, takeUrlError, sessionTyped, finishPendingRestore, signedInAs, pushTicket, type SyncNote,
   resetLinkPending, redeemResetLink, unsyncedProgress,
 } from "./cloud";
+import { getStats } from "./srs";
 
 type Lang = "zh" | "id" | "en";
 const T = (zh: string, id: string, en: string, l: Lang) => (l === "zh" ? zh : l === "id" ? id : en);
@@ -75,6 +76,11 @@ function humanError(e: unknown, l: Lang): string {
   // first and the text only as a fallback.
   if (ae.name === "AuthRetryableFetchError" || ae.status === 0 || m.includes("failed to fetch") || m.includes("network") || m.includes("load failed") || m.includes("offline"))
     return netErrorText(l);
+  // linkThisDevice could not clear the review schedule before 只用云端记录: nothing was replaced
+  if (m.includes("review store refused"))
+    return T("没有换成云端记录：浏览器拒绝清除这台设备上的复习计划，什么都没有改动。请再试一次。",
+             "Data cloud tidak dipakai: browser menolak menghapus jadwal pengulangan di perangkat ini, jadi tidak ada yang diubah. Coba sekali lagi.",
+             "The cloud copy was not used: the browser refused to clear this device's review schedule, so nothing was changed. Try once more.", l);
   if (m.includes("sync timed out"))
     return T("同步没有响应，请稍后再试。",
              "Sinkronisasi tidak merespons. Coba lagi nanti.",
@@ -241,9 +247,9 @@ export function Account({ uiLang, name, onName }: {
   // the two is the learner's click, not the link's
   const [linkOnly, setLinkOnly] = useState(false);
   const [cloudNewer, setCloudNewer] = useState(false);
-  // 只用云端记录 pressed on a device that still holds what the previous account practised after its last sync:
-  // the choice waits for a second press that names what goes
-  const [confirmReplace, setConfirmReplace] = useState(false);
+  // 只用云端记录 pressed on a device that still holds what the previous account practised after its last sync,
+  // or a review schedule (never synced, so only ever here): the choice waits for a second press that names what goes
+  const [confirmReplace, setConfirmReplace] = useState<{ unsynced: boolean; reviews: number } | null>(null);
   const [note, setNote] = useState<SyncNote>("");
   const [urlErr, setUrlErr] = useState("");
   const lastUid = useRef<string | undefined>(undefined);
@@ -322,7 +328,7 @@ export function Account({ uiLang, name, onName }: {
       // busy too: a sync still running when another tab signed out kept the sign-in form's button on 处理中… and disabled
       // ...except the line that explains this very sign-out: a reset link whose session was revoked
       // (setNewPassword) drops the dead session, and the sign-in form that follows says why
-      setProfName(""); setSyncedAt(""); setMsg(""); setErr(linkRevoked.current ? revokedLinkText(uiLang) : ""); linkRevoked.current = false; setForeign(false); setLinkOnly(false); setCloudNewer(false); setConfirmReplace(false); setBusy(false);
+      setProfName(""); setSyncedAt(""); setMsg(""); setErr(linkRevoked.current ? revokedLinkText(uiLang) : ""); linkRevoked.current = false; setForeign(false); setLinkOnly(false); setCloudNewer(false); setConfirmReplace(null); setBusy(false);
       // unknown until the read below answers: a blur during a stalled read used to compare with the reset "" and blank the name
       profKnown.current = false;
     }
@@ -648,9 +654,14 @@ export function Account({ uiLang, name, onName }: {
   async function chooseLink(how: "merge" | "replace", confirmed = false) {
     if (!session) return;
     // the previous account signed out here without unlinking the device, and what was practised since never
-    // reached its cloud copy: the replace below deletes it from the only place it is, so it is said first
-    if (how === "replace" && !confirmed && unsyncedProgress()) { setErr(""); setMsg(""); setConfirmReplace(true); return; }
-    setConfirmReplace(false);
+    // reached its cloud copy: the replace below deletes it from the only place it is, so it is said first.
+    // The same holds for the review schedule, which the replace clears too and which no cloud copy has
+    if (how === "replace" && !confirmed) {
+      const unsynced = unsyncedProgress();
+      const reviews = await getStats().then(s => s.total, () => 0);
+      if (unsynced || reviews > 0) { setErr(""); setMsg(""); setConfirmReplace({ unsynced, reviews }); return; }
+    }
+    setConfirmReplace(null);
     setErr(""); setMsg(syncingText(uiLang)); setBusy(true);
     try {
       // profile unreadable: the account's name is whatever its row holds (linkThisDevice leaves it in storage), not ""
@@ -786,21 +797,27 @@ export function Account({ uiLang, name, onName }: {
                 <button className="acct-btn" onClick={() => chooseLink("merge")} disabled={busy}>
                   {T("合并进这个账号", "Gabungkan ke akun ini", "Merge into this account", uiLang)}
                 </button>
-                <button className="acct-btn ghost" onClick={() => chooseLink("replace")} disabled={busy || confirmReplace}>
+                <button className="acct-btn ghost" onClick={() => chooseLink("replace")} disabled={busy || !!confirmReplace}>
                   {T("只用云端记录", "Pakai data cloud saja", "Use the cloud copy only", uiLang)}
                 </button>
               </div>
               {confirmReplace && <>
                 <p className="acct-err">
-                  {T("这台设备上有上一个账号的练习记录还没有同步到它的云端。只用云端记录会把它们从这台设备上删除，之后无法找回。要保留，可以先在数据统计页导出备份，或者让那个账号登录一次完成同步。",
-                     "Perangkat ini masih menyimpan latihan akun sebelumnya yang belum tersinkron ke cloud-nya. Memakai data cloud saja akan menghapusnya dari perangkat ini dan tidak bisa dikembalikan. Untuk menyimpannya, ekspor cadangan dulu di halaman statistik, atau minta akun itu masuk sekali untuk menyinkronkan.",
-                     "This device holds practice of the previous account that has not reached its cloud copy. Using the cloud copy only deletes it from this device for good. To keep it, export a backup from Statistics first, or have that account sign in once to sync.", uiLang)}
+                  {confirmReplace.unsynced && T("这台设备上有上一个账号的练习记录还没有同步到它的云端。",
+                     "Perangkat ini masih menyimpan latihan akun sebelumnya yang belum tersinkron ke cloud-nya. ",
+                     "This device holds practice of the previous account that has not reached its cloud copy. ", uiLang)}
+                  {confirmReplace.reviews > 0 && T(`${confirmReplace.reviews} 个词的复习计划只存在这台设备上，从不同步。`,
+                     `Jadwal pengulangan untuk ${confirmReplace.reviews} kata hanya ada di perangkat ini dan tidak pernah disinkronkan. `,
+                     `The review schedule for ${confirmReplace.reviews} ${confirmReplace.reviews === 1 ? "word" : "words"} lives only on this device and is never synced. `, uiLang)}
+                  {T("只用云端记录会把它们从这台设备上删除，之后无法找回。要保留，可以先在数据统计页导出备份", "Memakai data cloud saja akan menghapusnya dari perangkat ini dan tidak bisa dikembalikan. Untuk menyimpannya, ekspor cadangan dulu di halaman statistik", "Using the cloud copy only deletes it from this device for good. To keep it, export a backup from Statistics first", uiLang)}
+                  {confirmReplace.unsynced && T("，或者让那个账号登录一次完成同步", ", atau minta akun itu masuk sekali untuk menyinkronkan", ", or have that account sign in once to sync", uiLang)}
+                  {T("。", ".", ".", uiLang)}
                 </p>
                 <div className="acct-actions">
                   <button className="acct-btn ghost" onClick={() => chooseLink("replace", true)} disabled={busy}>
                     {T("仍然删除，只用云端记录", "Tetap hapus, pakai data cloud", "Delete it, use the cloud copy", uiLang)}
                   </button>
-                  <button className="acct-btn" onClick={() => setConfirmReplace(false)} disabled={busy}>
+                  <button className="acct-btn" onClick={() => setConfirmReplace(null)} disabled={busy}>
                     {T("取消", "Batal", "Cancel", uiLang)}
                   </button>
                 </div>
