@@ -10,10 +10,22 @@ import { ZhSteps, ZH_STEPS, dropPinyinCarry, keptPinyinLetters, leftForControl, 
 // without this map it was retired as an orphan by 开始复习. Grows with each re-gloss.
 import zhRenamesJson from "./zh-renames.json";
 const ZH_RENAMES: Record<string, string> = zhRenamesJson;
-// the one-time key migration is flagged per device; the flag carries the size of the renames
-// list, so a re-glossed first sense added later sends a flagged device through the pass once
-// more (renameRecords merges, so a second pass over moved keys changes nothing)
-const KEYS_FLAG = "v4." + Object.keys(ZH_RENAMES).length;
+// English headwords of topic words corrected since (old → current): a topic word is keyed by its
+// English headword in every learning language ("id:trio:although so"), so a corrected headword
+// left the ladder, the star and the 错词本 entry of all three under a key that names no word, and
+// 开始复习 retired them as orphans. The key migration moves them to the corrected headword.
+import enRenamesJson from "./en-renames.json";
+const EN_RENAMES: Record<string, string> = enRenamesJson;
+// Indonesian dictionary headwords corrected since (old → current): "id:<old>" moves to
+// "id:<current>", unless an Indonesian dictionary still holds the old headword (then it is that
+// word's own row) or none holds the new one
+import idRenamesJson from "./id-renames.json";
+const ID_RENAMES: Record<string, string> = idRenamesJson;
+// the one-time key migration is flagged per device; the flag carries the size of each renames
+// list, so a rename added later sends a flagged device through the pass once more
+// (renameRecords merges, so a second pass over moved keys changes nothing)
+const KEYS_FLAG = "v4." + Object.keys(ZH_RENAMES).length
+  + (Object.keys(EN_RENAMES).length || Object.keys(ID_RENAMES).length ? `.${Object.keys(EN_RENAMES).length}.${Object.keys(ID_RENAMES).length}` : "");
 
 type View = "learn" | "library" | "mistakes" | "articles" | "plan" | "stats" | "account" | "settings";
 type ReadingLang = "all" | "en" | "id" | "zh";
@@ -1315,7 +1327,10 @@ export default function Home() {
   // the same way — 蜜蜂 (no entry) sat beside 密封 under one "mì fēng", a coin toss that buzzed
   const zhRowPinyin = useMemo(() => { const m = new Map<string, string>(); for (const w of words) { const z = wordValue(w, "zh"); if (z && w.pinyin && !m.has(z)) m.set(z, w.pinyin); } return m; }, [words]);
   // the topic word a key names, or nothing when the key belongs to a dictionary
-  const trioOf = (key: string) => { const en = trioEn(key); return en ? wordByEn.get(en) : undefined; };
+  // a key under an English headword corrected since resolves to the corrected word until the key
+  // migration has moved it (a dictionary that could not be fetched holds the pass back), so the
+  // review and the 错词本 never take it for a removed word in the meantime
+  const trioOf = (key: string) => { const en = trioEn(key); return en ? wordByEn.get(en) || (EN_RENAMES[en] ? wordByEn.get(EN_RENAMES[en]) : undefined) : undefined; };
 
 
   const sourceKey = source === "trio" ? trioChapterKey(category, lang, zhStep) : source;
@@ -1613,6 +1628,18 @@ export default function Home() {
       const from = `${lg}:${w.en}`;
       if (held.has(from)) moves.set(from, `${lg}:${TRIO}${w.en}`);
     }
+    // a corrected English headword (EN_RENAMES): the topic key of every learning language, and the
+    // older "<lang>:<old>" shape, go to the corrected word — not while a row still carries the old one
+    for (const [old, en] of Object.entries(EN_RENAMES)) {
+      const w = wordByEn.get(en); if (!w || wordByEn.has(old)) continue;
+      for (const lg of LANGS) for (const from of [`${lg}:${TRIO}${old}`, `${lg}:${old}`]) if (held.has(from) && !moves.has(from)) moves.set(from, `${lg}:${TRIO}${w.en}`);
+    }
+    // a corrected Indonesian dictionary headword (ID_RENAMES), checked against the dictionaries below
+    const dictMoves = new Set<string>();
+    for (const [old, cur] of Object.entries(ID_RENAMES)) {
+      const from = `id:${old}`;
+      if (old !== cur && held.has(from) && !moves.has(from)) { moves.set(from, `id:${cur}`); dictMoves.add(from); }
+    }
     // older still: a Chinese topic word was keyed by the hanzi typed ("实现", made "zh:实现"
     // by the database upgrade), the shape a zh-* dictionary entry uses — so such a row is
     // exempt in the same way an "id:" one is when a Chinese dictionary holds that headword,
@@ -1640,7 +1667,9 @@ export default function Home() {
     for (const k of held) if (k.indexOf(":") < 0 && /^[\u3400-\u9fff]+$/.test(k) && !moves.has(k)) { moves.set(k, `zh:${k}`); hanzi = true; }
     // a key with no language prefix is hanzi from that era: Chinese
     const langOf = (k: string) => { const i = k.indexOf(":"); return i < 0 ? "zh" : k.slice(0, i); };
-    const langs = new Set(Array.from(moves.keys(), langOf));
+    // a topic key ("<lang>:trio:<en>") is no dictionary's headword: it needs no dictionary check
+    const isTrio = (k: string) => k.slice(k.indexOf(":") + 1).startsWith(TRIO);
+    const langs = new Set(Array.from(moves.keys()).filter(k => !isTrio(k)).map(langOf));
     const taken = new Set<string>();
     const unsafe = new Set<string>();
     for (const d of dicts) {
@@ -1651,8 +1680,11 @@ export default function Home() {
       for (const e of data) taken.add(`${d.lang}:${e.name}`);
     }
     const keyed = new Map(Array.from(moves).flatMap(([from, to]): [string, string][] => {
+      if (isTrio(from)) return [[from, to]];
       if (unsafe.has(langOf(from))) return [];
       const full = from.includes(":") ? from : `zh:${from}`;
+      // a dictionary rename moves only off a headword no dictionary holds, onto one a dictionary does
+      if (dictMoves.has(from)) return !taken.has(from) && taken.has(to) ? [[from, to]] : [];
       // a Chinese dictionary holds the headword too: the row keeps its name (exempt, as an id:
       // row is), and a bare one at least gains its language, so it meets its "zh:" twin
       if (taken.has(full)) return full === from ? [] : [[from, full]];
@@ -1661,10 +1693,11 @@ export default function Home() {
     return { moves, keyed, unsafe };
   };
   const mistakesOf = (state: { mistakes?: unknown }) => Array.isArray(state.mistakes) ? state.mistakes.filter(validMistakeKey) : [];
-  const renameFavs = (favs: PracticeItem[], moves: Map<string, string>) => {
+  // a dictionary favourite moves only by a dictionary rename that passed its check (`keyed`)
+  const renameFavs = (favs: PracticeItem[], moves: Map<string, string>, keyed: Map<string, string>) => {
     const seen = new Set<string>();
     return favs
-      .map(f => { const to = f.dict ? undefined : moves.get(`${f.lang}:${f.key}`); return to ? { ...f, key: to.slice(to.indexOf(":") + 1) } : f; })
+      .map(f => { const to = f.dict ? (f.lang === "id" && ID_RENAMES[f.key] ? keyed.get(`id:${f.key}`) : undefined) : moves.get(`${f.lang}:${f.key}`); return to ? { ...f, key: to.slice(to.indexOf(":") + 1) } : f; })
       .filter(f => { const id = `${f.dict ? f.dictId || f.dict : TRIO}${f.lang}:${f.key}`; if (seen.has(id)) return false; seen.add(id); return true; });
   };
   // The cloud copy is compared and merged by key, so a copy pushed before the namespace
@@ -1678,12 +1711,12 @@ export default function Home() {
       const state = st && typeof st === "object" && !Array.isArray(st) ? st as Record<string, unknown> : null;
       const stored = state ? mistakesOf(state) : [];
       const favs = cleanFavorites(parse(blob["ketiklab-fav"]) ?? []);
-      const held = new Set<string>([...stored, ...favs.filter(f => !f.dict).map(f => `${f.lang}:${f.key}`)]);
+      const held = new Set<string>([...stored, ...favs.filter(f => !f.dict || (f.lang === "id" && ID_RENAMES[f.key])).map(f => `${f.lang}:${f.key}`)]);
       const { moves, keyed } = await planKeyMoves(held);
       if (!moves.size) return blob;
       const out = { ...blob };
       if (state) out["ketiklab-state"] = JSON.stringify({ ...state, mistakes: Array.from(new Set(stored.map(k => keyed.get(k) || k))) });
-      if (typeof blob["ketiklab-fav"] === "string") out["ketiklab-fav"] = JSON.stringify(renameFavs(favs, moves));
+      if (typeof blob["ketiklab-fav"] === "string") out["ketiklab-fav"] = JSON.stringify(renameFavs(favs, moves, keyed));
       return out;
     });
     return () => setProgressNormalizer(null);
@@ -1709,7 +1742,7 @@ export default function Home() {
         // so the card showed ☆ for a starred word and ★ added it a second time
         const records = await getAllRecords().catch((): null => null);
         if (!alive) return;
-        const held = new Set<string>([...(records || []).map(r => r.en), ...stored, ...favs.filter(f => !f.dict).map(f => `${f.lang}:${f.key}`)]);
+        const held = new Set<string>([...(records || []).map(r => r.en), ...stored, ...favs.filter(f => !f.dict || (f.lang === "id" && ID_RENAMES[f.key])).map(f => `${f.lang}:${f.key}`)]);
         const { moves, keyed, unsafe } = await planKeyMoves(held);
         // nothing of the old shape here: leave the flag unset so a later import still migrates
         if (!moves.size) return;
@@ -1720,7 +1753,7 @@ export default function Home() {
         // star while the dictionaries were being fetched, and a snapshot would drop it
         const state = read<Record<string, unknown>>("ketiklab-state", {});
         const nextMistakes = Array.from(new Set(mistakesOf(state).map(k => keyed.get(k) || k)));
-        const nextFavs = renameFavs(cleanFavorites(read<unknown[]>("ketiklab-fav", [])), moves);
+        const nextFavs = renameFavs(cleanFavorites(read<unknown[]>("ketiklab-fav", [])), moves, keyed);
         // written here rather than left to the state effects: the flag below must not
         // outlive the lists it describes, so both land before it and a refusal throws
         localStorage.setItem("ketiklab-state", JSON.stringify({ ...state, mistakes: nextMistakes }));
