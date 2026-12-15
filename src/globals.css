@@ -192,6 +192,9 @@
 @media(hover:hover) and (pointer:fine) and (min-width:460px){.chapter-actions .keycap{display:inline-block;margin-left:8px;padding:0 5px;border:1px solid rgba(255,255,255,.55);border-radius:6px;font:inherit;font-size:12px;line-height:16px}}
 /* 默写本章 beside 练习错词 (the row's four buttons) under 360px: the two columns of nowrap labels were 306px against the 288px card at 320 ("Dictate this chapter" over "Next chapter →", beside "Practice missed (3)"), so there its label may take two lines */
 @media(max-width:359px){.chapter-actions .dictate:nth-last-child(3){white-space:normal}}
+/* .reading-complete>div made the actions a 280px grid of two 1fr columns, which grow to their nowrap buttons: at 320px the English pairs ("Practice missed (20)" + "Next chapter →") were 298px in 238 and ran 5px past both sides of the card, the Indonesian ones 10px. Columns that may shrink and labels that may wrap keep them inside; max-content keeps the wide layout one line per button */
+.chapter-complete>.chapter-actions{width:max-content;max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}.chapter-complete>.chapter-actions button{white-space:normal}
+@media(max-width:640px){.chapter-complete>.chapter-actions button{padding-left:10px;padding-right:10px}}
 .chapter-complete>div:not(.chapter-actions):not(.finish-wrong){display:grid;grid-auto-flow:column;grid-template-rows:auto auto;justify-content:center;column-gap:70px;row-gap:3px;max-width:none;margin:22px auto 8px}
 /* a chapter read on 认读 shows its time alone: the two 1fr columns of .reading-complete>div left it in the left half */
 .chapter-complete>div.time-only{grid-template-columns:none}
