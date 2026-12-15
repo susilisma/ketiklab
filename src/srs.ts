@@ -137,7 +137,9 @@ export async function recordReview(en: string, correct: boolean, now = Date.now(
     // ...read as a number: a row hand-written into the store with a string date compared as one
     // here and in getStats but never in getDueKeys (the index sorts strings after numbers), so the
     // badge counted a word the session never found; the string was also written back untouched
-    else if (existing && Number.isFinite(Number(existing.dueAt)) && Number(existing.dueAt) > now) { step = prevStep; dueAt = Number(existing.dueAt); kept = true; }
+    // ..."before it is due" means due on a later day: a word due today is counted by 今日待复习 and
+    // served by 开始复习, so answering it is a recall whatever the hour (kept, it stayed due all day)
+    else if (existing && Number.isFinite(Number(existing.dueAt)) && Number(existing.dueAt) >= endOfToday(now)) { step = prevStep; dueAt = Number(existing.dueAt); kept = true; }
     else { step = Math.min(prevStep + 1, INTERVALS.length - 1); dueAt = dayBoundary(now, INTERVALS[step]); }
     written = {
       en,
@@ -159,7 +161,10 @@ export async function getStats(now = Date.now()): Promise<SrsStats> {
   const all = (await db.reviews.toArray()).filter((r) => keyed(r.en));
   // a string dueAt never comes back from the index getDueKeys reads (5b4246c rewrites it on the
   // next answer): counted here it was a badge of 1 with nothing to review
-  const due = all.filter((r) => typeof r.dueAt === "number" && r.dueAt <= now).length;
+  // due by the end of the learner's today (04:00 next), the cutoff getDueKeys uses too: a word due
+  // at 18:00 was not counted at 10:00, and the badge and 开始复习 said nothing was due
+  const cutoff = endOfToday(now);
+  const due = all.filter((r) => typeof r.dueAt === "number" && r.dueAt < cutoff).length;
   const mastered = all.filter((r) => r.step >= 4).length;
   const learning = all.length - mastered;
   return { due, learning, mastered, total: all.length };
@@ -169,7 +174,8 @@ export async function getStats(now = Date.now()): Promise<SrsStats> {
 // a session takes this many due words at most; the badge and the button say so
 export const REVIEW_CAP = 60;
 export async function getDueKeys(now = Date.now(), limit = REVIEW_CAP): Promise<string[]> {
-  const all = (await db.reviews.where("dueAt").belowOrEqual(now).toArray()).filter((r) => keyed(r.en));
+  // the same cutoff as getStats, or the badge counted words the session could not find
+  const all = (await db.reviews.where("dueAt").below(endOfToday(now)).toArray()).filter((r) => keyed(r.en));
   all.sort((a, b) => a.dueAt - b.dueAt);
   return all.slice(0, limit).map((r) => r.en);
 }
