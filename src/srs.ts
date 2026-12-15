@@ -248,7 +248,16 @@ export async function restoreRecords(records: ReviewRecord[]): Promise<void> {
     const twin = byKey.get(r.en);
     byKey.set(r.en, twin ? merged(r, twin, r.en) : r);
   }
-  if (byKey.size) await db.reviews.bulkPut([...byKey.values()]);
+  if (!byKey.size) return;
+  // a backup row replaces the stored one only when it is newer (the owner's review rule): bulkPut
+  // wrote every backup row over the store, so importing last month's file took a word at step 5,
+  // reps 12 back to step 0, reps 1 and a due date two months past
+  await db.transaction("rw", db.reviews, async () => {
+    const rows = [...byKey.values()];
+    const stored = await db.reviews.bulkGet(rows.map((r) => r.en));
+    const newer = rows.filter((r, i) => !stored[i] || count(stored[i]!.updatedAt) <= count(r.updatedAt));
+    if (newer.length) await db.reviews.bulkPut(newer);
+  });
 }
 
 export async function resetAll(): Promise<void> {
