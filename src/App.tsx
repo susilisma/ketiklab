@@ -2602,6 +2602,9 @@ export default function Home() {
     // recall and schedules none.
     if (!cleanRun && !lapseRecorded.current && !slipped) { lapseRecorded.current = true; recordReview(wordId, false, undefined, legacyId).then(refreshSrs).catch(() => {}); }
     else if (lastRep && cleanRun && !recognizeOnly) { const run = tomorrowRun.current; recordReview(wordId, true, undefined, legacyId).then(r => { noteScheduled(r, run); refreshSrs(); }).catch(() => {}); }
+    // a clean answer takes the word out of the 错词本 (the owner's review rule): entries were only ever
+    // added, so a word answered right stayed listed and kept 开始复习 offering it. 认读 is no answer
+    if (lastRep && cleanRun && !recognizeOnly) setMistakes(m => m.includes(wordId) ? m.filter(k => k !== wordId) : m);
     // ...nor is it an answer, so it counts toward nothing: not the answers right, the attempts (and so
     // the accuracy), the WPM, today's goal or the streak — twenty presses of SPACE met the daily goal.
     // A word missed on another rung and then only recognised keeps its miss as an attempt, as a skip
