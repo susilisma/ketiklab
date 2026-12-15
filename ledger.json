@@ -2796,8 +2796,8 @@
    "priority": "P2",
    "status": "deferred",
    "commit": "",
-   "reason": "12-15 进度：en-core 0–1299 两读者全读 + 第三读者，改 845 处（见 gloss-changes-2026-12-15.md）。剩 en-core 1300–2589、en-plus 全库。12-14 主人授权自定规则照旧",
-   "date": "2026-12-15"
+   "reason": "12-16 进度：en-core 全库已读完（12-15 0–1299 改 845 处；12-16 1300–2588 改 540 处）。剩 en-plus 全库。12-14 主人授权自定规则照旧",
+   "date": "2026-12-16"
   },
   {
    "fingerprint": "twelve-fix-cap-backlog",
@@ -11245,10 +11245,10 @@
    "fingerprint": "other-devices-silently-signed-out",
    "title": "改密码后其他设备约一小时内被悄悄登出，之后练的不再同步也没有提示",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-15：修复已写好并在假 GoTrue 上验证（区分服务器吊销与本机退出，三语持久提示），因本轮 12 个代码修复上限未上线；补丁存 patches/2026-12-15-other-devices-signed-out.patch（原工作树提交 6e1d6e9），明日先上",
-   "date": "2026-12-15"
+   "status": "fixed",
+   "commit": "d20083d 9699b07",
+   "reason": "12-16：补丁上线并在假 GoTrue 上验证（31 项）；附带修正另一标签退出与网关 401/403 误报",
+   "date": "2026-12-16"
   },
   {
    "fingerprint": "reset-redirect-ketikyuk-origin",
@@ -11317,55 +11317,55 @@
    "fingerprint": "sw-first-visit-list-not-offline",
    "title": "首访经词库链接（?lib=en-core）打开的词库文件在 SW 接管前取得，离线重载失败",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-15 审计 B2（截图 auditB/shots/serverdown_en-core.png）。本轮已达 12 个代码修复上限；明日修（SW 接管后补取当前词库，或 SW 首次激活时缓存已请求的 data 文件）",
-   "date": "2026-12-15"
+   "status": "fixed",
+   "commit": "dd542e3",
+   "reason": "12-16：SW 接管后补取已加载的词库文件；离线重载通过，zh-pinyin.json 仍不预缓存",
+   "date": "2026-12-16"
   },
   {
    "fingerprint": "words-zh-first-sense-trailing-de",
    "title": "words.json 342 行中文首义以「的」结尾（冷的、好的、自信的）",
    "priority": "释义",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-15 审计 B3：主人 12-14 规则（形容词首义不带的）。改 zh 即改中文学习者要输入的答案、需重生成拼音并过 zh 首义碰撞检查，且「好的」「真的」等本身是词，须两读者逐行定。明日",
-   "date": "2026-12-15"
+   "status": "fixed",
+   "commit": "2975de7 1115216",
+   "reason": "12-16：两读者 + 第三读者，334 行改；摩的/网约摩的保留；6 行无两位一致（operational、metropolitan、evolutionary、oceanic、sadistic、juridical）另立项",
+   "date": "2026-12-16"
   },
   {
    "fingerprint": "finish-buttons-overflow-320-en",
    "title": "320 宽英文界面完成卡两个按钮越出卡片边缘",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-15 审计 B4；代码修复上限",
-   "date": "2026-12-15"
+   "status": "fixed",
+   "commit": "0a97497",
+   "reason": "12-16：完成卡按钮列可收缩换行；四宽三语无溢出",
+   "date": "2026-12-16"
   },
   {
    "fingerprint": "status-line-clipped-320-id",
    "title": "320 宽印尼语界面状态行三行截断（PILIH HANZI UNTUK…）",
    "priority": "P3",
    "status": "deferred",
-   "commit": "",
-   "reason": "12-15 审计 B5",
-   "date": "2026-12-15"
+   "commit": "d72fcc0 31408f0",
+   "reason": "12-16：只在暂停时截断；隐藏计时的修复推翻样式表明文取舍，已回退。改用较短窄屏暂停提示",
+   "date": "2026-12-16"
   },
   {
    "fingerprint": "correction-label-wrap-768",
    "title": "768 宽 输入法 档 CORRECTION 标签与按钮分行",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-15 审计 B6",
-   "date": "2026-12-15"
+   "status": "fixed",
+   "commit": "856712d",
+   "reason": "12-16：≥641px 模式组整体换行",
+   "date": "2026-12-16"
   },
   {
    "fingerprint": "finish-time-label-lowercase",
    "title": "完成卡时间标签小写（time / waktu）与 Accuracy 不一致",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-15 审计 B7",
-   "date": "2026-12-15"
+   "status": "fixed",
+   "commit": "f551c62",
+   "reason": "12-16：Time / Waktu、Characters / Karakter",
+   "date": "2026-12-16"
   },
   {
    "fingerprint": "en-gloss-overlap-annotation-2026-12-15",
@@ -11373,8 +11373,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-15：均为正确释义与近义词相遇（value/worth、shop/store）。按主人「正确性优先于唯一性」上线；en 检查本为非 strict。日后可给较罕见词换更窄且仍正确的释义",
-   "date": "2026-12-15"
+   "reason": "12-15：均为正确释义与近义词相遇（value/worth、shop/store）。按主人「正确性优先于唯一性」上线；en 检查本为非 strict。日后可给较罕见词换更窄且仍正确的释义；12-16 又新增 98、扩大 58（同为正确性优先）",
+   "date": "2026-12-16"
   },
   {
    "fingerprint": "gloss-unresolved-2026-12-15",
@@ -11429,6 +11429,78 @@
    "commit": "8828303 98e9c03",
    "reason": "12-15：20 个（rick、kylie、chevy、fag、welch、andromeda、heller、tod 等），列入 build-en-dicts.py WITHDRAWN",
    "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "tab-peek-scored-and-left-mistakes",
+   "title": "TAB 偷看后打出的词算答对、写复习行并移出错词本（默写全隐藏，en/en 复现）",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "0057e1d",
+   "reason": "12-16 审计复现；偷看的词不写复习行、不移出错词本、不计答对与作答",
+   "date": "2026-12-16"
+  },
+  {
+   "fingerprint": "enter-copy-10-minutes-false",
+   "title": "ENTER 快捷键说明「10 分钟后进入间隔复习」与今日待复习立即计入不符",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "94ba7be",
+   "reason": "12-16 审计复现（Node + fake-indexeddb，三个时区）",
+   "date": "2026-12-16"
+  },
+  {
+   "fingerprint": "session-ended-false-positives",
+   "title": "被服务器登出提示：另一标签主动退出、网关 403/401 页被误判为密码已改",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "9699b07",
+   "reason": "12-16 假 GoTrue 复现并验证",
+   "date": "2026-12-16"
+  },
+  {
+   "fingerprint": "two-definitions-of-today",
+   "title": "每日目标/连续天数按午夜，复习按 04:00 日界：00:30 两者不一致",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-16 审计复现；统一会改变连续天数含义，需对照 12-14 规则再定",
+   "date": "2026-12-16"
+  },
+  {
+   "fingerprint": "finish-check-contrast-light",
+   "title": "浅色完成卡 ✓ 对比度 4.26:1（装饰图标）",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-16 扫屏；3:1 即可，暂不改",
+   "date": "2026-12-16"
+  },
+  {
+   "fingerprint": "id-next-chapter-arrow-orphan-320",
+   "title": "320 宽印尼语完成卡「Bab berikutnya →」箭头独占一行",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-16 扫屏",
+   "date": "2026-12-16"
+  },
+  {
+   "fingerprint": "gloss-unresolved-2026-12-16",
+   "title": "三位读者无两位一致：en-core 23 个字段、words.json 6 行「的」",
+   "priority": "释义",
+   "status": "deferred",
+   "commit": "",
+   "reason": "明细见 gloss-changes-2026-12-16.md 末节",
+   "date": "2026-12-16"
+  },
+  {
+   "fingerprint": "en-core-gloss-1300-2588",
+   "title": "en-core 1300–2588 释义（WordNet 罕见义、马来形式）",
+   "priority": "释义",
+   "status": "fixed",
+   "commit": "9e2f693 ae870c1",
+   "reason": "12-16：两读者 276 处 + 三取二 264 处；en-toefl 随池 14 行",
+   "date": "2026-12-16"
   }
  ]
 }
