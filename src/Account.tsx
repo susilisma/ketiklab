@@ -311,6 +311,9 @@ export function Account({ uiLang, name, onName }: {
       // also fires (cloud.ts finishes the pending sign-out at module load) in a race with this mount
       if (lastUid.current !== undefined) setNote("");
       lastUid.current = cur;
+      // a reset request still out (forgot) belongs to the sign-in form: its answer is not to land on the panel a
+      // sign-in by any route (this form, the reset card, another window, the stored session arriving late) brings
+      forgetSeq.current++;
       // busy too: a sync still running when another tab signed out kept the sign-in form's button on 处理中… and disabled
       // ...except the line that explains this very sign-out: a reset link whose session was revoked
       // (setNewPassword) drops the dead session, and the sign-in form that follows says why
@@ -497,8 +500,10 @@ export function Account({ uiLang, name, onName }: {
         (e3: unknown) => { if (late && forgetSeq.current === mine) { setMsg(""); setOldServerNote(false); setErr(humanError(e3, uiLang)); } });
       try { await withinSyncWait(req, AUTH_TIMED_OUT); }
       catch (e4: unknown) { if (e4 instanceof Error && e4.message === AUTH_TIMED_OUT) late = true; throw e4; }
-      sent();
+      // an answer in time is held to the same rule as a late one: a sign-in pressed meanwhile keeps its own line
+      if (forgetSeq.current === mine) sent();
     } catch (e2: unknown) {
+      if (forgetSeq.current !== mine) return;
       setMsg("");
       // GoTrue sends the mail inside this request, so one that has not answered within the wait may still send it, or
       // have sent it: "服务器没有响应" sent the learner to ask again at once, into the 60-second limit, or past it to a
@@ -518,6 +523,8 @@ export function Account({ uiLang, name, onName }: {
   async function redeemReset() {
     if (redeemBusy.current) return;
     redeemBusy.current = true;
+    // the press is the newest thing asked of this panel: a reset request still out keeps its answer to itself
+    forgetSeq.current++;
     setErr(""); setMsg(""); setRedeeming(true);
     let late = false;
     // the outcome hangs off the request itself and only the report of no answer off the capped wait, as the
@@ -529,7 +536,13 @@ export function Account({ uiLang, name, onName }: {
       // Spent, it takes down a dead link's line from before (an older mail's), as a recovery does. Gone (a sign-out
       // or another window took the link before the press reached GoTrue), nothing is known of it and nothing is said
       if (r !== "gone") setUrlErr(r === "dead" ? "otp_expired" : "");
-    }, (e2: unknown) => setErr(humanError(e2, uiLang))).finally(() => setResetPending(resetLinkPending()));
+    }, (e2: unknown) => setErr((e2 as { code?: string } | null)?.code === "reset_link_kept"
+      // nothing reached GoTrue (cloud.ts waited for this device's unfinished sign-out): the link is unused, and the
+      // mail's link opens it again — a reload may not keep it (cloud.ts resetShield)
+      ? T("服务器没有响应，链接还没有用掉。请稍后再点一次，或重新打开邮件里的链接。",
+          "Server tidak merespons; tautannya belum terpakai. Tekan lagi nanti, atau buka lagi tautan di email.",
+          "The server did not respond; the link is still unused. Press again later, or open the link in the email again.", uiLang)
+      : humanError(e2, uiLang))).finally(() => setResetPending(resetLinkPending()));
     try { await withinSyncWait(done, AUTH_TIMED_OUT); }
     catch (e3: unknown) { late = true; setErr(humanError(e3, uiLang)); }
     finally { redeemBusy.current = false; setRedeeming(false); }
@@ -788,7 +801,7 @@ export function Account({ uiLang, name, onName }: {
           </button>}
           {/* signOut() first pushes for up to 5 s: say so, and do not take a second press. Its first, synchronous step
               drops a reset link this tab holds, and the card goes with it now rather than at SIGNED_OUT, up to 20 s later */}
-          <button className="acct-btn ghost" disabled={busy} onClick={async () => { setErr(""); setBusy(true); setMsg(T("正在退出…", "Sedang keluar…", "Signing out…", uiLang)); try { const out = signOut(); setResetPending(resetLinkPending()); await out; } finally { setBusy(false); setMsg(""); } }}>
+          <button className="acct-btn ghost" disabled={busy || redeeming} onClick={async () => { setErr(""); setBusy(true); setMsg(T("正在退出…", "Sedang keluar…", "Signing out…", uiLang)); try { const out = signOut(); setResetPending(resetLinkPending()); await out; } finally { setBusy(false); setMsg(""); } }}>
             {T("退出登录", "Keluar", "Sign out", uiLang)}
           </button>
         </div>

@@ -154,7 +154,8 @@ export function redeemResetLink(): Promise<"spent" | "dead" | "gone"> {
     // nothing. Bounded, as signOut() bounds its own push; one that has not answered by then is reported as no
     // answer, with the link kept for a later press, rather than raced with the token
     const over = await Promise.race([outAtStart.then(() => true), new Promise<boolean>(r => setTimeout(() => r(false), 5000))]);
-    if (!over) throw new Error("server did not respond");
+    // its own code: nothing reached GoTrue, so the panel can say the link is unused (Account.tsx redeemReset)
+    if (!over) throw Object.assign(new Error("server did not respond"), { code: "reset_link_kept" });
     // read after the waits: a sign-out started during them took the link
     const token_hash = resetHash;
     if (!token_hash) return "gone";
@@ -207,7 +208,10 @@ export const withUser = (s: Session | null) => (s && s.user ? s : null);
 // A sign-out ends a reset link not used yet, as it ends a recovery: on a shared computer the next learner
 // must not find someone else's link one press away. Not the sign-outs this page's own start-up makes —
 // auth-js dropping a dead stored session, the unfinished sign-out finished below (outAtStart) — which
-// are older than a link this load brought, and would take it with them before its card ever showed
+// are older than a link this load brought, and would take it with them before its card ever showed.
+// A link kept from an earlier load of this tab is not shielded: the unfinished sign-out may be one asked
+// for in another tab that closed before it was done, and the link is not to outlive it. A reload after a
+// press reported as no answer (redeemResetLink) can therefore lose the link; the mail's link opens it again
 let resetShield = !!resetLanding;
 let initialSeen: () => void = () => {};
 const initialSession = new Promise<void>(resolve => { initialSeen = resolve; });
