@@ -11110,10 +11110,10 @@
    "fingerprint": "signup-mail-only-to-org-members",
    "title": "公众注册收不到确认邮件：Supabase 默认邮件服务只发给组织成员邮箱，且每小时 2 封",
    "priority": "P1",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "12-14 新后端接通后查明（Supabase 文档与后台 Rate Limits 页一致）：「Confirm email」默认开、未配自定义 SMTP，所以目前只有主人自己的邮箱能完成注册，其他邮箱在注册和重置密码时被拒（email_address_not_authorized）。两条路都是主人后台里的设置：关掉 Confirm email（注册立即可用，重置密码邮件仍发不出），或配置自定义 SMTP（注册确认与重置密码都可用）。已问主人，等回复；维护任务不要改代码绕过",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "5045edc",
+   "reason": "12-15 主人说「你自己评估然后做决定，不用问我」，决定先关「Confirm email」：内置邮件服务只给组织成员发信，开着确认邮件就等于除主人外没人能注册；自定义 SMTP 要主人的发信账号和密钥，不能替主人开。关掉的代价：注册时不验证邮箱归属（任何人可用别人的邮箱注册，但拿不到对方的任何数据；以后配好 SMTP 可以再打开，期间注册的账号保持已确认）；任何人都能拿到会话，所以同时给数据库加了行大小上限（见 progress-size-guard）。后台 Authentication → Sign In / Providers 只动了这一个开关并保存，/auth/v1/settings 回读 mailer_autoconfirm:true、disable_signup:false，匿名读两张表仍 401。客户端：重复注册现在返回 422 user_already_exists，表单原先停在「注册」下面说「直接登录即可」，5045edc 改为转到「登录」（Build check #177 成功 0 注解）。注册→同步→第二台设备恢复→登出→重复注册→忘记密码→密码错误，在本机仿真 GoTrue/PostgREST + 线上包上逐项跑过。重置密码邮件仍发不出，另记 password-reset-needs-smtp",
+   "date": "2026-12-15"
   },
   {
    "fingerprint": "backend-security-advisor-warnings",
@@ -11123,6 +11123,33 @@
    "commit": "27237c5",
    "reason": "12-14：三条都无法被实际利用（触发器函数与事件触发器函数不能在触发器之外调用），但常年挂着三条警告会淹没第四条。touch_updated_at 加 set search_path = ''；rls_auto_enable() 的 execute 从 public / anon / authenticated 收回（to_regprocedure 守卫，未勾该选项的项目照样能跑）。在 SQL 编辑器执行并回读：只有 owner 可执行，之后新建的表仍自动开启 RLS（探针表同脚本内删除），Advisor 0 错误 0 警告；整份 schema.sql 按现状又完整跑了一遍",
    "date": "2026-12-14"
+  },
+  {
+   "fingerprint": "profile-row-trigger-missing",
+   "title": "新账号没有 profiles 行：在已关联另一账号的设备上注册，表单里填的名字丢失，冲突卡片把账号称作「学习者」",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "2857718",
+   "reason": "12-15 本机仿真后端 + 线上包复现：设备已关联账号 A，注册 B（填名 Budi）→「这台设备上的学习记录属于另一个账号」卡片称 B 为「学习者」，点「合并进这个账号」后名字变空。根因：schema.sql 从未建 profiles 行，旧项目的触发器没写进仓库（git 历史里查不到 handle_new_user）。修复：public.handle_new_user() 在 auth.users 插入后建行（名字取注册元数据、截 24 字、on conflict do nothing），security definer + 空 search_path，收回 public/anon/authenticated 的 execute（回滚探针实测：没有 execute 权限触发器照样触发，函数以 postgres 身份运行），并补建旧账号的行。已在 SQL 编辑器执行（编辑器内容哈希与仓库文件一致）并回读：触发器在、只有 owner 可执行、策略与 RLS 不变、Security Advisor 重跑 0 错误 0 警告。回滚探针插入三个用户：profiles 行自动出现，名字分别为截到 24 字的长名、空、空；探针结束后用户/资料/进度都是 0 行。仿真里开触发器后，同一场景卡片显示 Budi，合并后保留 Budi",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "progress-size-guard",
+   "title": "关掉确认邮件后任何人都能拿到会话，数据库对单个账号能存多少没有上限",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "2857718",
+   "reason": "12-15 随关确认邮件一起做：progress.data 以 Postgres 文本计最多 800 万字符，profiles.name 最多 200 字符（check 约束，do 块里判重，可重复执行）。客户端自己的上限（FAV_BYTES、DAYS_MAX、LISTS_MAX、SETTING_CHARS）把一份记录压在 153 万字符以内（按上限逐项算出），重度学习者约 15 万，所以正常用户碰不到。回滚探针：800 万零 1 字符的记录被拒（check_violation），160 万字符的记录被接受，201 字符的名字被拒。被拒时界面显示「服务器出了点问题，请稍后再试。(23514)」，只有绕过客户端的人才会遇到",
+   "date": "2026-12-15"
+  },
+  {
+   "fingerprint": "password-reset-needs-smtp",
+   "title": "忘记密码的重置邮件发不到学习者：内置邮件服务只发给组织成员",
+   "priority": "P2",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "12-15：关掉确认邮件后注册已不需要邮件，但重置密码仍要发信。现在对已注册的非成员邮箱，界面会如实说「本站的发信服务还没开通，暂时无法向这个邮箱发邮件。」；对没注册过的邮箱，GoTrue 为防探测照常回 200，界面说「重置链接已发到…」（原有行为）。要修只能由主人在 Supabase 后台 Authentication → Emails → SMTP Settings 接一个自己的发信服务（例如 Resend / Brevo 的免费额度，需要主人的账号和密钥，我不能代填）。接好后可以把「Confirm email」重新打开，期间注册的账号保持已确认。维护任务不要改代码绕过",
+   "date": "2026-12-15"
   }
  ]
 }
