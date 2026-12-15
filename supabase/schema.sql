@@ -26,6 +26,13 @@
 --                          organisation's members, 2 messages an hour, until a custom SMTP
 --                          server is configured: every other address is refused with
 --                          email_address_not_authorized
+--   Authentication → Sign In / Providers → Email
+--                          "Confirm email" off (since 2026-12-15). With it on, a sign-up waited
+--                          for a confirmation mail the built-in server cannot deliver, so nobody
+--                          outside the organisation could register; now a sign-up returns a
+--                          session at once. A password-reset mail still needs a custom SMTP
+--                          server. Once one delivers mail, "Confirm email" can go back on: the
+--                          accounts made meanwhile stay confirmed.
 
 create table if not exists public.profiles (
   id          uuid primary key references auth.users (id) on delete cascade,
@@ -83,5 +90,46 @@ grant select, insert, update on public.progress to authenticated;
 do $$ begin
   if to_regprocedure('public.rls_auto_enable()') is not null then
     revoke execute on function public.rls_auto_enable() from public, anon, authenticated;
+  end if;
+end $$;
+
+-- Every account gets its profiles row when it is created, named as the sign-up form named it
+-- (signUp() in src/cloud.ts sends the name as user metadata). The account panel takes the
+-- account's name from this row: without it, a sign-up on a device linked to another account lost
+-- the name typed into the form, and the card for that device called the account 学习者.
+-- Security definer, because the auth server's own role has no grant on public.profiles; the search
+-- path is empty and every name qualified. Only the trigger calls it, so the execute grant goes
+-- (it is not checked when a trigger fires). Nothing in it can fail a sign-up: the name is cut to
+-- the 24 characters the field takes, and a row that already exists is left alone.
+create or replace function public.handle_new_user() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  insert into public.profiles (id, name)
+  values (new.id, left(coalesce(new.raw_user_meta_data ->> 'name', ''), 24))
+  on conflict (id) do nothing;
+  return new;
+end $$;
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
+
+drop trigger if exists on_auth_user_created on auth.users;
+create trigger on_auth_user_created after insert on auth.users
+  for each row execute function public.handle_new_user();
+
+-- accounts made before the trigger existed get their row as well
+insert into public.profiles (id, name)
+select id, left(coalesce(raw_user_meta_data ->> 'name', ''), 24) from auth.users
+on conflict (id) do nothing;
+
+-- With "Confirm email" off anybody can hold a session, so what one account stores is bounded. The
+-- client stays far below both bounds: its own caps (FAV_BYTES, DAYS_MAX, LISTS_MAX, SETTING_CHARS
+-- in src/cloud.ts) keep a progress blob under about 1.5 million characters as Postgres prints it,
+-- a heavy learner's (500 stars, four years of days) is about 150 thousand, and a name is cut to
+-- 24 characters (NAME_CHARS). One request can no longer write hundreds of megabytes.
+do $$ begin
+  if not exists (select 1 from pg_constraint where conrelid = 'public.progress'::regclass and conname = 'progress_data_size') then
+    alter table public.progress add constraint progress_data_size check (length(data::text) <= 8000000);
+  end if;
+  if not exists (select 1 from pg_constraint where conrelid = 'public.profiles'::regclass and conname = 'profiles_name_length') then
+    alter table public.profiles add constraint profiles_name_length check (length(name) <= 200);
   end if;
 end $$;
