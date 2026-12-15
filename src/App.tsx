@@ -744,6 +744,9 @@ export default function Home() {
   const autoAdvance = useRef(0);
   const readingAuto = useRef(0);
   const hadWrong = useRef(false);
+  // TAB showed the hidden answer on this word (dictation, or the 打拼音 rung's peek): the owner's rule is
+  // that a peek never scores, so the word that follows is neither a right answer nor a wrong one
+  const peeked = useRef(false);
   const dictCache = useRef(new Map<string, DictEntry[]>());
   // the 🌐 load in flight, so toggling the button off and on mid-load joins it
   // instead of fetching the same ten files a second time
@@ -836,7 +839,7 @@ export default function Home() {
   // strict-mode flash timers so neither can act on the word that replaced it, and
   // start its repetitions, reveal and slip count from zero — the [index] effect
   // does the same but only fires when the index actually changes
-  const resetWordRun = () => { autoAdvance.current++; finishing.current = false; carry.current = ""; dropPinyinCarry(); hadWrong.current = false; lapseRecorded.current = false; cancelFlash(); setLoopIx(0); setReveal(false); setMeaningPeek(false); setWrongCountWord(0); if (nextPos.current !== null) { nextPos.current = null; setJudged(n => n + 1); } };
+  const resetWordRun = () => { autoAdvance.current++; finishing.current = false; carry.current = ""; dropPinyinCarry(); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; cancelFlash(); setLoopIx(0); setReveal(false); setMeaningPeek(false); setWrongCountWord(0); if (nextPos.current !== null) { nextPos.current = null; setJudged(n => n + 1); } };
   // every path that starts a list from its first word: the chapter's tally, its finish
   // card and its clock start over too — choosing the list that is already open used to
   // reset the index alone, so the old finish card stayed up or the tally ran to 25 / 20
@@ -1559,7 +1562,7 @@ export default function Home() {
   // forgot the slip already noted on it — the word then finished as a clean pass, the finish card
   // said 0 错 and the accuracy rose while the 错词本 and the SRS held its lapse
   const sameWordMoved = useRef(false);
-  useLayoutEffect(() => { if (sameWordMoved.current) { sameWordMoved.current = false; return; } setWrongCountWord(0); setReveal(false); setMeaningPeek(false); setLoopIx(0); hadWrong.current = false; lapseRecorded.current = false; slipOn.current = ""; }, [index]);
+  useLayoutEffect(() => { if (sameWordMoved.current) { sameWordMoved.current = false; return; } setWrongCountWord(0); setReveal(false); setMeaningPeek(false); setLoopIx(0); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; slipOn.current = ""; }, [index]);
   useEffect(() => { try { localStorage.setItem("ketiklab-days", JSON.stringify(dayCounts)); } catch { /* ignore */ } }, [dayCounts]);
   // the class on <html> gives the body the dark background too (the rubber-band area
   // above and below the app on phones), and index.html sets it before the app mounts; the browser's bar follows
@@ -2608,20 +2611,23 @@ export default function Home() {
     const slipped = slipOn.current === wordId;
     const cleanRun = !hadWrong.current && !slipped;
     const lastRep = loopIx + 1 >= loopTimes;
+    // a peeked answer is no recall (the owner's rule: a TAB peek never scores): it promoted the word in
+    // the SRS, took it out of the 错词本 and counted as right. A slip on the word still counts as one
+    const peek = peeked.current;
     // one review per word, not per repetition: a slip on any repetition is the
     // lapse, logged by noteSlip the moment it happens (this is the fallback); a clean
     // answer counts once the loop is done. 认读 only shows the word, so it is not a
     // recall and schedules none.
     if (!cleanRun && !lapseRecorded.current && !slipped) { lapseRecorded.current = true; recordReview(wordId, false, undefined, legacyId).then(refreshSrs).catch(() => {}); }
-    else if (lastRep && cleanRun && !recognizeOnly) { const run = tomorrowRun.current; recordReview(wordId, true, undefined, legacyId).then(r => { noteScheduled(r, run); refreshSrs(); }).catch(() => {}); }
+    else if (lastRep && cleanRun && !recognizeOnly && !peek) { const run = tomorrowRun.current; recordReview(wordId, true, undefined, legacyId).then(r => { noteScheduled(r, run); refreshSrs(); }).catch(() => {}); }
     // a clean answer takes the word out of the 错词本 (the owner's review rule): entries were only ever
     // added, so a word answered right stayed listed and kept 开始复习 offering it. 认读 is no answer
-    if (lastRep && cleanRun && !recognizeOnly) setMistakes(m => m.includes(wordId) ? m.filter(k => k !== wordId) : m);
+    if (lastRep && cleanRun && !recognizeOnly && !peek) setMistakes(m => m.includes(wordId) ? m.filter(k => k !== wordId) : m);
     // ...nor is it an answer, so it counts toward nothing: not the answers right, the attempts (and so
     // the accuracy), the WPM, today's goal or the streak — twenty presses of SPACE met the daily goal.
     // A word missed on another rung and then only recognised keeps its miss as an attempt, as a skip
     // does: left out, a switch to 认读 would have wiped the miss from the accuracy
-    if (lastRep && !recognizeOnly) { setAttempts(n => n + 1); if (cleanRun) setCorrect(n => n + 1); setSessionWords(n => n + 1); bumpToday(); }
+    if (lastRep && !recognizeOnly) { if (!(peek && cleanRun)) setAttempts(n => n + 1); if (cleanRun && !peek) setCorrect(n => n + 1); setSessionWords(n => n + 1); bumpToday(); }
     else if (lastRep && !cleanRun) setAttempts(n => n + 1);
     // the position moves on now, as the timer will (the chapter's last word ends it: word 1, as
     // the finish card's write says); a review keeps no position, its write effect sits it out
@@ -2986,6 +2992,7 @@ export default function Home() {
     if (event.key === "Tab" && event.shiftKey) { leftByKey.current = true; setRunning(false); return; }
     if (event.key === "Tab") {
       event.preventDefault(); setReveal(true);
+      if (dictation !== "off" && !zhLadder) peeked.current = true;
       // held speech: the TAB that shows the pronunciation line also plays it, once per word
       if (holdSpeech && autoSpokenWord.current !== targetKey) { autoSpokenWord.current = targetKey; speak(targetWord, targetVoice); }
       return;
@@ -3646,6 +3653,7 @@ export default function Home() {
             onPass={() => { pausedByButton.current = false; leftByKey.current = false; if (finishing.current) return false; finishWord(); }}
             onSkip={skipWord}
             onMiss={() => { if (finishing.current || hadWrong.current) return; noteSlip(); setWrongCountWord(n => n + 1); }}
+            onPeek={() => { peeked.current = true; }}
             onSpeak={() => speak()}
             autoSpeak={autoSpeak}
             onLeave={() => { leftByKey.current = true; setRunning(false); }}

@@ -210,6 +210,8 @@ type Props = {
   // false when the skip was not taken (a bounced ENTER inside the App's 320 ms window)
   onSkip: () => boolean | void;
   onMiss: () => void;
+  // TAB showed the answer: the App scores the word as neither right nor wrong
+  onPeek?: () => void;
   onSpeak: () => void;
   // 自动朗读 in the settings: off, a pass on 打拼音 or 选汉字 does not read the word aloud (absent: on)
   autoSpeak?: boolean;
@@ -227,7 +229,7 @@ type Props = {
   isRunning?: () => boolean;
 };
 
-export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSkip, onMiss, onSpeak, autoSpeak = true, onLeave, onResume, canFocus, isRunning }: Props) {
+export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSkip, onMiss, onPeek, onSpeak, autoSpeak = true, onLeave, onResume, canFocus, isRunning }: Props) {
   const keptKey = `${step}\u0000${word}\u0000${plain}`;
   const [typed, setTyped] = useState(() => kept.key === keptKey ? kept.typed : "");
   const [wrong, setWrong] = useState(() => kept.key === keptKey ? kept.wrong : 0);
@@ -533,7 +535,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
         // TAB only shows the answer, as it does in the App's box at 输入法 and on Latin words: a peek is
         // never scored. It used to count as a miss here — an SRS lapse, a 错词本 entry and the word
         // graded wrong however it was then typed — and so started the clock as a wrong letter does
-        if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); setPeek(true); }
+        if (e.key === "Tab" && !e.shiftKey) { e.preventDefault(); setPeek(true); onPeek?.(); }
         // leaving the box is a pause: with running left true the header kept saying FOCUS MODE
         // and the clock went on counting seconds the learner was not typing — after Shift+TAB
         // too, which moved the focus out but left the clock running and the sidebar hidden,
