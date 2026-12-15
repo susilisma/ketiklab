@@ -111,6 +111,13 @@ usage, of Indonesian and of the card as a cue. Those glosses are our own.
 `indonesian.json` · `zh-pinyin.json` — 由本项目自行编写与生成。
 Authored and generated in-house.
 
+`indonesian.json` 2026-12-15 按主人 12-14 的规则撤下 261 个词头（两位读者独立判定一致）：人名、政党、机构、品牌、地名；重复全写形式的聊天缩写；有标准印尼语形式的英语词。KBBI 收录的印尼语拼写借词与 SIM、KTP 一类日常缩写保留。此文件不由脚本生成，撤下即从文件删除。
+On 2026-12-15, 261 headwords left `indonesian.json` under the owner's 2026-12-14 rule (two readers
+agreed on each): personal names, parties, institutions, brands and place names; chat abbreviations
+that duplicate their full form; English words that have a standard Indonesian form. KBBI loanwords in
+Indonesian spelling and everyday abbreviations such as SIM and KTP stay. No script generates this file,
+so a withdrawn row is simply removed.
+
 `zh-pinyin.json` 的拼音由 [pypinyin](https://github.com/mozillazg/python-pinyin)（MIT）生成，
 难度分级由 wordfreq（Apache-2.0）的中文词频得出。
 
