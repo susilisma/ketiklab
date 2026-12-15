@@ -21,8 +21,19 @@ async function fetchWithGatewayStatus(input: RequestInfo | URL, init?: RequestIn
   // GoTrue itself refused this device's refresh token (revoked by a password change or a sign-out of every
   // device elsewhere): the SIGNED_OUT auth-js raises for it, now or once the access token has run out, is the
   // server's doing and not the learner's (see sessionEnded below). Not a gateway's 429 or 5xx
-  if (url.includes("/auth/v1/token") && url.includes("grant_type=refresh_token") && [400, 401, 403].includes(res.status)) {
-    try { refusedToken = String(JSON.parse(String(init?.body)).refresh_token || ""); } catch { /* not ours to judge */ }
+  // ...and GoTrue's own answer only (JSON with its error_code): a WAF's 403 page or an API gateway's 401
+  // "Invalid API key" is no word on the password. Nor a refusal auth-js survives: with the access token still
+  // running it keeps the session (a refresh ahead of expiry), and the next SIGNED_OUT may be a sign-out asked
+  // for in another tab, which clears the sign-out mark before this tab hears of it
+  if (url.includes("/auth/v1/token") && url.includes("grant_type=refresh_token") && [400, 401, 403].includes(res.status)
+      && /json/i.test(res.headers.get("content-type") || "")) {
+    try {
+      const why = await res.clone().json() as { error_code?: unknown; error?: unknown };
+      const token = String(JSON.parse(String(init?.body)).refresh_token || "");
+      const stored = JSON.parse(localStorage.getItem(AUTH_STORE) || "null");
+      const kept = stored?.refresh_token === token && Number(stored.expires_at) * 1000 > Date.now();
+      if ((typeof why?.error_code === "string" || why?.error === "invalid_grant") && !kept) refusedToken = token;
+    } catch { /* not ours to judge */ }
   }
   if (!url.includes("/auth/v1/") || /json/i.test(res.headers.get("content-type") || "")) return res;
   return new Response(JSON.stringify({ msg: "gateway error " + res.status, error_code: String(res.status) }), {
