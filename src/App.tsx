@@ -3,7 +3,7 @@ import type { Lang, MeaningLang, Word, WordCategory, ReadingPiece, DictEntry, Di
 import { recordReview, getStats, getDueKeys, deleteRecords, renameRecords, resetAll, getAllRecords, restoreRecords, REVIEW_CAP, type SrsStats, type ReviewRecord } from "./srs";
 import { keyClick, errorBeep, successChime, setSoundProfile, initSoundPref, type SoundProfile } from "./sounds";
 import { Account } from "./Account";
-import { onAccountWanted, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
+import { onAccountWanted, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
 import { ZhSteps, ZH_STEPS, dropPinyinCarry, keptPinyinLetters, leftForControl, pinyinCarry, pinyinNext, resumeFocus, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
 // first Chinese senses that were re-glossed since topic words were keyed by the hanzi typed
 // (old sense → English headword): a hanzi-era row like zh:直走 names no current word, and
@@ -1281,22 +1281,51 @@ export default function Home() {
 
   // language preferences: restore on first load; show the setup modal on first visit and
   // whenever the learning language has no meaning language, chosen or defaulted
+  // A load that comes for a password reset (a reset mail's link, a recovery under way) holds the dialog back
+  // while the account panel is up: on a new device it opened over the reset card and the new-password form,
+  // in the browser's language, and the learner had to answer a question about practice before the one thing
+  // they came for. Nothing is written for it — not ketiklab-langs (written only on save), not
+  // ketiklab-langs-asked (nothing was asked) — and the dialog opens as usual once the learner leaves the panel
+  const langDeferred = useRef(false);
+  const langDeferredSawAccount = useRef(false);
   useEffect(() => {
+    const ask = () => { if (resetVisit()) langDeferred.current = true; else setShowLangSetup(true); };
     try {
       const saved = localStorage.getItem("ketiklab-langs");
       if (!saved) {
         // asked once and dismissed, and a meaning language can still be worked out: let them practise
         let asked = false;
         try { asked = localStorage.getItem("ketiklab-langs-asked") === "1"; } catch { /* ignore */ }
-        if (!asked || !defaultDef(uiLang, lang, browserTag())) setShowLangSetup(true);
+        if (!asked || !defaultDef(uiLang, lang, browserTag())) ask();
         return;
       }
       const { ui, learn, byLearn, v2 } = readLangs(saved);
       if (!v2) writeLangs(ui, learn, byLearn);
       setUiLang(ui); setLang(learn); setDefByLearn(byLearn);
+      if (!byLearn[learn] && !defaultDef(ui, learn, browserTag())) ask();
+    } catch { ask(); }
+  }, []);
+  // the held-back dialog, once the learner has been on the account panel and left it (a mail of the old kind
+  // lands on the learn view and is steered to the panel a moment later, so the first learn view does not count).
+  // Asked again from what is stored now: a choice saved in 设置 meanwhile answers it
+  useEffect(() => {
+    if (!langDeferred.current) return;
+    if (view === "account") { langDeferredSawAccount.current = true; return; }
+    if (!langDeferredSawAccount.current) return;
+    langDeferred.current = false;
+    try {
+      const saved = localStorage.getItem("ketiklab-langs");
+      if (!saved) {
+        let asked = false;
+        try { asked = localStorage.getItem("ketiklab-langs-asked") === "1"; } catch { /* ignore */ }
+        if (!asked || !defaultDef(uiLang, lang, browserTag())) setShowLangSetup(true);
+        return;
+      }
+      const { ui, learn, byLearn } = readLangs(saved);
       if (!byLearn[learn] && !defaultDef(ui, learn, browserTag())) setShowLangSetup(true);
     } catch { setShowLangSetup(true); }
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [view]);
 
   useEffect(() => { try { localStorage.setItem("ketiklab-state", JSON.stringify({ correct, attempts, mistakes })); } catch { /* ignore */ } }, [correct, attempts, mistakes]);
   // the clock belongs to the practice card: it pauses while another view is open

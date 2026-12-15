@@ -35,7 +35,7 @@ const ss = {
 // token on the first request: a mail scanner (Microsoft Safe Links and the like) opened the link
 // before the learner did, who then landed on #error=access_denied&error_code=otp_expired and could
 // never reset. The mail now carries the token's hash to this page instead — the dashboard's template
-// is {{ .SiteURL }}/?view=account&reset={{ .TokenHash }}, so the parameter's name is fixed on both
+// is {{ .SiteURL }}/?view=account&ui=<lang>&reset={{ .TokenHash }} (supabase/templates/), so the parameter's name is fixed on both
 // sides — and opening that spends nothing: the account panel offers one button, which a scanner never
 // presses, and the press redeems the hash (redeemResetLink). The hash is read here, before the client
 // is made and before App reads the address, kept in this tab's sessionStorage alone, and taken out of
@@ -147,6 +147,13 @@ function adoptRecovery(uid: string | undefined) {
   } catch { try { localStorage.removeItem(RECOVERY_LS); } catch { /* ignore */ } }
 }
 export function recoveryPending() { return recovery; }
+// This load is about a password reset: a reset link brought now (good or malformed) or kept by this tab, a
+// recovery this tab has under way, or a mail of the old kind landing with its tokens (#…&type=recovery).
+// App holds back its first-visit language dialog while the account panel shows for it: on a new device the
+// dialog opened over the reset card and the new-password form, which is all the learner came for
+const resetVisitAtLoad = resetLanding !== null || resetHash !== "" || recovery
+  || (() => { try { return new URLSearchParams(location.hash.slice(1)).get("type") === "recovery"; } catch { return false; } })();
+export function resetVisit() { return resetVisitAtLoad; }
 export function finishRecovery() { recovery = false; ss.set(RECOVERY_KEY, ""); try { localStorage.removeItem(RECOVERY_LS); } catch { /* ignore */ } }
 export async function updatePassword(password: string) {
   const { error } = await supabase.auth.updateUser({ password });
