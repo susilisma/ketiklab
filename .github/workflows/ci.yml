@@ -29,6 +29,9 @@ jobs:
           # npm packages, tsc and Vite run below: the token that can push is handed to
           # git in the last step instead of sitting in .git/config for all of them
           persist-credentials: false
+          # the whole history (about 15 MB): the overlap check below compares the
+          # libraries with the ones at the merge base of this branch and main
+          fetch-depth: 0
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -84,6 +87,34 @@ jobs:
       # a branch that broke it used to pass here and fail the deploy of main
       - name: Generate language landing pages, library pages and sitemap
         run: python3 scripts/build-seo-pages.py dist
+
+      # A Chinese card shows one meaning line and the learner types the word, so two zh
+      # cards may not share a leading gloss (the owner's rule): an overlap this branch adds
+      # to the zh libraries fails the check. In the en and id libraries an added overlap
+      # is annotated only. Each run compares with the libraries at the merge base of this
+      # branch and main, so a branch sees the overlaps it added and none of main's.
+      # Build and deploy runs the same check on every push to main.
+      - name: Check leading-gloss overlaps
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          base=$(git merge-base HEAD origin/main) || { echo "::error::no merge base with origin/main"; exit 1; }
+          if [ "$base" = "$(git rev-parse HEAD)" ]; then
+            # main already holds this commit (it was merged before this run checked out, or
+            # the run was started again later), so the merge base is the commit itself and
+            # the libraries would be compared with themselves. The tip this push replaced is
+            # the next best base; a new branch has none, and main's own run checks main.
+            if [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ] \
+               && git merge-base --is-ancestor "$BEFORE" HEAD 2>/dev/null; then
+              base=$BEFORE
+            else
+              echo "not checked here: main already holds $(git rev-parse --short HEAD), so the merge base is the commit itself, and this push names no earlier tip to compare with. Build and deploy checks every push to main."
+              exit 0
+            fi
+          fi
+          python3 scripts/check-gloss-collisions.py --check --annotate --base-ref "$base" --lang en
+          python3 scripts/check-gloss-collisions.py --check --annotate --base-ref "$base" --lang id
+          python3 scripts/check-gloss-collisions.py --check --annotate --base-ref "$base" --lang zh --strict
 
       - name: Commit the regenerated lockfile
         if: github.event_name == 'push'

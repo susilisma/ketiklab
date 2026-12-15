@@ -1,0 +1,6 @@
+{
+ "_comment": "Headwords taken out of the Chinese libraries by hand, each with the reason. build-zh-dicts.py leaves them out of the libraries and out of queue/zh-candidates.json, so a rebuild cannot bring them back. Withdrawing a word never moves another one across a band: the bands are cut first.",
+ "一点儿": "2026-12-11: the same card as 一点 (a little / sedikit), which zh-core already teaches",
+ "太阳光": "2026-12-11: the same card as 阳光 and 日光 (sunlight / sinar matahari), both in zh-plus",
+ "杀人者": "2026-12-11: the same card as 杀手 (killer / pembunuh) in zh-upper"
+}

@@ -1,11 +1,29 @@
 name: Rebuild Chinese word libraries
 
 # Regenerates public/data/zh-*.json (plus the pinyin ladder map and the
-# manifest) from openly-licensed sources. Run manually whenever
-# scripts/build-zh-dicts.py changes.
+# manifest) from openly-licensed sources, and queue/zh-candidates.json, the
+# words that wait to be read before they are published. Run it by hand after
+# any of these reaches main, none of which takes effect without it:
+#   - a candidate appended to a library file (it gets its usphone and its
+#     pinyin-map entry, and leaves the candidates),
+#   - a pin on a candidate, a withdrawal, a reading pinned in pinyin-fixes.json,
+#   - a change to scripts/build-zh-dicts.py.
+# The build stops before writing anything when what the libraries publish would
+# change. Mostly that is an edit made in a library file instead of where the
+# rebuild reads it (a gloss without its pin in zh-gloss-fixes.json, a reading not
+# in pinyin-fixes.json, a row deleted instead of withdrawn), which writing would
+# throw away: record it there. A pin or reading newly added for a published word
+# changes its line on purpose: write the same value into the library file too, or
+# tick "allow changes".
+# Nothing is pushed that makes two Chinese cards lead with the same gloss.
 
 on:
   workflow_dispatch:
+    inputs:
+      allow_changes:
+        description: "Allow changes to published lines (a pin changed on purpose)"
+        type: boolean
+        default: false
 
 # Read-only by default; the rebuild job asks for write because it pushes the libraries.
 permissions:
@@ -42,6 +60,8 @@ jobs:
           python -m wn download omw-cmn:1.4 || true
           python -m wn download omw-id:1.4 || true
       - name: Build and commit the libraries
+        env:
+          ALLOW: ${{ inputs.allow_changes && '--allow-changes' || '' }}
         run: |
           git config user.name "ketiklab-bot"
           git config user.email "bot@users.noreply.github.com"
@@ -49,10 +69,18 @@ jobs:
           # rebuilds on the new tip, because the manifest is merged into it, rather
           # than failing with the regenerated libraries thrown away.
           for attempt in 1 2 3 4 5; do
-            python scripts/build-zh-dicts.py
-            git add public/data
+            python scripts/build-zh-dicts.py $ALLOW
+            # the owner's rule: no two Chinese cards lead with the same gloss
+            python scripts/check-gloss-collisions.py --check --annotate --strict --lang zh --base-ref HEAD
+            git add public/data queue/zh-candidates.json
             git commit -m "chore(data): rebuild Chinese libraries from open sources" || echo "nothing to commit"
             git push && exit 0
+            # "allow changes" was given for the tip this run started from. Rebuilt on a new
+            # tip it would also overwrite library edits nobody has looked at, so stop
+            if [ -n "$ALLOW" ]; then
+              echo "::error title=main moved during the rebuild::the push was rejected, and allow changes covers only the tip this run started from; run the rebuild again"
+              exit 1
+            fi
             sleep $((attempt * 10))
             git fetch origin main
             git reset --hard origin/main

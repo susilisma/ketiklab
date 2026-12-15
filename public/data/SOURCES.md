@@ -64,11 +64,21 @@ single reading, covering 1979 of the 2100 entries; Indonesian glosses cover 1446
 
 `zh-core.json` · `zh-plus.json` · `zh-upper.json`
 
-生成部分由 `scripts/build-zh-dicts.py` 产出，可完整复现：按 wordfreq 的中文词频选词，释义经 ILI 在三个开放词网之间对齐；下述 738 个人工词条不出自词网，重建时由脚本原样保留。
+生成部分由 `scripts/build-zh-dicts.py` 产出，可完整复现：按 wordfreq 的中文词频选词，释义经 ILI 在三个开放词网之间对齐；下述 744 个人工词条不出自词网，重建时由脚本保留，只有读音按 pypinyin 和 `scripts/pinyin-fixes.json` 重新生成。
 The generated rows come from `scripts/build-zh-dicts.py` and are fully reproducible: headwords are
 selected by Chinese corpus frequency and the glosses are aligned across three open wordnets
-through ILI. The 738 hand-sourced rows described below have no wordnet source; a rebuild carries
-them over unchanged.
+through ILI. The 744 hand-sourced rows described below have no wordnet source; a rebuild carries
+them over, regenerating only their readings from pypinyin and `scripts/pinyin-fixes.json`.
+
+只发布词网中以该词为首的义项（omw-cmn 把同一义项的词按码位排序，约两万个多词义项里只有 24 个例外，为首与否几乎只是字形的先后）。
+只属于某个义项、尚未入库的词（2026-12-14 为 3,415 个）由同一脚本写入仓库根目录的
+`queue/zh-candidates.json`，来源与授权同下表，未经核对，不随站点发布。
+Only a sense the headword leads in the wordnet is published (omw-cmn lists a synset's lemmas in
+code-point order, all but 24 of the 19,969 synsets with more than one, so leading is almost
+always a matter of spelling). Words that only belong to a synset and are
+not yet in a library (3,415 on 2026-12-14) are written by the same script to
+`queue/zh-candidates.json` at the repository root, under the sources and licences in the table
+below; they are unreviewed and not part of the site.
 
 2026-12-07 起另有 738 个高频词条不是生成的：其中 650 个的英文与印尼语直接取自本站主题词汇中
 对齐好的同一个词，88 个（我们、知道、为什么 等生成器未覆盖的基础词）由两人独立撰写、第三人
@@ -77,6 +87,12 @@ Since 2026-12-07, 738 high-frequency rows are not generated: 650 take their Engl
 Indonesian from the aligned row the in-house topic collection already holds for the same
 word, and 88 basic words the generator never reached (我们, 知道, 为什么 …) were written
 twice independently and kept only where a third reader agreed. Those glosses are our own.
+
+2026-12-14 起再加 6 个（认为、成为、情况、真的、通过、所有）：两人独立撰写、第三人裁定，再由三人分别从
+汉语用法、印尼语和卡片提示三个角度反驳核查；释义自行编写。
+Six more were added on 2026-12-14 (认为, 成为, 情况, 真的, 通过, 所有): written twice
+independently, merged by a third reader, then challenged by three more from the side of Chinese
+usage, of Indonesian and of the card as a cue. Those glosses are our own.
 
 | 用途 | 来源 | 授权 |
 |---|---|---|
