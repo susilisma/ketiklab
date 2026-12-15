@@ -9,7 +9,8 @@
  * {
  *   "words":   [ ["en","id","zh","daily|business|indonesia|study","A1|A2|B1|B2?"], ...   // tuple form, no examples
  *              | {"en","id","zh","category","level","examples":{"en","id","zh"},"pinyin?","phonetic?","idSyllables?"} ],
- *   "readings":[ {"id","lang":"en|id|zh","title","author","era","genre","lines":[...],"note"}, ... ]
+ *   "readings":[ {"id","lang":"en|id|zh","title","author","era","genre","lines":[...],
+ *                 "trans":{"<each other lang>":[one line per source line]},"note"}, ... ]
  * }
  *
  * Operates on public/data/words.json and public/data/readings.json.
@@ -146,11 +147,18 @@ for (const raw of newReadings) {
   if (![id, lang, title, author, era, genre, note].every((x) => typeof x === "string" && x)) { skip.readings.push("empty-field"); continue; }
   if (!LANGS.has(lang)) { skip.readings.push("bad-lang"); continue; }
   if (!Array.isArray(lines) || lines.length < 2 || !lines.every((l) => typeof l === "string" && l)) { skip.readings.push("bad-lines"); continue; }
+  // every piece carries its translation into the two languages it is not written in, one line per
+  // source line (the reading view prints it under the line being typed): the append used to keep
+  // only the fields above, so a promoted piece reached the site with no translation at all
+  const others = [...LANGS].filter((l) => l !== lang);
+  const tr = raw.trans && typeof raw.trans === "object" && !Array.isArray(raw.trans) ? raw.trans : null;
+  const trans = tr ? Object.fromEntries(others.map((l) => [l, Array.isArray(tr[l]) ? tr[l].map(t) : tr[l]])) : null;
+  if (!trans || !others.every((l) => Array.isArray(trans[l]) && trans[l].length === lines.length && trans[l].every((x) => typeof x === "string" && x))) { skip.readings.push(`bad-trans: ${id}`); continue; }
   const ta = (title + "|" + author).toLowerCase();
   if (readIdSet.has(id) || readTA.has(ta)) { skip.readings.push(`dup-existing: ${id}`); continue; }
   if (bRid.has(id) || bRTA.has(ta)) { skip.readings.push(`dup-in-batch: ${id}`); continue; }
   bRid.add(id); bRTA.add(ta);
-  kept.readings.push({ id, lang, title, author, era, genre, lines, note });
+  kept.readings.push({ id, lang, title, author, era, genre, lines, trans, note });
 }
 
 if (!dryRun) {
