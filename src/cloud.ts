@@ -119,8 +119,35 @@ if (note || urlError || resetLanding) wantAccount();
 // sessionStorage as well, because linking this device to the account may reload.
 const RECOVERY_KEY = "ketiklab-recovery";
 let recovery = ss.get(RECOVERY_KEY) === "1";
+// ...and on the device, bound to the account and to a day: sessionStorage alone kept the recovery in the tab
+// that pressed the reset card, while the session it brought is in localStorage and so in every tab. That tab
+// closed before 保存新密码, every other tab (and every later one) was signed in with a password the learner did
+// not know and no form to set one; the signed-in card has no change-password entry, so the only way on was to
+// sign out and ask for another mail. Another tab, or this one reopened, takes the recovery up when it finds the
+// same account signed in (adoptRecovery, on INITIAL_SESSION). Nothing here grants more than the session does —
+// a session of that account could set its password anyway — and a sign-out, the save, 先不改 or another
+// account's link ends it on the device as it ends it in the tab. Not a synced or backed-up key
+const RECOVERY_LS = "ketiklab-recovery-uid";
+const RECOVERY_TTL_MS = 24 * 3600 * 1000;
+function keepRecovery(uid: string | undefined) {
+  try { if (uid) localStorage.setItem(RECOVERY_LS, JSON.stringify({ uid, until: Date.now() + RECOVERY_TTL_MS })); } catch { /* ignore */ }
+}
+function adoptRecovery(uid: string | undefined) {
+  if (recovery) return;
+  try {
+    const raw = localStorage.getItem(RECOVERY_LS);
+    if (!raw) return;
+    const v = JSON.parse(raw) as { uid?: unknown; until?: unknown } | null;
+    // another account's, or past its day: the account it named is no longer the one signed in here (one session per device)
+    if (!v || typeof v.uid !== "string" || typeof v.until !== "number" || v.until < Date.now() || v.uid !== uid) {
+      if (uid) localStorage.removeItem(RECOVERY_LS);
+      return;
+    }
+    recovery = true; ss.set(RECOVERY_KEY, "1");
+  } catch { try { localStorage.removeItem(RECOVERY_LS); } catch { /* ignore */ } }
+}
 export function recoveryPending() { return recovery; }
-export function finishRecovery() { recovery = false; ss.set(RECOVERY_KEY, ""); }
+export function finishRecovery() { recovery = false; ss.set(RECOVERY_KEY, ""); try { localStorage.removeItem(RECOVERY_LS); } catch { /* ignore */ } }
 export async function updatePassword(password: string) {
   const { error } = await supabase.auth.updateUser({ password });
   if (error) throw error;
@@ -219,10 +246,13 @@ supabase.auth.onAuthStateChange((event, s) => {
   session = withUser(s);
   // auth-js reports the stored session after the sign-outs of its own start-up
   if (event === "INITIAL_SESSION") initialSeen();
+  // a recovery begun in another tab, or in this one before it was closed, with its new password not saved yet
+  // (keepRecovery above). Not over a link this load brought: that link's own events decide
+  if (event === "INITIAL_SESSION" && s?.user && !fromLink) adoptRecovery(s.user.id);
   // a recovery under way, from this tab's button or from a link used in another window (auth-js tells every
   // window), is the newest the account has: a reset link this tab still holds is that one, spent, or an older one
   // that the newer mail voided. Kept, its card would come back once the new password was saved, one press from "已失效"
-  if (event === "PASSWORD_RECOVERY") { recovery = true; ss.set(RECOVERY_KEY, "1"); dropResetLink(); }
+  if (event === "PASSWORD_RECOVERY") { recovery = true; ss.set(RECOVERY_KEY, "1"); keepRecovery(s?.user?.id); dropResetLink(); }
   if (event === "SIGNED_IN" || event === "PASSWORD_RECOVERY") keepHash = false;
   // a sign-out from another tab ends a password recovery too, or the form stayed up
   // for the next, ordinary sign-in and the sync effect kept returning early

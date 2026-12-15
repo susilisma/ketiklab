@@ -284,6 +284,8 @@ export function Account({ uiLang, name, onName }: {
       setSession(withUser(s));
       // a recovery under way is the answer to a dead link shown before it: the line stood beside the new-password form
       if (e === "PASSWORD_RECOVERY") { setRecovering(true); setUrlErr(""); }
+      // a recovery another tab began (or this one, closed before the save) and cloud.ts took up for this account
+      if (e === "INITIAL_SESSION" && recoveryPending()) setRecovering(true);
       if (e === "SIGNED_OUT") setRecovering(false);
       // the new password was saved, here or in another window of the site (cloud.ts ends the recovery for both)
       if (e === "USER_UPDATED") { setRecovering(false); setNewPw(""); }
