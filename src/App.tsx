@@ -3516,7 +3516,7 @@ export default function Home() {
   const shortcutRows: [React.ReactNode, string][] = [
     [<kbd>{TX("任意键", "Tombol apa saja", "Any key", uiLang)}</kbd>, TX("开始或继续打字", "Mulai atau lanjut mengetik", "Start or continue typing", uiLang)],
     [<kbd>ESC</kbd>, TX("暂停，离开打字框", "Jeda dan keluar dari kotak ketik", "Pause and leave the typing box", uiLang)],
-    [<kbd>ENTER</kbd>, TX("跳过正在打的词：记为答错，10 分钟后进入间隔复习", "Lewati kata yang sedang diketik: dihitung salah, masuk Pengulangan Berjarak 10 menit lagi", "Skip the word you are typing: counted as missed, due in Spaced Review 10 minutes later", uiLang)],
+    [<kbd>ENTER</kbd>, TX("跳过正在打的词：记为答错，计入“今日待复习”", "Lewati kata yang sedang diketik: dihitung salah, masuk “Perlu diulang hari ini”", "Skip the word you are typing: counted as missed, added to “Due today”", uiLang)],
     [<kbd>TAB</kbd>, TX("按住：显示隐藏的答案、发音或释义", "Tahan: tampilkan jawaban, lafal, atau arti yang disembunyikan", "Hold: show a hidden answer, pronunciation or meaning", uiLang)],
     [<kbd>CTRL+SPACE</kbd>, TX("重听发音", "Dengar lafal lagi", "Hear the pronunciation again", uiLang)],
     ...(zhNeeded ? [
