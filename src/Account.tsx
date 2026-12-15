@@ -226,6 +226,8 @@ export function Account({ uiLang, name, onName }: {
   const [syncedAt, setSyncedAt] = useState("");
   const [typo, setTypo] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState("");
+  // the muted line under a reset request's message: the accounts of the first server are gone
+  const [oldServerNote, setOldServerNote] = useState(false);
   const [recovering, setRecovering] = useState(recoveryPending);
   const linkRevoked = useRef(false);
   const [newPw, setNewPw] = useState("");
@@ -407,7 +409,7 @@ export function Account({ uiLang, name, onName }: {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    setErr(""); setMsg(""); setBusy(true);
+    setErr(""); setMsg(""); setOldServerNote(false); setBusy(true);
     try {
       const addr = email.trim();
       if (mode === "up") {
@@ -460,14 +462,20 @@ export function Account({ uiLang, name, onName }: {
     // one request at a time: a double tap sent two and showed "sent" and "rate limited" together
     if (forgetting.current) return;
     forgetting.current = true;
-    setErr(""); setMsg("");
+    setErr(""); setMsg(""); setOldServerNote(false);
     try {
       if (!email.trim()) { setErr(T("先填邮箱。", "Isi email dulu.", "Enter your email first.", uiLang)); return; }
       const addr = email.trim();
       // the link has no busy face of its own: the wait used to show nothing at all
       setMsg(T("正在发送…", "Mengirim…", "Sending…", uiLang));
       await withinSyncWait(resetPassword(addr), AUTH_TIMED_OUT);
-      setMsg(T(`重置链接已发到 ${addr}。`, `Tautan reset sudah dikirim ke ${addr}.`, `A reset link went to ${addr}.`, uiLang));
+      // GoTrue answers 200 whether the address has an account or not (it tells nobody which addresses do), and
+      // every account of the first project is gone with it: "the reset link went to x" was said for addresses
+      // that got nothing. Said as what is known, and, muted under it, what to do when nothing comes
+      setMsg(T(`如果 ${addr} 有 KetikLab 账号，几分钟内会收到重置邮件（也看看垃圾邮件）。只有最新的一封有效。`,
+               `Kalau ${addr} punya akun KetikLab, email reset akan sampai dalam beberapa menit (cek juga folder spam). Hanya email terbaru yang berlaku.`,
+               `If ${addr} has a KetikLab account, a reset email will arrive within a few minutes (check spam too). Only the newest one works.`, uiLang));
+      setOldServerNote(true);
     } catch (e2: unknown) { setMsg(""); setErr(humanError(e2, uiLang)); }
     finally { forgetting.current = false; }
   }
@@ -800,6 +808,12 @@ export function Account({ uiLang, name, onName }: {
       <div role="status">
         {noteText && <p className="acct-ok">{noteText}</p>}
         {msg && <p className="acct-ok">{msg}</p>}
+        {/* the first server (frozen 2026-11-28) was replaced on 2026-12-14 with none of its accounts */}
+        {msg && oldServerNote && <p className="acct-note" style={{ marginTop: 6 }}>
+          {T("2026 年 12 月 14 日之前注册的账号在旧服务器上，已经没有了。用同一个邮箱重新注册即可，这台设备上的记录会存进新账号。",
+             "Akun yang dibuat sebelum 14 Desember 2026 ada di server lama dan sudah hilang. Daftar lagi dengan email yang sama; data di perangkat ini akan masuk ke akun baru.",
+             "Accounts made before 14 December 2026 were on the old server and are gone. Sign up again with the same address; this device's progress goes into the new account.", uiLang)}
+        </p>}
         {urlErr && <p className="acct-err">{linkError(urlErr, uiLang)}</p>}
         {err && <p className="acct-err">{err}</p>}
       </div>
