@@ -2,6 +2,7 @@
 # never generates them again; add one per line when you drop a row.
 abrupt
 aired
+although so
 amuse
 anil
 anna
