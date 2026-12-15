@@ -204,7 +204,10 @@ supabase.auth.onAuthStateChange((event, s) => {
   session = withUser(s);
   // auth-js reports the stored session after the sign-outs of its own start-up
   if (event === "INITIAL_SESSION") initialSeen();
-  if (event === "PASSWORD_RECOVERY") { recovery = true; ss.set(RECOVERY_KEY, "1"); }
+  // a recovery under way, from this tab's button or from a link used in another window (auth-js tells every
+  // window), is the newest the account has: a reset link this tab still holds is that one, spent, or an older one
+  // that the newer mail voided. Kept, its card would come back once the new password was saved, one press from "已失效"
+  if (event === "PASSWORD_RECOVERY") { recovery = true; ss.set(RECOVERY_KEY, "1"); dropResetLink(); }
   if (event === "SIGNED_IN" || event === "PASSWORD_RECOVERY") keepHash = false;
   // a sign-out from another tab ends a password recovery too, or the form stayed up
   // for the next, ordinary sign-in and the sync effect kept returning early
