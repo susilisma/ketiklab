@@ -16,8 +16,23 @@ export type ReviewRecord = {
 
 // Expanding intervals in DAYS. A wrong answer schedules a same-session retry.
 export const INTERVALS = [1, 2, 4, 7, 15, 30, 60, 120];
-const DAY = 24 * 60 * 60 * 1000;
 const RELAPSE_DELAY = 10 * 60 * 1000; // 10 minutes
+
+// The learner's day runs from 04:00 to 04:00 local time, so practice after midnight still
+// belongs to the evening before. A word scheduled N days on comes due at the start of that day
+// (04:00), not N×24 h after the answer: a word answered at 21:00 used to come due at 21:00 the
+// next evening, and the finish card's 明天 guessed from a 12–36 h window. setDate/setHours work
+// in local time, so a daylight-saving change keeps 04:00.
+export const DAY_START_HOUR = 4;
+export function dayBoundary(now = Date.now(), days = 0): number {
+  const d = new Date(now);
+  if (d.getHours() < DAY_START_HOUR) d.setDate(d.getDate() - 1);
+  d.setHours(DAY_START_HOUR, 0, 0, 0);
+  d.setDate(d.getDate() + days);
+  return d.getTime();
+}
+// the end of the learner's today (the next 04:00)
+export const endOfToday = (now = Date.now()) => dayBoundary(now, 1);
 
 // Rows written before keys carried a language ("apple" rather than "en:apple").
 // A hanzi key can only be Chinese and is renamed on upgrade; a Latin key may be
@@ -123,7 +138,7 @@ export async function recordReview(en: string, correct: boolean, now = Date.now(
     // here and in getStats but never in getDueKeys (the index sorts strings after numbers), so the
     // badge counted a word the session never found; the string was also written back untouched
     else if (existing && Number.isFinite(Number(existing.dueAt)) && Number(existing.dueAt) > now) { step = prevStep; dueAt = Number(existing.dueAt); kept = true; }
-    else { step = Math.min(prevStep + 1, INTERVALS.length - 1); dueAt = now + INTERVALS[step] * DAY; }
+    else { step = Math.min(prevStep + 1, INTERVALS.length - 1); dueAt = dayBoundary(now, INTERVALS[step]); }
     written = {
       en,
       step,

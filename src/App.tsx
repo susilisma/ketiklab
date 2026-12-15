@@ -1,6 +1,6 @@
 import { Fragment, cloneElement, isValidElement, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Lang, MeaningLang, Word, WordCategory, ReadingPiece, DictEntry, DictInfo, PracticeItem } from "./types";
-import { recordReview, getStats, getDueKeys, deleteRecords, renameRecords, resetAll, getAllRecords, restoreRecords, REVIEW_CAP, type SrsStats, type ReviewRecord } from "./srs";
+import { recordReview, getStats, getDueKeys, deleteRecords, renameRecords, resetAll, getAllRecords, restoreRecords, REVIEW_CAP, dayBoundary, endOfToday, type SrsStats, type ReviewRecord } from "./srs";
 import { keyClick, errorBeep, successChime, setSoundProfile, initSoundPref, type SoundProfile } from "./sounds";
 import { Account } from "./Account";
 import { onAccountWanted, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
@@ -1230,8 +1230,11 @@ export default function Home() {
   // (srs.ts), and a chapter retried straight after a clean run counted all 20 a second time
   const noteScheduled = (r: { dueAt: number; kept?: boolean } | null, run: number) => {
     if (!r || r.kept || run !== tomorrowRun.current) return;
-    const inHours = (r.dueAt - Date.now()) / 3600000;
-    if (inHours > 12 && inHours <= 36) setChTomorrow(n => n + 1);
+    // tomorrow is the learner's next day, 04:00 to 04:00 (srs.ts dayBoundary), the boundary the
+    // schedule itself uses: a 12–36 h window counted a word answered at 01:00 and due at 04:00 the
+    // same morning as "tomorrow" by one boundary and not by the other
+    const now = Date.now();
+    if (r.dueAt >= endOfToday(now) && r.dueAt < dayBoundary(now, 2)) setChTomorrow(n => n + 1);
   };
   // Rows come due while the app stays open (a lapse 10 minutes on, a PWA left open overnight)
   // and the counts used to move only after the next answer: the badge, the 到期 tile and
