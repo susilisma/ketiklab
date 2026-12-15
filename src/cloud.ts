@@ -131,22 +131,33 @@ export function resetLinkPending() { return resetHash !== ""; }
 function dropResetLink() { resetHash = ""; ss.set(RESET_KEY, ""); }
 // a second press while the first request is still out (its 15 s wait over) waits for the same answer:
 // two requests would spend the token with one and report the other as a dead link beside the new form
-let redeeming: Promise<"spent" | "dead"> | null = null;
+let redeeming: Promise<"spent" | "dead" | "gone"> | null = null;
 /** The reset link's button on the account panel. verifyOtp saves the session and announces
  *  PASSWORD_RECOVERY before it returns, so the recovery here and the panel's new-password form take
  *  over as for a link of the old kind, guards and all: the session came from a link, so a device
  *  linked to another account, or one where this account's password was never typed, keeps its records
  *  until the learner chooses. "dead": GoTrue no longer knows the token (otp_expired — used, past its
- *  hour, or voided by a newer mail) and the hash is dropped; spent, it is dropped too. Anything else
- *  (offline, a 5xx, a 429) is thrown with the hash kept for another press. */
-export function redeemResetLink(): Promise<"spent" | "dead"> {
-  return redeeming ??= (async (): Promise<"spent" | "dead"> => {
-    const token_hash = resetHash;
-    if (!token_hash) return "dead";
-    // the unfinished sign-out this page finishes at start-up (outAtStart below) goes first: answering after the
+ *  hour, or voided by a newer mail) and the hash is dropped; spent, it is dropped too. "gone": this tab
+ *  holds no link any more — a sign-out started meanwhile, or a recovery in another window, took it —
+ *  and nothing was asked of GoTrue: the link may well be good, and "已失效" would send the learner after
+ *  a new mail that voids it. Anything else (offline, a 5xx, a 429, the start-up sign-out not answering)
+ *  is thrown with the hash kept for another press. */
+export function redeemResetLink(): Promise<"spent" | "dead" | "gone"> {
+  return redeeming ??= (async (): Promise<"spent" | "dead" | "gone"> => {
+    if (!resetHash) return "gone";
+    // auth-js holds back the events raised while its start-up is under way and delivers them when it ends: a press
+    // during it saved the session and took the card down with no PASSWORD_RECOVERY yet, so no form until later.
+    // The start-up goes first, and the event comes before verifyOtp returns, as said above
+    await supabase.auth.initialize();
+    // the unfinished sign-out this page finishes at start-up (outAtStart below) goes first too: answering after the
     // redeemed session was saved, it would take that session with it, and the one token would be spent for
-    // nothing. Bounded, as signOut() bounds its own push: a revocation that never answers holds nobody here
-    await Promise.race([outAtStart, new Promise(r => setTimeout(r, 5000))]);
+    // nothing. Bounded, as signOut() bounds its own push; one that has not answered by then is reported as no
+    // answer, with the link kept for a later press, rather than raced with the token
+    const over = await Promise.race([outAtStart.then(() => true), new Promise<boolean>(r => setTimeout(() => r(false), 5000))]);
+    if (!over) throw new Error("server did not respond");
+    // read after the waits: a sign-out started during them took the link
+    const token_hash = resetHash;
+    if (!token_hash) return "gone";
     const { error } = await supabase.auth.verifyOtp({ token_hash, type: "recovery" });
     // a gateway's own 403 page carries its status as its code (fetchWithGatewayStatus): that link may still be good
     if (error && (error.code === "otp_expired" || (!error.code && error.status === 403))) { dropResetLink(); return "dead"; }

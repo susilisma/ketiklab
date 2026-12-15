@@ -245,6 +245,8 @@ export function Account({ uiLang, name, onName }: {
   const [urlErr, setUrlErr] = useState("");
   const lastUid = useRef<string | undefined>(undefined);
   const forgetting = useRef(false);
+  // the latest reset request of this panel (forgot): a late answer to an earlier one, or to one a sign-in has passed, says nothing
+  const forgetSeq = useRef(0);
   // a first link whose read failed or never answered left the device unlinked, and autoPush never
   // links a device on its own: it is tried again when the connection comes back (or on the next visit)
   const linkFailed = useRef(false);
@@ -413,6 +415,8 @@ export function Account({ uiLang, name, onName }: {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    // a reset request still out (forgot) answers into whatever this brings, not over it
+    forgetSeq.current++;
     setErr(""); setMsg(""); setOldServerNote(false); setBusy(true);
     try {
       const addr = email.trim();
@@ -466,21 +470,34 @@ export function Account({ uiLang, name, onName }: {
     // one request at a time: a double tap sent two and showed "sent" and "rate limited" together
     if (forgetting.current) return;
     forgetting.current = true;
+    const mine = ++forgetSeq.current;
     // the dead-link line goes too: a new request is the remedy it names, and it stood under the reply to that request
     setErr(""); setMsg(""); setOldServerNote(false); setUrlErr("");
     try {
       if (!email.trim()) { setErr(T("先填邮箱。", "Isi email dulu.", "Enter your email first.", uiLang)); return; }
       const addr = email.trim();
-      // the link has no busy face of its own: the wait used to show nothing at all
-      setMsg(T("正在发送…", "Mengirim…", "Sending…", uiLang));
-      await withinSyncWait(resetPassword(addr), AUTH_TIMED_OUT);
       // GoTrue answers 200 whether the address has an account or not (it tells nobody which addresses do), and
       // every account of the first project is gone with it: "the reset link went to x" was said for addresses
       // that got nothing. Said as what is known, and, muted under it, what to do when nothing comes
-      setMsg(T(`如果 ${addr} 有 KetikLab 账号，几分钟内会收到重置邮件（也看看垃圾邮件）。只有最新的一封有效。`,
-               `Kalau ${addr} punya akun KetikLab, email reset akan sampai dalam beberapa menit (cek juga folder spam). Hanya email terbaru yang berlaku.`,
-               `If ${addr} has a KetikLab account, a reset email will arrive within a few minutes (check spam too). Only the newest one works.`, uiLang));
-      setOldServerNote(true);
+      const sent = () => {
+        setErr("");
+        setMsg(T(`如果 ${addr} 有 KetikLab 账号，几分钟内会收到重置邮件（也看看垃圾邮件）。只有最新的一封有效。`,
+                 `Kalau ${addr} punya akun KetikLab, email reset akan sampai dalam beberapa menit (cek juga folder spam). Hanya email terbaru yang berlaku.`,
+                 `If ${addr} has a KetikLab account, a reset email will arrive within a few minutes (check spam too). Only the newest one works.`, uiLang));
+        setOldServerNote(true);
+      };
+      // the link has no busy face of its own: the wait used to show nothing at all
+      setMsg(T("正在发送…", "Mengirim…", "Sending…", uiLang));
+      const req = resetPassword(addr);
+      // GoTrue sends the mail inside this request, so its answer still counts after the wait below has given up on it:
+      // a late 200 brings the reply above in place of "may still arrive", and a late refusal (the mail server's, say)
+      // takes that promise back. Only while no newer request or sign-in has been made on this panel
+      let late = false;
+      req.then(() => { if (late && forgetSeq.current === mine) sent(); },
+        (e3: unknown) => { if (late && forgetSeq.current === mine) { setMsg(""); setOldServerNote(false); setErr(humanError(e3, uiLang)); } });
+      try { await withinSyncWait(req, AUTH_TIMED_OUT); }
+      catch (e4: unknown) { if (e4 instanceof Error && e4.message === AUTH_TIMED_OUT) late = true; throw e4; }
+      sent();
     } catch (e2: unknown) {
       setMsg("");
       // GoTrue sends the mail inside this request, so one that has not answered within the wait may still send it, or
@@ -509,8 +526,9 @@ export function Account({ uiLang, name, onName }: {
     const done = redeemResetLink().then(r => {
       if (late) setErr("");
       // used, past its hour, or voided by a newer mail: the dead link's own sentence (cloud.ts dropped the hash).
-      // Spent, it takes down a dead link's line from before (an older mail's), as a recovery does
-      setUrlErr(r === "dead" ? "otp_expired" : "");
+      // Spent, it takes down a dead link's line from before (an older mail's), as a recovery does. Gone (a sign-out
+      // or another window took the link before the press reached GoTrue), nothing is known of it and nothing is said
+      if (r !== "gone") setUrlErr(r === "dead" ? "otp_expired" : "");
     }, (e2: unknown) => setErr(humanError(e2, uiLang))).finally(() => setResetPending(resetLinkPending()));
     try { await withinSyncWait(done, AUTH_TIMED_OUT); }
     catch (e3: unknown) { late = true; setErr(humanError(e3, uiLang)); }
@@ -652,7 +670,7 @@ export function Account({ uiLang, name, onName }: {
     <p>{T("你打开了一封重置密码邮件里的链接。点下面的按钮继续，然后设置新密码。",
           "Kamu membuka tautan dari email reset kata sandi. Tekan tombol di bawah untuk lanjut, lalu buat kata sandi baru.",
           "You opened the link from a password-reset email. Press the button below to continue, then set a new password.", uiLang)}</p>
-    <button className="acct-btn primary" type="button" onClick={redeemReset} disabled={redeeming}>
+    <button className="acct-btn primary" type="button" onClick={redeemReset} disabled={redeeming || busy}>
       {redeeming ? T("处理中…", "Memproses…", "Working…", uiLang) : T("继续重置密码", "Lanjutkan reset kata sandi", "Continue to reset password", uiLang)}
     </button>
   </div>;
@@ -768,8 +786,9 @@ export function Account({ uiLang, name, onName }: {
           {!foreign && <button className="acct-btn" onClick={pushNow} disabled={busy}>
             {T("立即同步", "Sinkronkan sekarang", "Sync now", uiLang)}
           </button>}
-          {/* signOut() first pushes for up to 5 s: say so, and do not take a second press */}
-          <button className="acct-btn ghost" disabled={busy} onClick={async () => { setErr(""); setBusy(true); setMsg(T("正在退出…", "Sedang keluar…", "Signing out…", uiLang)); try { await signOut(); } finally { setBusy(false); setMsg(""); } }}>
+          {/* signOut() first pushes for up to 5 s: say so, and do not take a second press. Its first, synchronous step
+              drops a reset link this tab holds, and the card goes with it now rather than at SIGNED_OUT, up to 20 s later */}
+          <button className="acct-btn ghost" disabled={busy} onClick={async () => { setErr(""); setBusy(true); setMsg(T("正在退出…", "Sedang keluar…", "Signing out…", uiLang)); try { const out = signOut(); setResetPending(resetLinkPending()); await out; } finally { setBusy(false); setMsg(""); } }}>
             {T("退出登录", "Keluar", "Sign out", uiLang)}
           </button>
         </div>
