@@ -280,7 +280,8 @@ export function Account({ uiLang, name, onName }: {
     const { data } = supabase.auth.onAuthStateChange((e, s) => {
       if (!alive) return;
       setSession(withUser(s));
-      if (e === "PASSWORD_RECOVERY") setRecovering(true);
+      // a recovery under way is the answer to a dead link shown before it: the line stood beside the new-password form
+      if (e === "PASSWORD_RECOVERY") { setRecovering(true); setUrlErr(""); }
       if (e === "SIGNED_OUT") setRecovering(false);
       // the new password was saved, here or in another window of the site (cloud.ts ends the recovery for both)
       if (e === "USER_UPDATED") { setRecovering(false); setNewPw(""); }
@@ -464,7 +465,8 @@ export function Account({ uiLang, name, onName }: {
     // one request at a time: a double tap sent two and showed "sent" and "rate limited" together
     if (forgetting.current) return;
     forgetting.current = true;
-    setErr(""); setMsg(""); setOldServerNote(false);
+    // the dead-link line goes too: a new request is the remedy it names, and it stood under the reply to that request
+    setErr(""); setMsg(""); setOldServerNote(false); setUrlErr("");
     try {
       if (!email.trim()) { setErr(T("先填邮箱。", "Isi email dulu.", "Enter your email first.", uiLang)); return; }
       const addr = email.trim();
@@ -505,8 +507,9 @@ export function Account({ uiLang, name, onName }: {
     // report down with it
     const done = redeemResetLink().then(r => {
       if (late) setErr("");
-      // used, past its hour, or voided by a newer mail: the dead link's own sentence (cloud.ts dropped the hash)
-      if (r === "dead") setUrlErr("otp_expired");
+      // used, past its hour, or voided by a newer mail: the dead link's own sentence (cloud.ts dropped the hash).
+      // Spent, it takes down a dead link's line from before (an older mail's), as a recovery does
+      setUrlErr(r === "dead" ? "otp_expired" : "");
     }, (e2: unknown) => setErr(humanError(e2, uiLang))).finally(() => setResetPending(resetLinkPending()));
     try { await withinSyncWait(done, AUTH_TIMED_OUT); }
     catch (e3: unknown) { late = true; setErr(humanError(e3, uiLang)); }
