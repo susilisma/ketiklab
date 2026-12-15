@@ -4501,14 +4501,14 @@
   },
   "bow": {
    "trans": [
-    "弓",
-    "鞠躬"
+    "鞠躬",
+    "低头"
    ],
    "idtrans": [
-    "busur",
-    "membungkuk"
+    "membungkuk",
+    "menunduk"
    ],
-   "def": "a weapon for shooting arrows; also to bend the head or body forward in respect"
+   "def": "to bend the head or body forward in respect"
   },
   "craft": {
    "trans": [
@@ -11446,7 +11446,11 @@
     "terdefinisi",
     "jelas"
    ],
-   "def": "having its meaning, limits or outline stated or marked clearly"
+   "def": "having its meaning, limits or outline stated or marked clearly",
+   "trans": [
+    "明确",
+    "轮廓分明"
+   ]
   },
   "excuse": {
    "idtrans": [
@@ -14418,9 +14422,10 @@
   "assumed": {
    "trans": [
     "假定",
-    "认为",
-    "承担"
-   ]
+    "假设",
+    "设想"
+   ],
+   "def": "supposed or taken to be true without proof"
   },
   "need": {
    "trans": [
@@ -15506,6 +15511,13 @@
     "目标",
     "靶子"
    ]
+  },
+  "miller": {
+   "trans": [
+    "磨坊主",
+    "磨坊工人"
+   ],
+   "def": "a person who owns or operates a mill"
   }
  },
  "en-plus": {
@@ -40946,8 +40958,8 @@
   },
   "cretaceous": {
    "trans": [
-    "白垩纪的",
-    "白垩质的"
+    "白垩纪",
+    "白垩质"
    ],
    "def": "relating to the Cretaceous period"
   },
@@ -42953,14 +42965,82 @@
   },
   "singleton": {
    "trans": [
-    "单个",
-    "单身者"
+    "单个"
    ]
   },
   "turd": {
    "idtrans": [
     "tahi",
     "kotoran"
+   ]
+  },
+  "rpm": {
+   "idtrans": [
+    "putaran per menit"
+   ]
+  },
+  "psi": {
+   "trans": [
+    "磅每平方英寸"
+   ],
+   "def": "pounds per square inch, a unit of pressure",
+   "usphone": "ˌpiɛsˈaɪ"
+  },
+  "frenzy": {
+   "idtrans": [
+    "kegilaan",
+    "histeria"
+   ]
+  },
+  "seeming": {
+   "trans": [
+    "表面上",
+    "貌似",
+    "似乎"
+   ],
+   "idtrans": [
+    "semu"
+   ]
+  },
+  "evergreen": {
+   "idtrans": [
+    "tumbuhan malar hijau"
+   ]
+  },
+  "lux": {
+   "def": "a unit of illumination equal to one lumen per square meter"
+  },
+  "rem": {
+   "def": "a unit of radiation dose absorbed by human tissue"
+  },
+  "dal": {
+   "trans": [
+    "扁豆",
+    "豆糊"
+   ],
+   "idtrans": [
+    "kacang lentil"
+   ],
+   "def": "split lentils or pulses, or a dish made from them",
+   "usphone": "dˈɑl"
+  },
+  "mrna": {
+   "usphone": "ˌɛmˌɑrɛnˈeɪ"
+  },
+  "lei": {
+   "trans": [
+    "花环"
+   ],
+   "idtrans": [
+    "kalung bunga"
+   ],
+   "def": "a Hawaiian garland of flowers worn around the neck"
+  },
+  "discretionary": {
+   "trans": [
+    "可自由支配",
+    "酌情决定",
+    "任意"
    ]
   }
  },
@@ -51109,9 +51189,14 @@
   "persona": {
    "idtrans": [
     "persona",
-    "peran",
-    "tokoh"
-   ]
+    "peran"
+   ],
+   "trans": [
+    "人格面具",
+    "形象",
+    "角色"
+   ],
+   "def": "the image or character a person presents to others"
   },
   "poetic": {
    "idtrans": [
@@ -51414,14 +51499,14 @@
   },
   "proprietary": {
    "idtrans": [
-    "hak milik",
-    "kepemilikan",
     "berpemilik"
    ],
    "trans": [
-    "专有的",
-    "专利的"
-   ]
+    "专有",
+    "专利",
+    "私有"
+   ],
+   "def": "owned and controlled by a particular company or person"
   },
   "prostate": {
    "idtrans": [
@@ -52497,7 +52582,11 @@
   "barker": {
    "trans": [
     "招揽顾客的人"
-   ]
+   ],
+   "idtrans": [
+    "penarik pelanggan"
+   ],
+   "def": "a person who shouts to attract customers to a show"
   },
   "billing": {
    "idtrans": [
@@ -52574,7 +52663,11 @@
     "迷恋",
     "恋物癖",
     "物神"
-   ]
+   ],
+   "idtrans": [
+    "obsesi"
+   ],
+   "def": "an excessive or irrational devotion to something"
   },
   "happiest": {
    "idtrans": [
@@ -54534,6 +54627,73 @@
     "perjuangan",
     "berjuang"
    ]
+  },
+  "das": {
+   "trans": [
+    "蹄兔"
+   ],
+   "def": "a small African mammal; the hyrax"
+  },
+  "insecure": {
+   "idtrans": [
+    "tidak percaya diri"
+   ],
+   "def": "lacking confidence; anxious and unsure of oneself",
+   "usphone": "ˌɪnsɪkjˈʊr",
+   "trans": [
+    "没有安全感",
+    "不自信"
+   ]
+  },
+  "brow": {
+   "trans": [
+    "额头"
+   ],
+   "idtrans": [
+    "dahi",
+    "kening"
+   ]
+  },
+  "concluding": {
+   "trans": [
+    "最后",
+    "结尾"
+   ],
+   "idtrans": [
+    "penutup",
+    "terakhir",
+    "akhir"
+   ]
+  },
+  "dolly": {
+   "idtrans": [
+    "troli",
+    "kereta dorong"
+   ],
+   "def": "a small wheeled platform for moving heavy loads",
+   "trans": [
+    "小推车",
+    "手推车"
+   ]
+  },
+  "sawyer": {
+   "trans": [
+    "锯木工",
+    "锯工"
+   ],
+   "idtrans": [
+    "penggergaji"
+   ],
+   "def": "a person who saws timber for a living"
+  },
+  "adobe": {
+   "trans": [
+    "土坯"
+   ],
+   "idtrans": [
+    "bata mentah"
+   ],
+   "def": "sun-dried brick made of clay and straw"
   }
  },
  "en-toefl": {
@@ -55483,6 +55643,21 @@
   "count": {
    "idtrans": [
     "jumlah"
+   ]
+  },
+  "evergreen": {
+   "idtrans": [
+    "tumbuhan malar hijau"
+   ]
+  },
+  "bow": {
+   "trans": [
+    "鞠躬",
+    "低头"
+   ],
+   "idtrans": [
+    "membungkuk",
+    "menunduk"
    ]
   }
  },
