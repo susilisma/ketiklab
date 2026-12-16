@@ -2653,7 +2653,7 @@ export default function Home() {
       setTyped(""); setLoopIx(0);
       const wasWrong = hadWrong.current || slipOn.current === wordId;
       hadWrong.current = false; lapseRecorded.current = false; slipOn.current = "";
-      advanceOrFinishChapter(wasWrong, wasWrong || !recognizeOnly);
+      advanceOrFinishChapter(wasWrong, wasWrong || (!recognizeOnly && !peek));
     }, 320);
   }
   function toggleFav() {
