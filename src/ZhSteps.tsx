@@ -270,6 +270,9 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
   const autoFocus = useRef(false);
   // a Chinese input method composing in the pinyin box (see onChange below)
   const composing = useRef(false);
+  // the word was completed inside a composition: it passes on compositionend, not under the open IME
+  const passOnCommit = useRef(false);
+  useEffect(() => { passOnCommit.current = false; }, [word, step]);
   useEffect(() => { if (step === "pinyin" && active) setTimeout(() => { if (canFocus?.() ?? true) { autoFocus.current = true; box.current?.focus(); autoFocus.current = false; } }, 20); }, [step, word, active]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const grade = (value: string) => {
@@ -285,7 +288,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
       // only the chime, so a learner with the sound on heard nothing until the word passed
       if (v.length > typed.length) keyClick();
       setTyped(v);
-      if (v.length === target.length && v.length > 0) { if (autoSpeak) onSpeak(); end(onPass); }
+      if (v.length === target.length && v.length > 0) { if (composing.current) { passOnCommit.current = true; return; } if (autoSpeak) onSpeak(); end(onPass); }
     } else {
       errorBeep();
       onMiss();
@@ -521,7 +524,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
         grade(e.target.value);
       }}
       onCompositionStart={() => { composing.current = true; }}
-      onCompositionEnd={e => { composing.current = false; if (e.currentTarget.value !== typed) e.currentTarget.value = typed; }}
+      onCompositionEnd={e => { composing.current = false; if (e.currentTarget.value !== typed) e.currentTarget.value = typed; if (passOnCommit.current) { passOnCommit.current = false; if (autoSpeak) onSpeak(); end(onPass); } }}
       onKeyDown={e => {
         // a key that reaches the box while an IME is composing (isComposing, or the "Process" key
         // with code 229 that Chromium sends in its place) belongs to the IME: a learner who left
