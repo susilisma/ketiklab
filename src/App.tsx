@@ -2319,8 +2319,11 @@ export default function Home() {
     if (dictation === "vowel") return practiceLang === "zh" ? i === 0 && targetWord.length > 1 : !"aeiouAEIOU".includes(targetWord[i]);
     return seededVisible(i);
   }
+  // the learner's day runs 04:00 to 04:00, the day the SRS keeps (srs.ts dayBoundary): counted
+  // from midnight, a word typed at 00:30 met a new day's goal while 今日待复习 still showed
+  // yesterday's words due and the streak's day had already turned
   function todayStr(offset = 0): string {
-    const d = new Date(); d.setDate(d.getDate() - offset);
+    const d = new Date(dayBoundary(Date.now(), -offset));
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   }
   let streakDays = 0;
@@ -2329,7 +2332,7 @@ export default function Home() {
     while ((dayCounts[todayStr(off)] || 0) > 0) { streakDays++; off++; }
   }
   const last7 = Array.from({ length: 7 }, (_, k) => {
-    const off = 6 - k; const d = new Date(); d.setDate(d.getDate() - off);
+    const off = 6 - k; const d = new Date(dayBoundary(Date.now(), -off));
     return { label: DAY_LETTERS[uiLang][d.getDay()], count: dayCounts[todayStr(off)] || 0 };
   });
   const last7max = Math.max(1, ...last7.map(x => x.count));
