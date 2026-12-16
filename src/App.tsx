@@ -3726,8 +3726,8 @@ export default function Home() {
             {/* the primary button has the focus when the card comes up, so ENTER presses it: its keycap says so
                 where there is a keyboard (globals.css). The key's name is the one the hints print in all three
                 languages (ENTER 跳过 / ENTER untuk melewati / ENTER to skip); the button's name stays its label */}
-            {reviewKeys ? <button className="go" onClick={exitReview}>{t.exitReview} →<kbd className="keycap" aria-hidden="true">Enter</kbd></button>
-              : <button className="go" onClick={nextChapter}>{uiLang === "zh" ? "下一章" : uiLang === "id" ? "Bab berikutnya" : "Next chapter"} →<kbd className="keycap" aria-hidden="true">Enter</kbd></button>}
+            {reviewKeys ? <button className="go" onClick={exitReview}>{t.exitReview}{"\u00a0"}→<kbd className="keycap" aria-hidden="true">Enter</kbd></button>
+              : <button className="go" onClick={nextChapter}>{uiLang === "zh" ? "下一章" : uiLang === "id" ? "Bab berikutnya" : "Next chapter"}{/* a no-break space: at 320px "Bab berikutnya" took the button's two lines and left the arrow alone on a third */"\u00a0"}→<kbd className="keycap" aria-hidden="true">Enter</kbd></button>}
           </div>
         </div>}
         <div className="metrics">
