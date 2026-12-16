@@ -3652,7 +3652,7 @@ export default function Home() {
             // press to the next word, as 打拼音 carries its letters (the press was dropped)
             onPass={() => { pausedByButton.current = false; leftByKey.current = false; if (finishing.current) return false; finishWord(); }}
             onSkip={skipWord}
-            onMiss={() => { if (finishing.current || hadWrong.current) return; noteSlip(); setWrongCountWord(n => n + 1); }}
+            onMiss={() => { if (finishing.current) return; if (!hadWrong.current) noteSlip(); setWrongCountWord(n => n + 1); }}
             onPeek={() => { peeked.current = true; }}
             onSpeak={() => speak()}
             autoSpeak={autoSpeak}
@@ -3665,7 +3665,7 @@ export default function Home() {
           {imeHint ? <p className="hint ime-hint">{TX("请切换到中文输入法再输入", "Beralih dulu ke metode input Mandarin", "Switch to a Chinese input method first", uiLang)}</p> :
           <p className="hint">{TX("直接敲键盘", "Langsung ketik", "Just type", uiLang)} <span>·</span> {inputMode === "soft" ? TX("打错按退格改", "salah? tekan Backspace", "Backspace fixes a mistake", uiLang) : TX("打错自动回退", "salah = mundur otomatis", "a mistake rolls back", uiLang)} &nbsp;&nbsp; ENTER <span>·</span> {TX("跳过", "lewati", "skip", uiLang)} &nbsp;&nbsp; {"CTRL+SPACE"} <span>·</span> {TX("重播发音", "ulang suara", "replay", uiLang)}</p>}
           </>}
-          {wrongCountWord >= 3 && <button className="skip-btn" onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); skipWord(); }}>{uiLang === "zh" ? "跳过这个词" : uiLang === "id" ? "Lewati kata ini" : "Skip this word"} →</button>}
+          {wrongCountWord >= 3 && !(zhLadder && rung === "pinyin") && <button className="skip-btn" onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); skipWord(); }}>{uiLang === "zh" ? "跳过这个词" : uiLang === "id" ? "Lewati kata ini" : "Skip this word"} →</button>}
         </div>
         {/* 选汉字 draws its distractors from the neighbouring words: printing them here gave one away */}
         {/* nor under dictation: the next word, printed in full, was the answer one word early */}
