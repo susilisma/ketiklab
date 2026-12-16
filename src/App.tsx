@@ -2136,7 +2136,11 @@ export default function Home() {
       ? (resume ? TX("点击按钮继续", "Ketuk tombol untuk lanjut", "Tap the button to continue", uiLang) : TX("点击按钮开始", "Ketuk tombol untuk mulai", "Tap the button to start", uiLang))
       : (resume ? TX("按空格继续", "Tekan SPASI untuk lanjut", "Press SPACE to continue", uiLang) : TX("按空格开始", "Tekan SPASI untuk mulai", "Press SPACE to start", uiLang));
     if (zhLadder && rung === "choose") return resume ? TX("选汉字继续", "Pilih hanzi untuk lanjut", "Pick the hanzi to continue", uiLang) : TX("选汉字开始", "Pilih hanzi untuk mulai", "Pick the hanzi to start", uiLang);
-    if (resume) return COARSE ? (narrowRow ? TX("点击继续", "Ketuk untuk lanjut", "Tap to continue", uiLang) : TX("点击卡片继续", "Ketuk kartu untuk lanjut", "Tap the card to continue", uiLang)) : TX("按任意键继续", "Tekan tombol apa saja untuk lanjut", "Press any key to continue", uiLang);
+    // a paused run keeps its clock (globals.css), so on the phone row the label is 41–101px wide (41 at 320 on a touch
+    // phone, 53 in a fine-pointer window): the full hints lost their last words there — "TEKAN TOMBOL / APA / SAJA…" at 320
+    // and "…UNTUK…" at 390, "KETUK / UNTU…", "TAP TO / CONTI…". The card's veil keeps the full sentence; these fit three
+    // uppercase lines at 320 (CONTINUE alone is 60px)
+    if (resume) return COARSE ? (narrowRow ? TX("点击继续", "Ketuk lagi", "Tap to go on", uiLang) : TX("点击卡片继续", "Ketuk kartu untuk lanjut", "Tap the card to continue", uiLang)) : narrowRow ? TX("按任意键继续", "Ketik untuk lanjut", "Type to resume", uiLang) : TX("按任意键继续", "Tekan tombol apa saja untuk lanjut", "Press any key to continue", uiLang);
     return COARSE ? (narrowRow ? TX("点击开始", "Ketuk untuk mulai", "Tap to start", uiLang) : TX("点击卡片开始", "Ketuk kartu untuk mulai", "Tap the card to start", uiLang)) : t.keyboard;
   };
   const practiceLang: Lang = (item && item.lang) || lang;
