@@ -3142,6 +3142,10 @@
   "chosen": {
    "idtrans": [
     "terpilih"
+   ],
+   "trans": [
+    "选择",
+    "挑选"
    ]
   },
   "chose": {
@@ -6885,7 +6889,12 @@
    "idtrans": [
     "perlengkapan"
    ],
-   "def": "a set of tools or equipment for a particular purpose"
+   "def": "a set of tools or equipment for a particular purpose",
+   "trans": [
+    "套件",
+    "工具包",
+    "装备"
+   ]
   },
   "sexy": {
    "idtrans": [
@@ -6942,6 +6951,10 @@
    "idtrans": [
     "sepupu",
     "saudara sepupu"
+   ],
+   "trans": [
+    "堂兄弟姐妹",
+    "表兄弟姐妹"
    ]
   },
   "confirm": {
@@ -12541,7 +12554,12 @@
     "tetap",
     "terus-menerus"
    ],
-   "def": "happening all the time, or staying the same"
+   "def": "happening all the time, or staying the same",
+   "trans": [
+    "不断",
+    "恒定",
+    "持续"
+   ]
   },
   "empire": {
    "idtrans": [
@@ -12709,7 +12727,12 @@
     "kekalahan",
     "mengalahkan"
    ],
-   "def": "the loss of a game, battle or contest"
+   "def": "the loss of a game, battle or contest",
+   "trans": [
+    "打败",
+    "击败",
+    "失败"
+   ]
   },
   "fed": {
    "idtrans": [
@@ -14084,7 +14107,12 @@
     "mengayun",
     "buaian"
    ],
-   "def": "to move back and forth; a hanging seat for swinging on"
+   "def": "to move back and forth; a hanging seat for swinging on",
+   "trans": [
+    "摆动",
+    "秋千",
+    "挥动"
+   ]
   },
   "upcoming": {
    "idtrans": [
@@ -14437,7 +14465,12 @@
     "KTT",
     "pertemuan puncak"
    ],
-   "def": "the top of a mountain; also a meeting of heads of government"
+   "def": "the top of a mountain; also a meeting of heads of government",
+   "trans": [
+    "峰顶",
+    "顶点",
+    "峰会"
+   ]
   },
   "saving": {
    "idtrans": [
@@ -14445,7 +14478,12 @@
     "menabung",
     "tabungan"
    ],
-   "def": "keeping money instead of spending it; money that is saved"
+   "def": "keeping money instead of spending it; money that is saved",
+   "trans": [
+    "储蓄",
+    "节省",
+    "存款"
+   ]
   },
   "counter": {
    "idtrans": [
@@ -14613,6 +14651,11 @@
     "perosotan",
     "meluncur",
     "salindia"
+   ],
+   "trans": [
+    "滑动",
+    "滑梯",
+    "幻灯片"
    ]
   },
   "used": {
@@ -14953,6 +14996,10 @@
     "anak sungai",
     "sungai kecil",
     "aliran"
+   ],
+   "trans": [
+    "小溪",
+    "溪流"
    ]
   },
   "dealing": {
@@ -14977,7 +15024,12 @@
     "sedekah",
     "derma"
    ],
-   "def": "something offered, such as a product, service or gift"
+   "def": "something offered, such as a product, service or gift",
+   "trans": [
+    "供品",
+    "祭品",
+    "奉献"
+   ]
   },
   "affect": {
    "idtrans": [
@@ -15806,6 +15858,10 @@
    "idtrans": [
     "denim",
     "jins"
+   ],
+   "trans": [
+    "牛仔布",
+    "牛仔裤"
    ]
   },
   "profits": {
@@ -17523,7 +17579,11 @@
     "terombang-ambing",
     "bergoyang"
    ],
-   "def": "to move up and down lightly and repeatedly"
+   "def": "to move up and down lightly and repeatedly",
+   "trans": [
+    "上下浮动",
+    "短发"
+   ]
   },
   "slowly": {
    "trans": [
@@ -17957,7 +18017,11 @@
     "一口",
     "咬伤"
    ],
-   "def": "to cut into something with the teeth; a wound from this"
+   "def": "to cut into something with the teeth; a wound from this",
+   "idtrans": [
+    "menggigit",
+    "gigitan"
+   ]
   },
   "favour": {
    "idtrans": [
@@ -18018,6 +18082,11 @@
    "trans": [
     "熟悉",
     "常见"
+   ],
+   "idtrans": [
+    "tidak asing",
+    "akrab",
+    "dikenal"
    ]
   },
   "solo": {
@@ -18126,7 +18195,12 @@
     "亲戚",
     "相对"
    ],
-   "def": "a member of your family; also, considered in comparison with something else"
+   "def": "a member of your family; also, considered in comparison with something else",
+   "idtrans": [
+    "kerabat",
+    "saudara",
+    "relatif"
+   ]
   },
   "soccer": {
    "trans": [
@@ -18339,7 +18413,12 @@
    "def": "the keeping of things for future use, or space for this"
   },
   "tied": {
-   "def": "past tense of tie; fastened with string or rope"
+   "def": "past tense of tie; fastened with string or rope",
+   "trans": [
+    "系",
+    "绑",
+    "平局"
+   ]
   },
   "memorial": {
    "def": "a monument or event that helps people remember a person or event"
@@ -18351,13 +18430,48 @@
    "def": "the way someone or something acts"
   },
   "threatened": {
-   "def": "past tense of threaten; also in danger"
+   "def": "past tense of threaten; also in danger",
+   "trans": [
+    "受到威胁",
+    "威胁"
+   ]
   },
   "arena": {
    "def": "a large enclosed area used for sports or entertainment"
   },
   "terminal": {
-   "def": "a building where buses, trains or planes arrive and depart; also a computer screen and keyboard"
+   "def": "a building where buses, trains or planes arrive and depart; also a computer screen and keyboard",
+   "trans": [
+    "终点站",
+    "航站楼",
+    "终端"
+   ]
+  },
+  "liberal": {
+   "trans": [
+    "自由",
+    "开明"
+   ]
+  },
+  "speaker": {
+   "trans": [
+    "说话者",
+    "演讲者",
+    "扬声器"
+   ]
+  },
+  "objective": {
+   "trans": [
+    "客观",
+    "目标"
+   ]
+  },
+  "sauce": {
+   "trans": [
+    "酱汁",
+    "调味汁",
+    "沙司"
+   ]
   }
  },
  "en-plus": {
@@ -21948,7 +22062,8 @@
    "idtrans": [
     "ganja",
     "mariyuana"
-   ]
+   ],
+   "def": "a drug made from the dried leaves of the hemp plant"
   },
   "monk": {
    "idtrans": [
@@ -21966,11 +22081,16 @@
   "shoe": {
    "idtrans": [
     "sepatu"
-   ]
+   ],
+   "def": "a covering for the foot with a sole and heel"
   },
   "boot": {
    "idtrans": [
     "sepatu bot"
+   ],
+   "trans": [
+    "靴子",
+    "长靴"
    ]
   },
   "neighbor": {
@@ -22048,7 +22168,8 @@
    "idtrans": [
     "pelanggaran",
     "penghinaan"
-   ]
+   ],
+   "def": "an illegal act; something that hurts someone's feelings"
   },
   "requirement": {
    "trans": [
@@ -22064,8 +22185,8 @@
   },
   "loaded": {
    "trans": [
-    "装载的",
-    "满载"
+    "满载",
+    "装载"
    ],
    "def": "carrying a full load (past tense of load)",
    "idtrans": [
@@ -22130,14 +22251,22 @@
     "图形",
     "生动"
    ],
-   "def": "relating to drawings or images; also very clear and detailed"
+   "def": "relating to drawings or images; also very clear and detailed",
+   "idtrans": [
+    "grafis",
+    "bergambar"
+   ]
   },
   "serial": {
    "trans": [
     "连续",
     "连续剧"
    ],
-   "def": "happening one after another in a series"
+   "def": "happening one after another in a series",
+   "idtrans": [
+    "berurutan",
+    "berseri"
+   ]
   },
   "usage": {
    "trans": [
@@ -22147,7 +22276,8 @@
    "idtrans": [
     "penggunaan",
     "pemakaian"
-   ]
+   ],
+   "def": "the way something is used"
   },
   "longest": {
    "trans": [
@@ -22238,7 +22368,8 @@
     "jejak",
     "bekas",
     "sedikit"
-   ]
+   ],
+   "def": "a mark or sign left by something"
   },
   "acknowledge": {
    "trans": [
@@ -22314,7 +22445,8 @@
     "bepergian",
     "melakukan perjalanan",
     "berjalan"
-   ]
+   ],
+   "def": "going from place to place, especially on a trip"
   },
   "travelled": {
    "trans": [
@@ -22346,7 +22478,12 @@
     "严厉",
     "苛刻"
    ],
-   "def": "unpleasantly rough, severe or cruel"
+   "def": "unpleasantly rough, severe or cruel",
+   "idtrans": [
+    "kasar",
+    "keras",
+    "kejam"
+   ]
   },
   "inventory": {
    "trans": [
@@ -22393,6 +22530,10 @@
   "iconic": {
    "trans": [
     "标志性"
+   ],
+   "def": "very famous and seen as a symbol of something",
+   "idtrans": [
+    "ikonik"
    ]
   },
   "keen": {
@@ -22404,7 +22545,8 @@
     "热衷",
     "敏锐",
     "渴望"
-   ]
+   ],
+   "def": "eager or enthusiastic; quick to notice or understand"
   },
   "colony": {
    "trans": [
@@ -22444,7 +22586,11 @@
    "trans": [
     "说唱"
    ],
-   "def": "a type of music in which words are spoken rhythmically over a beat"
+   "def": "a type of music in which words are spoken rhythmically over a beat",
+   "idtrans": [
+    "musik rap",
+    "rap"
+   ]
   },
   "artwork": {
    "trans": [
@@ -22468,7 +22614,8 @@
   "hybrid": {
    "idtrans": [
     "hibrida"
-   ]
+   ],
+   "def": "a mix of two different things, such as plants, animals or technologies"
   },
   "lighter": {
    "idtrans": [
@@ -22565,7 +22712,11 @@
     "提款",
     "戒断"
    ],
-   "def": "the act of withdrawing money, troops or a statement"
+   "def": "the act of withdrawing money, troops or a statement",
+   "idtrans": [
+    "penarikan",
+    "pengunduran diri"
+   ]
   },
   "audit": {
    "trans": [
@@ -22599,7 +22750,8 @@
    "trans": [
     "容器",
     "集装箱"
-   ]
+   ],
+   "def": "an object used to hold things"
   },
   "bail": {
    "idtrans": [
@@ -22614,7 +22766,8 @@
    "trans": [
     "评估",
     "评价"
-   ]
+   ],
+   "def": "judge the value, quality or importance of something"
   },
   "upside": {
    "trans": [
@@ -22637,6 +22790,10 @@
    "trans": [
     "稻草",
     "吸管"
+   ],
+   "idtrans": [
+    "jerami",
+    "sedotan"
    ]
   },
   "intake": {
@@ -22747,12 +22904,13 @@
   "swept": {
    "idtrans": [
     "menyapu"
-   ]
+   ],
+   "def": "cleaned with a brush; past tense of sweep"
   },
   "terrified": {
    "trans": [
-    "害怕的",
-    "惊恐的"
+    "害怕",
+    "惊恐"
    ],
    "def": "very frightened",
    "idtrans": [
@@ -22764,6 +22922,11 @@
    "idtrans": [
     "terverifikasi",
     "dibuktikan"
+   ],
+   "def": "confirmed to be true or correct",
+   "trans": [
+    "核实",
+    "验证"
    ]
   },
   "verify": {
@@ -23099,7 +23262,8 @@
    "idtrans": [
     "paragraf",
     "alinea"
-   ]
+   ],
+   "def": "a section of a piece of writing that starts on a new line"
   },
   "recommendation": {
    "idtrans": [
@@ -23136,7 +23300,8 @@
    "trans": [
     "微笑",
     "面带笑容的"
-   ]
+   ],
+   "def": "having a smile on your face (present participle of smile)"
   },
   "stealing": {
    "idtrans": [
@@ -23175,6 +23340,11 @@
    "idtrans": [
     "dialog",
     "percakapan"
+   ],
+   "trans": [
+    "对话",
+    "对白",
+    "会话"
    ]
   },
   "tourism": {
@@ -23211,6 +23381,11 @@
     "pengunjung",
     "tamu",
     "wisatawan"
+   ],
+   "trans": [
+    "访客",
+    "游客",
+    "来访者"
    ]
   },
   "awkward": {
@@ -23254,7 +23429,8 @@
     "pulih",
     "sembuh",
     "mendapatkan kembali"
-   ]
+   ],
+   "def": "to get well again after illness, or to get something back"
   },
   "relax": {
    "trans": [
@@ -23317,8 +23493,8 @@
   },
   "experimental": {
    "trans": [
-    "实验的",
-    "试验性的"
+    "实验性",
+    "试验性"
    ]
   },
   "filter": {
@@ -23476,7 +23652,8 @@
    "trans": [
     "辐射",
     "放射"
-   ]
+   ],
+   "def": "energy sent out as waves or particles, such as heat, light or X-rays"
   },
   "utility": {
    "trans": [
@@ -23518,6 +23695,11 @@
    "idtrans": [
     "pertemuan",
     "perjumpaan"
+   ],
+   "trans": [
+    "相遇",
+    "遭遇",
+    "碰到"
    ]
   },
   "oral": {
@@ -23556,7 +23738,11 @@
     "cakupan",
     "ruang lingkup"
    ],
-   "def": "an area in which something acts or operates or has power or control"
+   "def": "an area in which something acts or operates or has power or control",
+   "trans": [
+    "范围",
+    "界限"
+   ]
   },
   "terror": {
    "idtrans": [
@@ -23616,7 +23802,8 @@
     "管子",
     "管道",
     "烟斗"
-   ]
+   ],
+   "def": "a tube through which liquid or gas flows"
   },
   "powder": {
    "idtrans": [
@@ -23639,7 +23826,8 @@
   "spider": {
    "idtrans": [
     "laba-laba"
-   ]
+   ],
+   "def": "a small creature with eight legs that spins webs"
   },
   "artificial": {
    "idtrans": [
@@ -23649,8 +23837,8 @@
   },
   "diverse": {
    "trans": [
-    "多种多样的",
-    "不同的"
+    "多种多样",
+    "不同"
    ],
    "idtrans": [
     "beragam",
@@ -23701,7 +23889,8 @@
    "idtrans": [
     "mata-mata",
     "spion"
-   ]
+   ],
+   "def": "a person who secretly gathers information about an enemy or rival"
   },
   "brush": {
    "idtrans": [
@@ -23729,7 +23918,8 @@
     "宪章",
     "特许状",
     "包租"
-   ]
+   ],
+   "def": "a formal document setting out rights or aims; hiring a plane or boat"
   },
   "controversial": {
    "trans": [
@@ -23800,8 +23990,8 @@
     "管理"
    ],
    "idtrans": [
-    "regulasi",
-    "pengaturan"
+    "pengatur",
+    "regulasi"
    ]
   },
   "strict": {
@@ -23858,6 +24048,10 @@
   "explosion": {
    "idtrans": [
     "ledakan"
+   ],
+   "trans": [
+    "爆炸",
+    "爆发"
    ]
   },
   "fluid": {
@@ -23949,7 +24143,8 @@
    "idtrans": [
     "ditiup",
     "tertiup"
-   ]
+   ],
+   "def": "moved by wind or breath (past participle of blow)"
   },
   "criteria": {
    "trans": [
@@ -24069,6 +24264,12 @@
    "idtrans": [
     "berkomunikasi",
     "menyampaikan"
+   ],
+   "def": "to share information or feelings with others",
+   "trans": [
+    "沟通",
+    "交流",
+    "传达"
    ]
   },
   "dealt": {
@@ -24090,13 +24291,15 @@
    "idtrans": [
     "murah hati",
     "dermawan"
-   ]
+   ],
+   "def": "willing to give money, time or help freely"
   },
   "laser": {
    "trans": [
     "激光",
     "激光器"
-   ]
+   ],
+   "def": "a device that produces a narrow, intense beam of light"
   },
   "precisely": {
    "idtrans": [
@@ -24113,6 +24316,11 @@
     "tahanan",
     "narapidana",
     "tawanan"
+   ],
+   "trans": [
+    "囚犯",
+    "犯人",
+    "俘虏"
    ]
   },
   "trusted": {
@@ -24149,6 +24357,10 @@
   "coastal": {
    "trans": [
     "沿海"
+   ],
+   "idtrans": [
+    "pesisir",
+    "pantai"
    ]
   },
   "congressional": {
@@ -24305,6 +24517,10 @@
    "idtrans": [
     "tidak nyaman",
     "canggung"
+   ],
+   "trans": [
+    "不舒服",
+    "不安"
    ]
   },
   "weakness": {
@@ -24326,8 +24542,8 @@
   },
   "advisory": {
    "trans": [
-    "咨询的",
-    "顾问的"
+    "咨询",
+    "顾问"
    ]
   },
   "balanced": {
@@ -24354,7 +24570,8 @@
    "idtrans": [
     "rasa dingin",
     "menggigil"
-   ]
+   ],
+   "def": "a feeling of coldness"
   },
   "compound": {
    "trans": [
@@ -24454,7 +24671,8 @@
     "adopsi",
     "pengangkatan anak",
     "penerapan"
-   ]
+   ],
+   "def": "the act of taking a child into your family; the act of starting to use something"
   },
   "artistic": {
    "trans": [
@@ -24492,7 +24710,8 @@
   "diabetes": {
    "trans": [
     "糖尿病"
-   ]
+   ],
+   "def": "a disease in which the body cannot control the level of sugar in the blood"
   },
   "dressing": {
    "idtrans": [
@@ -24507,9 +24726,8 @@
   },
   "magnetic": {
    "trans": [
-    "磁的",
-    "有磁性的",
-    "有吸引力的"
+    "磁性",
+    "有吸引力"
    ],
    "idtrans": [
     "magnetis",
@@ -24604,9 +24822,9 @@
   },
   "vocal": {
    "trans": [
-    "声音的",
-    "直言不讳的",
-    "歌唱的"
+    "声音",
+    "直言不讳",
+    "歌唱"
    ],
    "idtrans": [
     "vokal"
@@ -24617,6 +24835,11 @@
     "penerimaan",
     "pengakuan",
     "izin masuk"
+   ],
+   "trans": [
+    "入场",
+    "录取",
+    "承认"
    ]
   },
   "colours": {
@@ -24650,7 +24873,8 @@
     "dengan tenang",
     "pelan-pelan",
     "diam-diam"
-   ]
+   ],
+   "def": "with little or no noise"
   },
   "salad": {
    "idtrans": [
@@ -24758,7 +24982,8 @@
    "idtrans": [
     "kuliah",
     "ceramah"
-   ]
+   ],
+   "def": "a talk given to teach a subject, especially at a university"
   },
   "meaningful": {
    "idtrans": [
@@ -24877,11 +25102,16 @@
    "idtrans": [
     "sesuai",
     "yang bersangkutan"
-   ]
+   ],
+   "def": "matching or related to something else"
   },
   "damages": {
    "idtrans": [
     "ganti rugi"
+   ],
+   "trans": [
+    "赔偿金",
+    "损害赔偿"
    ]
   },
   "disc": {
@@ -24989,7 +25219,8 @@
    "idtrans": [
     "protektif",
     "pelindung"
-   ]
+   ],
+   "def": "intended to protect someone or something"
   },
   "separation": {
    "idtrans": [
@@ -25018,8 +25249,8 @@
   },
   "athletic": {
    "trans": [
-    "运动的",
-    "体格健壮的"
+    "运动",
+    "体格健壮"
    ],
    "idtrans": [
     "atletis",
@@ -25045,7 +25276,8 @@
    "idtrans": [
     "rusa",
     "kijang"
-   ]
+   ],
+   "def": "a fast animal with long legs, the males of which have antlers"
   },
   "electoral": {
    "trans": [
@@ -25069,6 +25301,10 @@
    "idtrans": [
     "punggung bukit",
     "bubungan"
+   ],
+   "trans": [
+    "山脊",
+    "脊"
    ]
   },
   "strongest": {
@@ -25077,7 +25313,8 @@
    ],
    "idtrans": [
     "terkuat"
-   ]
+   ],
+   "def": "having the most strength (superlative of strong)"
   },
   "tribe": {
    "trans": [
@@ -25092,7 +25329,8 @@
    "idtrans": [
     "daya tarik",
     "objek wisata"
-   ]
+   ],
+   "def": "something interesting that people visit; a feeling of liking someone"
   },
   "babe": {
    "trans": [
@@ -25131,8 +25369,8 @@
   },
   "dental": {
    "trans": [
-    "牙齿的",
-    "牙科的"
+    "牙齿",
+    "牙科"
    ]
   },
   "diplomatic": {
@@ -25206,7 +25444,8 @@
    "idtrans": [
     "proporsi",
     "perbandingan"
-   ]
+   ],
+   "def": "the relationship of one part to the whole or to another in size or amount"
   },
   "rage": {
    "idtrans": [
@@ -25223,6 +25462,10 @@
   "voter": {
    "idtrans": [
     "pemilih"
+   ],
+   "trans": [
+    "选民",
+    "投票人"
    ]
   },
   "ally": {
@@ -25239,6 +25482,10 @@
    "idtrans": [
     "konsensus",
     "kesepakatan"
+   ],
+   "trans": [
+    "共识",
+    "一致意见"
    ]
   },
   "distinction": {
@@ -25255,7 +25502,11 @@
   },
   "facial": {
    "trans": [
-    "面部的"
+    "面部"
+   ],
+   "idtrans": [
+    "wajah",
+    "muka"
    ]
   },
   "lemon": {
@@ -25393,7 +25644,8 @@
   "mice": {
    "trans": [
     "老鼠（mouse 复数）"
-   ]
+   ],
+   "def": "small rodents with long tails (plural of mouse)"
   },
   "passionate": {
    "idtrans": [
@@ -25419,8 +25671,8 @@
   },
   "suspicious": {
    "trans": [
-    "可疑的",
-    "怀疑的"
+    "可疑",
+    "怀疑"
    ]
   },
   "tender": {
@@ -25432,7 +25684,8 @@
     "温柔",
     "嫩",
     "投标"
-   ]
+   ],
+   "def": "gentle and loving; (of food) soft and easy to cut"
   },
   "wont": {
    "idtrans": [
@@ -25644,13 +25897,15 @@
    ],
    "idtrans": [
     "etis"
-   ]
+   ],
+   "def": "morally right or acceptable"
   },
   "flame": {
    "idtrans": [
     "nyala api",
     "api"
-   ]
+   ],
+   "def": "the hot, bright burning gas seen in a fire"
   },
   "grabbed": {
    "trans": [
@@ -25681,8 +25936,8 @@
   },
   "nationwide": {
    "trans": [
-    "全国性的",
-    "全国范围的"
+    "全国性",
+    "全国范围"
    ],
    "idtrans": [
     "nasional",
@@ -25727,8 +25982,8 @@
   },
   "specialized": {
    "trans": [
-    "专门的",
-    "专业的"
+    "专门",
+    "专业"
    ],
    "idtrans": [
     "khusus",
@@ -25770,7 +26025,8 @@
    "idtrans": [
     "lebih tua",
     "tetua"
-   ]
+   ],
+   "def": "older; an older person, especially one respected in a community"
   },
   "expertise": {
    "idtrans": [
@@ -25821,12 +26077,17 @@
    "trans": [
     "亲密",
     "私密"
-   ]
+   ],
+   "def": "having a very close personal relationship"
   },
   "laundry": {
    "idtrans": [
     "cucian",
     "binatu"
+   ],
+   "trans": [
+    "待洗衣物",
+    "洗衣房"
    ]
   },
   "northeast": {
@@ -25891,7 +26152,8 @@
     "完成",
     "实现",
     "做到"
-   ]
+   ],
+   "def": "to succeed in doing or completing something"
   },
   "alter": {
    "idtrans": [
@@ -25913,13 +26175,19 @@
    "idtrans": [
     "menyatakan",
     "mengumumkan"
+   ],
+   "trans": [
+    "宣布",
+    "声明",
+    "申报"
    ]
   },
   "detect": {
    "idtrans": [
     "mendeteksi",
     "mengetahui"
-   ]
+   ],
+   "def": "discover or notice the presence of something"
   },
   "dip": {
    "trans": [
@@ -25957,15 +26225,16 @@
   "graph": {
    "idtrans": [
     "grafik"
-   ]
+   ],
+   "def": "a diagram showing the relation between quantities"
   },
   "ignorant": {
    "trans": [
     "无知"
    ],
    "idtrans": [
-    "bodoh",
     "tidak tahu",
+    "kurang pengetahuan",
     "awam"
    ]
   },
@@ -25994,7 +26263,8 @@
    "idtrans": [
     "irama",
     "ritme"
-   ]
+   ],
+   "def": "a regular repeated pattern of sound or movement"
   },
   "savage": {
    "idtrans": [
@@ -26190,7 +26460,11 @@
     "remuk",
     "dihancurkan"
    ],
-   "def": "pressed or broken into small pieces"
+   "def": "pressed or broken into small pieces",
+   "trans": [
+    "压碎",
+    "碾碎"
+   ]
   },
   "dimensional": {
    "trans": [
@@ -26253,7 +26527,8 @@
    "trans": [
     "矿物",
     "矿物质"
-   ]
+   ],
+   "def": "a solid natural substance found in rocks or the ground"
   },
   "mph": {
    "trans": [
@@ -26273,6 +26548,10 @@
   "reject": {
    "idtrans": [
     "menolak"
+   ],
+   "trans": [
+    "拒绝",
+    "回绝"
    ]
   },
   "sentiment": {
@@ -26381,6 +26660,11 @@
    "idtrans": [
     "pengukur",
     "meteran"
+   ],
+   "trans": [
+    "仪表",
+    "量规",
+    "计量器"
    ]
   },
   "ideology": {
@@ -26433,7 +26717,8 @@
    "idtrans": [
     "ritual",
     "upacara"
-   ]
+   ],
+   "def": "a ceremony or set of actions always performed in the same way"
   },
   "slam": {
    "idtrans": [
@@ -26535,6 +26820,11 @@
    "idtrans": [
     "menyeka",
     "mengelap"
+   ],
+   "trans": [
+    "擦",
+    "擦拭",
+    "抹"
    ]
   },
   "wolves": {
@@ -26553,7 +26843,8 @@
    "idtrans": [
     "disalahgunakan",
     "dianiaya"
-   ]
+   ],
+   "def": "treated cruelly; or used wrongly"
   },
   "acute": {
    "idtrans": [
@@ -26748,7 +27039,8 @@
    "trans": [
     "溜",
     "偷偷进行"
-   ]
+   ],
+   "def": "move quietly and secretly to avoid being seen"
   },
   "speculation": {
    "idtrans": [
@@ -26765,6 +27057,11 @@
    "idtrans": [
     "menimbang",
     "berbobot"
+   ],
+   "trans": [
+    "称重",
+    "重达",
+    "权衡"
    ]
   },
   "whatsoever": {
@@ -26786,9 +27083,8 @@
   },
   "acoustic": {
    "trans": [
-    "声学的",
-    "原声的",
-    "听觉的"
+    "声学",
+    "原声"
    ]
   },
   "adapt": {
@@ -26827,6 +27123,10 @@
   "cocaine": {
    "idtrans": [
     "kokain"
+   ],
+   "def": "an illegal addictive drug made from coca leaves",
+   "trans": [
+    "可卡因"
    ]
   },
   "construct": {
@@ -26861,6 +27161,10 @@
    "idtrans": [
     "bahaya",
     "risiko"
+   ],
+   "trans": [
+    "危险",
+    "危害"
    ]
   },
   "manufacture": {
@@ -27019,8 +27323,9 @@
     "球探"
    ],
    "idtrans": [
+    "pengintai",
     "pramuka",
-    "pengintai"
+    "pencari bakat"
    ],
    "def": "a person sent to get information"
   },
@@ -27078,6 +27383,11 @@
    "idtrans": [
     "menegakkan",
     "memberlakukan"
+   ],
+   "trans": [
+    "执行",
+    "实施",
+    "强制"
    ]
   },
   "explicit": {
@@ -27109,7 +27419,8 @@
    "idtrans": [
     "meleleh",
     "mencair"
-   ]
+   ],
+   "def": "to change from solid to liquid by heating"
   },
   "nominee": {
    "idtrans": [
@@ -27223,7 +27534,8 @@
    "idtrans": [
     "dokumentasi",
     "dokumen"
-   ]
+   ],
+   "def": "written material that explains or records something"
   },
   "drank": {
    "trans": [
@@ -27288,7 +27600,8 @@
    ],
    "idtrans": [
     "sekuler"
-   ]
+   ],
+   "def": "not religious or spiritual"
   },
   "sensitivity": {
    "idtrans": [
@@ -27299,7 +27612,8 @@
     "敏感",
     "敏感性",
     "灵敏度"
-   ]
+   ],
+   "def": "the quality of being easily affected or aware of others' feelings"
   },
   "sovereign": {
    "idtrans": [
@@ -27350,6 +27664,11 @@
     "membosankan",
     "kusam",
     "tumpul"
+   ],
+   "trans": [
+    "乏味",
+    "无趣",
+    "暗淡"
    ]
   },
   "generator": {
@@ -27366,7 +27685,8 @@
    "idtrans": [
     "idola",
     "berhala"
-   ]
+   ],
+   "def": "a famous person who is greatly admired"
   },
   "junction": {
    "idtrans": [
@@ -27384,7 +27704,8 @@
    "idtrans": [
     "motif",
     "alasan"
-   ]
+   ],
+   "def": "the reason for doing something"
   },
   "neighbourhood": {
    "trans": [
@@ -27449,7 +27770,8 @@
    "idtrans": [
     "tidak sadar",
     "pingsan"
-   ]
+   ],
+   "def": "not awake and not aware of one's surroundings"
   },
   "arise": {
    "idtrans": [
@@ -27488,9 +27810,10 @@
     "tersirat"
    ],
    "trans": [
-    "暗示的",
-    "隐含的"
-   ]
+    "暗示",
+    "隐含"
+   ],
+   "def": "suggested without being directly stated"
   },
   "impress": {
    "idtrans": [
@@ -27501,7 +27824,8 @@
     "打动",
     "使印象深刻",
     "使钦佩"
-   ]
+   ],
+   "def": "to make someone feel admiration"
   },
   "jar": {
    "idtrans": [
@@ -27562,6 +27886,11 @@
    "idtrans": [
     "kasih sayang",
     "rasa sayang"
+   ],
+   "trans": [
+    "喜爱",
+    "关爱",
+    "感情"
    ]
   },
   "biblical": {
@@ -27580,7 +27909,7 @@
   },
   "easiest": {
    "trans": [
-    "最容易的（easy 最高级）"
+    "最容易（easy 最高级）"
    ],
    "idtrans": [
     "paling mudah",
@@ -27590,6 +27919,10 @@
   "educate": {
    "idtrans": [
     "mendidik"
+   ],
+   "trans": [
+    "教育",
+    "培养"
    ]
   },
   "enrolled": {
@@ -27622,7 +27955,8 @@
    "trans": [
     "上瘾",
     "钩状"
-   ]
+   ],
+   "def": "addicted to or very interested in something"
   },
   "indicator": {
    "idtrans": [
@@ -27632,7 +27966,8 @@
    "trans": [
     "指标",
     "指示器"
-   ]
+   ],
+   "def": "a sign or measure that shows the state of something"
   },
   "polite": {
    "idtrans": [
@@ -27746,6 +28081,11 @@
    "idtrans": [
     "pasta",
     "lem"
+   ],
+   "trans": [
+    "糊状物",
+    "浆糊",
+    "粘贴"
    ]
   },
   "pioneer": {
@@ -27758,6 +28098,10 @@
    "idtrans": [
     "kemakmuran",
     "kesejahteraan"
+   ],
+   "trans": [
+    "繁荣",
+    "兴旺"
    ]
   },
   "recreational": {
@@ -27779,7 +28123,8 @@
   "shortage": {
    "idtrans": [
     "kekurangan"
-   ]
+   ],
+   "def": "a lack of something that is needed"
   },
   "stare": {
    "idtrans": [
@@ -27902,6 +28247,10 @@
    "idtrans": [
     "diskresi",
     "kebijaksanaan"
+   ],
+   "trans": [
+    "自行决定权",
+    "谨慎"
    ]
   },
   "finances": {
@@ -27921,12 +28270,13 @@
   },
   "hottest": {
    "trans": [
-    "最热的（hot 最高级）"
+    "最热（hot 最高级）"
    ],
    "idtrans": [
     "terpanas",
     "paling panas"
-   ]
+   ],
+   "def": "having the highest temperature"
   },
   "moisture": {
    "idtrans": [
@@ -28015,6 +28365,12 @@
    "idtrans": [
     "konseling",
     "bimbingan"
+   ],
+   "def": "professional advice and help with personal problems",
+   "trans": [
+    "咨询",
+    "辅导",
+    "心理辅导"
    ]
   },
   "emerge": {
@@ -28054,7 +28410,8 @@
    ],
    "idtrans": [
     "modul"
-   ]
+   ],
+   "def": "a separate unit that forms part of a larger system or course"
   },
   "mosque": {
    "idtrans": [
@@ -28159,6 +28516,11 @@
    "idtrans": [
     "gosip",
     "desas-desus"
+   ],
+   "trans": [
+    "闲话",
+    "八卦",
+    "说闲话"
    ]
   },
   "juvenile": {
@@ -28189,12 +28551,13 @@
   },
   "mapping": {
    "trans": [
-    "映射",
-    "绘制地图"
+    "绘制地图",
+    "映射"
    ],
    "idtrans": [
     "pemetaan"
-   ]
+   ],
+   "def": "the process of making maps"
   },
   "robbed": {
    "trans": [
@@ -28242,6 +28605,12 @@
    "idtrans": [
     "membedakan",
     "mengenali"
+   ],
+   "def": "recognize the difference between things",
+   "trans": [
+    "区分",
+    "辨别",
+    "区别"
    ]
   },
   "dominate": {
@@ -28268,7 +28637,8 @@
    "idtrans": [
     "permata",
     "batu permata"
-   ]
+   ],
+   "def": "a precious stone; something very valuable"
   },
   "hypothesis": {
    "trans": [
@@ -28278,7 +28648,8 @@
    "idtrans": [
     "hipotesis",
     "dugaan"
-   ]
+   ],
+   "def": "an idea that is suggested to explain something but not yet proven"
   },
   "learnt": {
    "idtrans": [
@@ -28298,7 +28669,8 @@
   "optimistic": {
    "trans": [
     "乐观"
-   ]
+   ],
+   "def": "hopeful and confident about the future"
   },
   "psychiatric": {
    "trans": [
@@ -28553,7 +28925,7 @@
   },
   "heavier": {
    "trans": [
-    "更重的（heavy 比较级）"
+    "更重（heavy 比较级）"
    ],
    "idtrans": [
     "lebih berat"
@@ -28650,7 +29022,8 @@
    "idtrans": [
     "dilakukan",
     "dilaksanakan"
-   ]
+   ],
+   "def": "begun or carried out (past participle of undertake)"
   },
   "utter": {
    "trans": [
@@ -28732,8 +29105,8 @@
     "menakjubkan"
    ],
    "trans": [
-    "极漂亮的",
-    "令人惊叹的"
+    "极漂亮",
+    "令人惊叹"
    ],
    "def": "extremely attractive or impressive"
   },
@@ -28819,7 +29192,8 @@
     "重力",
     "引力",
     "严重性"
-   ]
+   ],
+   "def": "the force that pulls objects toward the earth"
   },
   "sink": {
    "idtrans": [
@@ -28831,19 +29205,27 @@
    "idtrans": [
     "bertiup",
     "meniup"
-   ]
+   ],
+   "def": "moving air, as the wind does (present participle of blow)"
   },
   "cleared": {
    "idtrans": [
     "dibersihkan",
     "dibebaskan"
+   ],
+   "def": "made clear or empty; removed (past tense of clear)",
+   "trans": [
+    "清除",
+    "清理",
+    "被宣告无罪"
    ]
   },
   "depend": {
    "idtrans": [
     "bergantung",
     "tergantung"
-   ]
+   ],
+   "def": "to rely on someone or something; to be decided by something"
   },
   "eighth": {
    "idtrans": [
@@ -28918,7 +29300,8 @@
    "idtrans": [
     "mendekati",
     "menjelang"
-   ]
+   ],
+   "def": "coming closer"
   },
   "chuck": {
    "idtrans": [
@@ -28955,7 +29338,8 @@
    "trans": [
     "道歉",
     "认错"
-   ]
+   ],
+   "def": "to say you are sorry for something"
   },
   "desired": {
    "idtrans": [
@@ -29003,7 +29387,8 @@
   "productivity": {
    "idtrans": [
     "produktivitas"
-   ]
+   ],
+   "def": "how much work or output is produced in a given time"
   },
   "scholarship": {
    "idtrans": [
@@ -29055,7 +29440,8 @@
    "idtrans": [
     "menatap",
     "melotot"
-   ]
+   ],
+   "def": "looking fixedly at something"
   },
   "applicable": {
    "idtrans": [
@@ -29108,6 +29494,11 @@
    "idtrans": [
     "egois",
     "mementingkan diri sendiri"
+   ],
+   "trans": [
+    "自私",
+    "自私自利",
+    "利己"
    ]
   },
   "silk": {
@@ -29174,6 +29565,10 @@
   "washed": {
    "idtrans": [
     "dicuci"
+   ],
+   "trans": [
+    "洗过",
+    "洗净"
    ]
   },
   "euro": {
@@ -29182,7 +29577,8 @@
    ],
    "trans": [
     "欧元"
-   ]
+   ],
+   "def": "the currency used by most countries in the European Union"
   },
   "indoor": {
    "idtrans": [
@@ -29270,6 +29666,10 @@
    "idtrans": [
     "berubah",
     "diubah"
+   ],
+   "trans": [
+    "转变",
+    "改变"
    ]
   },
   "answering": {
@@ -29292,7 +29692,8 @@
   "reign": {
    "idtrans": [
     "masa pemerintahan"
-   ]
+   ],
+   "def": "the period during which a king or queen rules"
   },
   "toe": {
    "idtrans": [
@@ -29342,6 +29743,9 @@
   "booked": {
    "idtrans": [
     "dipesan"
+   ],
+   "trans": [
+    "已预订"
    ]
   },
   "embarrassed": {
@@ -29435,6 +29839,10 @@
   "documented": {
    "idtrans": [
     "terdokumentasi"
+   ],
+   "trans": [
+    "有据可查",
+    "有记录"
    ]
   },
   "affiliate": {
@@ -29504,6 +29912,11 @@
    "idtrans": [
     "berguna",
     "praktis"
+   ],
+   "trans": [
+    "方便",
+    "手巧",
+    "近便"
    ]
   },
   "revealing": {
@@ -29549,7 +29962,11 @@
    "idtrans": [
     "spa"
    ],
-   "def": "a place offering health and beauty treatments or mineral springs"
+   "def": "a place offering health and beauty treatments or mineral springs",
+   "trans": [
+    "水疗中心",
+    "温泉"
+   ]
   },
   "annoyed": {
    "idtrans": [
@@ -29569,7 +29986,8 @@
    "trans": [
     "电梯",
     "升降机"
-   ]
+   ],
+   "def": "a machine that carries people up and down between floors"
   },
   "pencil": {
    "idtrans": [
@@ -29680,6 +30098,10 @@
   "parked": {
    "idtrans": [
     "diparkir"
+   ],
+   "def": "(of a vehicle) left somewhere for a time",
+   "trans": [
+    "停放"
    ]
   },
   "prescribed": {
@@ -29725,7 +30147,8 @@
   "dome": {
    "idtrans": [
     "kubah"
-   ]
+   ],
+   "def": "a rounded roof shaped like half a ball"
   },
   "hospitality": {
    "idtrans": [
@@ -29735,12 +30158,17 @@
   "sworn": {
    "idtrans": [
     "disumpah"
+   ],
+   "trans": [
+    "宣过誓",
+    "发誓（swear 过去分词）"
    ]
   },
   "trafficking": {
    "idtrans": [
     "perdagangan gelap"
-   ]
+   ],
+   "def": "the illegal buying and selling of drugs, people or goods"
   },
   "wagon": {
    "idtrans": [
@@ -29780,12 +30208,17 @@
    ],
    "trans": [
     "命名"
-   ]
+   ],
+   "def": "the act of giving a name to someone or something"
   },
   "pointless": {
    "idtrans": [
     "sia-sia",
     "tidak ada gunanya"
+   ],
+   "trans": [
+    "无意义",
+    "徒劳"
    ]
   },
   "reversed": {
@@ -29814,6 +30247,11 @@
    "idtrans": [
     "diuraikan",
     "digariskan"
+   ],
+   "trans": [
+    "概述",
+    "勾勒",
+    "轮廓分明"
    ]
   },
   "promotional": {
@@ -29828,6 +30266,11 @@
   "salon": {
    "idtrans": [
     "salon"
+   ],
+   "trans": [
+    "美容院",
+    "美发店",
+    "沙龙"
    ]
   },
   "seventeen": {
@@ -29877,6 +30320,10 @@
   "maid": {
    "idtrans": [
     "pembantu rumah tangga"
+   ],
+   "trans": [
+    "女佣",
+    "女仆"
    ]
   },
   "prestigious": {
@@ -29900,6 +30347,11 @@
    "idtrans": [
     "diinginkan",
     "menarik"
+   ],
+   "trans": [
+    "理想",
+    "可取",
+    "令人向往"
    ]
   },
   "feminism": {
@@ -29921,7 +30373,8 @@
     "修理",
     "固定",
     "紧固件"
-   ]
+   ],
+   "def": "the act of repairing or fastening something"
   },
   "encouraging": {
    "idtrans": [
@@ -29946,13 +30399,19 @@
     "buruk",
     "jelek",
     "menyebalkan"
+   ],
+   "trans": [
+    "糟糕",
+    "烂",
+    "令人讨厌"
    ]
   },
   "gasoline": {
    "idtrans": [
     "bensin",
     "gasolin"
-   ]
+   ],
+   "def": "a liquid fuel made from petroleum, used in cars"
   },
   "carrier": {
    "trans": [
@@ -30053,8 +30512,8 @@
   },
   "dominant": {
    "trans": [
-    "占优势的",
-    "主导的"
+    "占优势",
+    "主导"
    ]
   },
   "outdoor": {
@@ -30080,6 +30539,10 @@
     "disabilitas",
     "cacat",
     "kecacatan"
+   ],
+   "trans": [
+    "残疾",
+    "伤残"
    ]
   },
   "holder": {
@@ -30154,6 +30617,12 @@
     "makna",
     "arti",
     "signifikansi"
+   ],
+   "def": "the importance of something",
+   "trans": [
+    "意义",
+    "重要性",
+    "含义"
    ]
   },
   "acres": {
@@ -30161,7 +30630,11 @@
     "英亩（acre 复数）",
     "大片土地"
    ],
-   "def": "plural of acre, a unit of land area"
+   "def": "plural of acre, a unit of land area",
+   "idtrans": [
+    "akre",
+    "tanah"
+   ]
   },
   "beloved": {
    "idtrans": [
@@ -30207,9 +30680,8 @@
   },
   "underlying": {
    "trans": [
-    "潜在的",
-    "根本的",
-    "在下面的"
+    "根本",
+    "潜在"
    ],
    "def": "real but not obvious",
    "idtrans": [
@@ -30319,7 +30791,8 @@
     "tikungan",
     "lengkungan",
     "membengkokkan"
-   ]
+   ],
+   "def": "a curve, especially in a road; to make or become curved"
   },
   "haven": {
    "idtrans": [
@@ -30426,7 +30899,8 @@
    "trans": [
     "反叛者",
     "叛乱分子"
-   ]
+   ],
+   "def": "a person who fights against the government or those in authority"
   },
   "variation": {
    "idtrans": [
@@ -30444,7 +30918,8 @@
     "排水",
     "排掉水",
     "放干"
-   ]
+   ],
+   "def": "to let liquid flow away; a pipe that carries away waste water"
   },
   "scan": {
    "idtrans": [
@@ -30461,10 +30936,15 @@
     "提交",
     "服从",
     "提交物"
-   ]
+   ],
+   "def": "the act of handing something in; something handed in"
   },
   "bolt": {
-   "def": "a metal pin with a screw thread, used with a nut"
+   "def": "a metal pin with a screw thread, used with a nut",
+   "trans": [
+    "螺栓",
+    "门闩"
+   ]
   },
   "cease": {
    "def": "to stop happening or existing"
@@ -30473,12 +30953,21 @@
    "idtrans": [
     "bersikeras",
     "bersikukuh"
+   ],
+   "trans": [
+    "坚持",
+    "坚决"
    ]
   },
   "functioning": {
    "idtrans": [
     "fungsi",
     "berfungsinya"
+   ],
+   "trans": [
+    "运行",
+    "运作",
+    "运转"
    ]
   },
   "inclusion": {
@@ -30582,8 +31071,8 @@
   },
   "rounded": {
    "trans": [
-    "圆形的",
-    "圆润的"
+    "圆形",
+    "圆润"
    ]
   },
   "caution": {
@@ -30596,6 +31085,11 @@
    "idtrans": [
     "menyenangkan",
     "menggembirakan"
+   ],
+   "trans": [
+    "快乐",
+    "乐趣",
+    "使高兴"
    ]
   },
   "succession": {
@@ -30664,6 +31158,10 @@
     "表盘",
     "拨号盘",
     "拨号"
+   ],
+   "idtrans": [
+    "piringan jam",
+    "tombol putar"
    ]
   },
   "litigation": {
@@ -30775,7 +31273,8 @@
     "keahlian",
     "spesialisasi",
     "kekhasan"
-   ]
+   ],
+   "def": "a special skill, field or product someone is known for"
   },
   "haul": {
    "trans": [
@@ -30828,6 +31327,10 @@
    "idtrans": [
     "peregangan",
     "pemanjangan"
+   ],
+   "trans": [
+    "伸展",
+    "拉伸"
    ]
   },
   "classified": {
@@ -30836,9 +31339,10 @@
     "digolongkan"
    ],
    "trans": [
-    "分类的",
-    "机密的"
-   ]
+    "机密",
+    "分类"
+   ],
+   "def": "officially kept secret by a government"
   },
   "warrant": {
    "idtrans": [
@@ -30855,12 +31359,18 @@
     "经认证",
     "持证",
     "合格"
-   ]
+   ],
+   "def": "officially recognized as meeting a standard or qualified"
   },
   "invasion": {
    "idtrans": [
     "invasi",
     "serbuan"
+   ],
+   "def": "the act of an army entering another country by force",
+   "trans": [
+    "入侵",
+    "侵略"
    ]
   },
   "quarters": {
@@ -30961,6 +31471,12 @@
   "consist": {
    "idtrans": [
     "terdiri dari"
+   ],
+   "def": "be made up of",
+   "trans": [
+    "组成",
+    "包括",
+    "在于"
    ]
   },
   "refund": {
@@ -31012,12 +31528,17 @@
    "idtrans": [
     "mulia",
     "bangsawan"
-   ]
+   ],
+   "def": "having high moral qualities; belonging to the aristocracy"
   },
   "dose": {
    "idtrans": [
     "dosis",
     "takaran"
+   ],
+   "trans": [
+    "剂量",
+    "一剂"
    ]
   },
   "patch": {
@@ -31070,7 +31591,8 @@
    "idtrans": [
     "kecenderungan",
     "kemiringan"
-   ]
+   ],
+   "def": "a tendency to prefer or favor something"
   },
   "owl": {
    "idtrans": [
@@ -31117,7 +31639,8 @@
    "trans": [
     "经济衰退",
     "衰退"
-   ]
+   ],
+   "def": "a period when a country's economy declines"
   },
   "norm": {
    "trans": [
@@ -31149,13 +31672,18 @@
     "tangguh",
     "kuat",
     "tahan banting"
+   ],
+   "trans": [
+    "强壮",
+    "耐寒",
+    "吃苦耐劳"
    ]
   },
   "dense": {
    "trans": [
-    "稠密的",
-    "密集的",
-    "浓密的"
+    "稠密",
+    "密集",
+    "浓密"
    ],
    "def": "closely packed together; thick"
   },
@@ -31179,7 +31707,8 @@
    "idtrans": [
     "kecil",
     "mungil"
-   ]
+   ],
+   "def": "very small"
   },
   "subway": {
    "idtrans": [
@@ -31194,13 +31723,18 @@
    "idtrans": [
     "peternakan",
     "ladang ternak"
+   ],
+   "trans": [
+    "牧场",
+    "大农场"
    ]
   },
   "celebration": {
    "idtrans": [
     "perayaan",
     "pesta"
-   ]
+   ],
+   "def": "a special event or party held to mark a happy occasion"
   },
   "grain": {
    "trans": [
@@ -31260,6 +31794,12 @@
    "idtrans": [
     "derbi",
     "topi derby"
+   ],
+   "def": "a sports match between two local rivals; a famous horse race",
+   "trans": [
+    "德比战",
+    "赛马",
+    "圆顶礼帽"
    ]
   },
   "tribute": {
@@ -31360,7 +31900,8 @@
    "trans": [
     "意图",
     "目的"
-   ]
+   ],
+   "def": "the purpose or plan to do something"
   },
   "revenge": {
    "idtrans": [
@@ -31393,6 +31934,10 @@
    "idtrans": [
     "kesetaraan",
     "persamaan"
+   ],
+   "trans": [
+    "平等",
+    "相等"
    ]
   },
   "federation": {
@@ -31465,6 +32010,9 @@
    "trans": [
     "综合征",
     "症候群"
+   ],
+   "idtrans": [
+    "sindrom"
    ]
   },
   "amateur": {
@@ -31563,14 +32111,16 @@
    "trans": [
     "困惑",
     "混乱"
-   ]
+   ],
+   "def": "a state of not understanding what is happening; disorder"
   },
   "exploration": {
    "trans": [
     "探索",
     "探险",
     "勘探"
-   ]
+   ],
+   "def": "the act of travelling or searching to discover something"
   },
   "humor": {
    "idtrans": [
@@ -31723,7 +32273,8 @@
     "产量",
     "收益",
     "让步"
-   ]
+   ],
+   "def": "the amount of something produced, such as crops or profit"
   },
   "casting": {
    "idtrans": [
@@ -31734,7 +32285,8 @@
     "选角",
     "铸造",
     "铸件"
-   ]
+   ],
+   "def": "the process of choosing actors for a film or play"
   },
   "workshop": {
    "trans": [
@@ -31793,13 +32345,15 @@
    "trans": [
     "摄像头",
     "凸轮"
-   ]
+   ],
+   "def": "a camera, especially a video or web camera (informal)"
   },
   "faithful": {
    "idtrans": [
     "setia",
     "taat"
-   ]
+   ],
+   "def": "loyal and true to someone or something"
   },
   "hunger": {
    "trans": [
@@ -31811,13 +32365,15 @@
    "trans": [
     "营养",
     "营养学"
-   ]
+   ],
+   "def": "the food needed for good health and growth"
   },
   "shocking": {
    "idtrans": [
     "mengejutkan",
     "menggemparkan"
-   ]
+   ],
+   "def": "causing shock or disgust"
   },
   "meter": {
    "trans": [
@@ -31849,7 +32405,8 @@
    "trans": [
     "沮丧",
     "受挫"
-   ]
+   ],
+   "def": "feeling annoyed because you cannot do what you want"
   },
   "lodge": {
    "idtrans": [
@@ -31860,7 +32417,8 @@
     "小屋",
     "旅馆",
     "门房"
-   ]
+   ],
+   "def": "a small house, often in the country, used by visitors or hunters"
   },
   "myth": {
    "idtrans": [
@@ -31895,6 +32453,10 @@
    "idtrans": [
     "ember",
     "timba"
+   ],
+   "trans": [
+    "桶",
+    "水桶"
    ]
   },
   "concentrate": {
@@ -31927,6 +32489,11 @@
    "idtrans": [
     "pandangan",
     "prospek"
+   ],
+   "trans": [
+    "前景",
+    "观点",
+    "看法"
    ]
   },
   "rainbow": {
@@ -31945,7 +32512,8 @@
     "惊吓",
     "恐慌",
     "吓唬"
-   ]
+   ],
+   "def": "a sudden feeling of fear; to frighten someone"
   },
   "bailey": {
    "idtrans": [
@@ -31962,7 +32530,8 @@
     "欺骗",
     "作弊",
     "骗子"
-   ]
+   ],
+   "def": "to act dishonestly to gain an advantage; a person who does this"
   },
   "cigarette": {
    "trans": [
@@ -31992,7 +32561,8 @@
     "船体",
     "外壳",
     "果皮"
-   ]
+   ],
+   "def": "the main body of a ship or boat"
   },
   "indication": {
    "trans": [
@@ -32015,7 +32585,8 @@
    "trans": [
     "壮观",
     "惊人"
-   ]
+   ],
+   "def": "very impressive and exciting to see"
   },
   "subscription": {
    "trans": [
@@ -32076,6 +32647,12 @@
    "idtrans": [
     "babak akhir",
     "penutup"
+   ],
+   "def": "the last part of a performance or piece of music",
+   "trans": [
+    "终场",
+    "结局",
+    "最后一幕"
    ]
   },
   "ignorance": {
@@ -32181,13 +32758,19 @@
    "idtrans": [
     "mengawal",
     "menemani"
+   ],
+   "trans": [
+    "护送",
+    "护卫",
+    "陪同"
    ]
   },
   "lottery": {
    "trans": [
     "彩票",
     "抽奖"
-   ]
+   ],
+   "def": "a game in which people buy numbered tickets and prizes go to those drawn by chance"
   },
   "asylum": {
    "idtrans": [
@@ -32212,7 +32795,8 @@
     "远征",
     "探险",
     "考察"
-   ]
+   ],
+   "def": "an organized journey for a particular purpose"
   },
   "fossil": {
    "def": "the remains of an ancient plant or animal preserved in rock"
@@ -32353,7 +32937,8 @@
    "trans": [
     "霜",
     "霜冻"
-   ]
+   ],
+   "def": "a thin white layer of ice on surfaces in cold weather"
   },
   "dreaming": {
    "idtrans": [
@@ -32373,7 +32958,8 @@
    "trans": [
     "磨碎",
     "碾碎"
-   ]
+   ],
+   "def": "to crush something into small pieces or powder"
   },
   "illusion": {
    "trans": [
@@ -32409,6 +32995,11 @@
    "trans": [
     "交换",
     "调换"
+   ],
+   "idtrans": [
+    "menukar",
+    "bertukar",
+    "tukar-menukar"
    ]
   },
   "acre": {
@@ -32432,7 +33023,8 @@
     "排放",
     "出院",
     "放电"
-   ]
+   ],
+   "def": "the act of releasing a substance or letting someone leave"
   },
   "orthodox": {
    "idtrans": [
@@ -32449,7 +33041,8 @@
     "避难所",
     "圣所",
     "保护区"
-   ]
+   ],
+   "def": "a place of safety or refuge"
   },
   "spine": {
    "trans": [
@@ -32466,13 +33059,18 @@
    "idtrans": [
     "pedesaan",
     "desa"
+   ],
+   "trans": [
+    "乡村",
+    "农村"
    ]
   },
   "cracking": {
    "trans": [
     "破裂",
     "裂开"
-   ]
+   ],
+   "def": "the act of breaking or splitting something"
   },
   "enrollment": {
    "idtrans": [
@@ -32482,7 +33080,8 @@
   "heroin": {
    "trans": [
     "海洛因"
-   ]
+   ],
+   "def": "a highly addictive illegal drug made from morphine"
   },
   "illustration": {
    "trans": [
@@ -32544,6 +33143,11 @@
     "金库",
     "拱顶",
     "跳跃"
+   ],
+   "idtrans": [
+    "ruang besi",
+    "kubah",
+    "melompat"
    ]
   },
   "ana": {
@@ -32554,6 +33158,10 @@
   "heir": {
    "trans": [
     "继承人"
+   ],
+   "idtrans": [
+    "ahli waris",
+    "pewaris"
    ]
   },
   "jenny": {
@@ -32565,6 +33173,11 @@
    "trans": [
     "房东",
     "地主"
+   ],
+   "idtrans": [
+    "pemilik rumah sewa",
+    "induk semang",
+    "tuan tanah"
    ]
   },
   "onion": {
@@ -32582,7 +33195,8 @@
     "瘟疫",
     "鼠疫",
     "传染病"
-   ]
+   ],
+   "def": "a deadly disease that spreads quickly"
   },
   "recruit": {
    "idtrans": [
@@ -32650,25 +33264,36 @@
    "idtrans": [
     "merayu",
     "memikat"
+   ],
+   "trans": [
+    "求爱",
+    "追求",
+    "争取"
    ]
   },
   "antique": {
    "trans": [
     "古董",
     "古玩"
-   ]
+   ],
+   "def": "an old valuable object such as furniture"
   },
   "autonomy": {
    "idtrans": [
     "otonomi",
     "kebebasan"
+   ],
+   "trans": [
+    "自治",
+    "自主"
    ]
   },
   "carnival": {
    "trans": [
     "狂欢节",
     "嘉年华"
-   ]
+   ],
+   "def": "a public festival with parades and entertainment"
   },
   "sunlight": {
    "idtrans": [
@@ -32688,6 +33313,11 @@
    "idtrans": [
     "umpan",
     "godaan"
+   ],
+   "trans": [
+    "诱饵",
+    "饵",
+    "诱惑"
    ]
   },
   "bra": {
@@ -32705,6 +33335,565 @@
    "idtrans": [
     "meludah",
     "meludahkan"
+   ]
+  },
+  "interaction": {
+   "trans": [
+    "互动",
+    "相互作用"
+   ]
+  },
+  "chaos": {
+   "trans": [
+    "混乱",
+    "无秩序"
+   ]
+  },
+  "intervention": {
+   "def": "the act of stepping in to change or stop a situation"
+  },
+  "lover": {
+   "trans": [
+    "恋人",
+    "情人",
+    "爱好者"
+   ]
+  },
+  "copyright": {
+   "def": "the legal right to control the copying and sale of a creative work"
+  },
+  "pub": {
+   "idtrans": [
+    "bar",
+    "kedai minuman"
+   ]
+  },
+  "suggestion": {
+   "idtrans": [
+    "saran",
+    "usul",
+    "anjuran"
+   ]
+  },
+  "touching": {
+   "def": "causing feelings of sadness or sympathy; moving"
+  },
+  "nail": {
+   "def": "the hard covering at the end of a finger or toe; a thin metal spike for fixing wood",
+   "idtrans": [
+    "kuku",
+    "paku"
+   ],
+   "trans": [
+    "指甲",
+    "钉子"
+   ]
+  },
+  "cave": {
+   "def": "a large natural hole in a hillside or under the ground"
+  },
+  "pollution": {
+   "def": "harmful substances that make air, water or land dirty"
+  },
+  "villa": {
+   "def": "a large house, especially one in the country or for holidays"
+  },
+  "graphics": {
+   "def": "pictures and designs, especially ones made by computer",
+   "idtrans": [
+    "grafis",
+    "gambar"
+   ]
+  },
+  "insight": {
+   "def": "a clear, deep understanding of something"
+  },
+  "mar": {
+   "idtrans": [
+    "merusak",
+    "mencoreng"
+   ]
+  },
+  "raid": {
+   "trans": [
+    "突袭",
+    "搜捕"
+   ]
+  },
+  "situated": {
+   "def": "located in a particular place"
+  },
+  "tobacco": {
+   "def": "a plant whose dried leaves are smoked in cigarettes"
+  },
+  "assignment": {
+   "def": "a task given to someone, such as homework or a job"
+  },
+  "heating": {
+   "def": "a system for keeping a building warm",
+   "trans": [
+    "供暖",
+    "加热"
+   ]
+  },
+  "notion": {
+   "trans": [
+    "想法",
+    "概念",
+    "观念"
+   ]
+  },
+  "embrace": {
+   "idtrans": [
+    "pelukan",
+    "memeluk"
+   ]
+  },
+  "gentleman": {
+   "trans": [
+    "绅士",
+    "先生"
+   ]
+  },
+  "compromise": {
+   "idtrans": [
+    "kompromi",
+    "jalan tengah"
+   ],
+   "trans": [
+    "妥协",
+    "折中",
+    "和解"
+   ]
+  },
+  "earthquake": {
+   "def": "a sudden shaking of the ground"
+  },
+  "minded": {
+   "idtrans": [
+    "cenderung",
+    "berpikiran"
+   ]
+  },
+  "par": {
+   "def": "an accepted or normal standard or level",
+   "idtrans": [
+    "setara",
+    "standar",
+    "par"
+   ],
+   "trans": [
+    "同等水平",
+    "标准",
+    "标准杆"
+   ]
+  },
+  "addiction": {
+   "def": "a strong need to keep taking a drug or doing something"
+  },
+  "grandmother": {
+   "idtrans": [
+    "nenek"
+   ]
+  },
+  "tragedy": {
+   "def": "a very sad event, or a play with a sad ending"
+  },
+  "embassy": {
+   "idtrans": [
+    "kedutaan besar"
+   ]
+  },
+  "fascinating": {
+   "idtrans": [
+    "menarik",
+    "memesona"
+   ]
+  },
+  "prospect": {
+   "trans": [
+    "前景",
+    "可能性",
+    "希望"
+   ]
+  },
+  "sterling": {
+   "idtrans": [
+    "sterling",
+    "pound sterling"
+   ],
+   "trans": [
+    "英镑"
+   ]
+  },
+  "grandma": {
+   "idtrans": [
+    "nenek"
+   ]
+  },
+  "hurting": {
+   "def": "feeling pain"
+  },
+  "nowadays": {
+   "def": "at the present time, compared with the past"
+  },
+  "witch": {
+   "idtrans": [
+    "penyihir",
+    "tukang sihir"
+   ]
+  },
+  "declaration": {
+   "trans": [
+    "声明",
+    "宣言",
+    "宣布"
+   ]
+  },
+  "fitting": {
+   "idtrans": [
+    "perlengkapan",
+    "suku cadang"
+   ]
+  },
+  "diary": {
+   "trans": [
+    "日记",
+    "日志"
+   ]
+  },
+  "drill": {
+   "def": "a tool for making holes in hard materials"
+  },
+  "diameter": {
+   "def": "a straight line through the centre of a circle from one side to the other"
+  },
+  "glorious": {
+   "idtrans": [
+    "gemilang",
+    "megah",
+    "mulia"
+   ]
+  },
+  "affecting": {
+   "def": "having an effect on (present participle of affect)",
+   "idtrans": [
+    "memengaruhi",
+    "mengharukan"
+   ],
+   "trans": [
+    "影响",
+    "动人"
+   ]
+  },
+  "computing": {
+   "def": "the use or operation of computers",
+   "idtrans": [
+    "komputasi",
+    "informatika"
+   ],
+   "trans": [
+    "计算",
+    "计算机技术"
+   ]
+  },
+  "horizon": {
+   "trans": [
+    "地平线",
+    "天边"
+   ]
+  },
+  "rope": {
+   "trans": [
+    "绳子",
+    "绳索"
+   ]
+  },
+  "specified": {
+   "idtrans": [
+    "ditentukan",
+    "tertentu"
+   ]
+  },
+  "judging": {
+   "trans": [
+    "判断",
+    "评判"
+   ]
+  },
+  "rabbit": {
+   "def": "a small furry animal with long ears and a short tail"
+  },
+  "warming": {
+   "trans": [
+    "变暖",
+    "升温"
+   ]
+  },
+  "precision": {
+   "def": "the quality of being exact and accurate",
+   "trans": [
+    "精确",
+    "精度",
+    "精密"
+   ]
+  },
+  "sen": {
+   "trans": [
+    "分"
+   ]
+  },
+  "kindly": {
+   "idtrans": [
+    "dengan baik hati",
+    "dengan ramah",
+    "mohon"
+   ]
+  },
+  "freight": {
+   "def": "goods carried by ship, train, truck, or plane"
+  },
+  "insult": {
+   "idtrans": [
+    "hinaan",
+    "penghinaan",
+    "makian"
+   ]
+  },
+  "interference": {
+   "def": "the act of getting involved in something when not wanted"
+  },
+  "perfection": {
+   "trans": [
+    "完美",
+    "完善"
+   ]
+  },
+  "bicycle": {
+   "trans": [
+    "自行车",
+    "单车"
+   ]
+  },
+  "cord": {
+   "trans": [
+    "绳子",
+    "电线",
+    "细绳"
+   ]
+  },
+  "doctrine": {
+   "trans": [
+    "学说",
+    "教义",
+    "主义"
+   ]
+  },
+  "oval": {
+   "def": "shaped like an egg; an egg-like shape"
+  },
+  "ruby": {
+   "def": "a deep red precious stone"
+  },
+  "tumor": {
+   "trans": [
+    "肿瘤",
+    "瘤"
+   ]
+  },
+  "coincidence": {
+   "trans": [
+    "巧合",
+    "偶然"
+   ]
+  },
+  "detention": {
+   "trans": [
+    "拘留",
+    "扣留",
+    "课后留校"
+   ]
+  },
+  "lightly": {
+   "def": "gently, with little weight or force",
+   "idtrans": [
+    "dengan lembut",
+    "sedikit",
+    "dengan enteng"
+   ],
+   "trans": [
+    "轻轻",
+    "轻微",
+    "轻易"
+   ]
+  },
+  "chi": {
+   "def": "in Chinese philosophy, the vital energy in all living things"
+  },
+  "cough": {
+   "def": "a sudden noisy push of air from the lungs"
+  },
+  "troy": {
+   "idtrans": [
+    "sistem berat troy"
+   ]
+  },
+  "chad": {
+   "idtrans": [
+    "serpihan kertas"
+   ]
+  },
+  "descent": {
+   "idtrans": [
+    "penurunan",
+    "keturunan"
+   ]
+  },
+  "desktop": {
+   "idtrans": [
+    "komputer meja",
+    "desktop"
+   ]
+  },
+  "siege": {
+   "trans": [
+    "围攻",
+    "围城"
+   ]
+  },
+  "competent": {
+   "idtrans": [
+    "cakap",
+    "kompeten"
+   ]
+  },
+  "fierce": {
+   "idtrans": [
+    "ganas",
+    "sengit"
+   ]
+  },
+  "impose": {
+   "def": "officially force a rule, tax or burden on someone",
+   "idtrans": [
+    "memberlakukan",
+    "memaksakan",
+    "membebankan"
+   ],
+   "trans": [
+    "强加",
+    "征收",
+    "强制"
+   ]
+  },
+  "sensor": {
+   "def": "a device that detects heat, light, motion, etc."
+  },
+  "topped": {
+   "def": "having something on top; past tense of top",
+   "idtrans": [
+    "dilapisi",
+    "bertabur"
+   ],
+   "trans": [
+    "覆盖着",
+    "超过"
+   ]
+  },
+  "bake": {
+   "idtrans": [
+    "memanggang",
+    "membakar"
+   ]
+  },
+  "necessity": {
+   "trans": [
+    "必要",
+    "必需品",
+    "必要性"
+   ]
+  },
+  "papa": {
+   "idtrans": [
+    "ayah",
+    "papa",
+    "bapak"
+   ]
+  },
+  "combining": {
+   "trans": [
+    "结合",
+    "组合",
+    "合并"
+   ]
+  },
+  "tribunal": {
+   "trans": [
+    "法庭",
+    "仲裁庭"
+   ]
+  },
+  "burke": {
+   "idtrans": [
+    "membunuh tanpa jejak"
+   ]
+  },
+  "cunt": {
+   "idtrans": [
+    "perempuan jalang",
+    "bajingan"
+   ],
+   "trans": [
+    "贱人",
+    "混蛋"
+   ]
+  },
+  "ant": {
+   "def": "a small insect that lives in large organized colonies"
+  },
+  "breeze": {
+   "idtrans": [
+    "angin sepoi-sepoi",
+    "semilir"
+   ]
+  },
+  "coral": {
+   "def": "a hard substance formed in the sea from the skeletons of tiny animals"
+  },
+  "envelope": {
+   "idtrans": [
+    "amplop",
+    "sampul surat"
+   ]
+  },
+  "fatigue": {
+   "idtrans": [
+    "kelelahan",
+    "keletihan"
+   ],
+   "trans": [
+    "疲劳",
+    "疲倦"
+   ]
+  },
+  "fellowship": {
+   "idtrans": [
+    "beasiswa penelitian",
+    "persahabatan"
+   ]
+  },
+  "lethal": {
+   "def": "able to cause death"
+  },
+  "mindset": {
+   "idtrans": [
+    "pola pikir",
+    "cara berpikir"
+   ]
+  },
+  "kirk": {
+   "idtrans": [
+    "gereja Skotlandia"
    ]
   }
  },
