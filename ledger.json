@@ -527,8 +527,8 @@
    "title": "「重置进度」只清本地，云端合并会把进度还回来；文案「仅保存在本设备」登录后不成立",
    "priority": "P3",
    "status": "deferred",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14",
+   "reason": "12-17 复核仍复现：方案 resetCloudProgress() 覆写云端三键；留与墓碑同轮",
+   "date": "2026-12-17",
    "commit": ""
   },
   {
@@ -1003,10 +1003,10 @@
    "fingerprint": "first-link-cloud-langs-override-fresh-choice",
    "title": "新设备刚在首访对话框选好语言，登录合并后云端的 ketiklab-langs 覆盖之（cloud.ts:258）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "c1f997d",
+   "reason": "12-17：首次关联时本机合法的 ketiklab-langs 优先；假 GoTrue 复现 en/zh 保留",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "replace-with-no-cloud-row-blanks-device",
@@ -1338,8 +1338,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14"
+   "reason": "12-17 复核仍复现（P2）：K2 方案为 ketiklab-fav-off 墓碑键入 SYNCED_KEYS；涉及同步格式，本轮未合，留专门一轮配假 GoTrue 单测",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "fav-sub-frozen-in-snapshot-language",
@@ -1653,8 +1653,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：导入备份按键保留较新的那一行（比较最后作答时间），旧备份不能把本机进度倒退。",
-   "date": "2026-12-14"
+   "reason": "12-17 复核：SRS 行已按 updatedAt 取新（restoreRecords）；剩余 localStorage 键（计数、收藏、天数）仍无条件覆盖，主人规则只说「行」，暂记",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "zh-pinyin-dead-nonpinyin-keys",
@@ -2875,10 +2875,10 @@
    "fingerprint": "reader-double-hyphen-not-folded",
    "title": "阅读器：目标行的 — 只接受单个 -，打 -- 不通过（R1 对 d48ce66 的 PARTIAL）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "5e477a4",
+   "reason": "12-17：-- 先读作 —；ozymandias 第 2 行 Who said--Two 通过",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "library-count-1-words",
@@ -3343,10 +3343,10 @@
    "fingerprint": "sw-navigation-no-timeout-lie-fi",
    "title": "lie-fi 下导航无限等网络虽然 shell 已缓存（sw.js:91 无超时，25 s 仍白板）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "1eb62d6",
+   "reason": "12-17：导航等网 4 s 后用该页缓存；挂起复现 5.6 s 出应用",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "seo-pages-muted-grey-3.8",
@@ -3460,10 +3460,10 @@
    "fingerprint": "sw-host-5xx-served-over-cached-shell",
    "title": "主机 503/404 时装好的 PWA 显示主机错误页：sw.js 只在 fetch 拒绝时回落缓存壳，已缓存的壳在主机「病了」时不用",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "1eb62d6",
+   "reason": "12-17：5xx 及壳/落地页 404 用缓存；503/404 复现均出应用",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "account-messages-not-announced",
@@ -4335,8 +4335,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14"
+   "reason": "12-17 复核仍复现，同 reset-progress-never-reaches-cloud",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "pause-inert-on-ladder-rungs",
@@ -4801,10 +4801,10 @@
    "fingerprint": "pinyin-box-ime-composition-passes-mid-compose",
    "title": "打拼音 盒子无 isComposing 守卫：中文 IME 组合中途 shixian 即判过，commit 落到下一词被吞",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "bb5d1bb",
+   "reason": "12-17：组合中完成的词改在 compositionend 通过，换词/换档清标记；CDP imeSetComposition 复现前后对比通过",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "linked-list-missing-banner-persists",
@@ -5089,10 +5089,10 @@
    "fingerprint": "offline-expired-token-shows-signin-form",
    "title": "离线且 token 过期时账户页 3.3s 后显示登录表单，会话仍在",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "ff2e730",
+   "reason": "12-17：storedSession() 兜底；假 GoTrue 离线过期 3.6/8/30 s 均显示已登录卡",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "reading-titles-cut-1024-1439",
@@ -5172,8 +5172,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：撤下侮辱性称呼（faggot、作蔑称的 fag / dyke、作名词的 retard）和只有粗俗义的词（shite）；主义项中性的词（tit 山雀 等）保留，并按中性义释义。",
-   "date": "2026-12-14"
+   "reason": "12-17：en-plus 读者遇到 cunt / whore / goddamn，en-upper slut、en-core asshole、en-academic shite / faggot 亦属「只有粗俗义或侮辱」；按 12-14 规则需三读者二同意后进 WITHDRAWN，明日做",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "sw-channel-pages-offline-error",
@@ -5944,10 +5944,10 @@
    "fingerprint": "zh-choose-second-wrong-pick-no-skip",
    "title": "选汉字 第二次选错不加 wrongCountWord，App 的跳过按钮在该档永不出现（卡片总能选中，影响极小）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "0111820",
+   "reason": "12-17：每次选错都计数，三次后出 跳过这个词；打拼音档不重复显示",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "chapter-select-two-digit-chapter-clipped-320",
@@ -6063,8 +6063,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "reason": "12-17 复核仍复现（xhello 40 ms/键 全丢）；修法需在闪烁期间缓存并重放按键，留后",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "export-anki-help-creates-dir",
@@ -6594,8 +6594,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14"
+   "reason": "12-17 复核仍复现：方案需本机暂存 refresh token 以待联网撤销，涉及令牌存放，本轮不做",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "first-link-hanging-read-says-nothing",
@@ -7080,8 +7080,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "reason": "12-17 复核：机制已变——复习中 ★ 后刷新回到已答过的词（sorry 而非 please）；修法在 favListChanged 复习分支按 id 重锚，留后",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "start-button-on-settings-starts-clock-no-card",
@@ -10617,8 +10617,8 @@
    "priority": "P2",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
-   "date": "2026-12-14"
+   "reason": "12-17：en-plus 全库两读者 + 第三读者读完（印尼列 232 处）；余 en-upper 第 2 批 849 行、en-academic 2309 行",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "zh-renames-key-is-live-first-sense-pibei",
@@ -11344,10 +11344,10 @@
    "fingerprint": "status-line-clipped-320-id",
    "title": "320 宽印尼语界面状态行三行截断（PILIH HANZI UNTUK…）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "d72fcc0 31408f0",
-   "reason": "12-16：只在暂停时截断；隐藏计时的修复推翻样式表明文取舍，已回退。改用较短窄屏暂停提示",
-   "date": "2026-12-16"
+   "status": "fixed",
+   "commit": "48e6307",
+   "reason": "12-17：窄行（≤640）暂停提示用短串，保留计时；320/360/375/390/414 × 三语 × 键盘/触屏全部放得下",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "correction-label-wrap-768",
@@ -11461,37 +11461,37 @@
    "fingerprint": "two-definitions-of-today",
    "title": "每日目标/连续天数按午夜，复习按 04:00 日界：00:30 两者不一致",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-16 审计复现；统一会改变连续天数含义，需对照 12-14 规则再定",
-   "date": "2026-12-16"
+   "status": "fixed",
+   "commit": "827aad5",
+   "reason": "12-17：todayStr 与 7 日条按 04:00 日界；00:30 复现：目标 4/20 延续前一日，days 记入 12-16",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "finish-check-contrast-light",
    "title": "浅色完成卡 ✓ 对比度 4.26:1（装饰图标）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-16 扫屏；3:1 即可，暂不改",
-   "date": "2026-12-16"
+   "status": "fixed",
+   "commit": "efbb7b5",
+   "reason": "12-17：#23785b（4.77:1），与 .week .done b 同色",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "id-next-chapter-arrow-orphan-320",
    "title": "320 宽印尼语完成卡「Bab berikutnya →」箭头独占一行",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-16 扫屏",
-   "date": "2026-12-16"
+   "status": "fixed",
+   "commit": "e482fc8",
+   "reason": "12-17：箭头前改不换行空格，320 id 两行",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "gloss-unresolved-2026-12-16",
    "title": "三位读者无两位一致：en-core 23 个字段、words.json 6 行「的」",
    "priority": "释义",
-   "status": "deferred",
-   "commit": "",
-   "reason": "明细见 gloss-changes-2026-12-16.md 末节",
-   "date": "2026-12-16"
+   "status": "fixed",
+   "commit": "bba0772 / cd53422",
+   "reason": "12-17：第四读者各同意一位前读者：en-core 23 字段、words.json 6 行全部改定",
+   "date": "2026-12-17"
   },
   {
    "fingerprint": "en-core-gloss-1300-2588",
@@ -11501,6 +11501,60 @@
    "commit": "9e2f693 ae870c1",
    "reason": "12-16：两读者 276 处 + 三取二 264 处；en-toefl 随池 14 行",
    "date": "2026-12-16"
+  },
+  {
+   "fingerprint": "finish-card-counts-peeked-words",
+   "title": "完成卡把 TAB 偷看的词算作答对（0057e1d 漏掉 advanceOrFinishChapter）",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "f9d237c",
+   "reason": "12-17：偷看的词不计入完成卡统计；headless 复现前 2 words·0 missed·100%，后仅显示用时",
+   "date": "2026-12-17"
+  },
+  {
+   "fingerprint": "manifest-coverage-en-core-id-stale",
+   "title": "manifest en-core 印尼列 coverage 2585，实为 2589",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "b25d624",
+   "reason": "12-17：manifest-coverage.py 重算",
+   "date": "2026-12-17"
+  },
+  {
+   "fingerprint": "en-plus-gloss-full-read-2026-12-17",
+   "title": "en-plus 2129 行首次全库双读",
+   "priority": "释义",
+   "status": "fixed",
+   "commit": "875d860 / bba0772",
+   "reason": "12-17：两读者一致 636 字段 + 三取二 365 字段",
+   "date": "2026-12-17"
+  },
+  {
+   "fingerprint": "zh-core-def-neighbour-compare-2026-12-17",
+   "title": "zh-core def 与同词他行定义比对（786 行）",
+   "priority": "释义",
+   "status": "fixed",
+   "commit": "bdba99b",
+   "reason": "12-17：两读者 + 第三读者，改 35 条",
+   "date": "2026-12-17"
+  },
+  {
+   "fingerprint": "en-plus-vault-def-row-split",
+   "title": "en-plus vault：第三读者选银行金库义 def，而 zh/id 为跳跃义",
+   "priority": "释义",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-17 未改，需整行定义项",
+   "date": "2026-12-17"
+  },
+  {
+   "fingerprint": "en-gloss-overlap-annotation-2026-12-17",
+   "title": "今日英语释义修正新增 173、扩大 113 处英语词库首义重合（Build check 一条 warning）",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "按「正确性优先于唯一性」照常上线，同 12-15/16",
+   "date": "2026-12-17"
   }
  ]
 }
