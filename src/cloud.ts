@@ -983,6 +983,10 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   // The settings keys stay the account's choice, as before.
   const merged = mergeProgress(local, cloud);
   for (const k of [...PROGRESS_KEYS, "ketiklab-chapters"]) { const m = mergeProgress(cloud, local)[k]; if (typeof m === "string") merged[k] = m; }
+  // the language pair is this device's own choice (the first-visit dialog writes it only on save): the
+  // account's pair replaced the one the learner had just picked here, and the page came back in another language
+  const ownLangs = local["ketiklab-langs"];
+  if (typeof ownLangs === "string" && storable("ketiklab-langs", ownLangs)) merged["ketiklab-langs"] = ownLangs;
   if (profileName || wasLinked) merged["ketiklab-name"] = profileName;
   await saveProgress(userId, { ...r.data, ...merged }); // keys this build does not know stay in the row (see pushProgress)
   if (!signedInAs(userId)) return "same";
