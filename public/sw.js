@@ -18,6 +18,8 @@ const DATA_CORE = ["./data/words.json", "./data/readings.json", "./data/manifest
 // The worker's scope covers the whole origin, but only the app's own document may
 // become the offline shell — never /ops/, sitemap.xml or a JSON file opened in a tab.
 const SHELL = new URL("./", self.location).pathname;
+// how long a navigation waits on the network before a cached copy of the page answers instead
+const NAV_TIMEOUT_MS = 4000;
 
 // Error and redirect responses are never stored: with cache-first assets a cached
 // 404/503 would blank the site until the next code deploy.
@@ -132,12 +134,24 @@ self.addEventListener("fetch", (e) => {
       const x = lib && !(await caches.match(`./data/${lib}.json`)) ? "" : extra;
       return Response.redirect(new URL(`./?ui=${url.pathname.slice(1, 3)}${x}`, self.location).href, 302);
     };
-    e.respondWith(fetch(shellReq).then((res) => {
-      if (isShell) e.waitUntil(store("./index.html", res));
-      else if (pageKey) e.waitUntil(store(pageKey, res));
-      return res;
-    }).catch(() => (isShell ? caches.match("./index.html") : caches.match(pageKey || req).then((hit) => hit
-      || (slashForm ? caches.match(slashForm).then((slashHit) => slashHit ? Response.redirect(new URL(slashForm + url.search, self.location).href, 301) : toShell()) : toShell())))));
+    const offline = () => (isShell ? caches.match("./index.html") : caches.match(pageKey || req).then((hit) => hit
+      || (slashForm ? caches.match(slashForm).then((slashHit) => slashHit ? Response.redirect(new URL(slashForm + url.search, self.location).href, 301) : toShell()) : toShell())));
+    // only a real copy of this very page stands in for a slow or failing network: never the redirect above
+    const cached = () => caches.match(isShell ? "./index.html" : pageKey || req);
+    const net = fetch(shellReq);
+    e.waitUntil(net.then((res) => (isShell ? store("./index.html", res) : pageKey ? store(pageKey, res) : undefined)).catch(() => {}));
+    // on lie-fi (a connection that never answers) the navigation waited forever with the shell in the cache,
+    // and a host's 5xx page, or a 404 for the shell or a landing page, was shown instead of the cached copy
+    e.respondWith((async () => {
+      let timer;
+      const slow = new Promise((r) => { timer = setTimeout(() => r(null), NAV_TIMEOUT_MS); });
+      try {
+        const res = await Promise.race([net, slow]);
+        if (!res) return (await cached()) || (await net);
+        if (res.status >= 500 || (res.status === 404 && (isShell || landing))) return (await cached()) || res;
+        return res;
+      } catch { return offline(); } finally { clearTimeout(timer); }
+    })());
     return;
   }
   // Hashed build assets are immutable: cache-first
