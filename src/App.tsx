@@ -3477,7 +3477,7 @@ export default function Home() {
   }
   // every change of the reading textarea; the line is graded, and finished, only from committed text
   function readingTypedNow(raw: string, composing: boolean) {
-    const v = raw.replace(/\n/g, "");
+    const v = raw.replace(/\n/g, "").replace(/--/g, "\u2014");
     setReadingTyped(v);
     if (!composing && foldReading(v) === readingTargetF) { const tk = ++readingAuto.current; window.setTimeout(() => { if (readingAuto.current === tk) submitReading(v); }, 220); }
   }
