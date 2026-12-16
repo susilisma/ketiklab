@@ -387,11 +387,16 @@ void Promise.all([initialSession, outAtStart]).then(() => { resetShield = false;
  *  another tab must not report success, or link the device, over the sign-in form. */
 export function signedInAs(uid: string): boolean { return session?.user.id === uid; }
 
+/** The session auth-js still keeps in storage: offline past the token's expiry it reports none (INITIAL_SESSION
+ *  null, after ~25 s of retries) yet keeps it, and refreshes it once the connection is back. */
+export function storedSession(): Session | null { try { return withUser(JSON.parse(localStorage.getItem(AUTH_STORE) || "null")); } catch { return null; } }
 export async function currentSession(): Promise<Session | null> {
   // offline with an expired token auth-js retries the refresh for ~25 s before answering; the panel shows what is
   // known after 3 s, and onAuthStateChange (Account.tsx) delivers the session when the refresh later succeeds
   const got = supabase.auth.getSession().then(({ data }) => withUser(data.session ?? null), () => null);
-  return Promise.race([got, new Promise<Session | null>(r => setTimeout(() => r(session), 3000))]);
+  // ...and that is the stored session while auth-js has not reported one: offline with an expired token the
+  // panel showed the sign-in form after 3 s although the session was still on the device
+  return Promise.race([got, new Promise<Session | null>(r => setTimeout(() => r(session ?? storedSession()), 3000))]);
 }
 
 export async function signUp(email: string, password: string, name: string) {

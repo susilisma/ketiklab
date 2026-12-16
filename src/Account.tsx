@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import {
-  supabase, currentSession, withUser, signIn, signUp, signOut, resetPassword, updatePassword,
+  supabase, currentSession, withUser, storedSession, signIn, signUp, signOut, resetPassword, updatePassword,
   loadProfile, saveName, pushProgress, linkThisDevice, applyMerged, collectLocal, linkedUid, linkDevice,
   recoveryPending, finishRecovery, noteAfterReload, takeNote, takeUrlError, sessionTyped, finishPendingRestore, signedInAs, pushTicket, type SyncNote,
   resetLinkPending, redeemResetLink, unsyncedProgress, sessionEnded, onSessionEnded, dismissSessionEnded,
@@ -292,7 +292,8 @@ export function Account({ uiLang, name, onName }: {
     currentSession().then(s => { if (alive) { setSession(s); setReady(true); } });
     const { data } = supabase.auth.onAuthStateChange((e, s) => {
       if (!alive) return;
-      setSession(withUser(s));
+      // offline with an expired token auth-js reports no session but keeps it (cloud.ts storedSession)
+      setSession(withUser(s) ?? (e === "INITIAL_SESSION" ? storedSession() : null));
       // a recovery under way is the answer to a dead link shown before it: the line stood beside the new-password form
       if (e === "PASSWORD_RECOVERY") { setRecovering(true); setUrlErr(""); }
       // a recovery another tab began (or this one, closed before the save) and cloud.ts took up for this account
