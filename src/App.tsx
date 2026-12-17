@@ -834,7 +834,9 @@ export default function Home() {
   const favListChangedRef = useRef<(remaining: PracticeItem[]) => void>(() => {}); favListChangedRef.current = favListChanged;
   const flashToken = useRef(0);
   const [sessionWords, setSessionWords] = useState(0);
-  const cancelFlash = () => { flashToken.current++; setWrongFlash(false); };
+  // the strict-mode flash in progress: the wrong text the box shows and what it rolls back to
+  const flashRoll = useRef<{ text: string; base: string } | null>(null);
+  const cancelFlash = () => { flashToken.current++; flashRoll.current = null; setWrongFlash(false); };
   // every path that leaves the current word behind: drop the pending advance and
   // strict-mode flash timers so neither can act on the word that replaced it, and
   // start its repetitions, reveal and slip count from zero — the [index] effect
@@ -2904,15 +2906,26 @@ export default function Home() {
       }
       return;
     }
-    if (wrongFlash) return;
     if (isComposing.current && !carried) return; // ignore mid-IME-composition (Chinese pinyin etc.)
+    // what the word holds before this input: the graded text, or during a strict-mode red flash the
+    // text the flash rolls back to. Keys typed (or an IME re-commit) during the 350 ms flash used to
+    // be dropped outright, so `said` typed straight after a slip left the box empty and the word
+    // unpassed. The rollback is taken now and the new keys graded on top of it; the slip that
+    // started the flash is already noted and counted, so it is not counted again here
+    let prev = typed;
+    const roll = flashRoll.current;
+    if (roll) {
+      if (raw === roll.text) return;
+      raw = raw.startsWith(roll.text) ? roll.base + raw.slice(roll.text.length) : raw;
+      cancelFlash(); prev = roll.base;
+    }
     // the box still shows the previous word (or the rolled-back text) in front of
     // this commit: grade only what was committed since, after the kept prefix.
     // Consumed here, not left to the layout effect below: the box is rewritten to the graded
     // text, so the stale prefix is gone — a composition cancelled over it graded nothing and
     // rendered nothing, and the word committed next, within the second before the clock tick
     // re-rendered, was cut by that length and filed as a lapse (自信的 graded as 的)
-    if (staleLen.current > 0 && !carried) { raw = typed + raw.slice(staleLen.current); staleLen.current = 0; }
+    if (staleLen.current > 0 && !carried) { raw = prev + raw.slice(staleLen.current); staleLen.current = 0; }
     // iOS and macOS smart punctuation type ’ for the apostrophe in driver's license and
     // – for the hyphen in cost-benefit analysis: folded the way the reader folds its texts
     raw = foldTypography(raw);
@@ -2927,14 +2940,14 @@ export default function Home() {
     // whole word again behind it (实实现): graded as an over-long commit, it flashed red on every
     // try until the learner deleted the prefix or committed only the rest — a whole-word commit
     // behind the kept prefix is the word itself
-    if (practiceLang === "zh" && typed.length > 0 && kept.length > targetWord.length && kept.startsWith(typed) && kept.slice(typed.length) === targetWord) kept = targetWord;
+    if (practiceLang === "zh" && prev.length > 0 && kept.length > targetWord.length && kept.startsWith(prev) && kept.slice(prev.length) === targetWord) kept = targetWord;
     // an IME commits a whole candidate at once: 实现了 picked for 实现 is a different word, not
     // extra keystrokes, and cutting it to the target's length graded it correct
     // and a Latin paste or autocorrect that puts in a longer word at once ("achievement" for achieve):
     // a single key past the end is still ignored, as soft mode types past a red letter
-    const overlong = (practiceLang === "zh" ? kept.length : kept.replace(/ +$/, "").length) > targetWord.length && (practiceLang === "zh" || kept.length - typed.length > 1);
+    const overlong = (practiceLang === "zh" ? kept.length : kept.replace(/ +$/, "").length) > targetWord.length && (practiceLang === "zh" || kept.length - prev.length > 1);
     const clean = kept.slice(0, targetWord.length);
-    if (autoSpeak && typed.length === 0 && clean.length > 0 && autoSpokenWord.current !== targetKey && !holdSpeech) {
+    if (autoSpeak && prev.length === 0 && clean.length > 0 && autoSpokenWord.current !== targetKey && !holdSpeech) {
       autoSpokenWord.current = targetKey;
       speak(targetWord, targetVoice);
     }
@@ -2948,9 +2961,9 @@ export default function Home() {
     // a SPACE as the first key of a word is the between-words gesture (the veil treats it
     // so, and the pinyin box never sees one): graded as a letter it was a wrong first key,
     // and the flash that followed swallowed the right letters typed after it
-    if (typed.length === 0 && clean === " " && expected[0] !== " ") { if (input.current) input.current.value = ""; return; }
+    if (prev.length === 0 && clean === " " && expected[0] !== " ") { if (input.current) input.current.value = ""; return; }
     if (!overlong && expected.startsWith(current)) {
-      if (clean.length > typed.length) keyClick();
+      if (clean.length > prev.length) keyClick();
       setTyped(clean);
       if (current.length === expected.length && current.length > 0) finishWord();
     } else if (inputMode === "soft" && !overlong) {
@@ -2960,7 +2973,7 @@ export default function Home() {
       // BACKSPACE that leaves a red letter standing is not a new slip and makes no sound.
       // a key is a slip when it is itself wrong: the right letters typed after a red one used
       // to beep and count towards the skip button because the buffer had grown
-      if (clean.length > typed.length && current.slice(typed.length) !== expected.slice(typed.length, current.length)) { errorBeep(); setWrongCountWord(n => n + 1); }
+      if (clean.length > prev.length && current.slice(prev.length) !== expected.slice(prev.length, current.length)) { errorBeep(); setWrongCountWord(n => n + 1); }
       if (!hadWrong.current) noteSlip();
       setTyped(clean);
     } else {
@@ -2981,8 +2994,10 @@ export default function Home() {
       // the timer belongs to this word: a skip or a jump in the meantime
       // invalidates it, or the old prefix would be written over the new word
       const tok = ++flashToken.current;
+      flashRoll.current = { text: clean, base: fullReset ? "" : targetWord.slice(0, k) };
       window.setTimeout(() => {
         if (flashToken.current !== tok) return;
+        flashRoll.current = null;
         markStale();
         setTyped(fullReset ? "" : targetWord.slice(0, k));
         setWrongFlash(false); if (!pausedByButton.current && !leftByKey.current) input.current?.focus();
