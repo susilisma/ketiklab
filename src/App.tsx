@@ -526,6 +526,10 @@ export default function Home() {
   // that lost its last word (unstarred in the done window or in another tab) said "Chapter 1"
   const [finishedChapter, setFinishedChapter] = useState(0);
   const [chDone, setChDone] = useState(0);
+  // the chapter's words left with ENTER (or 跳过这个词): missed, in chWrongKeys, but not done — a
+  // skip is no answer, and today's count (bumpToday) leaves it out too. Counted in chDone, the card
+  // claimed "20 个词" over a day that had 19 of them
+  const [chSkipped, setChSkipped] = useState(0);
   const [chWrongKeys, setChWrongKeys] = useState<string[]>([]);
   const [chElapsed, setChElapsed] = useState(0);
   const [wrongCountWord, setWrongCountWord] = useState(0);
@@ -821,7 +825,7 @@ export default function Home() {
   // (the learning language is kept beside the key: trioChapterKey names the language only on a
   // zh rung, so the English list shares "trio:business" with the Indonesian one and a language
   // change inside the review used to bring the Indonesian card back over the English list)
-  const finishedBeforeReview = useRef<{ key: string; lang: Lang; chapter: number; done: number; wrong: string[]; elapsed: number; tomorrow: number } | null>(null);
+  const finishedBeforeReview = useRef<{ key: string; lang: Lang; chapter: number; done: number; wrong: string[]; elapsed: number; tomorrow: number; skipped: number } | null>(null);
   // the word the review was started over, for exitReview: the favourites list may have moved under the
   // review (★ on a review word puts it at the front, an unstar in another tab), and restored by index
   // alone the card landed on a word already answered, or skipped one
@@ -845,7 +849,7 @@ export default function Home() {
   // every path that starts a list from its first word: the chapter's tally, its finish
   // card and its clock start over too — choosing the list that is already open used to
   // reset the index alone, so the old finish card stayed up or the tally ran to 25 / 20
-  const resetChapterRun = () => { finishedBeforeReview.current = null; setChapterFinished(false); setChDone(0); resetTomorrow(); setChWrongKeys([]); setWrongCountWord(0); chapterStart.current = secondsRef.current; };
+  const resetChapterRun = () => { finishedBeforeReview.current = null; setChapterFinished(false); setChDone(0); setChSkipped(0); resetTomorrow(); setChWrongKeys([]); setWrongCountWord(0); chapterStart.current = secondsRef.current; };
   // choosing a list anew is a fresh run: a slip remembered on its first word (whose lapse is
   // already written) must not grade the new run's perfect answer as missed. Not for a
   // language change, which also resets the chapter but keeps the slip by design.
@@ -1415,14 +1419,15 @@ export default function Home() {
   const savedTally = (key: string, ch: number) => {
     const v = readPositions()[key];
     if (!v || typeof v !== "object") return null;
-    const p = v as { ch?: unknown; done?: unknown; wrong?: unknown; el?: unknown };
+    const p = v as { ch?: unknown; done?: unknown; wrong?: unknown; el?: unknown; skip?: unknown };
     if (Number(p.ch) !== ch) return null;
     const done = Math.min(20, Math.max(0, Math.floor(Number(p.done)) || 0));
+    const skipped = Math.min(20 - done, Math.max(0, Math.floor(Number(p.skip)) || 0));
     const el = Math.max(0, Math.floor(Number(p.el)) || 0);
     // a chapter gone through on 认读 comes back with its time alone (the position write keeps it)
-    if (!done && !el) return null;
-    const wrong = done && Array.isArray(p.wrong) ? Array.from(new Set(p.wrong.filter(validMistakeKey))).slice(0, 20) : [];
-    return { done, wrong, el };
+    if (!done && !skipped && !el) return null;
+    const wrong = (done || skipped) && Array.isArray(p.wrong) ? Array.from(new Set(p.wrong.filter(validMistakeKey))).slice(0, 20) : [];
+    return { done, wrong, el, skipped };
   };
   const readSavedReading = (): { id: string; line: number; auto: boolean } | null => {
     try {
@@ -1462,7 +1467,7 @@ export default function Home() {
     // the tally saved with the position comes back with it (a position handed over directly
     // is a fresh run of the chapter, as choosing the list anew is)
     const kept = pendingIndex.current == null ? savedTally(sourceKey, ch) : null;
-    setChapterFinished(false); setChDone(kept?.done ?? 0); resetTomorrow(); setChWrongKeys(kept?.wrong ?? []); setWrongCountWord(0);
+    setChapterFinished(false); setChDone(kept?.done ?? 0); setChSkipped(kept?.skipped ?? 0); resetTomorrow(); setChWrongKeys(kept?.wrong ?? []); setWrongCountWord(0);
     chapterStart.current = secondsRef.current - (kept?.el ?? 0);
     skipPositionWrite.current = true;
     // a position handed over directly is final: a clamp left behind by a list that never
@@ -1498,8 +1503,9 @@ export default function Home() {
       const endsChapter = pending && nextPos.current === 0;
       const done = chapterFinished || endsChapter ? 0 : chDone + (pending && (hadWrong.current || slipOn.current === wordId || !recognizeOnly) ? 1 : 0);
       const wrong = chapterFinished || endsChapter ? [] : pending && (hadWrong.current || slipOn.current === wordId) ? Array.from(new Set([...chWrongKeys, wordId])) : chWrongKeys;
-      const cur = m[sourceKey] as { ch?: unknown; pos?: unknown; done?: unknown; wrong?: unknown } | undefined;
-      if (cur && typeof cur === "object" && cur.ch === chapter && cur.pos === pos && (cur.done ?? 0) === done && JSON.stringify(cur.wrong ?? []) === JSON.stringify(wrong)) return;
+      const skipped = chapterFinished || endsChapter ? 0 : chSkipped;
+      const cur = m[sourceKey] as { ch?: unknown; pos?: unknown; done?: unknown; wrong?: unknown; skip?: unknown } | undefined;
+      if (cur && typeof cur === "object" && cur.ch === chapter && cur.pos === pos && (cur.done ?? 0) === done && (cur.skip ?? 0) === skipped && JSON.stringify(cur.wrong ?? []) === JSON.stringify(wrong)) return;
       // another tab (or the installed app beside a browser tab) moved this list to another chapter:
       // neither key is in the storage listener, and this tab's write, under its own chapter, left
       // the stored chapter and position disagreeing — the next visit opened the other tab's chapter
@@ -1508,11 +1514,12 @@ export default function Home() {
       if (savedChapter(sourceKey) !== chapter) return;
       // a chapter gone through on 认读 has its clock and no tally (recognition is no answer): its time
       // is kept with the place too, or a reload half-way lost the time spent before it from the card
-      m[sourceKey] = done || pos ? { ch: chapter, pos, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current) } : { ch: chapter, pos };
+      // (the skips beside the words done, only when there are any: the record keeps its shape otherwise)
+      m[sourceKey] = done || skipped || pos ? { ch: chapter, pos, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skipped ? { skip: skipped } : {}) } : { ch: chapter, pos };
       localStorage.setItem("ketiklab-position", JSON.stringify(m));
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, sourceKey, chapterFinished, chapter, judged, chDone, chWrongKeys.length]);
+  }, [index, sourceKey, chapterFinished, chapter, judged, chDone, chSkipped, chWrongKeys.length]);
   // the favourites moved under a review started over them (★ on a review word puts it at the front, an
   // unstar in another tab): the saved place follows the word the review was started on. The position
   // write sits reviews out and wordBeforeReview is a ref, so exitReview alone could follow the word; a
@@ -1571,7 +1578,7 @@ export default function Home() {
       // ...and the tally restored for the stale chapter goes with it: carried over, the words done
       // and missed in the chapter that no longer exists were written under the clamped one, and a
       // list of 3 favourites typed cleanly ended with "5 个词 · 1 个错词" and a 练习错词 button
-      if (len) { clampAt.current = null; const last = Math.ceil(len / 20) - 1; setIndex(0); setChapter(last); writeChapter(sourceKey, last); setChDone(0); setChWrongKeys([]); resetTomorrow(); chapterStart.current = secondsRef.current; }
+      if (len) { clampAt.current = null; const last = Math.ceil(len / 20) - 1; setIndex(0); setChapter(last); writeChapter(sourceKey, last); setChDone(0); setChSkipped(0); setChWrongKeys([]); resetTomorrow(); chapterStart.current = secondsRef.current; }
       return;
     }
     clampAt.current = null;
@@ -2563,7 +2570,8 @@ export default function Home() {
   // answered: false for a word only recognised on 认读, which the chapter's tally does not count — the
   // finish card said "20 个词 · 0 个错词 · 100%" for a chapter of SPACE presses, and a chapter mixing
   // rungs had its accuracy raised by every word merely looked at
-  function advanceOrFinishChapter(wasWrong: boolean, answered = true) {
+  // skipped: left with ENTER — missed, but neither done nor answered (counted apart, in chSkipped)
+  function advanceOrFinishChapter(wasWrong: boolean, answered = true, skipped = false) {
     // the saved dictionary held back while this word was typed opens now, at the boundary,
     // unless a list was chosen in the meantime (the [sourceKey] effect places its word)
     // dropped because another list was chosen meanwhile (a chapter button, a word from the
@@ -2593,7 +2601,8 @@ export default function Home() {
           try {
             const m = readPositions();
             const done = chDone + (answered ? 1 : 0), wrong = wasWrong ? Array.from(new Set([...chWrongKeys, wordId])) : chWrongKeys;
-            m[sourceKey] = { ch: chapter, pos: index % 20 + 1, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current) };
+            const skip = chSkipped + (skipped ? 1 : 0);
+            m[sourceKey] = { ch: chapter, pos: index % 20 + 1, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skip ? { skip } : {}) };
             localStorage.setItem("ketiklab-position", JSON.stringify(m));
           } catch { /* ignore */ }
           return;
@@ -2602,7 +2611,7 @@ export default function Home() {
     }
     // a review session keeps its own tally: exitReview clears it, so the summary
     // after 退出复习 never counts words from other lists
-    if (answered) setChDone(n => n + 1); if (wasWrong) setChWrongKeys(k => Array.from(new Set([...k, wordId])));
+    if (answered) setChDone(n => n + 1); if (skipped) setChSkipped(n => n + 1); if (wasWrong) setChWrongKeys(k => Array.from(new Set([...k, wordId])));
     // a review that answered its last word used to wrap round to the first one
     // and go on for ever; it ends on the same card a chapter does
     if (atEnd) {
@@ -2762,7 +2771,7 @@ export default function Home() {
       // card to show, and the wrap to word 1 counts nothing twice)
       // a chapter gone through on 认读 ends with chDone 0 (recognition answers nothing): time spent in it
       // counts as having been there, or unstarring its last word sent the card back a word
-      if (remaining.length && slot >= left && (chDone > 0 || justDone || secondsRef.current > chapterStart.current)) { setChElapsed(Math.max(0, secondsRef.current - chapterStart.current)); setFinishedChapter(chapterSafe); setChapterFinished(true); setRunning(false); }
+      if (remaining.length && slot >= left && (chDone > 0 || chSkipped > 0 || justDone || secondsRef.current > chapterStart.current)) { setChElapsed(Math.max(0, secondsRef.current - chapterStart.current)); setFinishedChapter(chapterSafe); setChapterFinished(true); setRunning(false); }
       // nothing answered yet: the card shows the chapter's new last word, so the index says so too — left
       // one past the list it rendered that word by wrap-round while the stored position stayed one too far
       else if (remaining.length && slot >= left && left > 0) setIndex(left - 1);
@@ -2862,7 +2871,8 @@ export default function Home() {
     unretire(wordId);
     setMistakes(m => Array.from(new Set([wordId, ...m])).slice(0, 30));
     setTyped("");
-    advanceOrFinishChapter(true);
+    // a skip is a miss (the 错词 list, 练习错词) but no word done: the card's count agrees with today's
+    advanceOrFinishChapter(true, false, true);
     return true;
   }
   function setChapterTo(n: number) {
@@ -2875,7 +2885,7 @@ export default function Home() {
       localStorage.setItem("ketiklab-chapters", JSON.stringify(m));
     } catch { /* ignore */ }
     finishedBeforeReview.current = null;
-    setChapterFinished(false); setChDone(0); resetTomorrow(); setChWrongKeys([]); setWrongCountWord(0);
+    setChapterFinished(false); setChDone(0); setChSkipped(0); resetTomorrow(); setChWrongKeys([]); setWrongCountWord(0);
     chapterStart.current = secondsRef.current;
     // a new run of the chapter, like choosing the list anew: a slip remembered on its first
     // word (lapse already written) must not grade the run's perfect answer as missed — when
@@ -2894,7 +2904,7 @@ export default function Home() {
   // one kept: it used to null it, and 退出复习 landed on word 1 of the chapter with no card
   function keepFinishCard() {
     if (reviewKeys) return;
-    finishedBeforeReview.current = chapterFinished ? { key: sourceKey, lang, chapter: chapterSafe, done: chDone, wrong: chWrongKeys, elapsed: chElapsed, tomorrow: chTomorrow } : null;
+    finishedBeforeReview.current = chapterFinished ? { key: sourceKey, lang, chapter: chapterSafe, done: chDone, wrong: chWrongKeys, elapsed: chElapsed, tomorrow: chTomorrow, skipped: chSkipped } : null;
     wordBeforeReview.current = { key: sourceKey, id: wordId };
   }
   function practiceChapterWrong() {
@@ -2908,7 +2918,7 @@ export default function Home() {
       // this session holds the chapter's missed words, not the due list: the earlier review's
       // total would otherwise be printed under it as "复习模式 · 2 / 5"
       setReviewRefs(refs); setReviewKeys(refs.map(r => r.key)); setReviewDueTotal(0);
-      setChapterFinished(false); setChDone(0); resetTomorrow(); setChWrongKeys([]); chapterStart.current = secondsRef.current;
+      setChapterFinished(false); setChDone(0); setChSkipped(0); resetTomorrow(); setChWrongKeys([]); chapterStart.current = secondsRef.current;
       setIndex(0); setTyped(""); resetWordRun(); autoSpokenWord.current = null;
       setRunning(true);
       setTimeout(() => input.current?.focus(), 30);
@@ -3221,7 +3231,7 @@ export default function Home() {
     const ch = Math.floor(gi / 20);
     writeChapter(sourceKey, ch); setChapter(ch);
     finishedBeforeReview.current = null;
-    setChapterFinished(false); setChDone(0); resetTomorrow(); setChWrongKeys([]); setWrongCountWord(0);
+    setChapterFinished(false); setChDone(0); setChSkipped(0); resetTomorrow(); setChWrongKeys([]); setWrongCountWord(0);
     chapterStart.current = secondsRef.current;
     pendingIndex.current = null; pendingChapter.current = null;
     // the word asked for may be the one just slipped on (错词本 练习 →, the library card): a
@@ -3307,7 +3317,7 @@ export default function Home() {
       if (!refs.length || req !== sourceReq.current) return;
       keepFinishCard();
       setReviewRefs(refs); setReviewKeys(refs.map(r => r.key)); setReviewDueTotal(0);
-      setChapterFinished(false); setChDone(0); resetTomorrow(); setChWrongKeys([]); chapterStart.current = secondsRef.current;
+      setChapterFinished(false); setChDone(0); setChSkipped(0); resetTomorrow(); setChWrongKeys([]); chapterStart.current = secondsRef.current;
       setIndex(0); setTyped(""); resetWordRun(); slipOn.current = ""; autoSpokenWord.current = null;
       setView("learn"); setRunning(true);
       setTimeout(() => input.current?.focus(), 40);
@@ -3421,7 +3431,7 @@ export default function Home() {
     setReviewRefs(refs);
     // the keys the resolved items keep: two keys for one word were counted as "1 / 2" otherwise
     setReviewKeys(refs.map(r => r.key));
-    setChapterFinished(false); setChDone(0); resetTomorrow(); setChWrongKeys([]); chapterStart.current = secondsRef.current;
+    setChapterFinished(false); setChDone(0); setChSkipped(0); resetTomorrow(); setChWrongKeys([]); chapterStart.current = secondsRef.current;
     // the slip remembered for the word at index 0 belongs to the list it happened in: kept, a
     // review that opens on the same word graded its perfect answer as a miss (setIndex(0)
     // while index is 0 does not run the [index] reset)
@@ -3460,7 +3470,7 @@ export default function Home() {
     // a review started half-way through the chapter (开始复习 from the 错词本): the chapter's tally,
     // saved with its position, comes back with the word, as after a reload
     const mid = restore ? null : savedTally(sourceKey, ch);
-    setChapterFinished(restore); setChDone(restore ? kept.done : mid?.done ?? 0); setChWrongKeys(restore ? kept.wrong : mid?.wrong ?? []); resetTomorrow(restore ? kept.tomorrow : 0);
+    setChapterFinished(restore); setChDone(restore ? kept.done : mid?.done ?? 0); setChSkipped(restore ? kept.skipped : mid?.skipped ?? 0); setChWrongKeys(restore ? kept.wrong : mid?.wrong ?? []); resetTomorrow(restore ? kept.tomorrow : 0);
     // the card has no word to type, so the clock stops as it does when a chapter ends
     if (restore) { setFinishedChapter(kept.chapter); setChElapsed(kept.elapsed); setRunning(false); }
     chapterStart.current = secondsRef.current - (mid?.el ?? 0);
@@ -3725,8 +3735,10 @@ export default function Home() {
           <h1>{reviewKeys ? t.reviewing : uiLang === "zh" ? `第 ${finishedChapter + 1} 章` : uiLang === "id" ? `Bab ${finishedChapter + 1}` : `Chapter ${finishedChapter + 1}`}</h1>
           {/* a chapter gone through on 认读 answered nothing (recognition is no answer, advanceOrFinishChapter):
               the card claims no words, misses or accuracy for it — it said "20 个词 · 0 个错词 · 100%" — only its time */}
-          {chDone > 0 && <p role="status">{uiLang === "zh" ? `${chDone} 个词 · ${chWrongKeys.length} 个错词` : uiLang === "id" ? `${chDone} kata · ${chWrongKeys.length} salah` : `${chDone} ${enOne(chDone, "word", "words")} · ${chWrongKeys.length} missed`}</p>}
-          <div className={chDone > 0 ? undefined : "time-only"}>{chDone > 0 && <><b>{Math.max(0, Math.round((chDone - chWrongKeys.length) / Math.max(chDone, 1) * 100))}%</b><small>{t.accuracy}</small></>}<b>{String(Math.floor(chElapsed / 60)).padStart(2, "0")}:{String(chElapsed % 60).padStart(2, "0")}</b><small>{t.timeUsed}</small></div>
+          {/* a skip is no word done (today's count leaves it out too): the words are the ones answered, the
+              skipped ones are among the missed, and the accuracy is the clean answers over every word tried */}
+          {chDone + chSkipped > 0 && <p role="status">{uiLang === "zh" ? `${chDone} 个词 · ${chWrongKeys.length} 个错词` : uiLang === "id" ? `${chDone} kata · ${chWrongKeys.length} salah` : `${chDone} ${enOne(chDone, "word", "words")} · ${chWrongKeys.length} missed`}</p>}
+          <div className={chDone + chSkipped > 0 ? undefined : "time-only"}>{chDone + chSkipped > 0 && <><b>{Math.max(0, Math.round((chDone + chSkipped - chWrongKeys.length) / Math.max(chDone + chSkipped, 1) * 100))}%</b><small>{t.accuracy}</small></>}<b>{String(Math.floor(chElapsed / 60)).padStart(2, "0")}:{String(chElapsed % 60).padStart(2, "0")}</b><small>{t.timeUsed}</small></div>
           {/* the one moment the learner has earned a reason to come back: the first correct answer
               schedules a word for tomorrow (srs.ts INTERVALS[0] = 1 day). Only the words answered
               cleanly are promised — a missed word returns in ten minutes, not tomorrow. */}
