@@ -1513,6 +1513,32 @@ export default function Home() {
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, sourceKey, chapterFinished, chapter, judged, chDone, chWrongKeys.length]);
+  // the favourites moved under a review started over them (★ on a review word puts it at the front, an
+  // unstar in another tab): the saved place follows the word the review was started on. The position
+  // write sits reviews out and wordBeforeReview is a ref, so exitReview alone could follow the word; a
+  // reload inside the review reopened the list by its stale index, on a word already answered
+  useEffect(() => {
+    const was = wordBeforeReview.current;
+    if (!reviewKeys || source !== "fav" || !was || was.key !== sourceKey) return;
+    // a finish card the review was started over comes back as it was (exitReview), not a word
+    if (finishedBeforeReview.current?.key === sourceKey) return;
+    const at = activeItemsRef.current.findIndex(it => `${it.lang}:${it.key}` === was.id);
+    if (at < 0) return;
+    const ch = Math.floor(at / 20), pos = at % 20;
+    try {
+      const m = readPositions();
+      const cur = m[sourceKey] as { ch?: unknown; pos?: unknown } | undefined;
+      const curCh = cur && typeof cur === "object" ? Number(cur.ch) : savedChapter(sourceKey);
+      const curPos = cur && typeof cur === "object" ? cur.pos : cur;
+      if (curCh === ch && curPos === pos && savedChapter(sourceKey) === ch) return;
+      // the tally saved with the place stays with its chapter; a word carried into another one starts it afresh
+      m[sourceKey] = cur && typeof cur === "object" && curCh === ch ? { ...cur, ch, pos } : { ch, pos };
+      localStorage.setItem("ketiklab-position", JSON.stringify(m));
+      writeChapter(sourceKey, ch);
+    } catch { /* ignore */ }
+    // (on a change of the favourites only: the review's start leaves the place as the list saved it)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [favorites]);
   // the reading and the line in hand; a finished piece starts over on the next visit, as a
   // finished chapter does. Nothing is written before the readings have arrived and the saved
   // piece has been restored, or the empty first render would wipe it
