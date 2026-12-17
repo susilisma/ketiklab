@@ -121,8 +121,8 @@ select id, left(coalesce(raw_user_meta_data ->> 'name', ''), 24) from auth.users
 on conflict (id) do nothing;
 
 -- With "Confirm email" off anybody can hold a session, so what one account stores is bounded. The
--- client stays far below both bounds: its own caps (FAV_BYTES, DAYS_MAX, LISTS_MAX, SETTING_CHARS
--- in src/cloud.ts) keep a progress blob under about 1.5 million characters as Postgres prints it,
+-- client stays far below both bounds: its own caps (FAV_BYTES, FAV_OFF_MAX, DAYS_MAX, LISTS_MAX,
+-- SETTING_CHARS in src/cloud.ts) keep a progress blob under about 1.6 million characters as Postgres prints it,
 -- a heavy learner's (500 stars, four years of days) is about 150 thousand, and a name is cut to
 -- 24 characters (NAME_CHARS). One request can no longer write hundreds of megabytes.
 do $$ begin

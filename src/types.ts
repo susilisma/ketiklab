@@ -48,6 +48,9 @@ export type PracticeItem = {
   // absent on favourites saved before glosses existed
   glosses?: Partial<Record<Lang, string>>;
   def?: string;
+  // a favourite only: when it was starred (ms), weighed against an unstar on another device
+  // (cloud.ts FAV_OFF_KEY); absent on favourites saved before, which any unstar beats
+  at?: number;
 };
 
 export type ReadingPiece = {

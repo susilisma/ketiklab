@@ -559,9 +559,20 @@ export const SYNCED_KEYS = [
   "ketiklab-state", "ketiklab-days", "ketiklab-fav", "ketiklab-chapters",
   "ketiklab-langs", "ketiklab-source", "ketiklab-category", "ketiklab-loop", "ketiklab-input",
   "ketiklab-name", "ketiklab-extra-meanings", "ketiklab-meaning-visibility", "ketiklab-hide-pron",
+  "ketiklab-fav-off",
 ];
 // what 云端有更多 looks at: a chapter position is a place, not progress the device lacks
 const PROGRESS_KEYS = ["ketiklab-state", "ketiklab-days", "ketiklab-fav"];
+/** Unstarred favourites, lang:key → when (ms). The favourites merge as a union, so a star removed
+ *  on one device came back from the cloud row on the next merge and 云端有更多 never cleared. A
+ *  removal now travels as this tombstone, and per star the newer of its add time (the star's `at`,
+ *  0 for a star from before this key) and its removal wins; a re-add clears the tombstone. */
+export const FAV_OFF_KEY = "ketiklab-fav-off";
+// tombstones are kept for this long and at most this many (the newest): a device that has not
+// synced for longer than that brings a star removed elsewhere back, as every device did before
+export const FAV_OFF_DAYS = 90, FAV_OFF_MAX = 500;
+// keys merged by their own rule, never a plain setting choice (applyMerged, linkThisDevice)
+const NOT_SETTINGS = [...PROGRESS_KEYS, "ketiklab-chapters", FAV_OFF_KEY];
 
 /** Device-local, deliberately not in SYNCED_KEYS: which account the data on this
  *  device belongs to. Absent means anonymous data that may join the first account
@@ -645,6 +656,9 @@ const SETTING_VALUES = new Map<string, readonly string[]>([
 export function storable(k: string, v: string): boolean {
   const allowed = SETTING_VALUES.get(k);
   if (allowed) return allowed.includes(v);
+  // the tombstones are an object of lang:key → time; anything else would be read as none by the merge,
+  // and is no value of ours to write (a hand-edited backup, a row written by hand)
+  if (k === FAV_OFF_KEY) { try { const o = JSON.parse(v); return !!o && typeof o === "object" && !Array.isArray(o) && Object.values(o).every(t => typeof t === "number"); } catch { return false; } }
   if (k !== "ketiklab-langs") return true;
   try { const o = JSON.parse(v); return !!o && typeof o === "object" && !Array.isArray(o) && isLang(o.ui) && isLang(o.learn); } catch { return false; }
 }
@@ -673,7 +687,7 @@ export function applyMerged(merged: ProgressBlob, before: ProgressBlob = merged,
   // "changed": the account's settings still, except one the learner changed while a deferred first
   // link waited for the next visit to the panel (minutes of practice, a language switched meanwhile)
   if (ownSettings) for (const k of SYNCED_KEYS) {
-    if (PROGRESS_KEYS.includes(k) || k === "ketiklab-chapters") continue;
+    if (NOT_SETTINGS.includes(k)) continue;
     if (typeof now[k] === "string" && (ownSettings === true || now[k] !== before[k])) out[k] = now[k];
   }
   // `merged` already holds this device's 错词本, cut to the cap together with the other device's:
@@ -757,10 +771,71 @@ export const starBytes = (f: unknown) => JSON.stringify(storedStar(f as { lang: 
 /** What makes a favourite the same star on every device: its language and key, not its gloss text. */
 const favId = (f: unknown) => `${(f as { lang?: unknown })?.lang}:${(f as { key?: unknown })?.key}`;
 
+// a star as the merge keeps it (the comments read from the favourites branch of mergeProgress below):
+const favText = (v: unknown) => v === undefined || typeof v === "string" && v.length <= 2000;
+// ...and its key as bounded as a 错词本 key, its glosses keyed by our three languages alone
+// (so three at most), and the list as a whole under FAV_BYTES: 500 stars each within its
+// field bounds still made a 7 MB value, over the quota the same way
+const favStar = (f: unknown): f is { lang: string; key: string } => !!f && typeof f === "object" && isLang((f as { lang?: unknown }).lang) && typeof (f as { key?: unknown }).key === "string" && (f as { key: string }).key.length <= KEY_CHARS && typeof (f as { text?: unknown }).text === "string" && (f as { text: string }).text.trim() !== "" && (f as { text: string }).text.length <= 200 && ["dict", "dictId", "sub", "meaning", "example", "def", "voice"].every(k => favText((f as Record<string, unknown>)[k])) && (() => { const g = (f as { glosses?: unknown }).glosses; return g === undefined || !!g && typeof g === "object" && Object.entries(g).every(([l, v]) => isLang(l) && typeof v === "string" && v.length <= 2000); })();
+/** A favourite's add time (ms): 0 for a star from before add times were kept, which any tombstone beats. */
+export const starredAt = (f: unknown) => { const t = (f as { at?: unknown } | null)?.at; return typeof t === "number" && Number.isFinite(t) && t > 0 ? t : 0; };
+/** A tombstone's lang:key, bounded as a star's own key is (favId of a star that passes the merge). */
+const offId = (id: string) => id.length <= KEY_CHARS + 3 && isLang(id.slice(0, id.indexOf(":")));
+/** The tombstones of one copy, as the merge keeps them: valid ids, real times, none older than
+ *  FAV_OFF_DAYS (nor more than a week ahead: a hand-made far-future time would block a re-add for good). */
+export function favOffs(v: unknown, now = Date.now()): Map<string, number> {
+  const m = new Map<string, number>();
+  for (const [id, t] of Object.entries(record(v))) if (offId(id) && typeof t === "number" && Number.isFinite(t) && t >= now - FAV_OFF_DAYS * 864e5 && t <= now + 7 * 864e5) m.set(id, t);
+  return m;
+}
+/** The newest FAV_OFF_MAX tombstones, keyed in order so that the same set always prints the same. */
+export function favOffText(m: Map<string, number>): string {
+  const kept = [...m].sort((p, q) => q[1] - p[1] || (p[0] < q[0] ? -1 : 1)).slice(0, FAV_OFF_MAX);
+  return JSON.stringify(Object.fromEntries(kept.sort((p, q) => (p[0] < q[0] ? -1 : 1))));
+}
+
+function writeOffs(m: Map<string, number>) { try { localStorage.setItem(FAV_OFF_KEY, favOffText(m)); } catch { /* ignore */ } }
+/** A star added here now (lang:key): its add time, later than this device's own tombstone of it, which goes. */
+export function noteStarred(id: string): number {
+  let off: Map<string, number>;
+  try { off = favOffs(localStorage.getItem(FAV_OFF_KEY)); } catch { return Date.now(); }
+  const t = Math.max(Date.now(), (off.get(id) ?? 0) + 1);
+  if (off.delete(id)) writeOffs(off);
+  return t;
+}
+/** Stars removed here now: a tombstone each, later than the star's own add time, so the removal
+ *  reaches the account and the other devices instead of coming back from the cloud row. */
+export function noteUnstarred(stars: { lang: string; key: string; at?: number }[]) {
+  if (!stars.length) return;
+  let off: Map<string, number>;
+  try { off = favOffs(localStorage.getItem(FAV_OFF_KEY)); } catch { return; }
+  const now = Date.now();
+  for (const f of stars) { const id = favId(f); off.set(id, Math.max(now, starredAt(f) + 1, off.get(id) ?? 0)); }
+  writeOffs(off);
+}
+
 export function mergeProgress(base: ProgressBlob, over: ProgressBlob): ProgressBlob {
   const out: ProgressBlob = {};
+  let offOut: string | undefined; // the tombstones, settled together with the favourites
   for (const k of SYNCED_KEYS) {
     const a = base[k], b = over[k];
+    if (k === FAV_OFF_KEY) { if (offOut !== undefined) out[k] = offOut; continue; }
+    if (k === "ketiklab-fav" && (typeof base[FAV_OFF_KEY] === "string" || typeof over[FAV_OFF_KEY] === "string")) {
+      // per star the newer of its add time (the latest either copy holds) and its removal wins; a star
+      // re-added after its removal takes the tombstone with it. Neither copy holding tombstones (a row
+      // of an older build, a device that never unstarred) takes the branch below untouched.
+      const now = Date.now(), off = favOffs(base[FAV_OFF_KEY], now);
+      for (const [id, t] of favOffs(over[FAV_OFF_KEY], now)) off.set(id, Math.max(off.get(id) ?? 0, t));
+      const rows = new Map<string, unknown>(), at = new Map<string, number>();
+      const ids = (v: unknown) => list(v).filter(favStar).map(f => { const id = favId(f); if (!rows.has(id)) rows.set(id, f); at.set(id, Math.max(at.get(id) ?? 0, starredAt(f))); return id; });
+      const x = ids(b), y = ids(a);
+      for (const [id, t] of off) if ((at.get(id) ?? 0) > t) off.delete(id);
+      // the newest add time goes with the body kept, so the next merge still knows the re-add
+      const body = (id: string) => { const f = rows.get(id) as Record<string, unknown>, t = at.get(id) ?? 0; return t > starredAt(f) ? { ...f, at: t } : f; };
+      if (typeof a === "string" || typeof b === "string") out[k] = JSON.stringify(withinBytes(turns(x, y).filter(id => !off.has(id)).slice(0, 500).map(body), FAV_BYTES, starBytes));
+      offOut = favOffText(off);
+      continue;
+    }
     if (typeof a !== "string" && typeof b !== "string") continue;
     if (k === "ketiklab-state") {
       const x = record(a), y = record(b);
@@ -801,12 +876,7 @@ export function mergeProgress(base: ProgressBlob, over: ProgressBlob): ProgressB
       // ...and never longer than a card can hold: a 6 MB example in a cloud star made applyLocal's
       // write exceed the storage quota, which it swallows, so the device noted "merged" and showed
       // 云端有更多 again on every load, for good
-      const text = (v: unknown) => v === undefined || typeof v === "string" && v.length <= 2000;
-      // ...and its key as bounded as a 错词本 key, its glosses keyed by our three languages alone
-      // (so three at most), and the list as a whole under FAV_BYTES: 500 stars each within its
-      // field bounds still made a 7 MB value, over the quota the same way
-      const star = (f: unknown): f is { lang: string; key: string } => !!f && typeof f === "object" && isLang((f as { lang?: unknown }).lang) && typeof (f as { key?: unknown }).key === "string" && (f as { key: string }).key.length <= KEY_CHARS && typeof (f as { text?: unknown }).text === "string" && (f as { text: string }).text.trim() !== "" && (f as { text: string }).text.length <= 200 && ["dict", "dictId", "sub", "meaning", "example", "def", "voice"].every(k => text((f as Record<string, unknown>)[k])) && (() => { const g = (f as { glosses?: unknown }).glosses; return g === undefined || !!g && typeof g === "object" && Object.entries(g).every(([l, v]) => isLang(l) && typeof v === "string" && v.length <= 2000); })();
-      const ids = (v: unknown) => list(v).filter(star).map(f => { const id = favId(f); if (!rows.has(id)) rows.set(id, f); return id; });
+      const ids = (v: unknown) => list(v).filter(favStar).map(f => { const id = favId(f); if (!rows.has(id)) rows.set(id, f); return id; });
       const x = ids(b), y = ids(a);
       out[k] = JSON.stringify(withinBytes(turns(x, y).slice(0, 500).map(id => rows.get(id)), FAV_BYTES, starBytes));
     } else {
@@ -952,7 +1022,7 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
     // count, or pushed before a setting existed) leaves this device's value where it is for the
     // same reason: replaceLocal(cloud) alone cleared them, and the panel came back in another
     // language with the first-visit dialog
-    const own = Object.fromEntries(Object.entries(raw).filter(([k]) => !PROGRESS_KEYS.includes(k) && k !== "ketiklab-chapters" && k !== "ketiklab-name"));
+    const own = Object.fromEntries(Object.entries(raw).filter(([k]) => !NOT_SETTINGS.includes(k) && k !== "ketiklab-name"));
     // ...and so does a key whose cloud value cannot be stored (a "null" or "[]" under
     // ketiklab-langs, which rows once held): replaceLocal removed the device's own value before
     // applyLocal left the cloud one out, so the choice was gone and the first-visit dialog met the
@@ -982,7 +1052,7 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   // top its 30 mistakes came first and the words just missed here were cut by the cap.
   // The settings keys stay the account's choice, as before.
   const merged = mergeProgress(local, cloud);
-  for (const k of [...PROGRESS_KEYS, "ketiklab-chapters"]) { const m = mergeProgress(cloud, local)[k]; if (typeof m === "string") merged[k] = m; }
+  for (const k of NOT_SETTINGS) { const m = mergeProgress(cloud, local)[k]; if (typeof m === "string") merged[k] = m; }
   // the language pair is this device's own choice (the first-visit dialog writes it only on save): the
   // account's pair replaced the one the learner had just picked here, and the page came back in another language
   const ownLangs = local["ketiklab-langs"];
@@ -998,7 +1068,7 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   // device holds now; merged stays on top, as before, for the settings it carries.
   // `raw` still measures the 错词本 (what `merged` was built from); only the settings compare with the start
   const since: ProgressBlob = { ...raw };
-  for (const k of SYNCED_KEYS) if (!PROGRESS_KEYS.includes(k) && k !== "ketiklab-chapters") { if (k in settingsBefore) since[k] = settingsBefore[k]; else delete since[k]; }
+  for (const k of SYNCED_KEYS) if (!NOT_SETTINGS.includes(k)) { if (k in settingsBefore) since[k] = settingsBefore[k]; else delete since[k]; }
   const restore = (own: false | "changed") => { applyMerged(merged, since, own); noteAfterReload(wasLinked ? "merged" : "restored"); location.reload(); };
   if (!shown()) { pendingRestore = { uid: userId, run: () => restore("changed") }; return "deferred"; }
   restore(false);
