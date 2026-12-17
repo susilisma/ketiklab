@@ -3,7 +3,7 @@ import type { Lang, MeaningLang, Word, WordCategory, ReadingPiece, DictEntry, Di
 import { recordReview, getStats, getDueKeys, deleteRecords, renameRecords, resetAll, getAllRecords, restoreRecords, REVIEW_CAP, dayBoundary, endOfToday, type SrsStats, type ReviewRecord } from "./srs";
 import { keyClick, errorBeep, successChime, setSoundProfile, initSoundPref, type SoundProfile } from "./sounds";
 import { Account } from "./Account";
-import { noteStarred, noteUnstarred, onAccountWanted, sessionEnded, onSessionEnded, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
+import { EPOCH_KEY, noteStarred, noteUnstarred, onAccountWanted, resetCloudProgress, syncedAccount, sessionEnded, onSessionEnded, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
 import { ZhSteps, ZH_STEPS, dropPinyinCarry, keepOffline, keptPinyinLetters, leftForControl, pinyinCarry, pinyinNext, resumeFocus, uncontrolled, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
 // first Chinese senses that were re-glossed since topic words were keyed by the hanzi typed
 // (old sense → English headword): a hanzi-era row like zh:直走 names no current word, and
@@ -403,7 +403,9 @@ const LIB_CHUNK = 120;
 // What a backup file may carry: the synced progress plus this device's own
 // preferences. Never the Supabase session, the referrer code or the sync uid —
 // a hand-made "backup" would otherwise sign the importer into someone else's account.
-const BACKUP_KEYS = new Set([...SYNCED_KEYS, "ketiklab-category", "ketiklab-zh-step", "ketiklab-dark", "ketiklab-sound", "ketiklab-sound-profile", "ketiklab-font-scale", "ketiklab-autospeak", "ketiklab-goal"]);
+// Nor the account's reset mark (EPOCH_KEY): an old file's mark put back on the device made what it
+// imported "from before the reset", and the next sync dropped it.
+const BACKUP_KEYS = new Set([...SYNCED_KEYS.filter(k => k !== EPOCH_KEY), "ketiklab-category", "ketiklab-zh-step", "ketiklab-dark", "ketiklab-sound", "ketiklab-sound-profile", "ketiklab-font-scale", "ketiklab-autospeak", "ketiklab-goal"]);
 
 // The single definition of what the learn view practises. The zh steps are a
 // difficulty ladder: 认读 admits level 1, 打拼音 2, 选汉字 3, 输入法 everything.
@@ -3514,7 +3516,12 @@ export default function Home() {
     setTimeout(() => input.current?.focus(), 60);
   }
   function resetProgress() {
-    if (!window.confirm(TX("确定清除全部学习进度？此操作无法撤销（可先在数据统计页导出备份）", "Hapus semua progres? Tidak bisa dibatalkan (ekspor cadangan dulu di halaman statistik)", "Erase all progress? This cannot be undone (export a backup from Statistics first)", uiLang))) return;
+    // signed in on a device that syncs, the account's copy is erased too (resetCloudProgress): cleared
+    // here alone, the next sync merged the account's counts and lists straight back, and said so
+    const uid = syncedAccount();
+    if (!window.confirm(uid
+      ? TX("确定清除全部学习进度？这台设备和账号（云端）里的进度都会清除，其他设备同步后也会清空。此操作无法撤销（可先在数据统计页导出备份）", "Hapus semua progres? Progres di perangkat ini dan di akun (cloud) akan dihapus, dan perangkat lain ikut kosong setelah sinkron. Tidak bisa dibatalkan (ekspor cadangan dulu di halaman statistik)", "Erase all progress? It is erased on this device and in your account (cloud), and your other devices follow when they sync. This cannot be undone (export a backup from Statistics first)", uiLang)
+      : TX("确定清除全部学习进度？此操作无法撤销（可先在数据统计页导出备份）", "Hapus semua progres? Tidak bisa dibatalkan (ekspor cadangan dulu di halaman statistik)", "Erase all progress? This cannot be undone (export a backup from Statistics first)", uiLang))) return;
     setCorrect(0); setAttempts(0); setMistakes([]); setDayCounts({}); setSessionWords(0);
     // the word within each chapter too: kept, a chapter-1 position survived the reset (the other
     // chapters' did not, their chapter now being 0), and the list reopened at word 8 of a fresh run
@@ -3522,6 +3529,11 @@ export default function Home() {
     if (reviewKeys) exitReview();
     setChapterTo(0);
     resetAll().then(refreshSrs).catch(() => {});
+    if (!uid) return;
+    // written now, not left to the persisting effects: the push below reads storage, and the old counts
+    // still there would go up as the newest copy of the account's progress
+    try { localStorage.setItem("ketiklab-state", JSON.stringify({ correct: 0, attempts: 0, mistakes: [] })); localStorage.setItem("ketiklab-days", "{}"); } catch { /* ignore */ }
+    void resetCloudProgress(uid).catch(() => { /* the mark stays on this device; autoPush carries it */ });
   }
   function changeReadingFilter(code: ReadingLang) {
     setReadingLang(code);

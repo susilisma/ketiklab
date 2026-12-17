@@ -63,7 +63,7 @@ let base = null;
 try { base = await load(execFileSync("git", ["show", `${BASELINE}:src/cloud.ts`], { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] })); } catch { /* no git history here */ }
 
 const { mergeProgress, sameBlob, coversProgress, storable, FAV_OFF_KEY, FAV_OFF_MAX } = cloud;
-const RESET_KEY = cloud.RESET_KEY; // the second fix; undefined before it
+const { EPOCH_KEY, applyMerged } = cloud;
 
 // ---- a tiny runner ----
 let passed = 0, failed = 0, skipped = 0;
@@ -81,7 +81,7 @@ const blob = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typ
 const state = (correct, attempts, mistakes = []) => ({ correct, attempts, mistakes });
 
 // ---- favourites: tombstones ----
-await test("rows without tombstones merge exactly as the baseline build did", () => {
+await test("rows without the new keys merge exactly as the baseline build did", () => {
   if (!base) return "skip";
   const rows = [
     {},
@@ -222,6 +222,85 @@ await test("noteUnstarred / noteStarred write and clear this device's tombstone"
   const at = cloud.noteStarred("en:apple");
   assert.ok(at > t, "a re-add is later than the removal it undoes");
   assert.deepEqual(offs({ [FAV_OFF_KEY]: localStorage.getItem(FAV_OFF_KEY) }), {});
+  localStorage.clear();
+});
+
+// ---- 重置进度 while signed in: the reset epoch ----
+const old = blob({ "ketiklab-state": state(120, 150, ["en:a", "en:b"]), "ketiklab-days": { "2026-12-01": 40, "2026-12-02": 30 }, "ketiklab-chapters": { "trio:all": 7 }, "ketiklab-fav": [star("en", "kept")], "ketiklab-loop": "3" });
+const R = String(now - 60000);
+const resetCopy = blob({ "ketiklab-state": state(0, 0), "ketiklab-days": {}, "ketiklab-fav": [star("en", "kept")], "ketiklab-loop": "3", [EPOCH_KEY]: R });
+
+await test("the reset copy is written over the row: counters, 错词本, days and places cleared", () => {
+  const m = mergeProgress(old, resetCopy); // the push: cloud under, device on top
+  assert.deepEqual(JSON.parse(m["ketiklab-state"]), state(0, 0));
+  assert.equal(m["ketiklab-days"], "{}");
+  assert.equal(m["ketiklab-chapters"], "{}", "a key the reset copy lacks is written cleared, or the row's spread kept it");
+  assert.equal(m[EPOCH_KEY], R);
+  assert.deepEqual(favs(m), ["en:kept"], "favourites are not erased by a reset");
+  assert.equal(m["ketiklab-loop"], "3");
+  assert.equal(coversProgress(resetCopy, old), true, "no 云端有更多 on the device that reset");
+  // the row as saveProgress writes it ({ ...row, ...merged }), read back and merged again: stays cleared
+  const row = { ...old, ...m };
+  assert.equal(sameBlob(mergeProgress(row, resetCopy), row), true);
+  if (base) assert.equal(JSON.parse(base.mergeProgress(old, resetCopy)["ketiklab-state"]).correct, 120, "(the baseline merged the count back)");
+});
+
+await test("another device from before the reset gives way, either way round, and is told so", () => {
+  const row = { ...old, ...mergeProgress(old, resetCopy) };
+  const b = blob({ ...old, "ketiklab-state": JSON.stringify(state(125, 160, ["en:c", "en:a"])), "ketiklab-fav": JSON.stringify([star("en", "kept"), star("en", "new-on-b", { at: now })]) });
+  for (const m of [mergeProgress(row, b), mergeProgress(b, row)]) {
+    assert.deepEqual(JSON.parse(m["ketiklab-state"]), state(0, 0));
+    assert.equal(m["ketiklab-days"], "{}");
+    assert.equal(m[EPOCH_KEY], R);
+    assert.deepEqual(favs(m), ["en:kept", "en:new-on-b"], "B's favourites still merge");
+  }
+  assert.equal(coversProgress(b, row), false, "合并到本机 offered on B");
+});
+
+await test("合并到本机 on that device clears it, its old 错词本 included (applyMerged)", () => {
+  localStorage.clear();
+  const row = { ...old, ...mergeProgress(old, resetCopy) };
+  for (const [k, v] of Object.entries(old)) localStorage.setItem(k, v);
+  const before = cloud.collectLocal();
+  const merged = mergeProgress(row, before);
+  applyMerged(merged, before, true);
+  const after = cloud.collectLocal();
+  assert.deepEqual(JSON.parse(after["ketiklab-state"]), state(0, 0));
+  assert.equal(after["ketiklab-days"], "{}");
+  assert.equal(after[EPOCH_KEY], R);
+  assert.equal(coversProgress(after, row), true, "the banner is gone");
+  localStorage.clear();
+});
+
+await test("copies with the same epoch merge as before (practice after the reset adds up)", () => {
+  const x = blob({ "ketiklab-state": state(5, 6, ["en:x"]), "ketiklab-days": { "2026-12-17": 5 }, [EPOCH_KEY]: R });
+  const y = blob({ "ketiklab-state": state(8, 9, ["en:y"]), "ketiklab-days": { "2026-12-16": 2 }, [EPOCH_KEY]: R });
+  const m = mergeProgress(x, y);
+  assert.equal(JSON.parse(m["ketiklab-state"]).correct, 8);
+  assert.deepEqual(JSON.parse(m["ketiklab-days"]), { "2026-12-16": 2, "2026-12-17": 5 });
+  assert.equal(m[EPOCH_KEY], R);
+  // and a newer reset beats an older one
+  const z = blob({ "ketiklab-state": state(1, 1), [EPOCH_KEY]: String(now) });
+  assert.equal(JSON.parse(mergeProgress(z, x)["ketiklab-state"]).correct, 1);
+  assert.equal(mergeProgress(z, x)[EPOCH_KEY], String(now));
+});
+
+await test("no epoch on either side (every older row): no key appears, nothing changes", () => {
+  const m = mergeProgress(old, blob({ "ketiklab-state": state(3, 4) }));
+  assert.equal(EPOCH_KEY in m, false);
+  assert.equal(JSON.parse(m["ketiklab-state"]).correct, 120);
+});
+
+await test("storable() takes only a positive whole number of ms under the epoch key", () => {
+  assert.equal(storable(EPOCH_KEY, "1734000000000"), true);
+  for (const v of ["0", "-1", "1.5", "abc", "", "1e12", "99999999999999999999"]) assert.equal(storable(EPOCH_KEY, v), false, v);
+});
+
+await test("resetCloudProgress marks a reset later than any this device has seen", async () => {
+  localStorage.clear();
+  localStorage.setItem(EPOCH_KEY, String(now + 3600e3)); // a mark from a device whose clock ran ahead
+  await cloud.resetCloudProgress("nobody").catch(() => {}); // the push is refused (no session): the mark stays
+  assert.ok(Number(localStorage.getItem(EPOCH_KEY)) > now + 3600e3);
   localStorage.clear();
 });
 

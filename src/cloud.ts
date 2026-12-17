@@ -559,7 +559,7 @@ export const SYNCED_KEYS = [
   "ketiklab-state", "ketiklab-days", "ketiklab-fav", "ketiklab-chapters",
   "ketiklab-langs", "ketiklab-source", "ketiklab-category", "ketiklab-loop", "ketiklab-input",
   "ketiklab-name", "ketiklab-extra-meanings", "ketiklab-meaning-visibility", "ketiklab-hide-pron",
-  "ketiklab-fav-off",
+  "ketiklab-fav-off", "ketiklab-reset-at",
 ];
 // what 云端有更多 looks at: a chapter position is a place, not progress the device lacks
 const PROGRESS_KEYS = ["ketiklab-state", "ketiklab-days", "ketiklab-fav"];
@@ -571,8 +571,25 @@ export const FAV_OFF_KEY = "ketiklab-fav-off";
 // tombstones are kept for this long and at most this many (the newest): a device that has not
 // synced for longer than that brings a star removed elsewhere back, as every device did before
 export const FAV_OFF_DAYS = 90, FAV_OFF_MAX = 500;
+/** When the account's progress was last erased (重置进度 while signed in), ms (not the reset-password link: that is sessionStorage's RESET_KEY). Counters take the larger
+ *  value and lists are unioned, so a reset written on one device came straight back from the cloud row,
+ *  and from every other device on its next push. A copy whose epoch is older than the other's holds
+ *  progress from before the reset: its counters, 错词本, days and chapter places give way to the newer
+ *  copy's (favourites and settings are not progress a reset erases, and merge as ever). Account lineage,
+ *  not progress: never in a backup file (App's BACKUP_KEYS), and a device joining an account takes the
+ *  account's epoch rather than offering its own (adoptEpoch), or the first sign-in of a device that had
+ *  reset another account would erase this one. */
+export const EPOCH_KEY = "ketiklab-reset-at";
 // keys merged by their own rule, never a plain setting choice (applyMerged, linkThisDevice)
-const NOT_SETTINGS = [...PROGRESS_KEYS, "ketiklab-chapters", FAV_OFF_KEY];
+const NOT_SETTINGS = [...PROGRESS_KEYS, "ketiklab-chapters", FAV_OFF_KEY, EPOCH_KEY];
+// what a reset leaves of each progress key: written out in full, because the row is spread under
+// the merge when it is saved, and a key the merge left out kept the row's old value
+const CLEARED: ProgressBlob = { "ketiklab-state": JSON.stringify({ correct: 0, attempts: 0, mistakes: [] }), "ketiklab-days": "{}", "ketiklab-chapters": "{}" };
+const resetAt = (v: unknown) => { const n = typeof v === "string" && /^[1-9]\d{0,15}$/.test(v) ? Number(v) : 0; return Number.isSafeInteger(n) ? n : 0; };
+/** A copy about to join an account (a device not linked to it) takes the account's reset epoch, or none. */
+function adoptEpoch(copy: ProgressBlob, account: ProgressBlob) { if (resetAt(account[EPOCH_KEY])) copy[EPOCH_KEY] = account[EPOCH_KEY]; else delete copy[EPOCH_KEY]; }
+/** ...and so does the device's own storage, once it has joined. */
+function keepEpoch(account: ProgressBlob) { try { if (resetAt(account[EPOCH_KEY])) localStorage.setItem(EPOCH_KEY, account[EPOCH_KEY] as string); else localStorage.removeItem(EPOCH_KEY); } catch { /* ignore */ } }
 
 /** Device-local, deliberately not in SYNCED_KEYS: which account the data on this
  *  device belongs to. Absent means anonymous data that may join the first account
@@ -659,6 +676,7 @@ export function storable(k: string, v: string): boolean {
   // the tombstones are an object of lang:key → time; anything else would be read as none by the merge,
   // and is no value of ours to write (a hand-edited backup, a row written by hand)
   if (k === FAV_OFF_KEY) { try { const o = JSON.parse(v); return !!o && typeof o === "object" && !Array.isArray(o) && Object.values(o).every(t => typeof t === "number"); } catch { return false; } }
+  if (k === EPOCH_KEY) return resetAt(v) > 0;
   if (k !== "ketiklab-langs") return true;
   try { const o = JSON.parse(v); return !!o && typeof o === "object" && !Array.isArray(o) && isLang(o.ui) && isLang(o.learn); } catch { return false; }
 }
@@ -697,7 +715,9 @@ export function applyMerged(merged: ProgressBlob, before: ProgressBlob = merged,
   // (a word re-missed meanwhile included) plus every word the snapshot lacks: a word missed and
   // then overtaken by a re-miss of that newest word sits behind it, and taking only the words
   // ahead of it lost such a word from both copies.
-  const was = strings(record(before["ketiklab-state"]).mistakes), cur = strings(record(now["ketiklab-state"]).mistakes);
+  // ...unless the copy being applied comes from a reset this device has not seen: what it holds was
+  // practised before that reset, and putting its words on top would bring them back
+  const was = strings(record(before["ketiklab-state"]).mistakes), cur = resetAt(merged[EPOCH_KEY]) > resetAt(now[EPOCH_KEY]) ? [] : strings(record(now["ketiklab-state"]).mistakes);
   const at = was.length ? cur.indexOf(was[0]) : cur.length;
   const fresh = cur.filter((k, i) => (at >= 0 && i <= at) || !was.includes(k));
   if (typeof out["ketiklab-state"] === "string") {
@@ -816,10 +836,19 @@ export function noteUnstarred(stars: { lang: string; key: string; at?: number }[
 
 export function mergeProgress(base: ProgressBlob, over: ProgressBlob): ProgressBlob {
   const out: ProgressBlob = {};
+  // a copy from before the newer copy's reset brings none of its progress; the newer copy's progress
+  // is written out in full (CLEARED where it holds none). Copies with the same epoch, or none (every
+  // row of an older build), merge as before.
+  const ea = resetAt(base[EPOCH_KEY]), eb = resetAt(over[EPOCH_KEY]);
+  if (ea !== eb) {
+    const cleared = (b: ProgressBlob) => ({ ...b, ...CLEARED }), filled = (b: ProgressBlob) => ({ ...CLEARED, ...b });
+    [base, over] = ea > eb ? [filled(base), cleared(over)] : [cleared(base), filled(over)];
+  }
   let offOut: string | undefined; // the tombstones, settled together with the favourites
   for (const k of SYNCED_KEYS) {
     const a = base[k], b = over[k];
     if (k === FAV_OFF_KEY) { if (offOut !== undefined) out[k] = offOut; continue; }
+    if (k === EPOCH_KEY) { if (ea || eb) out[k] = String(Math.max(ea, eb)); continue; }
     if (k === "ketiklab-fav" && (typeof base[FAV_OFF_KEY] === "string" || typeof over[FAV_OFF_KEY] === "string")) {
       // per star the newer of its add time (the latest either copy holds) and its removal wins; a star
       // re-added after its removal takes the tombstone with it. Neither copy holding tombstones (a row
@@ -922,6 +951,21 @@ export function coversProgress(a: ProgressBlob, b: ProgressBlob): boolean {
   return PROGRESS_KEYS.every(k => m[k] === n[k]);
 }
 
+/** The account this device syncs with right now (signed in, and linked to it), or null. A session auth-js
+ *  still keeps while offline past the token's expiry counts: the reset then reaches the row on a later push. */
+export function syncedAccount(): string | null {
+  const uid = session?.user.id ?? storedSession()?.user.id;
+  return uid && linkedUid() === uid ? uid : null;
+}
+/** 重置进度 on a device that syncs: the device has already cleared its progress (and written it to storage);
+ *  this marks the reset (EPOCH_KEY, later than any this device has seen) and pushes, so the merge writes the
+ *  cleared progress over the row instead of bringing the row's back, and every other device's copy from
+ *  before the reset gives way when it next merges. A push that fails leaves the mark here: autoPush sends it. */
+export async function resetCloudProgress(userId: string) {
+  try { localStorage.setItem(EPOCH_KEY, String(Math.max(Date.now(), resetAt(localStorage.getItem(EPOCH_KEY)) + 1))); } catch { /* ignore */ }
+  return pushProgress(userId, undefined, true, pushTicket());
+}
+
 let lastPushed = "";
 // What this device last put into its linked account, kept across reloads and sign-outs: a sign-out does not
 // unlink the device (so the next sign-in of the same account syncs on), and what is practised here after it
@@ -955,7 +999,11 @@ export async function pushProgress(userId: string, own?: ProgressBlob, wait = tr
   // this device's copy goes through the same decision, read after the wait above: while its
   // own migration still waits for a dictionary, the old shape would otherwise be pushed
   const raw = own ?? collectLocal();
-  const local = await normalized(raw, wait);
+  const local = { ...await normalized(raw, wait) };
+  // a device joining the account (Account's 立即同步 on a device not linked to it yet) takes the account's
+  // reset epoch: its own is another account's, or none, and its progress is not "from before" this one's reset
+  const joining = linkedUid() !== userId;
+  if (joining) adoptEpoch(local, cloud);
   const merged = mergeProgress(cloud, local);
   // written over the row as read, not in its place: the row is one upsert, and a key this build
   // does not know (a setting a newer build added, pushed by the learner's other device) used to
@@ -964,6 +1012,7 @@ export async function pushProgress(userId: string, own?: ProgressBlob, wait = tr
   // nothing: its row and its copy of the device are both older than what landed since
   if (!wanted()) return { merged, cloudHasMore: false };
   if (!sameBlob(merged, cloud) || !sameBlob(cloud, r.data ?? {})) await saveProgress(userId, { ...r.data, ...merged });
+  if (joining) keepEpoch(cloud);
   lastPushed = canon(local);
   markPushed(userId, raw);
   return { merged, cloudHasMore: !coversProgress(local, cloud) };
@@ -1000,7 +1049,10 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   // through the same decision as in pushProgress: a device whose own key migration is still
   // fetching a dictionary would otherwise upload the old shape beside the cloud's new one
   const raw = collectLocal();
-  const local = await normalized(raw);
+  const local = { ...await normalized(raw) };
+  // only an unlinked device, or one linked to another account, comes here: it joins with the account's
+  // reset epoch (adoptEpoch), its own being another account's or none
+  adoptEpoch(local, cloud);
   const wasLinked = linkedUid() !== null;
   // Account only links a device that is unlinked or linked to a different account, so
   // wasLinked means the name stored here is another person's: the account's own name
@@ -1047,7 +1099,7 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   // session was live when the request left), but the device is not tied to an account nobody is
   // signed in to any more — it stayed linked, and on a shared computer the next learner met the
   // "belongs to another account" card. The next typed sign-in links and merges again, idempotently.
-  if (!r.data) { await saveProgress(userId, local); markPushed(userId, raw); if (!signedInAs(userId)) return "same"; nameHome(); linkDevice(userId); return "uploaded"; }
+  if (!r.data) { await saveProgress(userId, local); markPushed(userId, raw); if (!signedInAs(userId)) return "same"; nameHome(); keepEpoch(cloud); linkDevice(userId); return "uploaded"; }
   // progress merges with this device on top, as every later push does: with the cloud on
   // top its 30 mistakes came first and the words just missed here were cut by the cap.
   // The settings keys stay the account's choice, as before.
@@ -1060,7 +1112,7 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   if (profileName || wasLinked) merged["ketiklab-name"] = profileName;
   await saveProgress(userId, { ...r.data, ...merged }); // keys this build does not know stay in the row (see pushProgress)
   if (!signedInAs(userId)) return "same";
-  nameHome(); linkDevice(userId);
+  nameHome(); keepEpoch(cloud); linkDevice(userId);
   if (linkedUid() !== userId || sameBlob(merged, local)) return "same";
   // `local` was read before the upsert: a word typed meanwhile (a second tab, or the
   // normaliser's dictionary fetch taking seconds) is in localStorage but not in `merged`,
