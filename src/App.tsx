@@ -3010,6 +3010,10 @@ export default function Home() {
       // a key is a slip when it is itself wrong: the right letters typed after a red one used
       // to beep and count towards the skip button because the buffer had grown
       if (clean.length > prev.length && current.slice(prev.length) !== expected.slice(prev.length, current.length)) { errorBeep(); setWrongCountWord(n => n + 1); }
+      // ...and a key typed into a box already full with a red letter standing (xlease for please) is one
+      // more try at a word that cannot pass as it stands: the box takes no more letters, so it used to
+      // count nothing, and the skip button the other mode shows after three slips never came
+      else if (kept.length > prev.length && prev.length === targetWord.length && clean.length === prev.length) { errorBeep(); setWrongCountWord(n => n + 1); }
       if (!hadWrong.current) noteSlip();
       setTyped(clean);
     } else {
