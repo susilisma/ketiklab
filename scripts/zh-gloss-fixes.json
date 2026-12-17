@@ -63,15 +63,15 @@
  },
  "方案": {
   "trans": [
-   "plan",
+   "scheme",
    "proposal",
-   "scheme"
+   "plan"
   ],
   "def": "a plan or proposal for doing something",
   "idtrans": [
-   "rencana",
    "skema",
-   "proposal"
+   "usulan",
+   "rencana"
   ]
  },
  "宪法": {
@@ -81,7 +81,11 @@
   ]
  },
  "体系": {
-  "def": "a structured set of related parts; a system of ideas or institutions"
+  "def": "a structured set of related parts; a system of ideas or institutions",
+  "idtrans": [
+   "tatanan",
+   "sistem"
+  ]
  },
  "货币": {
   "idtrans": [
@@ -162,9 +166,8 @@
   ],
   "def": "a major change or reform",
   "idtrans": [
-   "perubahan",
-   "reformasi",
-   "transformasi"
+   "transformasi",
+   "perubahan"
   ]
  },
  "邻居": {
@@ -184,9 +187,8 @@
  },
  "手法": {
   "idtrans": [
-   "teknik",
-   "cara",
-   "metode"
+   "kiat",
+   "teknik"
   ],
   "def": "a way of doing something, especially in art or writing",
   "trans": [
@@ -359,8 +361,8 @@
  },
  "警官": {
   "idtrans": [
-   "polisi",
-   "petugas polisi"
+   "petugas polisi",
+   "polisi"
   ],
   "trans": [
    "police officer"
@@ -925,9 +927,8 @@
  },
  "打算": {
   "trans": [
-   "plan",
    "intend",
-   "intention"
+   "plan"
   ],
   "idtrans": [
    "berencana",
@@ -1292,12 +1293,12 @@
  },
  "意味": {
   "trans": [
-   "meaning",
-   "implication"
+   "undertone",
+   "meaning"
   ],
   "idtrans": [
-   "makna",
-   "arti"
+   "nuansa",
+   "makna"
   ],
   "def": "the meaning or implication of something"
  },
@@ -1502,9 +1503,8 @@
    "dispose of"
   ],
   "idtrans": [
-   "menangani",
-   "menindak",
-   "mengurus"
+   "mengambil tindakan",
+   "menangani"
   ],
   "def": "deal with a matter or a person, often by taking firm action"
  },
@@ -1863,7 +1863,12 @@
    "site",
    "ground"
   ],
-  "def": "a site or venue for an activity or event"
+  "def": "a site or venue for an activity or event",
+  "idtrans": [
+   "arena",
+   "tempat acara",
+   "tempat"
+  ]
  },
  "彷徨": {
   "trans": [
@@ -1952,7 +1957,12 @@
  },
  "函数": {
   "idtrans": [
+   "fungsi matematika",
    "fungsi"
+  ],
+  "trans": [
+   "mathematical function",
+   "function"
   ]
  },
  "通向": {
@@ -1991,7 +2001,12 @@
    "should",
    "ought to"
   ],
-  "def": "should; ought to; to be supposed to"
+  "def": "should; ought to; to be supposed to",
+  "idtrans": [
+   "seharusnya",
+   "sebaiknya",
+   "harus"
+  ]
  },
  "气流": {
   "trans": [
@@ -2540,8 +2555,8 @@
    "signifikansi"
   ],
   "trans": [
-   "meaning",
-   "significance"
+   "significance",
+   "meaning"
   ]
  },
  "生命": {
@@ -2549,7 +2564,11 @@
    "nyawa",
    "kehidupan"
   ],
-  "def": "the condition that distinguishes living organisms from dead matter"
+  "def": "the condition that distinguishes living organisms from dead matter",
+  "trans": [
+   "biological life",
+   "life"
+  ]
  },
  "强调": {
   "idtrans": [
@@ -2638,12 +2657,12 @@
  },
  "公布": {
   "idtrans": [
+   "memublikasikan",
    "mengumumkan"
   ],
   "trans": [
-   "announce",
-   "publish",
-   "make public"
+   "make public",
+   "announce"
   ],
   "def": "to announce or make public officially"
  },
@@ -2769,9 +2788,8 @@
  },
  "现实": {
   "idtrans": [
-   "kenyataan",
    "realitas",
-   "realistis"
+   "kenyataan"
   ]
  },
  "事业": {
@@ -2990,8 +3008,8 @@
    "ekspresi"
   ],
   "trans": [
-   "express",
-   "expression"
+   "put into words",
+   "express"
   ],
   "def": "to show or say what you think or feel"
  },
@@ -3029,8 +3047,8 @@
  },
  "出去": {
   "idtrans": [
-   "keluar",
-   "pergi keluar"
+   "pergi keluar",
+   "keluar"
   ]
  },
  "区别": {
@@ -3099,8 +3117,9 @@
  },
  "日子": {
   "idtrans": [
-   "hari",
-   "kehidupan"
+   "hari-hari",
+   "kehidupan",
+   "hari"
   ],
   "trans": [
    "day",
@@ -3110,9 +3129,8 @@
  },
  "大概": {
   "idtrans": [
-   "mungkin",
-   "kira-kira",
-   "kurang lebih"
+   "barangkali",
+   "mungkin"
   ],
   "trans": [
    "probably",
@@ -3256,9 +3274,9 @@
    "motivasi"
   ],
   "trans": [
-   "power",
+   "driving force",
    "motive force",
-   "motivation"
+   "power"
   ],
   "def": "the force or energy that drives something; motive power"
  },
@@ -3298,6 +3316,7 @@
  },
  "成果": {
   "idtrans": [
+   "pencapaian",
    "hasil"
   ],
   "trans": [
@@ -3321,6 +3340,10 @@
   "idtrans": [
    "memulai",
    "meluncurkan"
+  ],
+  "trans": [
+   "start up",
+   "launch"
   ]
  },
  "婚姻": {
@@ -3519,9 +3542,9 @@
  },
  "接着": {
   "idtrans": [
-   "kemudian",
+   "selanjutnya",
    "lalu",
-   "selanjutnya"
+   "kemudian"
   ],
   "trans": [
    "then",
@@ -3669,8 +3692,8 @@
  },
  "单独": {
   "idtrans": [
-   "sendiri",
-   "sendirian"
+   "sendirian",
+   "sendiri"
   ],
   "trans": [
    "alone",
@@ -3757,9 +3780,9 @@
  },
  "打破": {
   "idtrans": [
-   "memecahkan",
    "memecah",
-   "mendobrak"
+   "mendobrak",
+   "memecahkan"
   ],
   "trans": [
    "break",
@@ -4185,6 +4208,10 @@
  "创办": {
   "idtrans": [
    "mendirikan"
+  ],
+  "trans": [
+   "found",
+   "establish"
   ]
  },
  "去世": {
@@ -4242,6 +4269,11 @@
    "pasal",
    "ketentuan",
    "klausul"
+  ],
+  "trans": [
+   "clause",
+   "provision",
+   "article"
   ]
  },
  "模拟": {
@@ -4539,9 +4571,8 @@
    "menjemput"
   ],
   "trans": [
-   "welcome",
-   "greet",
-   "meet"
+   "go to meet",
+   "welcome"
   ],
   "def": "go to meet and receive (a guest or an event); welcome"
  },
@@ -4575,7 +4606,7 @@
  },
  "告知": {
   "idtrans": [
-   "memberi tahu",
+   "menginformasikan",
    "memberitahukan"
   ],
   "trans": [
@@ -4764,9 +4795,9 @@
  },
  "开会": {
   "idtrans": [
-   "rapat",
    "mengadakan rapat",
-   "bersidang"
+   "bersidang",
+   "rapat"
   ],
   "trans": [
    "hold a meeting"
@@ -4865,6 +4896,7 @@
  },
  "变动": {
   "idtrans": [
+   "pergeseran",
    "perubahan"
   ]
  },
@@ -5162,13 +5194,14 @@
  },
  "含义": {
   "idtrans": [
-   "makna",
-   "arti"
+   "implikasi",
+   "konotasi",
+   "makna"
   ],
   "trans": [
-   "meaning",
    "implication",
-   "connotation"
+   "connotation",
+   "meaning"
   ]
  },
  "天才": {
@@ -5290,8 +5323,9 @@
  },
  "极度": {
   "idtrans": [
-   "sangat",
-   "ekstrem"
+   "ekstrem",
+   "teramat",
+   "sangat"
   ],
   "trans": [
    "extremely",
@@ -5563,8 +5597,8 @@
  },
  "借口": {
   "idtrans": [
-   "alasan",
-   "dalih"
+   "dalih",
+   "alasan"
   ],
   "trans": [
    "excuse",
@@ -5596,9 +5630,9 @@
    "membantu"
   ],
   "trans": [
-   "help",
+   "be helpful to",
    "contribute to",
-   "be conducive to"
+   "help"
   ]
  },
  "演奏": {
@@ -5693,12 +5727,12 @@
  },
  "致使": {
   "idtrans": [
-   "menyebabkan",
-   "mengakibatkan"
+   "mengakibatkan",
+   "menyebabkan"
   ],
   "trans": [
-   "cause",
-   "result in"
+   "result in",
+   "cause"
   ]
  },
  "下滑": {
@@ -5959,9 +5993,13 @@
  },
  "论证": {
   "idtrans": [
-   "membuktikan",
    "argumentasi",
-   "pembuktian"
+   "pembuktian",
+   "membuktikan"
+  ],
+  "trans": [
+   "argue for",
+   "prove"
   ]
  },
  "长时间": {
@@ -7191,8 +7229,8 @@
   ],
   "def": "a way of doing something, especially a systematic way; implies an orderly logical arrangement (usually in steps)",
   "idtrans": [
-   "cara",
-   "jalan"
+   "jalan keluar",
+   "cara"
   ]
  },
  "简单": {
@@ -7335,6 +7373,7 @@
  },
  "领袖": {
   "trans": [
+   "leading figure",
    "leader"
   ],
   "idtrans": [
@@ -7367,10 +7406,15 @@
  },
  "同一": {
   "trans": [
-   "same",
-   "identical"
+   "one and the same",
+   "identical",
+   "same"
   ],
-  "def": "being one and the same; the same one, not a different one (of a person, time or place)"
+  "def": "being one and the same; the same one, not a different one (of a person, time or place)",
+  "idtrans": [
+   "yang sama",
+   "sama"
+  ]
  },
  "睡觉": {
   "trans": [
@@ -7383,7 +7427,11 @@
    "only",
    "merely"
   ],
-  "def": "and nothing more"
+  "def": "and nothing more",
+  "idtrans": [
+   "semata-mata",
+   "hanya"
+  ]
  },
  "信任": {
   "trans": [
@@ -7393,8 +7441,9 @@
  },
  "途径": {
   "trans": [
-   "way",
-   "channel"
+   "pathway",
+   "route",
+   "way"
   ],
   "def": "a route or channel by which something is reached or achieved",
   "idtrans": [
@@ -7476,9 +7525,8 @@
    "responsibility"
   ],
   "idtrans": [
-   "tugas",
-   "tanggung jawab",
-   "kewajiban"
+   "tanggung jawab jabatan",
+   "tugas"
   ]
  },
  "成分": {
@@ -7490,10 +7538,15 @@
  },
  "严肃": {
   "trans": [
-   "serious",
-   "solemn"
+   "solemn",
+   "stern",
+   "serious"
   ],
-  "def": "concerned with work or important matters rather than play or trivialities"
+  "def": "concerned with work or important matters rather than play or trivialities",
+  "idtrans": [
+   "khidmat",
+   "serius"
+  ]
  },
  "建筑物": {
   "trans": [
@@ -7593,9 +7646,9 @@
  },
  "地域": {
   "trans": [
-   "region",
-   "area",
-   "territory"
+   "geographic region",
+   "territory",
+   "region"
   ],
   "def": "region; area; territory"
  },
@@ -7603,6 +7656,10 @@
   "trans": [
    "talent",
    "gift"
+  ],
+  "idtrans": [
+   "bakat alami",
+   "bakat"
   ]
  },
  "寿命": {
@@ -18773,14 +18830,12 @@
  },
  "感情": {
   "trans": [
-   "feeling",
-   "emotion",
-   "affection"
+   "affection",
+   "feeling"
   ],
   "idtrans": [
-   "perasaan",
-   "emosi",
-   "kasih sayang"
+   "kasih sayang",
+   "perasaan"
   ],
   "def": "feelings or emotions; also affection or love between people"
  },
@@ -18976,7 +19031,11 @@
   "def": "a cherished hope or ambition that one longs to fulfil; dream of"
  },
  "场合": {
-  "def": "a particular occasion, setting or situation in which something happens"
+  "def": "a particular occasion, setting or situation in which something happens",
+  "idtrans": [
+   "acara",
+   "kesempatan"
+  ]
  },
  "季节": {
   "def": "one of the four periods of the year (spring, summer, autumn, winter); a season"
@@ -19039,7 +19098,15 @@
   "def": "time; the passing of hours, days and years"
  },
  "时候": {
-  "def": "the time or moment when something happens"
+  "def": "the time or moment when something happens",
+  "trans": [
+   "point in time",
+   "time"
+  ],
+  "idtrans": [
+   "ketika",
+   "waktu"
+  ]
  },
  "受到": {
   "def": "to receive or be subjected to (an effect, treatment or influence)",
@@ -19047,6 +19114,10 @@
    "menerima",
    "mendapat",
    "mengalami"
+  ],
+  "trans": [
+   "be subjected to",
+   "get"
   ]
  },
  "一天": {
@@ -19149,6 +19220,10 @@
    "change",
    "transform",
    "switch"
+  ],
+  "idtrans": [
+   "pergantian",
+   "perubahan"
   ]
  },
  "卢比": {
@@ -19284,7 +19359,11 @@
   "def": "used to introduce a contrasting statement"
  },
  "必须": {
-  "def": "have to; be required to"
+  "def": "have to; be required to",
+  "idtrans": [
+   "wajib",
+   "harus"
+  ]
  },
  "发现": {
   "def": "find something that was unknown or hidden"
@@ -19446,9 +19525,9 @@
  "认识": {
   "def": "know or be familiar with someone or something",
   "trans": [
-   "know",
+   "be acquainted with",
    "recognize",
-   "be acquainted with"
+   "know"
   ]
  },
  "之前": {
@@ -19551,7 +19630,11 @@
   "def": "the means of mass communication such as newspapers and television"
  },
  "几个": {
-  "def": "a small number of"
+  "def": "a small number of",
+  "idtrans": [
+   "beberapa buah",
+   "beberapa"
+  ]
  },
  "加入": {
   "def": "become a member of a group or activity"
@@ -19653,7 +19736,11 @@
   "def": "what something means"
  },
  "找到": {
-  "def": "succeed in finding something being looked for"
+  "def": "succeed in finding something being looked for",
+  "idtrans": [
+   "berhasil menemukan",
+   "menemukan"
+  ]
  },
  "范围": {
   "def": "the extent of an area or subject covered"
@@ -19677,13 +19764,17 @@
   "def": "the practice of farming crops and raising animals"
  },
  "取得": {
-  "def": "gain or achieve something"
+  "def": "gain or achieve something",
+  "idtrans": [
+   "meraih",
+   "mendapatkan"
+  ]
  },
  "同样": {
   "def": "the same as something else",
   "idtrans": [
-   "sama",
-   "demikian pula"
+   "demikian pula",
+   "sama"
   ],
   "trans": [
    "same",
@@ -19710,12 +19801,17 @@
    "wewenang"
   ],
   "trans": [
+   "political power",
    "power",
    "authority"
   ]
  },
  "消息": {
-  "def": "a piece of news or information"
+  "def": "a piece of news or information",
+  "trans": [
+   "message",
+   "news"
+  ]
  },
  "然而": {
   "def": "used to introduce a contrasting statement"
@@ -19770,8 +19866,8 @@
  "曾经": {
   "def": "at some time in the past",
   "trans": [
-   "once",
    "formerly",
+   "once",
    "ever"
   ]
  },
@@ -19828,9 +19924,8 @@
  "报道": {
   "def": "report news in the media",
   "trans": [
-   "report",
    "news report",
-   "cover"
+   "report"
   ]
  },
  "看见": {
@@ -19866,10 +19961,23 @@
   ]
  },
  "此外": {
-  "def": "in addition to what has been said"
+  "def": "in addition to what has been said",
+  "idtrans": [
+   "di samping itu",
+   "selain itu"
+  ],
+  "trans": [
+   "besides",
+   "in addition",
+   "moreover"
+  ]
  },
  "清楚": {
-  "def": "easy to see, hear or understand"
+  "def": "easy to see, hear or understand",
+  "idtrans": [
+   "gamblang",
+   "jelas"
+  ]
  },
  "谢谢": {
   "def": "express gratitude to someone",
@@ -20026,7 +20134,11 @@
   "def": "cease doing something or moving"
  },
  "公共": {
-  "def": "belonging to or used by people in general"
+  "def": "belonging to or used by people in general",
+  "trans": [
+   "communal",
+   "public"
+  ]
  },
  "取消": {
   "def": "decide that a planned event will not happen"
@@ -20435,7 +20547,11 @@
   "def": "each doing the same to the other"
  },
  "当前": {
-  "def": "happening or existing now"
+  "def": "happening or existing now",
+  "idtrans": [
+   "terkini",
+   "saat ini"
+  ]
  },
  "承诺": {
   "def": "a pledge to do or not do something"
@@ -20449,6 +20565,10 @@
    "fall",
    "drop",
    "decline"
+  ],
+  "idtrans": [
+   "menurun",
+   "turun"
   ]
  },
  "合理": {
@@ -20517,8 +20637,8 @@
  },
  "具有": {
   "idtrans": [
-   "memiliki",
-   "mempunyai"
+   "mempunyai",
+   "memiliki"
   ],
   "trans": [
    "have",
@@ -20549,8 +20669,13 @@
  },
  "中央": {
   "idtrans": [
-   "pusat",
-   "tengah"
+   "tengah-tengah",
+   "pusat"
+  ],
+  "trans": [
+   "central",
+   "centre",
+   "middle"
   ]
  },
  "产业": {
@@ -20561,9 +20686,14 @@
  },
  "作用": {
   "idtrans": [
-   "fungsi",
-   "peran",
-   "pengaruh"
+   "peranan",
+   "pengaruh",
+   "fungsi"
+  ],
+  "trans": [
+   "effect",
+   "role",
+   "function"
   ]
  },
  "现象": {
@@ -20574,8 +20704,13 @@
  },
  "教师": {
   "idtrans": [
-   "guru",
-   "pengajar"
+   "pengajar",
+   "guru"
+  ],
+  "trans": [
+   "schoolteacher",
+   "instructor",
+   "teacher"
   ]
  },
  "体育": {
@@ -20629,8 +20764,12 @@
  },
  "材料": {
   "idtrans": [
-   "bahan",
-   "materi"
+   "material",
+   "bahan"
+  ],
+  "trans": [
+   "materials",
+   "material"
   ]
  },
  "因素": {
@@ -20666,6 +20805,10 @@
   "idtrans": [
    "materi",
    "zat"
+  ],
+  "trans": [
+   "physical matter",
+   "matter"
   ]
  },
  "反映": {
@@ -20679,6 +20822,10 @@
   "trans": [
    "name",
    "designation"
+  ],
+  "idtrans": [
+   "sebutan",
+   "nama"
   ]
  },
  "处于": {
@@ -20799,8 +20946,13 @@
  },
  "做法": {
   "idtrans": [
+   "praktik",
    "cara",
    "metode"
+  ],
+  "trans": [
+   "way of doing",
+   "method"
   ]
  },
  "大使": {
@@ -20880,8 +21032,8 @@
  },
  "一会儿": {
   "idtrans": [
-   "sebentar",
-   "sejenak"
+   "sejenak",
+   "sebentar"
   ],
   "trans": [
    "a moment",
@@ -21129,8 +21281,7 @@
    "khalayak"
   ],
   "trans": [
-   "people",
-   "the world",
+   "people of the world",
    "mankind"
   ]
  },
@@ -21170,7 +21321,11 @@
   ]
  },
  "媒介": {
-  "def": "an intermediary or means through which something is conveyed"
+  "def": "an intermediary or means through which something is conveyed",
+  "idtrans": [
+   "perantara",
+   "media"
+  ]
  },
  "入学": {
   "idtrans": [
@@ -21378,26 +21533,27 @@
  "多个": {
   "def": "more than one; several",
   "idtrans": [
-   "beberapa",
-   "banyak"
+   "lebih dari satu"
   ]
  },
  "的确": {
   "def": "really; it is true that"
  },
  "要是": {
-  "def": "on the condition that; supposing that"
+  "def": "on the condition that; supposing that",
+  "trans": [
+   "supposing",
+   "if"
+  ]
  },
  "不过": {
   "idtrans": [
-   "tetapi",
-   "namun",
-   "hanya"
+   "hanya saja",
+   "tetapi"
   ],
   "trans": [
-   "but",
-   "however",
-   "only"
+   "though",
+   "but"
   ]
  },
  "一年": {
@@ -21421,6 +21577,7 @@
  },
  "影片": {
   "idtrans": [
+   "karya film",
    "film"
   ],
   "trans": [
@@ -23214,5 +23371,94 @@
  },
  "传染": {
   "def": "to spread a disease from one person to another; contagion"
+ },
+ "当今": {
+  "idtrans": [
+   "dewasa ini",
+   "masa kini"
+  ]
+ },
+ "这么": {
+  "idtrans": [
+   "sebegini",
+   "begini",
+   "seperti ini"
+  ],
+  "trans": [
+   "to this extent",
+   "so",
+   "this way"
+  ]
+ },
+ "区域": {
+  "trans": [
+   "area",
+   "zone",
+   "region"
+  ],
+  "idtrans": [
+   "zona",
+   "daerah"
+  ]
+ },
+ "而且": {
+  "idtrans": [
+   "lagi pula",
+   "dan juga"
+  ]
+ },
+ "才能": {
+  "trans": [
+   "aptitude",
+   "ability"
+  ]
+ },
+ "到底": {
+  "idtrans": [
+   "pada akhirnya",
+   "sebenarnya"
+  ]
+ },
+ "代价": {
+  "trans": [
+   "price to pay",
+   "toll"
+  ],
+  "idtrans": [
+   "harga yang harus dibayar",
+   "pengorbanan"
+  ]
+ },
+ "消费者": {
+  "idtrans": [
+   "konsumen",
+   "pengguna"
+  ]
+ },
+ "使用者": {
+  "idtrans": [
+   "pemakai",
+   "pengguna"
+  ]
+ },
+ "下跌": {
+  "idtrans": [
+   "anjlok",
+   "turun"
+  ]
+ },
+ "情感": {
+  "idtrans": [
+   "perasaan hati",
+   "renjana",
+   "perasaan"
+  ]
+ },
+ "失误": {
+  "trans": [
+   "slip-up",
+   "error",
+   "mistake"
+  ]
  }
 }
