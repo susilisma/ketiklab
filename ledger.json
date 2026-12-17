@@ -526,10 +526,10 @@
    "fingerprint": "reset-progress-never-reaches-cloud",
    "title": "「重置进度」只清本地，云端合并会把进度还回来；文案「仅保存在本设备」登录后不成立",
    "priority": "P3",
-   "status": "deferred",
-   "reason": "12-17 复核仍复现：方案 resetCloudProgress() 覆写云端三键；留与墓碑同轮",
-   "date": "2026-12-17",
-   "commit": ""
+   "status": "fixed",
+   "reason": "12-18：已登录时 resetCloudProgress 写重置纪元 ketiklab-reset-at 并推送，旧副本让位；文案三语改为本机与账户都清；假 GoTrue 26/26 + 加入安全 6/6",
+   "date": "2026-12-18",
+   "commit": "26f5b39"
   },
   {
    "fingerprint": "account-raw-supabase-error",
@@ -1336,10 +1336,10 @@
    "fingerprint": "unfavourite-never-syncs",
    "title": "云端合并对 ketiklab-fav 取并集：取消收藏永远回不到云端，账户页永远提示「云端有本机没有的记录」（cloud.ts 207-214, 225-228）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-17 复核仍复现（P2）：K2 方案为 ketiklab-fav-off 墓碑键入 SYNCED_KEYS；涉及同步格式，本轮未合，留专门一轮配假 GoTrue 单测",
-   "date": "2026-12-17"
+   "status": "fixed",
+   "commit": "c694310",
+   "reason": "12-18：ketiklab-fav-off 墓碑 + 星标 at 时间，按新者胜合并；假 GoTrue 两设备 25/25，mergeProgress 单测 19/19",
+   "date": "2026-12-18"
   },
   {
    "fingerprint": "fav-sub-frozen-in-snapshot-language",
@@ -4333,10 +4333,10 @@
    "fingerprint": "reset-progress-not-pushed",
    "title": "清除全部学习进度 不推送云端，下次 pushProgress 把云端最大值合回来，横幅常驻",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-17 复核仍复现，同 reset-progress-never-reaches-cloud",
-   "date": "2026-12-17"
+   "status": "fixed",
+   "commit": "26f5b39",
+   "reason": "12-18：同上（重置纪元）",
+   "date": "2026-12-18"
   },
   {
    "fingerprint": "pause-inert-on-ladder-rungs",
@@ -5170,10 +5170,10 @@
    "fingerprint": "vulgar-headwords-mildest-gloss",
    "title": "en-plus 含 faggot、fag、dyke、retard、tit、boob、pussy 等词头，按最温和义项释义",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-17：en-plus 读者遇到 cunt / whore / goddamn，en-upper slut、en-core asshole、en-academic shite / faggot 亦属「只有粗俗义或侮辱」；按 12-14 规则需三读者二同意后进 WITHDRAWN，明日做",
-   "date": "2026-12-17"
+   "status": "fixed",
+   "commit": "9797220",
+   "reason": "12-18：faggot、pussy 等 15 词撤下；dyke、retard、cock、prick、tart 有日常义保留；tit 改为山雀",
+   "date": "2026-12-18"
   },
   {
    "fingerprint": "sw-channel-pages-offline-error",
@@ -5818,10 +5818,10 @@
    "fingerprint": "en-academic-vulgar-headword-shite",
    "title": "en-academic #1307 词头 shite（英式粗俗）；build-en-dicts.py 无脏词过滤",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：撤下侮辱性称呼（faggot、作蔑称的 fag / dyke、作名词的 retard）和只有粗俗义的词（shite）；主义项中性的词（tit 山雀 等）保留，并按中性义释义。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "9797220",
+   "reason": "12-18：三读者二同意撤下，进 WITHDRAWN",
+   "date": "2026-12-18"
   },
   {
    "fingerprint": "zh-gloss-sample-doubts-1016",
@@ -6061,10 +6061,10 @@
    "fingerprint": "strict-flash-lockout-drops-fast-keys",
    "title": "自动回退（strict）模式打错后 350 ms 红闪期间的按键被丢弃（handleType if (wrongFlash) return）：x 后 0/60/150 ms 内打 said 不通过、框空；350 ms 后通过",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-17 复核仍复现（xhello 40 ms/键 全丢）；修法需在闪烁期间缓存并重放按键，留后",
-   "date": "2026-12-17"
+   "status": "fixed",
+   "commit": "3859db3",
+   "reason": "12-18：红闪期间的按键先回滚再判分，原错不重复计；0/60/150/300 ms 与 IME 重提交均通过",
+   "date": "2026-12-18"
   },
   {
    "fingerprint": "export-anki-help-creates-dir",
@@ -6547,10 +6547,10 @@
    "fingerprint": "ime-commit-inside-red-flash-dropped",
    "title": "输入法档错提交后 350 ms 红闪期间的再次提交被丢弃（不判分、不记 lapse，需重打）（App.tsx handleType if (wrongFlash) return）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "3859db3",
+   "reason": "12-18：同上",
+   "date": "2026-12-18"
   },
   {
    "fingerprint": "reload-in-done-window-replays-counted-word",
@@ -7078,10 +7078,10 @@
    "fingerprint": "reload-mid-review-after-star-reopens-by-index",
    "title": "复习中 ★ 后刷新：wordBeforeReview 是 ref，刷新后退出复习按下标重开（03/6 confident）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-17 复核：机制已变——复习中 ★ 后刷新回到已答过的词（sorry 而非 please）；修法在 favListChanged 复习分支按 id 重锚，留后",
-   "date": "2026-12-17"
+   "status": "fixed",
+   "commit": "c02c162",
+   "reason": "12-18：收藏变动时把保存位置移到复习起点词；刷新后回到 thank",
+   "date": "2026-12-18"
   },
   {
    "fingerprint": "start-button-on-settings-starts-clock-no-card",
@@ -8347,10 +8347,10 @@
    "fingerprint": "soft-mode-skip-button-needs-room",
    "title": "退格改错 模式 wrongCountWord 只在缓冲增长时增加：框里填满 xlease 后 跳过这个词 按钮永不出现（ENTER 仍可跳）（App.tsx:2318-2321）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "8ca7517",
+   "reason": "12-18：满框带红字再按键计一次失误，三次后出跳过按钮",
+   "date": "2026-12-18"
   },
   {
    "fingerprint": "signout-push-no-ticket-stale-mount-write",
@@ -8653,10 +8653,10 @@
    "fingerprint": "skip-raises-attempts-not-daily-goal",
    "title": "ENTER 跳过一个词计入 attempts 与章节 chDone，但不计入 ketiklab-days（skipWord 不调 bumpToday）：20 词章 1 次跳过的完成卡「20 个词 · 今日目标 19/20」",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "6ec9aaa",
+   "reason": "12-18：跳过另计 chSkipped，完成卡「19 个词 · 1 个错词 · 95% · 19/20」与 ketiklab-days 一致",
+   "date": "2026-12-18"
   },
   {
    "fingerprint": "gloss-candidates-2026-11-19",
@@ -10615,10 +10615,10 @@
    "fingerprint": "en-upper-idtrans-unread",
    "title": "en-plus 2095 / en-upper 1703 / en-academic 2309 行印尼列未系统读过（en-upper 第 1 批 850 行 12-11 已读，错率 40%；余 en-upper 第 2 批 849 行 + en-plus + en-academic）",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-17：en-plus 全库两读者 + 第三读者读完（印尼列 232 处）；余 en-upper 第 2 批 849 行、en-academic 2309 行",
-   "date": "2026-12-17"
+   "status": "fixed",
+   "commit": "94a768b 2840e88",
+   "reason": "12-18：en-upper 第 2 批 839 行、en-academic 全 2430 行印尼列两读者 + 第三读者读完（184 + 218 处）；印尼列系统通读至此完成",
+   "date": "2026-12-18"
   },
   {
    "fingerprint": "zh-renames-key-is-live-first-sense-pibei",
@@ -11555,6 +11555,69 @@
    "commit": "",
    "reason": "按「正确性优先于唯一性」照常上线，同 12-15/16",
    "date": "2026-12-17"
+  },
+  {
+   "fingerprint": "en-upper-4-rows-zh-def-rare-sense-2026-12-18",
+   "title": "en-upper novelty / smack / gee / chap：中文行与 def 描述罕见义（小饰物 / 滋味 / g 力单位 / 皲裂），印尼列第三读者按常用义定；三列需一并重对齐，本轮未改",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-18 主人授权自定：明日三列同改",
+   "date": "2026-12-18"
+  },
+  {
+   "fingerprint": "en-withdraw-candidates-2026-12-18",
+   "title": "撤词候选：en-upper pissing、arse、crappy（读者 A 提出，同属粗俗义），未经三读者",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-18 主人授权自定：明日三读者判定",
+   "date": "2026-12-18"
+  },
+  {
+   "fingerprint": "en-idtrans-held-2026-12-18",
+   "title": "印尼列未改：headphone（第三读者选 pelantang telinga，非日常）、mrna（rna duta 存疑）、hogan（含大写专名）、stature（三读者皆不接受现选项，建议 reputasi / kedudukan）",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-18 主人授权自定",
+   "date": "2026-12-18"
+  },
+  {
+   "fingerprint": "zh-core-shared-leads-left-2026-12-18",
+   "title": "zh-core 共享首义：本轮 100 组读完，97 处消解（794→697）；体系 trans、使用者 trans、创办 idtrans 三处无合适独立首义仍共享；zh-core 余 118 组、跨库组未读",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-18：下一批续读",
+   "date": "2026-12-18"
+  },
+  {
+   "fingerprint": "en-gloss-overlap-annotation-2026-12-18",
+   "title": "今日英语印尼列修正新增 58、扩大 56 处英语词库首义重合（Build check / deploy 一条 warning）",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "按「正确性优先于唯一性」照常上线，同 12-15/16/17",
+   "date": "2026-12-18"
+  },
+  {
+   "fingerprint": "sync-old-build-ignores-tombstone-2026-12-18",
+   "title": "缓存旧构建的设备不认 ketiklab-fav-off / ketiklab-reset-at：仍会把取消的星标与重置前进度合回（新构建下次合并再去掉星标；被旧构建撤销的重置不能恢复）；重置后另一设备在合并前的练习随旧副本丢弃",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-18 记录：随 SW 更新自然消失，不另修",
+   "date": "2026-12-18"
+  },
+  {
+   "fingerprint": "damn-trans-line-2026-12-18",
+   "title": "en-core damn：印尼列改为 mengutuk（诅咒），中文首项仍是 该死（感叹）；两读者对 trans 未一致",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-18 主人授权自定：明日第三读者",
+   "date": "2026-12-18"
   }
  ]
 }
