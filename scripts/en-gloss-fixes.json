@@ -2605,17 +2605,6 @@
     "tangguh"
    ]
   },
-  "bitch": {
-   "trans": [
-    "母狗",
-    "泼妇"
-   ],
-   "def": "a female dog; also an offensive word for an unpleasant woman",
-   "idtrans": [
-    "anjing betina",
-    "perempuan jalang"
-   ]
-  },
   "magic": {
    "trans": [
     "魔法",
@@ -9153,7 +9142,6 @@
   },
   "damn": {
    "idtrans": [
-    "sialan",
     "mengutuk",
     "terkutuk"
    ],
@@ -14015,18 +14003,6 @@
     "perjaka"
    ]
   },
-  "asshole": {
-   "idtrans": [
-    "bajingan",
-    "brengsek"
-   ],
-   "trans": [
-    "混蛋",
-    "浑蛋",
-    "屁眼"
-   ],
-   "def": "a stupid or mean person (vulgar)"
-  },
   "blues": {
    "idtrans": [
     "blues",
@@ -14865,31 +14841,12 @@
     "memasak"
    ]
   },
-  "shit": {
-   "idtrans": [
-    "tahi",
-    "kotoran",
-    "sial"
-   ]
-  },
   "special": {
    "idtrans": [
     "khusus",
     "istimewa",
     "spesial",
     "khas"
-   ]
-  },
-  "crap": {
-   "idtrans": [
-    "omong kosong",
-    "sampah",
-    "tahi"
-   ],
-   "trans": [
-    "废话",
-    "垃圾",
-    "屎"
    ]
   },
   "mobile": {
@@ -31245,17 +31202,6 @@
     "menarik diri"
    ]
   },
-  "bastard": {
-   "def": "an insulting word for an unpleasant man",
-   "trans": [
-    "混蛋",
-    "私生子"
-   ],
-   "idtrans": [
-    "bajingan",
-    "anak haram"
-   ]
-  },
   "dislike": {
    "idtrans": [
     "tidak suka",
@@ -32801,15 +32747,6 @@
   "fossil": {
    "def": "the remains of an ancient plant or animal preserved in rock"
   },
-  "goddamn": {
-   "idtrans": [
-    "sialan",
-    "terkutuk"
-   ],
-   "trans": [
-    "该死"
-   ]
-  },
   "infant": {
    "trans": [
     "婴儿",
@@ -33298,15 +33235,6 @@
   "sunlight": {
    "idtrans": [
     "sinar matahari"
-   ]
-  },
-  "whore": {
-   "def": "a prostitute",
-   "idtrans": [
-    "pelacur"
-   ],
-   "trans": [
-    "妓女"
    ]
   },
   "bait": {
@@ -33836,16 +33764,6 @@
   "burke": {
    "idtrans": [
     "membunuh tanpa jejak"
-   ]
-  },
-  "cunt": {
-   "idtrans": [
-    "perempuan jalang",
-    "bajingan"
-   ],
-   "trans": [
-    "贱人",
-    "混蛋"
    ]
   },
   "ant": {
@@ -48632,11 +48550,6 @@
     "topi pesolek"
    ]
   },
-  "faggot": {
-   "idtrans": [
-    "ikatan kayu bakar"
-   ]
-  },
   "fascination": {
    "idtrans": [
     "ketertarikan",
@@ -49034,12 +48947,6 @@
    "idtrans": [
     "lak",
     "embalau"
-   ]
-  },
-  "shite": {
-   "idtrans": [
-    "tahi",
-    "kotoran"
    ]
   },
   "uptown": {
@@ -50054,6 +49961,22 @@
     "kerabat",
     "sanak saudara",
     "sejenis"
+   ]
+  },
+  "tit": {
+   "trans": [
+    "山雀"
+   ],
+   "idtrans": [
+    "burung gelatik batu",
+    "gelatik batu"
+   ],
+   "def": "a small songbird of the family Paridae, such as the blue tit or great tit"
+  },
+  "slag": {
+   "idtrans": [
+    "terak",
+    "sanga"
    ]
   }
  },
@@ -57299,13 +57222,6 @@
    "idtrans": [
     "rak",
     "para-para"
-   ]
-  },
-  "slut": {
-   "idtrans": [
-    "perempuan jalang",
-    "sundal",
-    "perempuan murahan"
    ]
   },
   "statutory": {

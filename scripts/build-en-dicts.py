@@ -165,9 +165,11 @@ ROMAN = re.compile(r"^m{0,3}(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$")
 ROMAN_WORDS = {"mix"}
 # headwords withdrawn by the owner's rule (2026-12-14): their everyday sense is a personal
 # name, brand, place or celestial body, or a slur. Two of three readers agreed on each (2026-12-15).
+# The second line: slurs and words whose everyday sense is only vulgar, 2 of 3 readers (2026-12-18).
 # Homographs with a common ordinary sense (miller, sawyer, adobe, dal) stay.
 WITHDRAWN = set("""lucifer bach kylie raj meg amelia veronica brit rick levant marseille somerset
-afghan airbus chevy fag welch andromeda heller tod""".split())
+afghan airbus chevy fag welch andromeda heller tod
+shit crap asshole bitch piss goddamn bastard cunt whore pussy slut homo faggot boob shite""".split())
 # ultra-high-frequency function words carry no learning value in a typing trainer
 STOP = set("""the be to of and a in that have i it for not on with he as you do at this but his by
 from they we say her she or an will my one all would there their what so up out if about who get which go me

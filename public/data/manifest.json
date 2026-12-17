@@ -47,10 +47,10 @@
   "length": 2589,
   "file": "en-core.json",
   "coverage": {
-   "zh": 2589,
-   "id": 2589,
+   "zh": 2585,
+   "id": 2585,
    "en": 0,
-   "def": 2589
+   "def": 2585
   }
  },
  {
@@ -65,10 +65,10 @@
   "length": 2129,
   "file": "en-plus.json",
   "coverage": {
-   "zh": 2129,
-   "id": 2128,
+   "zh": 2123,
+   "id": 2122,
    "en": 0,
-   "def": 2129
+   "def": 2123
   }
  },
  {
@@ -83,10 +83,10 @@
   "length": 2121,
   "file": "en-upper.json",
   "coverage": {
-   "zh": 2121,
-   "id": 2115,
+   "zh": 2119,
+   "id": 2113,
    "en": 0,
-   "def": 2121
+   "def": 2119
   }
  },
  {
@@ -101,10 +101,10 @@
   "length": 2430,
   "file": "en-academic.json",
   "coverage": {
-   "zh": 2430,
-   "id": 2429,
+   "zh": 2427,
+   "id": 2426,
    "en": 0,
-   "def": 2430
+   "def": 2427
   }
  },
  {
