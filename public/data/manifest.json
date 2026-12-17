@@ -102,7 +102,7 @@
   "file": "en-academic.json",
   "coverage": {
    "zh": 2430,
-   "id": 2418,
+   "id": 2429,
    "en": 0,
    "def": 2430
   }
@@ -120,7 +120,7 @@
   "file": "en-toefl.json",
   "coverage": {
    "zh": 2100,
-   "id": 1458,
+   "id": 1459,
    "en": 0,
    "def": 0
   }
