@@ -1151,6 +1151,21 @@ let pushing = false, signOutPush = false, pushGen = 0;
  *  whose read came back late neither writes its stale merge nor reports over the newer push.
  *  While a sign-out push is in flight the ticket is its own, shared (see signOut). */
 export function pushTicket(): () => boolean { const g = signOutPush ? pushGen : ++pushGen; return () => g === pushGen; }
+// the push autoPush started last, under its ticket: a sync the panel started and autoPush superseded (the minute
+// tick, the tab hidden) wrote nothing and reported nothing — 同步中… went, no 已同步, no last-sync time, and the
+// 云端有更多 offer was lost until the next visit — while autoPush's own push, which did run, tells nobody
+let autoRun: { gen: number; done: ReturnType<typeof pushProgress> } | null = null;
+/** For a push that found itself superseded: the outcome of the push that took over, when that is autoPush's
+ *  (followed through any later autoPush that took over in turn), so the panel reports the sync that did run.
+ *  null when the newest push is none of autoPush's (the panel's own, which reports itself). Throws as that push does. */
+export async function supersedingOutcome(): Promise<{ merged: ProgressBlob; cloudHasMore: boolean } | null> {
+  for (;;) {
+    const run = autoRun;
+    if (!run || run.gen !== pushGen) return null;
+    const r = await run.done;
+    if (run.gen === pushGen) return r;
+  }
+}
 async function autoPush() {
   const uid = session?.user.id;
   if (!uid || pushing || signOutPush || linkedUid() !== uid) return;
@@ -1165,7 +1180,10 @@ async function autoPush() {
   const wanted = pushTicket();
   let t = 0;
   const wait = new Promise<never>((_, reject) => { t = window.setTimeout(() => reject(new Error("sync timed out")), 15000); });
-  try { await Promise.race([pushProgress(uid, local, true, wanted), wait]); } catch { /* the next tick retries */ } finally { window.clearTimeout(t); pushing = false; }
+  const done = pushProgress(uid, local, true, wanted);
+  autoRun = { gen: pushGen, done };
+  done.catch(() => { /* reported by a superseded panel sync that asks (supersedingOutcome), or retried next tick */ });
+  try { await Promise.race([done, wait]); } catch { /* the next tick retries */ } finally { window.clearTimeout(t); pushing = false; }
 }
 setInterval(autoPush, 60000);
 // Another tab re-linked this device (signed out and in as someone else, "use the cloud

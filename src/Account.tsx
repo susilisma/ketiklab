@@ -3,7 +3,7 @@ import type { Session } from "@supabase/supabase-js";
 import {
   supabase, currentSession, withUser, storedSession, signIn, signUp, signOut, resetPassword, updatePassword,
   loadProfile, saveName, pushProgress, linkThisDevice, applyMerged, collectLocal, linkedUid, linkDevice,
-  recoveryPending, finishRecovery, noteAfterReload, takeNote, takeUrlError, sessionTyped, finishPendingRestore, signedInAs, pushTicket, type SyncNote,
+  recoveryPending, finishRecovery, noteAfterReload, takeNote, takeUrlError, sessionTyped, finishPendingRestore, signedInAs, pushTicket, supersedingOutcome, type SyncNote,
   resetLinkPending, redeemResetLink, unsyncedProgress, sessionEnded, onSessionEnded, dismissSessionEnded,
 } from "./cloud";
 import { getStats } from "./srs";
@@ -418,7 +418,15 @@ export function Account({ uiLang, name, onName }: {
           // (its message, not the error line) and the kept refusal would otherwise be dropped without a word
           push.then(r => { if (!alive) return; if (!wanted()) { if (nameErr !== null) setErr(notSaved + humanError(nameErr, uiLang)); return; } setCloudNewer(r.cloudHasMore); if (late) { setErr(nameErr !== null ? notSaved + humanError(nameErr, uiLang) : ""); setSyncedAt(stamp()); } }).catch(() => { /* the capped await reports it */ });
           try { await withinSyncWait(push); } catch (e3) { late = true; throw e3; }
-          if (!alive || !wanted()) return;
+          if (!alive) return;
+          // superseded by autoPush (the minute tick, the tab hidden): its push is the one that ran, and the card
+          // reports it — the last-sync time and the 云端有更多 offer were lost until the next visit. Superseded
+          // by 立即同步 instead (null), that press reports
+          if (!wanted()) {
+            const r = await withinSyncWait(supersedingOutcome());
+            if (!alive || !r || !signedInAs(uid)) return;
+            setCloudNewer(r.cloudHasMore);
+          }
         } else {
           if (alive) { setErr(""); setMsg(syncingText(uiLang)); }
           const done = await withinSyncWait(linkThisDevice(uid, "merge", prof?.name || "", () => alive, settingsBefore));
@@ -634,7 +642,14 @@ export function Account({ uiLang, name, onName }: {
         // push wrote nothing and ended here — and printed 已同步 under the sign-in form (the effect
         // that re-runs on the sign-out had already cleared the card's messages)
         // ...or superseded by a later push, which wrote and reports instead
-        if (!signedInAs(uid) || !wanted()) { setMsg(""); return; }
+        // ...except autoPush's (the minute tick, the tab hidden), which reports to nobody: 同步中… went and nothing
+        // said what happened, and the 云端有更多 offer was lost until the next visit. Its outcome is this press's
+        if (signedInAs(uid) && !wanted()) {
+          const r = await withinSyncWait(supersedingOutcome());
+          if (r) ({ merged, cloudHasMore } = r);
+          else { setMsg(""); return; }
+        }
+        if (!signedInAs(uid)) { setMsg(""); return; }
         if (own) { onName(own); setProfName(own); }
         else if (unknown) { const n = typeof merged["ketiklab-name"] === "string" ? merged["ketiklab-name"] : ""; onName(n); setProfName(n); }
         else if (name.trim()) await withinSyncWait(saveName(uid, name.trim()));
