@@ -3,7 +3,7 @@ import type { Lang, MeaningLang, Word, WordCategory, ReadingPiece, DictEntry, Di
 import { recordReview, getStats, getDueKeys, deleteRecords, renameRecords, resetAll, getAllRecords, restoreRecords, REVIEW_CAP, dayBoundary, endOfToday, type SrsStats, type ReviewRecord } from "./srs";
 import { keyClick, errorBeep, successChime, setSoundProfile, initSoundPref, type SoundProfile } from "./sounds";
 import { Account } from "./Account";
-import { EPOCH_KEY, noteStarred, noteUnstarred, onAccountWanted, resetCloudProgress, syncedAccount, sessionEnded, onSessionEnded, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
+import { EPOCH_KEY, FAV_OFF_KEY, mergeProgress, noteStarred, noteUnstarred, onAccountWanted, resetCloudProgress, syncedAccount, sessionEnded, onSessionEnded, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
 import { ZhSteps, ZH_STEPS, dropPinyinCarry, keepOffline, keptPinyinLetters, leftForControl, pinyinCarry, pinyinNext, resumeFocus, uncontrolled, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
 // first Chinese senses that were re-glossed since topic words were keyed by the hanzi typed
 // (old sense → English headword): a hanzi-era row like zh:直走 names no current word, and
@@ -406,6 +406,8 @@ const LIB_CHUNK = 120;
 // Nor the account's reset mark (EPOCH_KEY): an old file's mark put back on the device made what it
 // imported "from before the reset", and the next sync dropped it.
 const BACKUP_KEYS = new Set([...SYNCED_KEYS.filter(k => k !== EPOCH_KEY), "ketiklab-category", "ketiklab-zh-step", "ketiklab-dark", "ketiklab-sound", "ketiklab-sound-profile", "ketiklab-font-scale", "ketiklab-autospeak", "ketiklab-goal"]);
+// the backup's progress keys, merged into this device's on import rather than written over it
+const IMPORT_MERGED = ["ketiklab-state", "ketiklab-days", "ketiklab-fav", FAV_OFF_KEY];
 
 // The single definition of what the learn view practises. The zh steps are a
 // difficulty ladder: 认读 admits level 1, 打拼音 2, 选汉字 3, 输入法 everything.
@@ -2835,7 +2837,24 @@ export default function Home() {
         // half-way with 文件格式不对 and no reload, and the in-memory state then wrote over the keys that had landed.
         // The rest still lands, the refusal is named, and the page reloads as on every other import
         let storageLost = false;
-        if (data.local && typeof data.local === "object") for (const [k, v] of Object.entries(data.local)) if (BACKUP_KEYS.has(k) && typeof v === "string" && storable(k, v)) try { localStorage.setItem(k, v); } catch { storageLost = true; }
+        // the progress keys keep the newer of the two copies per entry, as the review rows already do
+        // (restoreRecords): a file exported last month used to write its counts, its days and its
+        // favourites over this device's, so restoring an old backup lowered 累计 and the streak, dropped
+        // every star added since and brought back the stars removed since. They merge as two devices'
+        // copies merge (cloud mergeProgress, this device on top): counts take the larger value, each day
+        // its larger count, the 错词本 and the favourites are unioned with each removal (its tombstone)
+        // weighed against the star's add time. The settings and the chapters are restored from the file
+        const incoming: ProgressBlob = {}, own: ProgressBlob = {};
+        if (data.local && typeof data.local === "object") for (const [k, v] of Object.entries(data.local)) if (BACKUP_KEYS.has(k) && typeof v === "string" && storable(k, v)) {
+          if (IMPORT_MERGED.includes(k)) { incoming[k] = v; continue; }
+          try { localStorage.setItem(k, v); } catch { storageLost = true; }
+        }
+        if (Object.keys(incoming).length) {
+          for (const k of IMPORT_MERGED) { const v = localStorage.getItem(k); if (v !== null) own[k] = v; }
+          // (neither copy carries the account's reset mark, so neither is set aside as from before a reset)
+          const merged = mergeProgress(incoming, own);
+          for (const k of IMPORT_MERGED) if ((k in incoming || k === FAV_OFF_KEY) && typeof merged[k] === "string") try { localStorage.setItem(k, merged[k] as string); } catch { storageLost = true; }
+        }
         // the review ladder lives in IndexedDB; a refused write there used to be swallowed and
         // the page reloaded with an empty ladder and no word about it
         let reviewsLost = false;
