@@ -2475,11 +2475,16 @@ export default function Home() {
   // a bare key from before keys carried a language ("achieve", kept as it is) beside the word's own
   // key (id:trio:achieve) listed mencapai twice, and 开始复习 then served it once (resolveReviewRefs
   // folds them): the list folds them the same way, keeping the entry under the word's own key
+  // ...and so are two topic rows that type the same word, as the review folds them: pollution and
+  // contamination are both 污染, the practice list holds 污染 once, and the 错词本 listed it twice
+  // (two meanings, one card behind both 练习 buttons). A dictionary word keeps its own row beside a
+  // topic word of the same spelling: that is another card
   const dueEntries: { key: string; info: KeyInfo }[] = (() => {
     if (view !== "mistakes") return [];
     const all = mistakes.map(k => ({ key: k, info: lookupKey(k) })).filter((x): x is { key: string; info: KeyInfo } => !!x.info);
     const own = new Set(all.filter(x => !x.info.legacy).map(x => x.info.id)), seen = new Set<string>();
-    return all.filter(x => !(x.info.legacy && own.has(x.info.id)) && !seen.has(x.info.id) && !!seen.add(x.info.id));
+    const word = (i: KeyInfo) => i.id.startsWith(`${i.lang}:${TRIO}`) ? `${i.lang}:${TRIO}${i.text}` : i.id;
+    return all.filter(x => !(x.info.legacy && own.has(x.info.id)) && !seen.has(word(x.info)) && !!seen.add(word(x.info)));
   })();
   const gq = search.trim().toLowerCase();
   const rankMatch = (text: string, meaning: string, q: string): number => {
