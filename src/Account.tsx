@@ -214,6 +214,11 @@ const syncingText = (l: Lang) => T("同步中…", "Menyinkronkan…", "Syncing�
 // a reset link opened here whose session was revoked before 保存新密码 (a sign-out of every device from
 // another one): GoTrue answers session_not_found, the dead session leaves this device, and this says why
 const revokedLinkText = (l: Lang) => T("这条重置链接已失效：账号已在别处退出登录。请重新申请一条重置链接。", "Tautan reset ini tidak berlaku lagi: akun sudah keluar di tempat lain. Minta tautan reset yang baru.", "This reset link is no longer valid: the account was signed out elsewhere. Request a new reset link.", l);
+// 退出登录 whose last push did not land (cloud.ts signOut): the device is signed out all the same, and this says
+// where the latest practice is, and what would delete it, on the sign-in form that follows
+const unpushedOutText = (l: Lang) => T("已在这台设备上退出登录，但最后一次同步没有完成：最近的练习只保存在这台设备上，还没有进入账号。如果有别的账号在这台设备上登录并选择「只用云端记录」，这些练习会被删除；重新登录这个账号就能把它们同步上去。",
+  "Sudah keluar dari perangkat ini, tetapi sinkronisasi terakhir tidak selesai: latihan terbaru hanya tersimpan di perangkat ini dan belum masuk ke akun. Jika akun lain masuk di perangkat ini dan memilih \"Pakai data cloud saja\", latihan itu akan terhapus; masuk lagi ke akun ini untuk menyinkronkannya.",
+  "Signed out on this device, but the last sync did not finish: your latest practice is saved only on this device and has not reached the account. If another account signs in here and chooses \"Use the cloud copy only\", it will be deleted; sign in to this account again to sync it.", l);
 export function Account({ uiLang, name, onName }: {
   uiLang: Lang;
   name: string;
@@ -236,6 +241,9 @@ export function Account({ uiLang, name, onName }: {
   const [oldServerNote, setOldServerNote] = useState(false);
   const [recovering, setRecovering] = useState(recoveryPending);
   const linkRevoked = useRef(false);
+  // set by signOut before the session goes when its last push did not land: the session effect clears every line
+  // when the uid goes, and this carries the warning across, as linkRevoked does its own line
+  const outUnpushed = useRef(false);
   const [newPw, setNewPw] = useState("");
   // a reset link opened in this tab and not used yet (cloud.ts), and its button's request
   const [resetPending, setResetPending] = useState(resetLinkPending);
@@ -333,7 +341,7 @@ export function Account({ uiLang, name, onName }: {
       // busy too: a sync still running when another tab signed out kept the sign-in form's button on 处理中… and disabled
       // ...except the line that explains this very sign-out: a reset link whose session was revoked
       // (setNewPassword) drops the dead session, and the sign-in form that follows says why
-      setProfName(""); setSyncedAt(""); setMsg(""); setErr(linkRevoked.current ? revokedLinkText(uiLang) : ""); linkRevoked.current = false; setForeign(false); setLinkOnly(false); setCloudNewer(false); setConfirmReplace(null); setBusy(false);
+      setProfName(""); setSyncedAt(""); setMsg(""); setErr(linkRevoked.current ? revokedLinkText(uiLang) : outUnpushed.current && !cur ? unpushedOutText(uiLang) : ""); linkRevoked.current = false; outUnpushed.current = false; setForeign(false); setLinkOnly(false); setCloudNewer(false); setConfirmReplace(null); setBusy(false);
       // unknown until the read below answers: a blur during a stalled read used to compare with the reset "" and blank the name
       profKnown.current = false;
     }
@@ -699,6 +707,9 @@ export function Account({ uiLang, name, onName }: {
     // device either way, and the panel says so instead of a silent landing on the learn view
     : note === "signedout"
     ? T("已在这台设备上退出登录。服务器没有响应，记录仍在本机。", "Sudah keluar dari perangkat ini. Server tidak merespons; datamu masih di perangkat ini.", "Signed out on this device. The server did not respond; your progress is still here.", uiLang)
+    // ...and that reload after a last push that did not land either: the line the sign-in form gives it (unpushedOutText)
+    : note === "signedout-unpushed"
+    ? unpushedOutText(uiLang)
     : "";
 
   // the reset link opened in this tab and not used yet, above the panel, signed in or not: one sentence and the
@@ -847,7 +858,7 @@ export function Account({ uiLang, name, onName }: {
           </button>}
           {/* signOut() first pushes for up to 5 s: say so, and do not take a second press. Its first, synchronous step
               drops a reset link this tab holds, and the card goes with it now rather than at SIGNED_OUT, up to 20 s later */}
-          <button className="acct-btn ghost" disabled={busy || redeeming} onClick={async () => { setErr(""); setBusy(true); setMsg(T("正在退出…", "Sedang keluar…", "Signing out…", uiLang)); try { const out = signOut(); setResetPending(resetLinkPending()); await out; } finally { setBusy(false); setMsg(""); } }}>
+          <button className="acct-btn ghost" disabled={busy || redeeming} onClick={async () => { setErr(""); setBusy(true); setMsg(T("正在退出…", "Sedang keluar…", "Signing out…", uiLang)); try { const out = signOut(() => { outUnpushed.current = true; }); setResetPending(resetLinkPending()); await out; } finally { setBusy(false); setMsg(""); } }}>
             {T("退出登录", "Keluar", "Sign out", uiLang)}
           </button>
         </div>

@@ -124,7 +124,7 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
 // member_until / ref_code are no longer read (the membership page is unused): optional so nothing else has to change
 export type Profile = { id: string; name: string; member_until?: string | null; ref_code?: string | null };
 export type ProgressBlob = Record<string, unknown>;
-export type SyncNote = "restored" | "merged" | "switched" | "signedout" | "";
+export type SyncNote = "restored" | "merged" | "switched" | "signedout" | "signedout-unpushed" | "";
 
 // ---- steering App to the account view ----
 // A recovery link lands on the home view, and so does the reload a restore ends
@@ -421,7 +421,9 @@ export async function signIn(email: string, password: string) {
   return data;
 }
 
-export async function signOut() {
+// onUnpushed: called before the session goes when the final push did not land and the device holds what the
+// account may lack, so the panel can say so on the sign-in form that follows (the reload path says it by its note)
+export async function signOut(onUnpushed?: () => void) {
   // a reset link not used yet goes too, here and not only on the SIGNED_OUT: a revocation that fails with the
   // session kept, or never answers, ends in a reload without that event (below), and the next learner would
   // find the button waiting
@@ -431,6 +433,7 @@ export async function signOut() {
   // followed by "use the cloud copy only" for another account used to drop it. Bounded,
   // so an outage does not hold the sign-out; offline, the data stays here as before.
   const uid = session?.user.id;
+  let unpushed = false;
   if (uid && linkedUid() === uid) {
     // ...and with a ticket like every other push: a mount read still held when 退出登录 was pressed came
     // back after this write and wrote its stale merge over it, dropping a star another device had just pushed.
@@ -448,8 +451,14 @@ export async function signOut() {
     // ended by it, and its write either lands before the logout with the same device state or is refused
     const wanted = pushTicket();
     signOutPush = true;
-    try { await Promise.race([pushProgress(uid, undefined, false, wanted), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 5000))]); } catch { /* not pushed: nothing lost on this device */ } finally { signOutPush = false; }
+    try { await Promise.race([pushProgress(uid, undefined, false, wanted), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 5000))]); }
+    // not pushed (a 503, offline, a read past the 5 s bound): nothing is lost on this device, but the session goes all
+    // the same and the learner was told nothing — the last minute of practice was on this device alone, and the next
+    // account's 只用云端记录 here deleted it. Said when the device holds anything the last landed push did not carry
+    catch { unpushed = unsyncedProgress() || canon(await normalized(collectLocal(), false).catch(() => collectLocal())) !== lastPushed; }
+    finally { signOutPush = false; }
   }
+  if (unpushed) onUnpushed?.();
   // offline with a token past its expiry auth-js cannot refresh and returns the error with the session kept (with
   // a live token it drops the session itself before returning the error): 退出登录 was pressed, so the session goes
   // from this device either way. Dropped from storage and the page reloaded; the sign-out mark stays, and the next
@@ -466,7 +475,7 @@ export async function signOut() {
   const key = AUTH_STORE;
   // ...and the reload comes back to the account panel, where the sign-in form says what happened: it used
   // to land on the learn view, and nothing told the learner that the sign-out they waited 15 s for took
-  try { if (failed && localStorage.getItem(key)) { localStorage.removeItem(key); ss.set(NOTE_KEY, "signedout"); location.reload(); } } catch { /* ignore */ }
+  try { if (failed && localStorage.getItem(key)) { localStorage.removeItem(key); ss.set(NOTE_KEY, unpushed ? "signedout-unpushed" : "signedout"); location.reload(); } } catch { /* ignore */ }
 }
 
 export async function resetPassword(email: string) {
