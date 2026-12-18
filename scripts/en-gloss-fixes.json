@@ -55779,7 +55779,12 @@
     "buruk",
     "jelek",
     "payah"
-   ]
+   ],
+   "trans": [
+    "糟糕",
+    "劣质"
+   ],
+   "def": "of very poor quality"
   },
   "snatch": {
    "idtrans": [
@@ -62785,6 +62790,51 @@
     "buaian",
     "ayunan bayi"
    ]
+  },
+  "novelty": {
+   "trans": [
+    "新奇",
+    "新颖",
+    "新鲜事物"
+   ],
+   "idtrans": [
+    "kebaruan",
+    "hal baru"
+   ],
+   "def": "the quality of being new and unusual"
+  },
+  "smack": {
+   "trans": [
+    "掌掴",
+    "拍打"
+   ],
+   "idtrans": [
+    "menampar",
+    "tamparan"
+   ],
+   "def": "to hit sharply with the open hand; a slap"
+  },
+  "gee": {
+   "trans": [
+    "哎呀",
+    "天哪"
+   ],
+   "idtrans": [
+    "wah",
+    "astaga"
+   ],
+   "def": "an exclamation of surprise or enthusiasm"
+  },
+  "chap": {
+   "trans": [
+    "家伙",
+    "小伙子"
+   ],
+   "idtrans": [
+    "pria",
+    "lelaki"
+   ],
+   "def": "(informal, British) a man; a fellow"
   }
  },
  "en-toefl": {
