@@ -1198,8 +1198,8 @@ export default function Home() {
             setLang(learn);
             // the other tab left its dictionary of the old language for the topic words (changeLanguage):
             // this tab kept its English words on the card under a select that said 中文
-            if (leaveForeignDict(learn)) { /* the [sourceKey] effect restores the topic chapter */ }
-            else if (!reviewRef.current && sharesChapterKey(sourceRef.current)) { setIndex(0); resetChapterRun(); }
+            // (the topic words' place is kept per language: the [posKey] effect restores the new one's)
+            leaveForeignDict(learn);
             setTyped(""); resetWordRun(); autoSpokenWord.current = null; setSpeakingWord(null);
           }
         }
@@ -1387,6 +1387,12 @@ export default function Home() {
 
 
   const sourceKey = source === "trio" ? trioChapterKey(category, lang, zhStep) : source;
+  // the word within a topic chapter is kept per learning language: trioChapterKey names the language
+  // only on a zh rung, so English, Indonesian and 汉字 shared "trio:daily" in ketiklab-position and a
+  // language change reset the place to word 1 under that shared key — the English learner at 08/20
+  // who looked at the Indonesian list came back to 01/20. The chapter itself stays shared (it is
+  // synced and restored from backups under its own key); a dictionary is one list in one language
+  const posKey = source === "trio" ? `${sourceKey}@${lang}` : sourceKey;
 
   // the chapter saved for a list; exitReview reads it too, since the restore effect below
   // sits out a review, and the list current at its end may not be the one it started from
@@ -1409,9 +1415,27 @@ export default function Home() {
   const readPositions = (): Record<string, unknown> => {
     try { const p: unknown = JSON.parse(localStorage.getItem("ketiklab-position") || "{}"); return p && typeof p === "object" && !Array.isArray(p) ? p as Record<string, unknown> : {}; } catch { return {}; }
   };
+  // a topic list's place saved before it was kept per language (under the bare chapter key) is read
+  // by the language that comes to it first, and goes once that language writes its own (writePosition).
+  // Only a topic key has one: a dictionary's or the favourites' key is the list's id, whatever it spells
+  const legacyPosKey = (key: string) => { const at = key.lastIndexOf("@"); return key.startsWith("trio:") && at > 0 ? key.slice(0, at) : null; };
+  // ...and the language that comes to it first claims it at once, under its own key: read but left
+  // where it was, it was read again by the next language the learner looked at, whose first word
+  // typed then dropped it — and the language that had it came back to word 1. (The restore effect
+  // calls this; a review sits that effect out, and exitReview reads through positionOf instead)
+  const claimLegacyPosition = (key: string) => {
+    const old = legacyPosKey(key); if (!old) return;
+    try { const m = readPositions(); if (key in m || !(old in m)) return; writePosition(m, key, m[old]); } catch { /* ignore */ }
+  };
+  const positionOf = (key: string): unknown => { const m = readPositions(), old = legacyPosKey(key); return key in m || !old ? m[key] : m[old]; };
+  const writePosition = (m: Record<string, unknown>, key: string, v: unknown) => {
+    m[key] = v;
+    const old = legacyPosKey(key); if (old) delete m[old];
+    localStorage.setItem("ketiklab-position", JSON.stringify(m));
+  };
   const clampPos = (v: unknown) => Math.min(19, Math.max(0, Math.floor(Number(v)) || 0));
   const savedPosition = (key: string, ch: number) => {
-    const v = readPositions()[key];
+    const v = positionOf(key);
     if (v && typeof v === "object") { const p = v as { ch?: unknown; pos?: unknown }; return Number(p.ch) === ch ? clampPos(p.pos) : 0; }
     return clampPos(v);
   };
@@ -1421,7 +1445,7 @@ export default function Home() {
   // ("10 词 · 0 错" after 1 missed and 1 skipped before it) with no 练习错词 button. The 明日
   // count is not kept: it names rows this run wrote, and a run that wrote none says so
   const savedTally = (key: string, ch: number) => {
-    const v = readPositions()[key];
+    const v = positionOf(key);
     if (!v || typeof v !== "object") return null;
     const p = v as { ch?: unknown; done?: unknown; wrong?: unknown; el?: unknown; skip?: unknown };
     if (Number(p.ch) !== ch) return null;
@@ -1464,13 +1488,14 @@ export default function Home() {
     // a review session is its own list: picking another rung or learning language
     // changes the key but not the words, so the session keeps its place and its tally
     if (reviewKeys) return;
+    claimLegacyPosition(posKey);
     const ch = pendingChapter.current ?? savedChapter(sourceKey);
     pendingChapter.current = null;
     setChapter(ch);
     finishedBeforeReview.current = null;
     // the tally saved with the position comes back with it (a position handed over directly
     // is a fresh run of the chapter, as choosing the list anew is)
-    const kept = pendingIndex.current == null ? savedTally(sourceKey, ch) : null;
+    const kept = pendingIndex.current == null ? savedTally(posKey, ch) : null;
     setChapterFinished(false); setChDone(kept?.done ?? 0); setChSkipped(kept?.skipped ?? 0); resetTomorrow(); setChWrongKeys(kept?.wrong ?? []); setWrongCountWord(0);
     chapterStart.current = secondsRef.current - (kept?.el ?? 0);
     skipPositionWrite.current = true;
@@ -1480,14 +1505,14 @@ export default function Home() {
     else {
       // a list that lost words since the position was saved: its last word, not a wrap-round;
       // a list still on its way (words.json, a dictionary file) is clamped when it arrives
-      const inChapter = activeItemsRef.current.slice(ch * 20, ch * 20 + 20).length, pos = savedPosition(sourceKey, ch);
+      const inChapter = activeItemsRef.current.slice(ch * 20, ch * 20 + 20).length, pos = savedPosition(posKey, ch);
       clampAt.current = inChapter ? null : { ch, pos };
       setIndex(inChapter ? Math.min(pos, inChapter - 1) : pos);
     }
     setTyped("");
     resetWordRun();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sourceKey]);
+  }, [posKey]);
   // remember the word the learner is on; a finished chapter starts over on the next visit,
   // as it did before, instead of landing on its last word with the summary card gone
   useEffect(() => {
@@ -1508,7 +1533,7 @@ export default function Home() {
       const done = chapterFinished || endsChapter ? 0 : chDone + (pending && (hadWrong.current || slipOn.current === wordId || (!recognizeOnly && !peeked.current)) ? 1 : 0);
       const wrong = chapterFinished || endsChapter ? [] : pending && (hadWrong.current || slipOn.current === wordId) ? Array.from(new Set([...chWrongKeys, wordId])) : chWrongKeys;
       const skipped = chapterFinished || endsChapter ? 0 : chSkipped;
-      const cur = m[sourceKey] as { ch?: unknown; pos?: unknown; done?: unknown; wrong?: unknown; skip?: unknown } | undefined;
+      const cur = m[posKey] as { ch?: unknown; pos?: unknown; done?: unknown; wrong?: unknown; skip?: unknown } | undefined;
       if (cur && typeof cur === "object" && cur.ch === chapter && cur.pos === pos && (cur.done ?? 0) === done && (cur.skip ?? 0) === skipped && JSON.stringify(cur.wrong ?? []) === JSON.stringify(wrong)) return;
       // another tab (or the installed app beside a browser tab) moved this list to another chapter:
       // neither key is in the storage listener, and this tab's write, under its own chapter, left
@@ -1519,11 +1544,10 @@ export default function Home() {
       // a chapter gone through on 认读 has its clock and no tally (recognition is no answer): its time
       // is kept with the place too, or a reload half-way lost the time spent before it from the card
       // (the skips beside the words done, only when there are any: the record keeps its shape otherwise)
-      m[sourceKey] = done || skipped || pos ? { ch: chapter, pos, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skipped ? { skip: skipped } : {}) } : { ch: chapter, pos };
-      localStorage.setItem("ketiklab-position", JSON.stringify(m));
+      writePosition(m, posKey, done || skipped || pos ? { ch: chapter, pos, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skipped ? { skip: skipped } : {}) } : { ch: chapter, pos });
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, sourceKey, chapterFinished, chapter, judged, chDone, chSkipped, chWrongKeys.length]);
+  }, [index, posKey, chapterFinished, chapter, judged, chDone, chSkipped, chWrongKeys.length]);
   // the favourites moved under a review started over them (★ on a review word puts it at the front, an
   // unstar in another tab): the saved place follows the word the review was started on. The position
   // write sits reviews out and wordBeforeReview is a ref, so exitReview alone could follow the word; a
@@ -1536,15 +1560,16 @@ export default function Home() {
     const at = activeItemsRef.current.findIndex(it => `${it.lang}:${it.key}` === was.id);
     if (at < 0) return;
     const ch = Math.floor(at / 20), pos = at % 20;
+    // (the place is read and written under posKey, as every other reader and writer of
+    // ketiklab-position does: for the favourites it is their id, the same in every language)
     try {
       const m = readPositions();
-      const cur = m[sourceKey] as { ch?: unknown; pos?: unknown } | undefined;
+      const cur = positionOf(posKey) as { ch?: unknown; pos?: unknown } | undefined;
       const curCh = cur && typeof cur === "object" ? Number(cur.ch) : savedChapter(sourceKey);
       const curPos = cur && typeof cur === "object" ? cur.pos : cur;
       if (curCh === ch && curPos === pos && savedChapter(sourceKey) === ch) return;
       // the tally saved with the place stays with its chapter; a word carried into another one starts it afresh
-      m[sourceKey] = cur && typeof cur === "object" && curCh === ch ? { ...cur, ch, pos } : { ch, pos };
-      localStorage.setItem("ketiklab-position", JSON.stringify(m));
+      writePosition(m, posKey, cur && typeof cur === "object" && curCh === ch ? { ...cur, ch, pos } : { ch, pos });
       writeChapter(sourceKey, ch);
     } catch { /* ignore */ }
     // (on a change of the favourites only: the review's start leaves the place as the list saved it)
@@ -2627,8 +2652,7 @@ export default function Home() {
             const m = readPositions();
             const done = chDone + (answered ? 1 : 0), wrong = wasWrong ? Array.from(new Set([...chWrongKeys, wordId])) : chWrongKeys;
             const skip = chSkipped + (skipped ? 1 : 0);
-            m[sourceKey] = { ch: chapter, pos: index % 20 + 1, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skip ? { skip } : {}) };
-            localStorage.setItem("ketiklab-position", JSON.stringify(m));
+            writePosition(m, posKey, { ch: chapter, pos: index % 20 + 1, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skip ? { skip } : {}) });
           } catch { /* ignore */ }
           return;
         }
@@ -3142,12 +3166,13 @@ export default function Home() {
   function changeLanguage(nextLanguage: Lang) {
     langPicked.current = true;
     setLang(nextLanguage);
-    // en and id share a chapter key, so the [sourceKey] effect does not start the new list's
-    // run: the finish card of the English chapter stayed up over the Indonesian list
+    // the topic words keep their place per language (posKey), so the [posKey] effect restores the new
+    // language's word and tally in the chapter — and takes down the old language's finish card. It used
+    // to start the chapter over at word 1 here, under the key the languages shared, which wiped the
+    // place of the language just left
     // (a dictionary of the new language is one list whatever the language, so its chapter is kept;
     // a dictionary of another language is left for the topic words, whose chapter the effect restores)
-    if (leaveForeignDict(nextLanguage)) { /* handled above */ }
-    else if (!reviewKeys && sharesChapterKey(source)) { setIndex(0); resetChapterRun(); }
+    leaveForeignDict(nextLanguage);
     setTyped(""); resetWordRun();
     autoSpokenWord.current = null;
     setSpeakingWord(null);
@@ -3168,8 +3193,8 @@ export default function Home() {
       langPicked.current = true;
       setLang(learn);
       // the list opened by a ?lib= link or saved earlier stays only when it is of the language chosen
-      if (leaveForeignDict(learn)) { /* the [sourceKey] effect restores the topic chapter */ }
-      else if (!reviewKeys && sharesChapterKey(source)) { setIndex(0); resetChapterRun(); }
+      // (the [posKey] effect restores the topic chapter's place for this language, as changeLanguage says)
+      leaveForeignDict(learn);
       setTyped(""); resetWordRun();
       autoSpokenWord.current = null;
       setSpeakingWord(null);
@@ -3512,7 +3537,7 @@ export default function Home() {
     // inside the review moves the list, and the chapter then opens at its own saved word, as below)
     const kept = finishedBeforeReview.current; finishedBeforeReview.current = null;
     const restore = !!kept && kept.key === sourceKey && kept.lang === lang && kept.chapter === ch;
-    let pos = savedPosition(sourceKey, ch);
+    let pos = savedPosition(posKey, ch);
     // the favourites moved under the review: the card follows the word it was on, as favListChanged
     // does outside a review — restored by index it landed on a word already answered (★ on a review
     // word had put it at the front). Not under a finish card, which keeps its chapter (154d29c)
@@ -3527,7 +3552,7 @@ export default function Home() {
     setChapter(ch);
     // a review started half-way through the chapter (开始复习 from the 错词本): the chapter's tally,
     // saved with its position, comes back with the word, as after a reload
-    const mid = restore ? null : savedTally(sourceKey, ch);
+    const mid = restore ? null : savedTally(posKey, ch);
     setChapterFinished(restore); setChDone(restore ? kept.done : mid?.done ?? 0); setChSkipped(restore ? kept.skipped : mid?.skipped ?? 0); setChWrongKeys(restore ? kept.wrong : mid?.wrong ?? []); resetTomorrow(restore ? kept.tomorrow : 0);
     // the card has no word to type, so the clock stops as it does when a chapter ends
     if (restore) { setFinishedChapter(kept.chapter); setChElapsed(kept.elapsed); setRunning(false); }
@@ -3627,6 +3652,8 @@ export default function Home() {
   // loaded list when there is one, and n is clamped to it should the list have shrunk since
   const listChapters: Record<string, unknown> = view === "library" ? readChapters() : {};
   const listPositions: Record<string, unknown> = view === "library" ? readPositions() : {};
+  // (a dictionary's place is kept under its id in every learning language — posKey is the id for
+  // anything but the topic words, which have no card here — so d.id is the key the practice card writes)
   const listAt = (d: DictInfo) => {
     const p = listPositions[d.id];
     const raw = d.id in listChapters ? listChapters[d.id] : p && typeof p === "object" ? (p as { ch?: unknown }).ch : undefined;
