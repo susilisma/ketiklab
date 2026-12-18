@@ -3421,9 +3421,13 @@ export default function Home() {
     // that word with its box full and dead to every key, and the session could only end in ENTER
     // — and so are two keys for two rows that type the same word (pollution and contamination,
     // both 污染): the second is served in a later session, once the first is no longer due
+    // ...but a topic word and a dictionary word of the same spelling (en:trio:achieve, en-core's
+    // en:achieve) are two cards with two rows, each with its own meaning and schedule: folded, the
+    // dictionary row was answered and the topic row left due behind it ("1 / 2", 复习完成 with a word
+    // still due). The topic words fold among themselves, the dictionary words by their own key
     const seen = new Set<string>();
     return keys.map(k => found.get(k)).filter((r): r is ReviewRef => !!r)
-      .filter(r => { const id = "w" in r ? `${r.lang}:${wordValue(r.w, r.lang)}` : `${r.d.lang}:${r.e.name}`; if (seen.has(id)) return false; seen.add(id); return true; });
+      .filter(r => { const id = "w" in r ? `${r.lang}:${TRIO}${wordValue(r.w, r.lang)}` : `${r.d.lang}:${r.e.name}`; if (seen.has(id)) return false; seen.add(id); return true; });
   }
   async function startReview() {
     // no IndexedDB (a browser that blocks storage): the 错词本 review needs none of it
