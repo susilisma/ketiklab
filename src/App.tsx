@@ -1499,11 +1499,11 @@ export default function Home() {
       // advance timer: the position had moved on (nextPos) while done stayed behind, so a reload
       // in the window brought the next word back with the chapter one word short (and a slip on
       // the judged word missing from its 错词). The judged word counts here as the timer will —
-      // that is, not when it was only recognised on 认读 (advanceOrFinishChapter's answered).
+      // that is, not when it was only recognised on 认读 or answered after a TAB peek (advanceOrFinishChapter's answered).
       // Its last word ends the chapter: the card writes a fresh start then, as the finish card does
       const pending = !chapterFinished && nextPos.current !== null;
       const endsChapter = pending && nextPos.current === 0;
-      const done = chapterFinished || endsChapter ? 0 : chDone + (pending && (hadWrong.current || slipOn.current === wordId || !recognizeOnly) ? 1 : 0);
+      const done = chapterFinished || endsChapter ? 0 : chDone + (pending && (hadWrong.current || slipOn.current === wordId || (!recognizeOnly && !peeked.current)) ? 1 : 0);
       const wrong = chapterFinished || endsChapter ? [] : pending && (hadWrong.current || slipOn.current === wordId) ? Array.from(new Set([...chWrongKeys, wordId])) : chWrongKeys;
       const skipped = chapterFinished || endsChapter ? 0 : chSkipped;
       const cur = m[sourceKey] as { ch?: unknown; pos?: unknown; done?: unknown; wrong?: unknown; skip?: unknown } | undefined;
