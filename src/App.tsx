@@ -2958,6 +2958,11 @@ export default function Home() {
     if (roll) {
       if (raw === roll.text) return;
       raw = raw.startsWith(roll.text) ? roll.base + raw.slice(roll.text.length) : raw;
+      // ...but a short word's first slip rolls back to nothing, and a fast typist's next keys are
+      // still the rest of the word (h x l l o for hello): graded from an empty box each one was a
+      // new slip, three of them brought the skip button after one typo. Keys that do not restart
+      // the word are left to the flash, as before 3859db3; a restart (z then said) is graded
+      if (roll.base === "" && !foldTypography(targetWord).toLowerCase().startsWith(foldTypography(raw).toLowerCase())) return;
       cancelFlash(); prev = roll.base;
     }
     // the box still shows the previous word (or the rolled-back text) in front of
