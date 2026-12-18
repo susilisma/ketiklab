@@ -119,6 +119,12 @@ that duplicate their full form; English words that have a standard Indonesian fo
 Indonesian spelling and everyday abbreviations such as SIM and KTP stay. No script generates this file,
 so a withdrawn row is simply removed.
 
+`indonesian.json` 2026-12-19 再撤下 35 个词头（两位读者独立一致，或第三读者同意其中一位）：KBBI 写作两个词的连写形式（disini、dimana、kemana、diantara、dirumah 等 15 个）与非标准拼写（jaman、sholat、resiko、coklat、cabe、cemilan、asik、hutang、ijin、sepakbola、apapun 等），它们的标准形式本库已有；聊天语气词 wkwk、hehehe、yak、bray；后缀 nya；侮辱词 kadrun；dalgona、wobo、zafran。ramadhan、sekedar、mie、nafas、merk 的标准形式本库没有，暂留。
+On 2026-12-19, 35 more headwords left `indonesian.json` (two readers agreeing, or a third reader siding
+with one): joined spellings that KBBI writes as two words and non-standard spellings whose standard form
+the list already holds, chat interjections, the suffix nya, the slur kadrun, and dalgona, wobo, zafran.
+ramadhan, sekedar, mie, nafas and merk stay until their standard forms are added.
+
 `zh-pinyin.json` 的拼音由 [pypinyin](https://github.com/mozillazg/python-pinyin)（MIT）生成，
 难度分级由 wordfreq（Apache-2.0）的中文词频得出。
 
