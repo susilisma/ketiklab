@@ -541,7 +541,11 @@ export async function saveProgress(userId: string, data: ProgressBlob) {
   // bound) reached here with no session and went out as the anonymous key, which the row policy
   // rejects: refused here instead, before anything is sent
   if (session?.user.id !== userId) throw new Error("not signed in as this account");
-  const { error, status } = await supabase.from("progress").upsert({ user_id: userId, data }, { onConflict: "user_id" });
+  // the written row comes back (return=representation): PostgREST answers a landed upsert with it, while a
+  // gateway's or a captive portal's bodyless 200 parses to no error and no data. Counted as written, that
+  // answer set 已同步, the last-sync time and lastPushed over a row that never changed, and autoPush saw
+  // nothing left to send until the next change. Only the key is asked back, so the blob does not travel twice
+  const { data: rows, error, status } = await supabase.from("progress").upsert({ user_id: userId, data }, { onConflict: "user_id" }).select("user_id");
   // a gateway's HTML page (a 200 or a 5xx that is no PostgREST JSON) arrives whole in
   // error.message, and the panel's keyword matching read "expired" or "network error" out of
   // it and told the learner to request a new link or check the connection: such a body is
@@ -552,6 +556,9 @@ export async function saveProgress(userId: string, data: ProgressBlob) {
   // the code, after the sign-in and row-policy wordings that still read the message itself
   // (a gateway's refusal carries no PostgREST code: the HTTP status stands in, so the banner says which)
   if (error) throw Object.assign(new Error("cloud write failed: " + (/<[a-z!/]/i.test(error.message) ? "html body" : error.message)), { code: error.code || (status >= 400 ? String(status) : undefined) });
+  // ...and an answer that does not hold this account's row did not come from the table: not written, so the
+  // push throws as a refused write does, nothing is marked pushed, and the next tick sends it again
+  if (!Array.isArray(rows) || !rows.some(r => (r as { user_id?: unknown })?.user_id === userId)) throw new Error("cloud write failed: no row returned");
 }
 
 /** Keys we mirror to the cloud. Everything else stays device-local on purpose. */
