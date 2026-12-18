@@ -1651,10 +1651,10 @@
    "fingerprint": "import-overwrites-newer-srs-rows",
    "title": "导入备份 bulkPut 无条件覆盖：旧备份把本机更新的 SRS 行倒退",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-17 复核：SRS 行已按 updatedAt 取新（restoreRecords）；剩余 localStorage 键（计数、收藏、天数）仍无条件覆盖，主人规则只说「行」，暂记",
-   "date": "2026-12-17"
+   "status": "fixed",
+   "commit": "24f7059",
+   "reason": "12-19 修：导入时 state/days/fav/fav-off 与本机 mergeProgress 合并",
+   "date": "2026-12-19"
   },
   {
    "fingerprint": "zh-pinyin-dead-nonpinyin-keys",
@@ -6709,10 +6709,10 @@
    "fingerprint": "first-link-in-other-tab-reloads-practising-tab",
    "title": "未绑定设备：标签 2 密码登录完成首次绑定（null → uid）时 cloud.ts:562 的 storage 监听让正在练习的标签 1 立即刷新，打到一半的词丢失",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "ca07764",
+   "reason": "12-19 修：首绑时练习标签等隐藏后推送再刷新",
+   "date": "2026-12-19"
   },
   {
    "fingerprint": "seo-readings-language-cell-no-lang",
@@ -7393,10 +7393,10 @@
    "fingerprint": "review-dedupe-merges-dict-and-topic-same-spelling",
    "title": "复习把到期的词典行 en:achieve 与主题行 en:trio:achieve 合为一项，第二项下轮送出（基线打两遍）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "48b08fb",
+   "reason": "12-19 修：词典行与主题行同拼写分两项",
+   "date": "2026-12-19"
   },
   {
    "fingerprint": "star-shared-across-sources-same-spelling",
@@ -7510,10 +7510,10 @@
    "fingerprint": "mistakes-list-shared-word-two-rows",
    "title": "错词本 dueEntries 按键折叠：污染 列两行（pollution / contamination），都开同一卡，复习只服一次（App.tsx:1738）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "7cb00d2",
+   "reason": "12-19 修：错词本折叠同拼写主题行",
+   "date": "2026-12-19"
   },
   {
    "fingerprint": "late-dictionary-one-frame-stale-index",
@@ -7836,7 +7836,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "reason": "12-19 复核仍复现；修复 84a48f6 只改两处读写，余三处仍用旧键，未合入，明日补全",
    "date": "2026-12-14"
   },
   {
@@ -8365,10 +8365,10 @@
    "fingerprint": "superseded-sync-reports-nothing",
    "title": "立即同步 被 autoPush（60 s tick / 标签页隐藏）取代时清掉 同步中… 后什么也不显示，autoPush 也不报告，云端有更多 横幅丢到下次访问（数据两侧完好）（Account.tsx:413/292）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "85b34d3",
+   "reason": "12-19 修：被 autoPush 取代的面板同步报告 autoPush 结果",
+   "date": "2026-12-19"
   },
   {
    "fingerprint": "push-ticket-per-tab-stale-write",
@@ -8509,10 +8509,10 @@
    "fingerprint": "progress-upsert-bodyless-200-counted-as-written",
    "title": "progress upsert 收到无体 200（网关/强制门户，与 dbf8d9d 防的读取同类）被当作写成功：已同步 + 上次同步 + lastPushed 置位，行未变，autoPush 不再重试直到下次变化",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "f3a6ae7",
+   "reason": "12-19 修：upsert 要回 user_id，无行即不记已推送并重试；假 PostgREST 复现与验证",
+   "date": "2026-12-19"
   },
   {
    "fingerprint": "zh-choose-five-glyph-option-wraps-mid-word",
@@ -9238,10 +9238,10 @@
    "fingerprint": "signout-push-failure-unreported",
    "title": "退出推送失败（503 / 断网 / 读取 >5 s 超时）时 signOut 吞掉结果，直接登出到登录表单，不告知最后一分钟仍只在本机（下一账号 只用云端记录 会抹掉）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": null,
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "9b018a3",
+   "reason": "12-19 修：推送失败且有未推内容时，登录表单三语说明；仍只退本机",
+   "date": "2026-12-19"
   },
   {
    "fingerprint": "gloss-candidates-2026-11-26",
@@ -9285,7 +9285,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": null,
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "reason": "12-19 复核仍复现；修复 79c0413 依赖 84a48f6，随之未合入",
    "date": "2026-12-14"
   },
   {
@@ -9744,7 +9744,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "reason": "12-19 复核仍复现；本轮未修（上限与优先级）。12-14 主人授权自定",
    "date": "2026-12-14"
   },
   {
@@ -10293,7 +10293,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "reason": "12-19 复核仍复现；本轮未修（上限与优先级）。12-14 主人授权自定",
    "date": "2026-12-14"
   },
   {
@@ -11013,7 +11013,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "reason": "12-19 复核仍复现；本轮未修（上限与优先级）。12-14 主人授权自定",
    "date": "2026-12-14"
   },
   {
@@ -11560,19 +11560,19 @@
    "fingerprint": "en-upper-4-rows-zh-def-rare-sense-2026-12-18",
    "title": "en-upper novelty / smack / gee / chap：中文行与 def 描述罕见义（小饰物 / 滋味 / g 力单位 / 皲裂），印尼列第三读者按常用义定；三列需一并重对齐，本轮未改",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-18 主人授权自定：明日三列同改",
-   "date": "2026-12-18"
+   "status": "fixed",
+   "commit": "c17fd82",
+   "reason": "12-19 两读者 + 第三读者：三列按日常义重写",
+   "date": "2026-12-19"
   },
   {
    "fingerprint": "en-withdraw-candidates-2026-12-18",
    "title": "撤词候选：en-upper pissing、arse、crappy（读者 A 提出，同属粗俗义），未经三读者",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-18 主人授权自定：明日三读者判定",
-   "date": "2026-12-18"
+   "status": "fixed",
+   "commit": "db9cd4e",
+   "reason": "12-19：pissing、arse 两读者一致撤下；crappy 两读者一致保留并改释义（c17fd82）",
+   "date": "2026-12-19"
   },
   {
    "fingerprint": "en-idtrans-held-2026-12-18",
@@ -11587,10 +11587,10 @@
    "fingerprint": "zh-core-shared-leads-left-2026-12-18",
    "title": "zh-core 共享首义：本轮 100 组读完，97 处消解（794→697）；体系 trans、使用者 trans、创办 idtrans 三处无合适独立首义仍共享；zh-core 余 118 组、跨库组未读",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-18：下一批续读",
-   "date": "2026-12-18"
+   "status": "fixed",
+   "commit": "057f800",
+   "reason": "12-19：zh-core 内 121 组与 core/upper 118 组读完，277 字段，共享首义 697→464；余见 zh-shared-leads-left-2026-12-19",
+   "date": "2026-12-19"
   },
   {
    "fingerprint": "en-gloss-overlap-annotation-2026-12-18",
@@ -11614,10 +11614,82 @@
    "fingerprint": "damn-trans-line-2026-12-18",
    "title": "en-core damn：印尼列改为 mengutuk（诅咒），中文首项仍是 该死（感叹）；两读者对 trans 未一致",
    "priority": "P3",
+   "status": "refuted",
+   "commit": "",
+   "reason": "12-19 两读者独立判定 该死 保留为首，不改",
+   "date": "2026-12-19"
+  },
+  {
+   "fingerprint": "manifest-length-stale-after-withdrawal-2026-12-19",
+   "title": "9797220 撤词后 manifest 四个英语库 length 未更新，词库卡显示「99%」且词数偏高",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "2337667",
+   "reason": "manifest-coverage.py 同时写 length",
+   "date": "2026-12-19"
+  },
+  {
+   "fingerprint": "flash-rollback-grades-continuation-2026-12-19",
+   "title": "3859db3 回归：短词首错整词回滚期间后续键从空框判起，一个错字即出跳过按钮",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "158e74b",
+   "reason": "非重新开头的键留给闪红；z+said 修复保持",
+   "date": "2026-12-19"
+  },
+  {
+   "fingerprint": "peek-word-counted-done-in-window-2026-12-19",
+   "title": "f9d237c 后位置写入在 320 ms 窗口内把偷看过的词记为 done",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "10f39dd",
+   "reason": "与前进同一判据",
+   "date": "2026-12-19"
+  },
+  {
+   "fingerprint": "indonesian-json-read-2026-12-19",
+   "title": "indonesian.json 中文行首次通读（两读者 + 第三读者）：128 行改正、35 个非标准词头撤下",
+   "priority": "释义",
+   "status": "fixed",
+   "commit": "f17dee7 5737221 383ed8d",
+   "reason": "12-14 主人授权规则",
+   "date": "2026-12-19"
+  },
+  {
+   "fingerprint": "id-nonbaku-no-standard-form-2026-12-19",
+   "title": "indonesian.json ramadhan、sekedar、mie、nafas、merk 非标准拼写，库中无标准形，暂留",
+   "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-18 主人授权自定：明日第三读者",
-   "date": "2026-12-18"
+   "reason": "12-19：应改名为标准形并迁移进度键，非直接撤下",
+   "date": "2026-12-19"
+  },
+  {
+   "fingerprint": "zh-shared-leads-left-2026-12-19",
+   "title": "中文库余共享首义 464：core/plus 185 组、plus/upper 117 组、库内若干；体系、发生器、创办、睡眠/睡觉 tidur、删掉、单车 两读者判无合适独立首义",
+   "priority": "释义",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-19：下一批续读",
+   "date": "2026-12-19"
+  },
+  {
+   "fingerprint": "en-gloss-overlap-annotation-2026-12-19",
+   "title": "英语首义重合 warning：chap/guy 家伙·pria、crappy 并入 糟糕、smack 并入 menampar",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "按「正确性优先于唯一性」照常上线，同 12-15～18",
+   "date": "2026-12-19"
+  },
+  {
+   "fingerprint": "en-withdraw-candidate-shitty-2026-12-19",
+   "title": "en 库 shitty（糟糕 组内）疑为只有粗俗义的词头，未经读者",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-19 发现，明日两读者判定",
+   "date": "2026-12-19"
   }
  ]
 }
