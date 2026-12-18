@@ -1173,8 +1173,20 @@ setInterval(autoPush, 60000);
 // next write-back or autoPush would carry it into the new account. It starts over
 // from storage instead. (The tab that made the change gets no event of its own.)
 const bootLinked = linkedUid();
+// ...except the first link of a device that held no account (null -> uid, a password sign-in in another tab): this
+// tab's practice is the device's own and goes into that account, and App follows the progress keys another tab
+// writes (its storage listener), so nothing of another account is in memory here. The reload came at once all the
+// same, mid-word, and the half-typed word and the clock were gone. It waits until the learner leaves this tab
+// (hidden); a later link to any other account, or a link made while this tab is not being looked at, reloads at once
+let relinkedTo: string | null = null;
 try {
-  window.addEventListener("storage", (e) => { if (e.key === SYNC_UID_KEY && linkedUid() !== bootLinked) location.reload(); });
+  window.addEventListener("storage", (e) => {
+    if (e.key !== SYNC_UID_KEY) return;
+    const now = linkedUid();
+    if (now === bootLinked) { relinkedTo = null; return; }
+    if (bootLinked === null && now !== null && (relinkedTo === null || relinkedTo === now) && document.visibilityState === "visible") { relinkedTo = now; return; }
+    location.reload();
+  });
   // auth-js reads the hash once, at start-up: a sign-in or reset link pasted into a tab that
   // is already on the site is a same-document navigation and would sit unread in the address bar
   window.addEventListener("hashchange", () => {
@@ -1184,7 +1196,14 @@ try {
     location.reload();
   });
 } catch { /* no window: nothing to guard */ }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") void autoPush(); });
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "hidden") return;
+  // the first link another tab made (above): this tab pushes what it holds as any hidden tab does, then starts over
+  // from storage while the learner is away
+  if (relinkedTo !== null && linkedUid() === relinkedTo) { void autoPush().finally(() => location.reload()); return; }
+  if (relinkedTo !== null) { location.reload(); return; }
+  void autoPush();
+});
 // the link held back above: the account signed in here pushes, under signOut's flag and ticket (autoPush stands
 // aside, and a push the panel starts meanwhile shares the ticket), then the link comes back and signs in
 if (heldLink) void (async () => {
