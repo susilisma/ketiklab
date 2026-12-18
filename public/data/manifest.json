@@ -44,7 +44,7 @@
   "description_id": "Frekuensi Zipf 4.3–9.0",
   "description_en": "Zipf frequency 4.3–9.0",
   "lang": "en",
-  "length": 2589,
+  "length": 2585,
   "file": "en-core.json",
   "coverage": {
    "zh": 2585,
@@ -62,7 +62,7 @@
   "description_id": "Frekuensi Zipf 3.85–4.3",
   "description_en": "Zipf frequency 3.85–4.3",
   "lang": "en",
-  "length": 2129,
+  "length": 2123,
   "file": "en-plus.json",
   "coverage": {
    "zh": 2123,
@@ -80,7 +80,7 @@
   "description_id": "Frekuensi Zipf 3.5–3.85",
   "description_en": "Zipf frequency 3.5–3.85",
   "lang": "en",
-  "length": 2121,
+  "length": 2119,
   "file": "en-upper.json",
   "coverage": {
    "zh": 2119,
@@ -98,7 +98,7 @@
   "description_id": "Frekuensi Zipf 3.15–3.5",
   "description_en": "Zipf frequency 3.15–3.5",
   "lang": "en",
-  "length": 2430,
+  "length": 2427,
   "file": "en-academic.json",
   "coverage": {
    "zh": 2427,

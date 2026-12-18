@@ -6,8 +6,11 @@ meaning in that language, so the picker can say what a reader will actually see.
   trans   -> Chinese in the en-* and Indonesian libraries, English in zh-* (lang "zh")
   idtrans -> Indonesian;  def -> the English definition
 
-Only the coverage fields change; indentation and line endings are kept, and an
-unchanged manifest is not rewritten. build-en-dicts.py and build-zh-dicts.py
+row["length"] is set to the file's entry count as well: a withdrawal that deletes
+rows from a library file without rebuilding it (2026-12-18) otherwise leaves the
+old count, and the library card then reads "99%" of a list that is fully glossed.
+Only the length and coverage fields change; indentation and line endings are kept,
+and an unchanged manifest is not rewritten. build-en-dicts.py and build-zh-dicts.py
 call annotate() before they write the manifest.
 
 Usage: python scripts/manifest-coverage.py [data dir]
@@ -35,7 +38,9 @@ def annotate(manifest, data_dir=DATA):
         sys.exit(f"manifest-coverage: manifest.json must hold a JSON array of libraries, not {type(manifest).__name__}")
     for row in manifest:
         with open(os.path.join(data_dir, row["file"]), encoding="utf-8") as f:
-            row["coverage"] = coverage(json.load(f), row["lang"])
+            entries = json.load(f)
+        row["length"] = len(entries)
+        row["coverage"] = coverage(entries, row["lang"])
     return manifest
 
 def rewrite(data_dir=DATA):
