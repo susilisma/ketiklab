@@ -1444,6 +1444,12 @@ export default function Home() {
   // seconds spent before it, so the finish card reported the words after the reload alone
   // ("10 词 · 0 错" after 1 missed and 1 skipped before it) with no 练习错词 button. The 明日
   // count is not kept: it names rows this run wrote, and a run that wrote none says so
+  const savedSlip = (key: string, ch: number, pos: number) => {
+    const v = positionOf(key);
+    if (!v || typeof v !== "object") return "";
+    const p = v as { ch?: unknown; pos?: unknown; slip?: unknown };
+    return Number(p.ch) === ch && Number(p.pos) === pos && validMistakeKey(p.slip) ? p.slip : "";
+  };
   const savedTally = (key: string, ch: number) => {
     const v = positionOf(key);
     if (!v || typeof v !== "object") return null;
@@ -1475,6 +1481,14 @@ export default function Home() {
   // inside the window (resetWordRun), which writes the position the card actually shows
   const nextPos = useRef<number | null>(null);
   const [judged, setJudged] = useState(0);
+  // a slip on the word in hand is kept with the place too (ketiklab-position's slip): noteSlip writes
+  // the lapse and the 错词本 entry at once, but the slip itself lived in a ref, so a reload before the
+  // word was finished brought the word back clean — retyped right, the finish card said 0 missed and
+  // 100%, and the clean answer promoted the word that had just lapsed and took it out of the 错词本.
+  // slipMark re-runs the position write when a slip is noted; restoredSlip carries a restored slip
+  // past the [index] reset that the restore's own setIndex triggers
+  const [slipMark, setSlipMark] = useState(0);
+  const restoredSlip = useRef("");
   // the list as rendered, for the effect above: activeItems itself is derived further down
   const activeItemsRef = useRef<PracticeItem[]>([]);
   // the chapter and position the [sourceKey] effect restored before the list was here, for the
@@ -1507,7 +1521,13 @@ export default function Home() {
       // a list still on its way (words.json, a dictionary file) is clamped when it arrives
       const inChapter = activeItemsRef.current.slice(ch * 20, ch * 20 + 20).length, pos = savedPosition(posKey, ch);
       clampAt.current = inChapter ? null : { ch, pos };
-      setIndex(inChapter ? Math.min(pos, inChapter - 1) : pos);
+      const at = inChapter ? Math.min(pos, inChapter - 1) : pos;
+      // the slip saved on that word comes back with it (graded against the word's own id, so a list
+      // that changed under the place grades nothing with it); none saved leaves a slip in hand alone,
+      // as a rung change keeps it
+      const slip = at === pos ? savedSlip(posKey, ch, pos) : "";
+      if (slip) { slipOn.current = slip; restoredSlip.current = at !== index ? slip : ""; }
+      setIndex(at);
     }
     setTyped("");
     resetWordRun();
@@ -1533,8 +1553,10 @@ export default function Home() {
       const done = chapterFinished || endsChapter ? 0 : chDone + (pending && (hadWrong.current || slipOn.current === wordId || (!recognizeOnly && !peeked.current)) ? 1 : 0);
       const wrong = chapterFinished || endsChapter ? [] : pending && (hadWrong.current || slipOn.current === wordId) ? Array.from(new Set([...chWrongKeys, wordId])) : chWrongKeys;
       const skipped = chapterFinished || endsChapter ? 0 : chSkipped;
-      const cur = m[posKey] as { ch?: unknown; pos?: unknown; done?: unknown; wrong?: unknown; skip?: unknown } | undefined;
-      if (cur && typeof cur === "object" && cur.ch === chapter && cur.pos === pos && (cur.done ?? 0) === done && (cur.skip ?? 0) === skipped && JSON.stringify(cur.wrong ?? []) === JSON.stringify(wrong)) return;
+      // a slip on the word still being typed (a judged word's slip is in wrong above)
+      const slip = !chapterFinished && !pending && slipOn.current && slipOn.current === wordId ? wordId : "";
+      const cur = m[posKey] as { ch?: unknown; pos?: unknown; done?: unknown; wrong?: unknown; skip?: unknown; slip?: unknown } | undefined;
+      if (cur && typeof cur === "object" && cur.ch === chapter && cur.pos === pos && (cur.done ?? 0) === done && (cur.skip ?? 0) === skipped && JSON.stringify(cur.wrong ?? []) === JSON.stringify(wrong) && (cur.slip ?? "") === slip) return;
       // another tab (or the installed app beside a browser tab) moved this list to another chapter:
       // neither key is in the storage listener, and this tab's write, under its own chapter, left
       // the stored chapter and position disagreeing — the next visit opened the other tab's chapter
@@ -1544,10 +1566,10 @@ export default function Home() {
       // a chapter gone through on 认读 has its clock and no tally (recognition is no answer): its time
       // is kept with the place too, or a reload half-way lost the time spent before it from the card
       // (the skips beside the words done, only when there are any: the record keeps its shape otherwise)
-      writePosition(m, posKey, done || skipped || pos ? { ch: chapter, pos, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skipped ? { skip: skipped } : {}) } : { ch: chapter, pos });
+      writePosition(m, posKey, done || skipped || pos || slip ? { ch: chapter, pos, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skipped ? { skip: skipped } : {}), ...(slip ? { slip } : {}) } : { ch: chapter, pos });
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, posKey, chapterFinished, chapter, judged, chDone, chSkipped, chWrongKeys.length]);
+  }, [index, posKey, chapterFinished, chapter, judged, chDone, chSkipped, chWrongKeys.length, slipMark]);
   // the favourites moved under a review started over them (★ on a review word puts it at the front, an
   // unstar in another tab): the saved place follows the word the review was started on. The position
   // write sits reviews out and wordBeforeReview is a ref, so exitReview alone could follow the word; a
@@ -1626,7 +1648,7 @@ export default function Home() {
   // forgot the slip already noted on it — the word then finished as a clean pass, the finish card
   // said 0 错 and the accuracy rose while the 错词本 and the SRS held its lapse
   const sameWordMoved = useRef(false);
-  useLayoutEffect(() => { if (sameWordMoved.current) { sameWordMoved.current = false; return; } setWrongCountWord(0); setReveal(false); setMeaningPeek(false); setLoopIx(0); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; slipOn.current = ""; }, [index]);
+  useLayoutEffect(() => { if (sameWordMoved.current) { sameWordMoved.current = false; return; } setWrongCountWord(0); setReveal(false); setMeaningPeek(false); setLoopIx(0); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; slipOn.current = restoredSlip.current; restoredSlip.current = ""; }, [index]);
   useEffect(() => { try { localStorage.setItem("ketiklab-days", JSON.stringify(dayCounts)); } catch { /* ignore */ } }, [dayCounts]);
   // the class on <html> gives the body the dark background too (the rubber-band area
   // above and below the app on phones), and index.html sets it before the app mounts; the browser's bar follows
@@ -2688,7 +2710,7 @@ export default function Home() {
     unretire(wordId);
     setMistakes(m => Array.from(new Set([wordId, ...m])).slice(0, 30));
     if (!lapseRecorded.current && slipOn.current !== wordId) { lapseRecorded.current = true; recordReview(wordId, false, undefined, legacyId).then(refreshSrs).catch(() => {}); }
-    slipOn.current = wordId;
+    if (slipOn.current !== wordId) { slipOn.current = wordId; setSlipMark(n => n + 1); }
   }
   function finishWord() {
     if (finishing.current) return;
