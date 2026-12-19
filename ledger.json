@@ -6034,10 +6034,11 @@
    "fingerprint": "han-only-rule-blocks-p-value-t-test",
    "title": "words.json #719 p-value 概率值、#759 t-test 均值检验：两位盲读者一致判错且替换一致（p值 / t检验），但 zh 字段只允许汉字与 ；",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：zh 只用汉字与「；」的规则不变；标准写法必须带拉丁字母的主题词（p-value、t-test）撤下，不用错误的纯汉字词顶替。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "016b3cd",
+   "reason": "12-20 按主人 12-14 决定从 words.json 撤下",
+   "date": "2026-12-14",
+   "fixed": "2026-12-20"
   },
   {
    "fingerprint": "heart-hati-vs-cardiac-jantung",
@@ -6097,10 +6098,11 @@
    "fingerprint": "zh-upper-bani-romanian-coin-headword",
    "title": "zh-upper 词头 巴尼（trans ban，def 100 bani equal 1 leu in Romania）是罗马尼亚货币单位音译，不是学习者该打的中文词",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：撤下 巴尼：外币单位音译，不是学习者该打的中文词。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "422871f",
+   "reason": "12-20 撤下，入 zh-withdrawn.json",
+   "date": "2026-12-14",
+   "fixed": "2026-12-20"
   },
   {
    "fingerprint": "seo-lib-pinyin-cell-no-lang",
@@ -7834,10 +7836,11 @@
    "fingerprint": "topic-position-lost-on-language-round-trip",
    "title": "换学习语言后另一语言的章内位置被覆盖（ketiklab-position 按 trio:daily 共键；App.tsx:1049/1131/2320）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-19 复核仍复现；修复 84a48f6 只改两处读写，余三处仍用旧键，未合入，明日补全",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "aaba866",
+   "reason": "12-20 ketiklab-position 内按 trio:<cat>@<lang> 分存，旧键由首个打开的语言接管；种子数据实测 a–f 全过",
+   "date": "2026-12-14",
+   "fixed": "2026-12-20"
   },
   {
    "fingerprint": "lapse-retry-within-10-min-kept",
@@ -11686,10 +11689,128 @@
    "fingerprint": "en-withdraw-candidate-shitty-2026-12-19",
    "title": "en 库 shitty（糟糕 组内）疑为只有粗俗义的词头，未经读者",
    "priority": "P3",
+   "status": "fixed",
+   "commit": "30b0425",
+   "reason": "12-20 两读者一致撤 shitty、pissed",
+   "date": "2026-12-19",
+   "fixed": "2026-12-20"
+  },
+  {
+   "fingerprint": "signout-unpushed-false-warning-after-failed-mount-sync",
+   "title": "退出登录在挂载同步失败的刷新后误报「最近练习未同步」（lastPushed 为空）；改为只看持久化推送记录",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "46b1964",
+   "reason": "12-20",
+   "date": "2026-12-20"
+  },
+  {
+   "fingerprint": "header-language-select-starts-session",
+   "title": "顶栏选学习语言即聚焦输入框、开始计时；改用 refocusBox()",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "6ad6af6",
+   "reason": "12-20",
+   "date": "2026-12-20"
+  },
+  {
+   "fingerprint": "dictation-row-random-clipped-320",
+   "title": "320 宽英文听写行 Random 被裁；<380px 收紧内边距",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "3c5897e",
+   "reason": "12-20",
+   "date": "2026-12-20"
+  },
+  {
+   "fingerprint": "long-word-no-font-floor",
+   "title": "超长词缩放无下限；fitScale 下限 0.6 后换行",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "f781535",
+   "reason": "12-20",
+   "date": "2026-12-20"
+  },
+  {
+   "fingerprint": "slip-before-reload-lost-from-finish-card",
+   "title": "错字后刷新，错词不入完成卡",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "b6950d8",
+   "reason": "12-20",
+   "date": "2026-12-20"
+  },
+  {
+   "fingerprint": "id-nonstandard-headwords-rename",
+   "title": "ramadhan/sekedar/mie/nafas/merk 改 KBBI 标准形并迁移进度、收藏、错词本（含收藏 text 与旧缓存词表时延后置旗）",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "8788f92 655620d",
+   "reason": "12-20",
+   "date": "2026-12-20"
+  },
+  {
+   "fingerprint": "en-toefl-fused-senses",
+   "title": "en-toefl 225 行中文义项粘连 / 首义错 / 形容词缺 的；abstract、intrigue 重音",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "bdbafab",
+   "reason": "12-20",
+   "date": "2026-12-20"
+  },
+  {
+   "fingerprint": "zh-shared-leads-2026-12-20",
+   "title": "中文库共享首义 538 字段，462→9",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "1993261",
+   "reason": "12-20",
+   "date": "2026-12-20"
+  },
+  {
+   "fingerprint": "zh-shared-leads-remaining-9",
+   "title": "12-20 剩 9 组同义词无正确的区分首义：听到/听见、睡觉/睡眠、公分/厘米、新陈代谢/代谢、出租车/出租汽车、删掉/删除、嫌疑人/嫌犯 等",
+   "priority": "释义",
    "status": "deferred",
    "commit": "",
-   "reason": "12-19 发现，明日两读者判定",
-   "date": "2026-12-19"
+   "reason": "12-20",
+   "date": "2026-12-20"
+  },
+  {
+   "fingerprint": "dictation-row-ime-rung-keep-first-hanzi-clipped-320",
+   "title": "中文学习 打拼音 档，英/印界面 320 宽 Keep first hanzi / Sisakan hanzi pertama 一行仍超出 288px；需加行或缩短文案",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-20",
+   "date": "2026-12-20"
+  },
+  {
+   "fingerprint": "id-rename-fav-off-tombstones-not-renamed",
+   "title": "ketiklab-fav-off 墓碑不随 id 改名迁移：另一设备仍有星标时可能以 id:mi 复现一次（英语改名同样）",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-20",
+   "date": "2026-12-20"
+  },
+  {
+   "fingerprint": "en-toefl-split-leads-overlap-warning",
+   "title": "en-toefl 拆分后英语库首义新增 20、扩大 14 处重合（典礼 ceremony/ritual 等），按「中文库以外正确性优先」上线，Build check 1 条 warning",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-20",
+   "date": "2026-12-20"
+  },
+  {
+   "fingerprint": "zh-wrong-leads-outside-groups-1220",
+   "title": "读者顺带发现：奖品 trans 首义 trophy（应 prize）、追求 trans 首义 woo（应 pursue）、发誓 trans 含 depose/depone；明日两读者核",
+   "priority": "释义",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-20",
+   "date": "2026-12-20"
   }
  ]
 }
