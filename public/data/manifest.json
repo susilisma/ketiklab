@@ -62,13 +62,13 @@
   "description_id": "Frekuensi Zipf 3.85–4.3",
   "description_en": "Zipf frequency 3.85–4.3",
   "lang": "en",
-  "length": 2123,
+  "length": 2121,
   "file": "en-plus.json",
   "coverage": {
-   "zh": 2123,
-   "id": 2122,
+   "zh": 2121,
+   "id": 2120,
    "en": 0,
-   "def": 2123
+   "def": 2121
   }
  },
  {

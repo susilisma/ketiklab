@@ -29093,16 +29093,6 @@
     "garasi"
    ]
   },
-  "pissed": {
-   "idtrans": [
-    "kesal",
-    "marah"
-   ],
-   "trans": [
-    "恼火",
-    "生气"
-   ]
-  },
   "recovered": {
    "idtrans": [
     "pulih",
@@ -30349,18 +30339,6 @@
    "idtrans": [
     "lemari",
     "lemari pakaian"
-   ]
-  },
-  "shitty": {
-   "idtrans": [
-    "buruk",
-    "jelek",
-    "menyebalkan"
-   ],
-   "trans": [
-    "糟糕",
-    "烂",
-    "令人讨厌"
    ]
   },
   "gasoline": {

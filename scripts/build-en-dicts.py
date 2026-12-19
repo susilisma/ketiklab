@@ -170,7 +170,7 @@ ROMAN_WORDS = {"mix"}
 WITHDRAWN = set("""lucifer bach kylie raj meg amelia veronica brit rick levant marseille somerset
 afghan airbus chevy fag welch andromeda heller tod
 shit crap asshole bitch piss goddamn bastard cunt whore pussy slut homo faggot boob shite
-pissing arse""".split())
+pissing arse shitty pissed""".split())
 # ultra-high-frequency function words carry no learning value in a typing trainer
 STOP = set("""the be to of and a in that have i it for not on with he as you do at this but his by
 from they we say her she or an will my one all would there their what so up out if about who get which go me
