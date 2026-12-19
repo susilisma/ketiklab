@@ -1765,25 +1765,41 @@ export default function Home() {
       if (!data) { try { data = await loadDict(d); dictCache.current.set(d.id, data); } catch { unsafe.add(d.lang); continue; } }
       for (const e of data) taken.add(`${d.lang}:${e.name}`);
     }
+    // a dictionary that still holds the old headword and not the new one is a copy from before the
+    // rename (the worker serves the data stale-while-revalidate, so the first load after a deploy
+    // reads yesterday's indonesian.json): the move waits, and so does the flag, or the next load,
+    // with the renamed list, would find the flag set and never move id:mie to id:mi
+    let stale = false;
     const keyed = new Map(Array.from(moves).flatMap(([from, to]): [string, string][] => {
       if (isTrio(from)) return [[from, to]];
       if (unsafe.has(langOf(from))) return [];
       const full = from.includes(":") ? from : `zh:${from}`;
       // a dictionary rename moves only off a headword no dictionary holds, onto one a dictionary does
-      if (dictMoves.has(from)) return !taken.has(from) && taken.has(to) ? [[from, to]] : [];
+      if (dictMoves.has(from)) {
+        if (taken.has(from) && !taken.has(to)) stale = true;
+        return !taken.has(from) && taken.has(to) ? [[from, to]] : [];
+      }
       // a Chinese dictionary holds the headword too: the row keeps its name (exempt, as an id:
       // row is), and a bare one at least gains its language, so it meets its "zh:" twin
       if (taken.has(full)) return full === from ? [] : [[from, full]];
       return [[from, to]];
     }));
-    return { moves, keyed, unsafe };
+    return { moves, keyed, unsafe, stale };
   };
   const mistakesOf = (state: { mistakes?: unknown }) => Array.isArray(state.mistakes) ? state.mistakes.filter(validMistakeKey) : [];
-  // a dictionary favourite moves only by a dictionary rename that passed its check (`keyed`)
+  // a dictionary favourite moves only by a dictionary rename that passed its check (`keyed`), and
+  // its text with it: a dictionary star types its headword (key and text are both e.name), so a
+  // star moved to id:mi that kept the text "mie" still taught the old spelling from 我的收藏, and
+  // the card for mi showed ☆ (isFav goes by text)
   const renameFavs = (favs: PracticeItem[], moves: Map<string, string>, keyed: Map<string, string>) => {
     const seen = new Set<string>();
     return favs
-      .map(f => { const to = f.dict ? (f.lang === "id" && ID_RENAMES[f.key] ? keyed.get(`id:${f.key}`) : undefined) : moves.get(`${f.lang}:${f.key}`); return to ? { ...f, key: to.slice(to.indexOf(":") + 1) } : f; })
+      .map(f => {
+        const to = f.dict ? (f.lang === "id" && ID_RENAMES[f.key] ? keyed.get(`id:${f.key}`) : undefined) : moves.get(`${f.lang}:${f.key}`);
+        if (!to) return f;
+        const key = to.slice(to.indexOf(":") + 1);
+        return f.dict && f.text === f.key ? { ...f, key, text: key } : { ...f, key };
+      })
       .filter(f => { const id = `${f.dict ? f.dictId || f.dict : TRIO}${f.lang}:${f.key}`; if (seen.has(id)) return false; seen.add(id); return true; });
   };
   // The cloud copy is compared and merged by key, so a copy pushed before the namespace
@@ -1829,7 +1845,7 @@ export default function Home() {
         const records = await getAllRecords().catch((): null => null);
         if (!alive) return;
         const held = new Set<string>([...(records || []).map(r => r.en), ...stored, ...favs.filter(f => !f.dict || (f.lang === "id" && ID_RENAMES[f.key])).map(f => `${f.lang}:${f.key}`)]);
-        const { moves, keyed, unsafe } = await planKeyMoves(held);
+        const { moves, keyed, unsafe, stale } = await planKeyMoves(held);
         // nothing of the old shape here: leave the flag unset so a later import still migrates
         if (!moves.size) return;
         if (!alive || !mounted.current) return;
@@ -1844,7 +1860,7 @@ export default function Home() {
         // outlive the lists it describes, so both land before it and a refusal throws
         localStorage.setItem("ketiklab-state", JSON.stringify({ ...state, mistakes: nextMistakes }));
         localStorage.setItem("ketiklab-fav", JSON.stringify(nextFavs));
-        if (!unsafe.size && records) localStorage.setItem("ketiklab-keys", KEYS_FLAG);
+        if (!unsafe.size && !stale && records) localStorage.setItem("ketiklab-keys", KEYS_FLAG);
         setMistakes(nextMistakes);
         setFavorites(nextFavs);
         refreshSrs();
