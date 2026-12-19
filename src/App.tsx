@@ -397,6 +397,8 @@ type DailyGoal = 10 | 20 | 40;
 // 字号 on the settings page: the factor each stored size draws the practice card's text at
 type FontSize = "s" | "m" | "l";
 const FONT_SCALE: Record<FontSize, number> = { s: 0.85, m: 1, l: 1.2 };
+// the smallest a word too long for the card is drawn, against its base size (see fitScale)
+const MIN_FIT_SCALE = 0.6;
 const CATEGORIES: WordFilter[] = ["all", "daily", "business", "indonesia", "study"];
 // the library grids draw this many cards at first, and 显示更多 adds as many again (see libShown)
 const LIB_CHUNK = 120;
@@ -2272,7 +2274,12 @@ export default function Home() {
   // place they did not fit
   const longestToken = practiceLang === "zh" ? Array.from(targetWord).length : Math.max(0, ...targetWord.split(/[ -]/).map(tk => tk.length));
   const fitLetters = practiceLang === "zh" ? 8 : 13;
-  const fitScale = longestToken > fitLetters ? fitLetters / longestToken : 1;
+  // ...down to a floor: the shrink had none, so a 35-letter favourite or import was drawn at 13/35 of the size,
+  // 11.9 px on a phone under a 17 px meaning line, the word the smallest thing on its own card. Below 0.6 it
+  // stops shrinking and wraps instead (.target-word breaks anywhere, one span per letter), so it stays inside
+  // the card at a size still above the meaning's. The longest library words, heteroskedastisitas (19 letters,
+  // 0.68) and 合作社与中小企业局 (nine hanzi, 0.89), scale above the floor and are drawn exactly as before
+  const fitScale = longestToken > fitLetters ? Math.max(MIN_FIT_SCALE, fitLetters / longestToken) : 1;
   // ...and 字号 draws it smaller or larger: 小 by its whole factor, 大 only within the room a word may take
   // at 标准 on a 320 px phone, thirteen letters or seven hanzi (eight at 30 px take 269 px of the card's
   // 260), so a word as long as that room or longer is drawn as at 标准 and a shorter one grows up to it.
