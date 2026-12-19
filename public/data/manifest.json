@@ -170,13 +170,13 @@
   "description_id": "Kata Mandarin tingkat lanjut",
   "description_en": "Higher-level Chinese words",
   "lang": "zh",
-  "length": 1125,
+  "length": 1124,
   "file": "zh-upper.json",
   "coverage": {
    "zh": 0,
-   "id": 1125,
-   "en": 1125,
-   "def": 1031
+   "id": 1124,
+   "en": 1124,
+   "def": 1030
   }
  }
 ]
