@@ -454,8 +454,10 @@ export async function signOut(onUnpushed?: () => void) {
     try { await Promise.race([pushProgress(uid, undefined, false, wanted), new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 5000))]); }
     // not pushed (a 503, offline, a read past the 5 s bound): nothing is lost on this device, but the session goes all
     // the same and the learner was told nothing — the last minute of practice was on this device alone, and the next
-    // account's 只用云端记录 here deleted it. Said when the device holds anything the last landed push did not carry
-    catch { unpushed = unsyncedProgress() || canon(await normalized(collectLocal(), false).catch(() => collectLocal())) !== lastPushed; }
+    // account's 只用云端记录 here deleted it. Said when the device holds anything the last landed push did not carry,
+    // as the persisted push record tells it: lastPushed is "" until a push lands in this page load, so comparing
+    // with it warned after any reload whose mount push had failed, with nothing practised since the last one
+    catch { unpushed = unsyncedProgress(); }
     finally { signOutPush = false; }
   }
   if (unpushed) onUnpushed?.();
