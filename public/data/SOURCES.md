@@ -125,6 +125,13 @@ with one): joined spellings that KBBI writes as two words and non-standard spell
 the list already holds, chat interjections, the suffix nya, the slur kadrun, and dalgona, wobo, zafran.
 ramadhan, sekedar, mie, nafas and merk stay until their standard forms are added.
 
+`indonesian.json` 2026-12-19 把上面暂留的五个非标准拼写改为 KBBI 标准形式：ramadhan → ramadan、sekedar → sekadar、mie → mi、nafas → napas、merk → merek（释义不变）。改名记在 `src/id-renames.json`：此文件不由脚本生成，那张表就是改名的记录，以后添加词头时不要再加回旧拼写；应用的键迁移按它把学习者的进度、收藏和错词本从 `id:ramadhan` 等移到新词头。
+On 2026-12-19 the five non-standard spellings kept above were renamed to their KBBI standard forms:
+ramadhan → ramadan, sekedar → sekadar, mie → mi, nafas → napas, merk → merek (glosses unchanged). The
+renames are recorded in `src/id-renames.json`: no script generates this file, so that table is the record
+of them and an added headword must not bring an old spelling back. The app's key migration reads it to move
+a learner's progress, favourites and 错词本 entries from `id:ramadhan` and the others to the new headwords.
+
 `zh-pinyin.json` 的拼音由 [pypinyin](https://github.com/mozillazg/python-pinyin)（MIT）生成，
 难度分级由 wordfreq（Apache-2.0）的中文词频得出。
 
