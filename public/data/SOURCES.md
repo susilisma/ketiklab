@@ -134,6 +134,11 @@ ramadhan, sekedar, mie, nafas and merk stay until their standard forms are added
 The first ~2,200 entries are authored in-house; later entries are generated in batches by
 `scripts/build-trio-queue.py` and reviewed by hand.
 
+2026-12-20 按主人 12-14 的决定撤下 p-value、t-test 两词：其中文标准写法（p值、t检验）需要拉丁字母，而 zh 字段只收汉字。生成器只取纯字母词头，不会再产出它们。
+p-value and t-test were withdrawn on 2026-12-20 under the owner's 2026-12-14 decision: their standard
+Chinese spelling (p值, t检验) needs Latin letters, which a zh field does not hold. The generator only
+takes all-letter headwords, so it cannot bring them back.
+
 | 用途 | 来源 | 授权 |
 |---|---|---|
 | 生成条目的词头与选词 Generated headwords and selection | [Open English WordNet 2024](https://en-word.net/) · [wordfreq 3.x](https://github.com/rspeer/wordfreq) | CC BY 4.0 · Apache-2.0 |
