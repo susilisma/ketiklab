@@ -569,6 +569,12 @@ html.dark{color-scheme:dark}.dark .language option,.dark .setting option,.dark .
 /* the mode row wraps, but its buttons and labels shrank first: at 320px in English the dictation
    pills overran their border by 5-7px and the Backspace note by 29-34px instead of wrapping */
 .mode-group>*{flex-shrink:0}
+/* ...and each group is one sideways-scrolling row (the phone block), so a row wider than the screen is cut at its edge: at 320px
+   in English the dictation row (label, four pills) ran to 361px and Random sat 57px past the 304px edge, and it was still 2px
+   short at 375px. Below 380px the pills keep 5px of side padding (11px elsewhere), the groups a 4px gap (7px) and the label no
+   letter-spacing (1px): DICTATION · Off · Hide all · Vowels · Random then ends at 301px, Dikte … Acak at 242px and 默写 … 随机 at
+   232px, so every pill is in view at 320px; only the trailing TAB hint still scrolls in, as it did. Wider screens are untouched */
+@media(max-width:379px){.mode-group{gap:4px}.mode-group>span{letter-spacing:0}.mode-row button{padding-left:5px;padding-right:5px}}
 
 /* reading titles were cut to one line at 1024-1439px where the library column is 240-300px wide,
    so three "Gurindam Pasal…" rows read the same; the title now wraps instead */
