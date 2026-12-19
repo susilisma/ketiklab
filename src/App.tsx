@@ -3199,7 +3199,10 @@ export default function Home() {
     autoSpokenWord.current = null;
     setSpeakingWord(null);
     writeLangs(uiLang, nextLanguage, defByLearn);
-    setTimeout(() => input.current?.focus(), 30);
+    // the box's onFocus starts the clock, so an unconditional focus here turned a pick on an idle
+    // card into a session (focus mode, 暂停, the timer running) nobody had begun: only a running
+    // card gets its box back (the header select is a leftForControl, so the clock kept going)
+    refocusBox();
   }
   // def is null when the meaning row was left on its pre-selection: nothing is stored for
   // it, so the meaning keeps following the interface language instead of freezing today's
