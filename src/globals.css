@@ -575,6 +575,16 @@ html.dark{color-scheme:dark}.dark .language option,.dark .setting option,.dark .
    letter-spacing (1px): DICTATION · Off · Hide all · Vowels · Random then ends at 301px, Dikte … Acak at 242px and 默写 … 随机 at
    232px, so every pill is in view at 320px; only the trailing TAB hint still scrolls in, as it did. Wider screens are untouched */
 @media(max-width:379px){.mode-group{gap:4px}.mode-group>span{letter-spacing:0}.mode-row button{padding-left:5px;padding-right:5px}}
+/* learning Chinese, the third dictation pill is a two- or three-word label (First hanzi, Sisakan hanzi pertama) that the
+   row above could not hold: at 320px the English row ran to 349px and the Indonesian to 339px against the group's 304px edge,
+   and at 390px (11px padding) to 408 and 402 against 374, so Random / Acak sat outside the scroller. Wrapping the whole group
+   to a second row would push the 输入法 box 44px further under the bottom bar at 320x568, so instead only this pill may give
+   up width when the row is short of it: its label then breaks before its last word (First / hanzi, Sisakan hanzi / pertama)
+   onto two 14px lines inside the same 40px pill (5px+28px+5px plus borders), the row stays one 40px line and the card does
+   not move. The two halves are nowrap spans, so the pill's min-content is the two-line width and the TAB hint (which scrolls
+   in, as designed) cannot squeeze it to three lines (54px) or eat the padding of 留首字, which is one span and never wraps.
+   A row that fits (tablets, desktop, most phone widths with dictation off) never shrinks it, so it stays one line there */
+@media(max-width:640px){.mode-row button.two-line{flex-shrink:1;min-width:min-content;white-space:normal;line-height:14px}.mode-row button.two-line>span{white-space:nowrap}}
 
 /* reading titles were cut to one line at 1024-1439px where the library column is 240-300px wide,
    so three "Gurindam Pasal…" rows read the same; the title now wraps instead */
