@@ -924,7 +924,12 @@ export default function Home() {
       // behind it (start, continue or skip it)
       if (view !== "learn" || showLangSetup || chapterListOpen) return;
       const el = document.activeElement as HTMLElement | null;
-      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable)) return;
+      // the header's language select keeps the focus a pick left on it, and since the pick no longer
+      // refocuses an idle card (it starts no clock), a letter went to the select's type-ahead and
+      // switched the language again ("e" → English) where the veil promised "press any key to start".
+      // A printable key there goes on to the card as on the page body; arrows still pick a language
+      const langPick = !!el && el.tagName === "SELECT" && !!el.closest("label.language") && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
+      if (el && !langPick && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable)) return;
       // SPACE on a keyboard-focused button is that button's activation (下一章, 暂停, ★, a
       // ladder pill): swallowed here it did nothing, and ENTER was the only way to press it
       if (e.key === " " && el && el !== document.body && el.closest("button, a, [role=button]") && !keyByPointer.current) return;
