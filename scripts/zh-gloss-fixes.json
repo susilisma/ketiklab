@@ -3153,7 +3153,8 @@
   "trans": [
    "public image",
    "image"
-  ]
+  ],
+  "def": "how a person or organization is seen by the public"
  },
  "发动": {
   "idtrans": [
@@ -5443,7 +5444,8 @@
   "trans": [
    "withdraw",
    "extract"
-  ]
+  ],
+  "def": "take out or withdraw, such as money from an account"
  },
  "故障": {
   "idtrans": [
@@ -13297,6 +13299,11 @@
    "menyayangi",
    "menghargai",
    "mencintai"
+  ],
+  "trans": [
+   "cherish",
+   "treasure",
+   "prize"
   ]
  },
  "红心": {
@@ -20023,6 +20030,11 @@
    "bersumpah",
    "berjanji",
    "berikrar"
+  ],
+  "trans": [
+   "swear",
+   "vow",
+   "pledge"
   ]
  },
  "余地": {
@@ -20565,7 +20577,7 @@
   ]
  },
  "建筑": {
-  "def": "a structure with walls and a roof"
+  "def": "the art and practice of designing and constructing buildings"
  },
  "数据": {
   "def": "facts and figures collected for analysis"
@@ -22587,7 +22599,8 @@
   "trans": [
    "moral character",
    "quality"
-  ]
+  ],
+  "def": "a person's moral nature and character"
  },
  "大臣": {
   "idtrans": [
@@ -25328,8 +25341,11 @@
  "奖品": {
   "idtrans": [
    "hadiah lomba",
-   "hadiah",
-   "piala"
+   "hadiah"
+  ],
+  "trans": [
+   "prize",
+   "award"
   ]
  },
  "寄生": {
@@ -25517,6 +25533,11 @@
   "idtrans": [
    "mengejar",
    "merayu"
+  ],
+  "trans": [
+   "pursue",
+   "seek",
+   "woo"
   ]
  },
  "套利": {
