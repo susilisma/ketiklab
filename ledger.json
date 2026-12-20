@@ -11014,10 +11014,10 @@
    "fingerprint": "dictation-random-clipped-320-en",
    "title": "英文界面 320 宽听写行「Random」在横向滚动条中半露",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-19 复核仍复现；本轮未修（上限与优先级）。12-14 主人授权自定",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "3c5897e+8cfa86c",
+   "reason": "12-21 复核：非中文已由 3c5897e 修好，中文输入法档由 8cfa86c 修好",
+   "date": "2026-12-21"
   },
   {
    "fingerprint": "backend-frozen-2026-12-14",
@@ -11780,19 +11780,19 @@
    "fingerprint": "dictation-row-ime-rung-keep-first-hanzi-clipped-320",
    "title": "中文学习 打拼音 档，英/印界面 320 宽 Keep first hanzi / Sisakan hanzi pertama 一行仍超出 288px；需加行或缩短文案",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-20",
-   "date": "2026-12-20"
+   "status": "fixed",
+   "commit": "8cfa86c",
+   "reason": "12-21 输入法档该胶囊在窄屏折成两行，行高与卡片位置不变；英文标签改为 First hanzi；320/375/390 均不再溢出",
+   "date": "2026-12-21"
   },
   {
    "fingerprint": "id-rename-fav-off-tombstones-not-renamed",
    "title": "ketiklab-fav-off 墓碑不随 id 改名迁移：另一设备仍有星标时可能以 id:mi 复现一次（英语改名同样）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-20",
-   "date": "2026-12-20"
+   "status": "fixed",
+   "commit": "84f643e",
+   "reason": "12-21 墓碑随改名迁移（旧键保留供旧构建），test-merge 20/20，种子数据无头浏览器验证",
+   "date": "2026-12-21"
   },
   {
    "fingerprint": "en-toefl-split-leads-overlap-warning",
@@ -11811,6 +11811,33 @@
    "commit": "",
    "reason": "12-20",
    "date": "2026-12-20"
+  },
+  {
+   "fingerprint": "header-lang-pick-letter-switches-language",
+   "title": "页头选语言后焦点留在 select，下一个字母走 type-ahead 再次切换语言、卡片不开始（6ad6af6 回归）",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "923b818",
+   "reason": "12-21 审计发现并修复；无头浏览器 1280 复现与验证",
+   "date": "2026-12-21"
+  },
+  {
+   "fingerprint": "zh-core-def-wrong-sense-2026-12-21",
+   "title": "zh-core def 错义 4 行（形象/品质/提取/建筑）与 zh-plus 发誓/奖品/追求 首义",
+   "priority": "释义",
+   "status": "fixed",
+   "commit": "66e81b0",
+   "reason": "12-21 两读者一致",
+   "date": "2026-12-21"
+  },
+  {
+   "fingerprint": "en-core-id-0-400-2026-12-21",
+   "title": "en-core 0–400 行印尼列与错义 8 行（need/help/start/team/post/field/act/works）",
+   "priority": "释义",
+   "status": "fixed",
+   "commit": "5f4746d",
+   "reason": "12-21 两读者 + 两位第三读者；act 中文首义 行为/行动 两读者分歧，由维护任务取 行为",
+   "date": "2026-12-21"
   }
  ]
 }
