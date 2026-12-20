@@ -2144,7 +2144,12 @@
     "perbuatan",
     "undang-undang"
    ],
-   "def": "something done; a law"
+   "def": "something done; a law",
+   "trans": [
+    "行为",
+    "行动",
+    "法令"
+   ]
   },
   "bedroom": {
    "idtrans": [
@@ -5185,7 +5190,12 @@
     "karya",
     "pabrik"
    ],
-   "def": "third-person form of work; creative products"
+   "def": "third-person form of work; creative products",
+   "trans": [
+    "工作",
+    "作品",
+    "工厂"
+   ]
   },
   "cancer": {
    "idtrans": [
@@ -8557,8 +8567,8 @@
   },
   "field": {
    "idtrans": [
-    "lapangan",
     "ladang",
+    "lapangan",
     "bidang"
    ]
   },
@@ -15993,9 +16003,9 @@
    ],
    "def": "to require; something that is required",
    "idtrans": [
-    "kebutuhan",
-    "keperluan",
-    "keharusan"
+    "membutuhkan",
+    "perlu",
+    "kebutuhan"
    ]
   },
   "down": {
@@ -17197,7 +17207,11 @@
     "邮件",
     "岗位"
    ],
-   "def": "a message published online"
+   "def": "a message published online",
+   "idtrans": [
+    "unggahan",
+    "kiriman"
+   ]
   },
   "room": {
    "trans": [
@@ -18429,6 +18443,32 @@
     "调味汁",
     "沙司"
    ]
+  },
+  "help": {
+   "idtrans": [
+    "membantu",
+    "menolong",
+    "bantuan"
+   ],
+   "def": "to make it easier for someone to do something; assistance"
+  },
+  "team": {
+   "idtrans": [
+    "tim",
+    "regu"
+   ]
+  },
+  "start": {
+   "trans": [
+    "开始",
+    "开端"
+   ],
+   "idtrans": [
+    "mulai",
+    "memulai",
+    "awal"
+   ],
+   "def": "to begin; the beginning of something"
   }
  },
  "en-plus": {
