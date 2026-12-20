@@ -225,6 +225,27 @@ await test("noteUnstarred / noteStarred write and clear this device's tombstone"
   localStorage.clear();
 });
 
+await test("renameFavOffs: a moved star's tombstone follows it, the old id kept for older builds", () => {
+  const moves = new Map([["id:mie", "id:mi"], ["en:trio:although so", "en:trio:even so"]]);
+  const v = JSON.stringify({ "id:mie": now - DAY, "en:trio:although so": now - 2 * DAY, "en:apple": now - DAY });
+  const out = JSON.parse(cloud.renameFavOffs(v, moves, now));
+  assert.deepEqual(out, { "en:apple": now - DAY, "en:trio:although so": now - 2 * DAY, "en:trio:even so": now - 2 * DAY, "id:mi": now - DAY, "id:mie": now - DAY });
+  // the later time wins where both are, and a second pass changes nothing
+  assert.equal(JSON.parse(cloud.renameFavOffs(JSON.stringify({ "id:mie": now - 2 * DAY, "id:mi": now - DAY }), moves, now))["id:mi"], now - DAY);
+  const again = cloud.renameFavOffs(JSON.stringify(out), moves, now);
+  assert.deepEqual(JSON.parse(again), out);
+  assert.equal(cloud.renameFavOffs(undefined, moves, now), undefined);
+  const none = JSON.stringify({ "en:apple": now - DAY });
+  assert.equal(cloud.renameFavOffs(none, moves, now), none);
+  // the point of it: another device's star, moved to the new key by the normaliser, is removed by
+  // the merge; with the tombstone left under id:mie it came back
+  const row = blob({ "ketiklab-fav": [star("id", "mi")] });
+  assert.deepEqual(favs(mergeProgress(row, blob({ "ketiklab-fav": [], [FAV_OFF_KEY]: JSON.parse(v) }))), ["id:mi"]);
+  assert.deepEqual(favs(mergeProgress(row, blob({ "ketiklab-fav": [], [FAV_OFF_KEY]: out }))), []);
+  // and an older build still holding the star as id:mie loses it too
+  assert.deepEqual(favs(mergeProgress(blob({ "ketiklab-fav": [star("id", "mie")] }), blob({ "ketiklab-fav": [], [FAV_OFF_KEY]: out }))), []);
+});
+
 // ---- 重置进度 while signed in: the reset epoch ----
 const old = blob({ "ketiklab-state": state(120, 150, ["en:a", "en:b"]), "ketiklab-days": { "2026-12-01": 40, "2026-12-02": 30 }, "ketiklab-chapters": { "trio:all": 7 }, "ketiklab-fav": [star("en", "kept")], "ketiklab-loop": "3" });
 const R = String(now - 60000);

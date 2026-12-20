@@ -3,7 +3,7 @@ import type { Lang, MeaningLang, Word, WordCategory, ReadingPiece, DictEntry, Di
 import { recordReview, getStats, getDueKeys, deleteRecords, renameRecords, resetAll, getAllRecords, restoreRecords, REVIEW_CAP, dayBoundary, endOfToday, type SrsStats, type ReviewRecord } from "./srs";
 import { keyClick, errorBeep, successChime, setSoundProfile, initSoundPref, type SoundProfile } from "./sounds";
 import { Account } from "./Account";
-import { EPOCH_KEY, FAV_OFF_KEY, mergeProgress, noteStarred, noteUnstarred, onAccountWanted, resetCloudProgress, syncedAccount, sessionEnded, onSessionEnded, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
+import { EPOCH_KEY, FAV_OFF_KEY, favOffs, renameFavOffs, mergeProgress, noteStarred, noteUnstarred, onAccountWanted, resetCloudProgress, syncedAccount, sessionEnded, onSessionEnded, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
 import { ZhSteps, ZH_STEPS, dropPinyinCarry, keepOffline, keptPinyinLetters, leftForControl, pinyinCarry, pinyinNext, resumeFocus, uncontrolled, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
 // first Chinese senses that were re-glossed since topic words were keyed by the hanzi typed
 // (old sense → English headword): a hanzi-era row like zh:直走 names no current word, and
@@ -1862,12 +1862,15 @@ export default function Home() {
       const state = st && typeof st === "object" && !Array.isArray(st) ? st as Record<string, unknown> : null;
       const stored = state ? mistakesOf(state) : [];
       const favs = cleanFavorites(parse(blob["ketiklab-fav"]) ?? []);
-      const held = new Set<string>([...stored, ...favs.filter(f => !f.dict || (f.lang === "id" && ID_RENAMES[f.key])).map(f => `${f.lang}:${f.key}`)]);
+      // ...and the tombstones (cloud.ts FAV_OFF_KEY): a star that moved with its tombstone left behind came back
+      const held = new Set<string>([...stored, ...favs.filter(f => !f.dict || (f.lang === "id" && ID_RENAMES[f.key])).map(f => `${f.lang}:${f.key}`), ...favOffs(blob[FAV_OFF_KEY]).keys()]);
       const { moves, keyed } = await planKeyMoves(held);
       if (!moves.size) return blob;
       const out = { ...blob };
       if (state) out["ketiklab-state"] = JSON.stringify({ ...state, mistakes: Array.from(new Set(stored.map(k => keyed.get(k) || k))) });
       if (typeof blob["ketiklab-fav"] === "string") out["ketiklab-fav"] = JSON.stringify(renameFavs(favs, moves, keyed));
+      const offs = renameFavOffs(blob[FAV_OFF_KEY], keyed);
+      if (offs !== undefined) out[FAV_OFF_KEY] = offs;
       return out;
     });
     return () => setProgressNormalizer(null);
@@ -1893,7 +1896,7 @@ export default function Home() {
         // so the card showed ☆ for a starred word and ★ added it a second time
         const records = await getAllRecords().catch((): null => null);
         if (!alive) return;
-        const held = new Set<string>([...(records || []).map(r => r.en), ...stored, ...favs.filter(f => !f.dict || (f.lang === "id" && ID_RENAMES[f.key])).map(f => `${f.lang}:${f.key}`)]);
+        const held = new Set<string>([...(records || []).map(r => r.en), ...stored, ...favs.filter(f => !f.dict || (f.lang === "id" && ID_RENAMES[f.key])).map(f => `${f.lang}:${f.key}`), ...favOffs(JSON.stringify(read(FAV_OFF_KEY, {}))).keys()]);
         const { moves, keyed, unsafe, stale } = await planKeyMoves(held);
         // nothing of the old shape here: leave the flag unset so a later import still migrates
         if (!moves.size) return;
@@ -1909,6 +1912,10 @@ export default function Home() {
         // outlive the lists it describes, so both land before it and a refusal throws
         localStorage.setItem("ketiklab-state", JSON.stringify({ ...state, mistakes: nextMistakes }));
         localStorage.setItem("ketiklab-fav", JSON.stringify(nextFavs));
+        // the un-favourite tombstones follow their stars, by the moves a bare key gets (a tombstone does not
+        // say which list its star came from, so "id:air" stays when a dictionary holds air, as a 错词本 key does)
+        const nextOffs = renameFavOffs(localStorage.getItem(FAV_OFF_KEY), keyed);
+        if (nextOffs !== undefined) localStorage.setItem(FAV_OFF_KEY, nextOffs);
         if (!unsafe.size && !stale && records) localStorage.setItem("ketiklab-keys", KEYS_FLAG);
         setMistakes(nextMistakes);
         setFavorites(nextFavs);

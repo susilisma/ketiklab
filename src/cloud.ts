@@ -851,6 +851,19 @@ export function noteUnstarred(stars: { lang: string; key: string; at?: number }[
   for (const f of stars) { const id = favId(f); off.set(id, Math.max(now, starredAt(f) + 1, off.get(id) ?? 0)); }
   writeOffs(off);
 }
+/** The tombstones of one copy after the key migration (App.tsx) moved the keys `moves` names
+ *  (old lang:key → new): each moved one is tombstoned under its new key as well, at the later of
+ *  the two times. The star moved, so a tombstone left only under the old key suppressed nothing and
+ *  the removed star came back from another device under the new key. The old id stays too: a device
+ *  of an older build still holds the star under that key, and only that tombstone removes it there
+ *  (it ages out with the rest). The stored text unchanged when nothing moved, undefined for no value. */
+export function renameFavOffs(v: unknown, moves: Map<string, string>, now = Date.now()): string | undefined {
+  if (typeof v !== "string") return undefined;
+  const off = favOffs(v, now);
+  let changed = false;
+  for (const [id, t] of [...off]) { const to = moves.get(id); if (to && to !== id && (off.get(to) ?? 0) < t) { off.set(to, t); changed = true; } }
+  return changed ? favOffText(off) : v;
+}
 
 export function mergeProgress(base: ProgressBlob, over: ProgressBlob): ProgressBlob {
   const out: ProgressBlob = {};
