@@ -3609,8 +3609,9 @@ export default function Home() {
   // then wrote over the real position
   function exitReview() {
     // the saved dictionary whose file arrived during the review opens now (the [sourceKey] effect then
-    // places its own chapter and word); a language picked meanwhile leaves it, as at a word boundary
-    if (lateDict.current) { const open = lateDict.current; lateDict.current = null; open(); }
+    // places its own chapter and word); a language picked meanwhile leaves it, as at a word boundary.
+    // Opened, it is another list, and a 默写本章 dictation ends as it does for a list picked in the library
+    if (lateDict.current) { const open = lateDict.current; lateDict.current = null; if (open()) endChapterDictation(); }
     setReviewKeys(null); setReviewDueTotal(0);
     let ch = savedChapter(sourceKey);
     // the finish card the review was started over comes back, with its tally, when the list, the
@@ -3630,6 +3631,10 @@ export default function Home() {
     // ...or shrank (the word itself unstarred in the review): the chapter's last word, not a wrap-round
     const n = activeItems.slice(ch * 20, ch * 20 + 20).length;
     if (n && pos >= n) pos = n - 1;
+    // a 默写本章 dictation comes back with its chapter (练习错词 over the chapter's card), as setChapterTo keeps it.
+    // The chapter is read from storage, which another tab may have moved on meanwhile: other words, 关
+    const scope = dictationScope.current;
+    if (scope && (scope.chapter !== ch || scope.key !== sourceKey || scope.lang !== lang)) endChapterDictation();
     setChapter(ch);
     // a review started half-way through the chapter (开始复习 from the 错词本): the chapter's tally,
     // saved with its position, comes back with the word, as after a reload
