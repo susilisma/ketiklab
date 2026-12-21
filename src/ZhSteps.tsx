@@ -347,7 +347,8 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
     const on = (e: KeyboardEvent) => {
       if (e.key === "Tab") return;
       if (e.key !== " " && e.key !== "Enter") return;
-      // Ctrl/Cmd+Space is the replay, not the pass (see the pinyin box below)
+      // Ctrl/Cmd+Space is the replay, not the pass (see the pinyin box below); CTRL+J, the other replay key, never
+      // reaches the pass (only SPACE and ENTER do) and is read by the App's window handler
       if (e.key === " " && (e.ctrlKey || e.metaKey) && !e.repeat) { e.preventDefault(); onSpeak(); return; }
       if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
       const t = e.target instanceof HTMLElement ? e.target : null;
@@ -531,9 +532,13 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
         // a Chinese input method on had the ENTER that committed a candidate skip the word with a
         // lapse, and TAB reveal the answer and count a miss
         if (e.nativeEvent.isComposing || e.key === "Process" || e.keyCode === 229) return;
-        // Ctrl/Cmd+Space replays the word, as in the App's box: a read the learner asked for, so autoSpeak
-        // does not gate it. With auto-play off these rungs had no keyboard way to hear the word
+        // Ctrl/Cmd+Space and CTRL+J (⌃J, ⌘J) replay the word, as in the App's box: a read the learner asked for, so
+        // autoSpeak does not gate it. With auto-play off these rungs had no keyboard way to hear the word. The input
+        // method takes Ctrl+Space on Windows and ⌃Space / ⌘Space on a Mac; none binds Ctrl+J, which the browser's
+        // Downloads does, so it is always taken here, and a held key's repeats read nothing (the App's window
+        // handler sees it prevented and leaves it)
         if (e.key === " " && (e.ctrlKey || e.metaKey)) { e.preventDefault(); onSpeak(); return; }
+        if (e.code === "KeyJ" && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && !e.nativeEvent.defaultPrevented) { e.preventDefault(); if (!e.repeat) onSpeak(); return; }
         // Shift+TAB and Escape leave the box, so the page stays reachable by keyboard
         // TAB only shows the answer, as it does in the App's box at 输入法 and on Latin words: a peek is
         // never scored. It used to count as a miss here — an SRS lapse, a 错词本 entry and the word
