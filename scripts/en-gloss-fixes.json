@@ -5010,7 +5010,8 @@
     "menghemat",
     "menyelamatkan",
     "menyimpan"
-   ]
+   ],
+   "def": "to keep from spending or wasting; to rescue from danger"
   },
   "smile": {
    "trans": [
@@ -5484,7 +5485,8 @@
   "card": {
    "idtrans": [
     "kartu"
-   ]
+   ],
+   "def": "a small flat piece of stiff paper or plastic, e.g. for identification, greetings or games"
   },
   "emergency": {
    "idtrans": [
@@ -7402,9 +7404,15 @@
   },
   "worth": {
    "idtrans": [
+    "sepadan",
+    "bernilai",
     "nilai"
    ],
-   "def": "value; deserving of something"
+   "def": "deserving of; having a value of",
+   "trans": [
+    "值得",
+    "价值"
+   ]
   },
   "place": {
    "idtrans": [
@@ -8926,7 +8934,8 @@
     "barang",
     "benda",
     "bahan"
-   ]
+   ],
+   "def": "things, objects or material in general"
   },
   "fall": {
    "idtrans": [
@@ -9037,6 +9046,11 @@
   "attention": {
    "idtrans": [
     "perhatian"
+   ],
+   "trans": [
+    "注意",
+    "注意力",
+    "关注"
    ]
   },
   "character": {
@@ -9062,6 +9076,11 @@
    "idtrans": [
     "membenci",
     "benci"
+   ],
+   "trans": [
+    "恨",
+    "讨厌",
+    "憎恨"
    ]
   },
   "led": {
@@ -9083,6 +9102,11 @@
     "harta",
     "milik",
     "sifat"
+   ],
+   "trans": [
+    "财产",
+    "地产",
+    "所有物"
    ]
   },
   "amazing": {
@@ -9152,8 +9176,9 @@
   },
   "damn": {
    "idtrans": [
-    "mengutuk",
-    "terkutuk"
+    "sialan",
+    "terkutuk",
+    "mengutuk"
    ],
    "trans": [
     "该死",
@@ -9347,6 +9372,11 @@
     "aman",
     "selamat",
     "brankas"
+   ],
+   "trans": [
+    "安全",
+    "可靠",
+    "保险"
    ]
   },
   "goal": {
@@ -9394,7 +9424,12 @@
     "nilai",
     "menandai"
    ],
-   "def": "a sign or spot; a score"
+   "def": "a sign or spot; a score",
+   "trans": [
+    "记号",
+    "标记",
+    "分数"
+   ]
   },
   "offer": {
    "idtrans": [
@@ -9402,7 +9437,12 @@
     "menawarkan",
     "penawaran"
    ],
-   "def": "a proposal to give or do something"
+   "def": "a proposal to give or do something",
+   "trans": [
+    "提议",
+    "出价",
+    "提供"
+   ]
   },
   "truth": {
    "idtrans": [
@@ -9452,7 +9492,11 @@
     "melihat",
     "penglihatan"
    ],
-   "def": "present participle of see"
+   "def": "present participle of see",
+   "trans": [
+    "看",
+    "看见"
+   ]
   },
   "wrote": {
    "idtrans": [
@@ -9760,6 +9804,11 @@
    "idtrans": [
     "penjualan",
     "obral"
+   ],
+   "trans": [
+    "销售",
+    "出售",
+    "减价"
    ]
   },
   "welcome": {
@@ -9816,6 +9865,11 @@
     "setuju",
     "menyetujui",
     "sepakat"
+   ],
+   "trans": [
+    "同意",
+    "赞同",
+    "一致"
    ]
   },
   "episode": {
@@ -10426,6 +10480,12 @@
     "mengagumkan",
     "hebat",
     "luar biasa"
+   ],
+   "def": "extremely good; inspiring admiration",
+   "trans": [
+    "极好",
+    "了不起",
+    "令人惊叹"
    ]
   },
   "band": {
@@ -16544,6 +16604,11 @@
     "distrik",
     "daerah",
     "wilayah"
+   ],
+   "trans": [
+    "地区",
+    "区",
+    "行政区"
    ]
   },
   "visit": {
@@ -16933,6 +16998,11 @@
     "pertarungan",
     "perkelahian",
     "pertempuran"
+   ],
+   "trans": [
+    "战斗",
+    "争斗",
+    "打架"
    ]
   },
   "multiple": {
@@ -18469,6 +18539,19 @@
     "awal"
    ],
    "def": "to begin; the beginning of something"
+  },
+  "wonder": {
+   "def": "to want to know; to be curious about",
+   "idtrans": [
+    "bertanya-tanya",
+    "heran",
+    "keajaiban"
+   ],
+   "trans": [
+    "想知道",
+    "好奇",
+    "奇迹"
+   ]
   }
  },
  "en-plus": {
