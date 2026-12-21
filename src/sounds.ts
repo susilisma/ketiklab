@@ -1,6 +1,8 @@
 // Synthesized typing feedback sounds (WebAudio) — no audio assets needed.
-// Four selectable key-sound profiles plus a shared error/success cue.
-export type SoundProfile = "soft" | "crisp" | "typewriter" | "off";
+// Three selectable key-sound profiles plus a shared error/success cue; "cues" keeps the
+// cue (the wrong-key buzz, the finished-word chime) without a click per key, "off" is silent.
+export type SoundProfile = "soft" | "crisp" | "typewriter" | "cues" | "off";
+const PROFILES: readonly string[] = ["soft", "crisp", "typewriter", "cues", "off"];
 
 let ctx: AudioContext | null = null;
 let enabled = true;
@@ -17,8 +19,10 @@ export function setSoundProfile(p: SoundProfile) {
 }
 export function initSoundPref(): { enabled: boolean; profile: SoundProfile } {
   try {
-    const p = localStorage.getItem("ketiklab-sound-profile") as SoundProfile | null;
-    if (p) profile = p;
+    // only a value this build knows: one a newer build left after a rollback (or a hand-edited backup) was
+    // taken as it was, and the select then showed an option that does not exist. Anything else is soft
+    const p = localStorage.getItem("ketiklab-sound-profile");
+    profile = p !== null && PROFILES.includes(p) ? p as SoundProfile : "soft";
     const legacy = localStorage.getItem("ketiklab-sound");
     enabled = profile !== "off" && legacy !== "0";
   } catch { /* ignore */ }
@@ -67,6 +71,8 @@ function noiseBurst(dur: number, gain: number) {
 
 /** per-correct-keystroke click, styled by the chosen profile */
 export function keyClick() {
+  // 仅提示音: no click on an accepted key (a phone keyboard clicks or buzzes already); the cues below stay
+  if (profile === "cues") return;
   if (profile === "crisp") { tone(3200, 0.025, "square", 0.05); tone(1600, 0.02, "sine", 0.04); }
   else if (profile === "typewriter") { noiseBurst(0.03, 0.14); tone(220, 0.025, "square", 0.05); }
   else { tone(2400, 0.03, "triangle", 0.06); tone(180, 0.03, "square", 0.05); } // soft

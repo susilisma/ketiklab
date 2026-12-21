@@ -366,6 +366,9 @@ function dictGlosses(d: DictInfo, e: DictEntry): Partial<Record<Lang, string>> {
 function wordValue(word: Word, language: Lang) {
   return language === "zh" ? word.zh.split("；")[0] : word[language];
 }
+// "full (after eating)": the gloss in brackets after an English or Indonesian topic word tells the library
+// entries apart, but it is not part of what is typed or read aloud (trioItem moves it next to the pronunciation)
+const TRAILING_GLOSS = /\s*\(([^)]*)\)\s*$/;
 const trioGlosses = (w: Word, lg: Lang) => cleanGlosses({ zh: w.zh, id: w.id, en: w.en }, lg);
 
 // The language name that opens every stored pronunciation line ("普通话 · nǐ hǎo",
@@ -397,6 +400,8 @@ type DailyGoal = 10 | 20 | 40;
 // 字号 on the settings page: the factor each stored size draws the practice card's text at
 type FontSize = "s" | "m" | "l";
 const FONT_SCALE: Record<FontSize, number> = { s: 0.85, m: 1, l: 1.2 };
+// 语速 on the settings page: the rate speak() reads every word and reading at (0.8, the rate all had before, is the default)
+type SpeechRate = 0.6 | 0.8 | 1;
 // the smallest a word too long for the card is drawn, against its base size (see fitScale)
 const MIN_FIT_SCALE = 0.6;
 const CATEGORIES: WordFilter[] = ["all", "daily", "business", "indonesia", "study"];
@@ -407,7 +412,7 @@ const LIB_CHUNK = 120;
 // a hand-made "backup" would otherwise sign the importer into someone else's account.
 // Nor the account's reset mark (EPOCH_KEY): an old file's mark put back on the device made what it
 // imported "from before the reset", and the next sync dropped it.
-const BACKUP_KEYS = new Set([...SYNCED_KEYS.filter(k => k !== EPOCH_KEY), "ketiklab-category", "ketiklab-zh-step", "ketiklab-dark", "ketiklab-sound", "ketiklab-sound-profile", "ketiklab-font-scale", "ketiklab-autospeak", "ketiklab-goal"]);
+const BACKUP_KEYS = new Set([...SYNCED_KEYS.filter(k => k !== EPOCH_KEY), "ketiklab-category", "ketiklab-zh-step", "ketiklab-dark", "ketiklab-sound", "ketiklab-sound-profile", "ketiklab-font-scale", "ketiklab-autospeak", "ketiklab-goal", "ketiklab-speech-rate"]);
 // the backup's progress keys, merged into this device's on import rather than written over it
 const IMPORT_MERGED = ["ketiklab-state", "ketiklab-days", "ketiklab-fav", FAV_OFF_KEY];
 
@@ -445,6 +450,11 @@ function buildLadder(all: Word[], zhMap: Record<string, string>, lang: Lang, ste
 // 输入法, so "第 3 章" is not the same 20 words in both.
 // the reader's texts and a keyboard: ’ ‘ ʼ → ', “ ” → ", – — → -
 const foldTypography = (s: string) => s.replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, "-");
+// an input method in its full-width mode types ｓａｉｄ for said and U+3000 for a space: on an English or
+// Indonesian word that is the learner's own typing, folded to ASCII (FF01–FF5E less 0xFEE0) before it is graded
+const foldWidth = (s: string) => s.replace(/[\uFF01-\uFF5E]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\u3000/g, " ");
+// what is left after that fold that only an input method writes: CJK punctuation, kana, hanzi, hangul
+const IME_TEXT = /[\u3001-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/;
 // the reader's lines also carry a poet's accent (sunnèd, wreathèd) that no US or Indonesian
 // keyboard types: the grave is folded away on both sides, one precomposed letter to one plain
 // letter, so the letter colouring stays aligned. Headwords have no accents and keep foldTypography.
@@ -627,9 +637,15 @@ export default function Home() {
   const [fontSize, setFontSize] = useState<FontSize>(() => { try { const v = localStorage.getItem("ketiklab-font-scale"); return v === "s" || v === "l" ? v : "m"; } catch { return "m"; } });
   const fontScale = FONT_SCALE[fontSize];
   // 自动朗读: each word is read aloud as it comes up (the next one after a pass, the first letter of
-  // one not yet read, a pass on the Chinese ladder). Off, only the learner's own ▶, CTRL+SPACE, a tap
-  // on the pinyin, the held-speech TAB, 测试发音 and the reader's ▶ speak. "0" when off, no key when on
+  // one not yet read, a pass on the Chinese ladder). Off, only the learner's own ▶, CTRL+J (or Ctrl/Cmd+Space),
+  // a tap on the pinyin, the held-speech TAB, 测试发音 and the reader's ▶ speak. "0" when off, no key when on
   const [autoSpeak, setAutoSpeak] = useState(() => { try { return localStorage.getItem("ketiklab-autospeak") !== "0"; } catch { return true; } });
+  // 语速: every read-aloud goes through speak(), which reads the rate from the ref (a speak() held by a listener
+  // from an earlier render, or the sample pickSpeechRate plays before the next render, still gets the choice in
+  // force). 0.8 is no key at all, "0.6" or "1" otherwise, and anything else reads as 0.8; this device's choice
+  // (speech engines differ per device), kept in a backup but not synced, and put back to 0.8 by 重置进度
+  const [speechRate, setSpeechRate] = useState<SpeechRate>(() => { try { const v = localStorage.getItem("ketiklab-speech-rate"); return v === "0.6" ? 0.6 : v === "1" ? 1 : 0.8; } catch { return 0.8; } });
+  const speechRateRef = useRef(speechRate);
   // 每日目标: the words a day the sidebar bar, the plan's ring and week and the finish card count
   // towards. The streak is not this: it stays a run of days with at least one word. Stored as "10" or
   // "40", the 20 everyone had before as no key at all; a backup carries it, sync does not
@@ -732,6 +748,8 @@ export default function Home() {
   const input = useRef<HTMLInputElement>(null);
   // the window key handler is bound once per view; it reaches the current skipWord through this
   const skipRef = useRef<() => void>(() => {});
+  // ...and CTRL+J's replay of the current word (nothing on the finish card) the same way
+  const replayRef = useRef<() => void>(() => {});
   // the window key handler is bound once per view, so it reads these through refs
   const runningRef = useRef(false);
   // the box a control press left behind, focused again once the press is done (20 ms, after the click
@@ -782,9 +800,16 @@ export default function Home() {
   const sourceReq = useRef(0);
   const isComposing = useRef(false);
   // Latin letters reaching the 输入法 box outside a composition (no Chinese input method on):
-  // they were dropped in silence and the learner typed on into nothing — a short notice instead
-  const [imeHint, setImeHint] = useState(false);
+  // they were dropped in silence and the learner typed on into nothing — a short notice instead ("zh").
+  // "latin" is the other way round: an input method left on over an English or Indonesian word held the
+  // letters (nothing reached the card) and its hanzi were dropped in silence, or, committed with letters
+  // (了ai), graded as a miss. Its text never counts now, and the notice stays until a letter is graded
+  // there or the word changes (no timer: switching the keyboard takes a moment)
+  const [imeHint, setImeHint] = useState<false | "zh" | "latin">(false);
   const imeHintTimer = useRef(0);
+  // ...and the same notice for an input method's text carried out of the done window onto the next word: set by
+  // the carry effect for the commit it runs in, read by the [index] effect that runs after it in that commit
+  const imeCarried = useRef(false);
   // what the box holds, for the window-level key handler that has no render to read it from
   const typedRef = useRef("");
   // The IME box is uncontrolled and is only synced to `typed` between compositions.
@@ -851,7 +876,9 @@ export default function Home() {
   // strict-mode flash timers so neither can act on the word that replaced it, and
   // start its repetitions, reveal and slip count from zero — the [index] effect
   // does the same but only fires when the index actually changes
-  const resetWordRun = () => { autoAdvance.current++; finishing.current = false; carry.current = ""; dropPinyinCarry(); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; cancelFlash(); setLoopIx(0); setReveal(false); setMeaningPeek(false); setWrongCountWord(0); if (nextPos.current !== null) { nextPos.current = null; setJudged(n => n + 1); } };
+  // ...and an input-method notice is about the word it came up on: left up, the 输入法 one told the English
+  // word an ENTER skip brought in to switch to a Chinese input method
+  const resetWordRun = () => { autoAdvance.current++; finishing.current = false; carry.current = ""; dropPinyinCarry(); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; cancelFlash(); setLoopIx(0); setReveal(false); setMeaningPeek(false); setWrongCountWord(0); window.clearTimeout(imeHintTimer.current); setImeHint(false); if (nextPos.current !== null) { nextPos.current = null; setJudged(n => n + 1); } };
   // every path that starts a list from its first word: the chapter's tally, its finish
   // card and its clock start over too — choosing the list that is already open used to
   // reset the index alone, so the old finish card stayed up or the tally ran to 25 / 20
@@ -929,6 +956,18 @@ export default function Home() {
       // switched the language again ("e" → English) where the veil promised "press any key to start".
       // A printable key there goes on to the card as on the page body; arrows still pick a language
       const langPick = !!el && el.tagName === "SELECT" && !!el.closest("label.language") && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
+      // CTRL+J (⌃J; ⌘J too) replays the word, beside Ctrl/Cmd+Space, which the input method takes on our learners'
+      // machines (the Chinese IME's on/off key on Windows, ⌃Space and ⌘Space on a Mac) and the page then never
+      // sees. Chrome, Edge and Firefox open Downloads on Ctrl+J, so in the learn view it is always taken: the App box
+      // and the 打拼音 box take it themselves (it arrives here prevented: one reading per press), and everywhere
+      // else it is taken here — a focused select too, on 认读 and 选汉字, on a card paused behind its veil (without
+      // starting the clock). A held key's repeats read nothing, and the finish card reads nothing (replayRef)
+      if (e.code === "KeyJ" && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && !e.isComposing) {
+        if (e.defaultPrevented || (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable))) return;
+        e.preventDefault();
+        if (!e.repeat) replayRef.current();
+        return;
+      }
       if (el && !langPick && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable)) return;
       // SPACE on a keyboard-focused button is that button's activation (下一章, 暂停, ★, a
       // ladder pill): swallowed here it did nothing, and ENTER was the only way to press it
@@ -998,6 +1037,7 @@ export default function Home() {
   // the letters carried over from the previous word's done window are typed into the new word
   // as soon as it is up: the render that cleared the box is the one that put the new word in place
   useLayoutEffect(() => {
+    imeCarried.current = false;
     const c = carry.current;
     if (!c || finishing.current) return;
     carry.current = "";
@@ -1014,7 +1054,14 @@ export default function Home() {
     // a space typed between two words is the boundary, not the next word's first letter:
     // left in, it stopped the comparison at once and the whole carry was dropped, so the
     // letters that followed the window were graded as the start of the word and filed a lapse
-    const folded = foldTypography(c).replace(/^ +/, ""), want = targetWord.toLowerCase();
+    // (full-width letters folded as handleType folds them on an English or Indonesian word)
+    const folded = (practiceLang === "zh" ? foldTypography(c) : foldWidth(foldTypography(c))).replace(/^ +/, ""), want = targetWord.toLowerCase();
+    // hanzi an input method committed inside the done window (了 after said) are never graded on this English or
+    // Indonesian word, only the letters the carry starts with. They came from the learner's input method all the
+    // same, so the notice says so, as it does for a commit on the word itself, and stays up over those letters;
+    // imeCarried keeps the [index] effect, which runs after this one, from clearing it as the word before's
+    const imeCarry = practiceLang !== "zh" && IME_TEXT.test(folded);
+    if (imeCarry) { imeCarried.current = true; window.clearTimeout(imeHintTimer.current); setImeHint("latin"); }
     let n = 0;
     while (n < folded.length && n < want.length && folded[n].toLowerCase() === want[n]) n++;
     if (!n) return;
@@ -1025,6 +1072,7 @@ export default function Home() {
     // when that composition ends, and the carried letters are graded here from their own text
     if (!isComposing.current) input.current.value = folded.slice(0, n);
     handleType(folded.slice(0, n), true);
+    if (imeCarry) setImeHint("latin");
     // the carried letters completed this word outright (yes, no): what follows them was typed
     // for the word after, and dropping it graded that word's first letters as missing
     if (n === want.length && folded.length > n) carry.current = folded.slice(n);
@@ -1655,7 +1703,7 @@ export default function Home() {
   // forgot the slip already noted on it — the word then finished as a clean pass, the finish card
   // said 0 错 and the accuracy rose while the 错词本 and the SRS held its lapse
   const sameWordMoved = useRef(false);
-  useLayoutEffect(() => { if (sameWordMoved.current) { sameWordMoved.current = false; return; } setWrongCountWord(0); setReveal(false); setMeaningPeek(false); setLoopIx(0); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; slipOn.current = restoredSlip.current; restoredSlip.current = ""; }, [index]);
+  useLayoutEffect(() => { if (sameWordMoved.current) { sameWordMoved.current = false; return; } setWrongCountWord(0); setReveal(false); setMeaningPeek(false); setLoopIx(0); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; slipOn.current = restoredSlip.current; restoredSlip.current = ""; window.clearTimeout(imeHintTimer.current); setImeHint(imeCarried.current ? "latin" : false); }, [index]);
   useEffect(() => { try { localStorage.setItem("ketiklab-days", JSON.stringify(dayCounts)); } catch { /* ignore */ } }, [dayCounts]);
   // the class on <html> gives the body the dark background too (the rubber-band area
   // above and below the app on phones), and index.html sets it before the app mounts; the browser's bar follows
@@ -2129,11 +2177,11 @@ export default function Home() {
     const raw = wordValue(w, lg);
     // "full (after eating)": the gloss tells the library entries apart, but it is
     // not part of what gets typed — it moves next to the pronunciation instead
-    const gloss = lg === "zh" ? undefined : raw.match(/\s*\(([^)]*)\)\s*$/)?.[1];
+    const gloss = lg === "zh" ? undefined : raw.match(TRAILING_GLOSS)?.[1];
     const it: PracticeItem = {
       // its own namespace: a dictionary entry of the same spelling is a different word
       key: TRIO + w.en,
-      text: gloss ? raw.replace(/\s*\([^)]*\)\s*$/, "") : raw,
+      text: gloss ? raw.replace(TRAILING_GLOSS, "") : raw,
       sub: (lg === "zh" && zhToned(zhMap, wordValue(w, "zh"))
         ? `普通话 · ${zhToned(zhMap, wordValue(w, "zh"))}`
         : pronunciation(w, lg, uiLang)) + (gloss ? ` · (${gloss})` : ""),
@@ -2361,7 +2409,7 @@ export default function Home() {
   const peekButton = (label: React.ReactNode) => <button type="button" className="meaning-peek" onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); setMeaningPeek(true); }}>{label}</button>;
   const peekLabel = zhLadder ? TX("点一下查看释义", "Ketuk untuk melihat arti", "Tap to see the meaning", uiLang) : TX("按住 TAB 或点一下查看释义", "Tahan TAB atau ketuk untuk melihat arti", "Hold TAB or tap to see the meaning", uiLang);
   // Hide pronunciation in dictation: only under "hide all" on the steps that print a pronunciation
-  // line, and the word is not read aloud on its own either until CTRL+SPACE or TAB
+  // line, and the word is not read aloud on its own either until CTRL+J (or Ctrl/Cmd+Space) or TAB
   // a word on a zh rung is not under dictation, so its speech is never held; the rule is per
   // item because a mixed list (favourites) moves between languages from one word to the next
   const holdsSpeech = (it: PracticeItem) => hidePron && dictation === "all" && !onLadder(it);
@@ -2621,7 +2669,7 @@ export default function Home() {
     const createUtterance = () => {
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = voiceLang;
-      utterance.rate = .8;
+      utterance.rate = speechRateRef.current;
       // the voice of the exact locale first (zh-CN, en-US): the first voice of the bare language
       // could be zh-TW or en-GB on a device that ships both, and Mandarin then came out in a
       // Taiwanese voice and the American headword in a British one
@@ -2881,6 +2929,13 @@ export default function Home() {
     setFontSize(fs);
     try { if (fs === "m") localStorage.removeItem("ketiklab-font-scale"); else localStorage.setItem("ketiklab-font-scale", fs); } catch { /* ignore */ }
   }
+  // the ref first, so the sample read straight after is read at the new rate
+  function pickSpeechRate(r: SpeechRate) {
+    speechRateRef.current = r;
+    setSpeechRate(r);
+    try { if (r === 0.8) localStorage.removeItem("ketiklab-speech-rate"); else localStorage.setItem("ketiklab-speech-rate", String(r)); } catch { /* ignore */ }
+    speak(targetWord, targetVoice);
+  }
   function pickAutoSpeak(on: boolean) {
     setAutoSpeak(on);
     try { if (on) localStorage.removeItem("ketiklab-autospeak"); else localStorage.setItem("ketiklab-autospeak", "0"); } catch { /* ignore */ }
@@ -2889,9 +2944,10 @@ export default function Home() {
     setDailyGoal(g);
     try { if (g === 20) localStorage.removeItem("ketiklab-goal"); else localStorage.setItem("ketiklab-goal", String(g)); } catch { /* ignore */ }
   }
+  // the choice's sample: a click, or for 仅提示音 (no click) the finished-word chime it keeps
   function pickSound(pf: SoundProfile) {
     setSoundProfileState(pf); setSoundProfile(pf);
-    if (pf !== "off") keyClick();
+    if (pf === "cues") successChime(); else if (pf !== "off") keyClick();
   }
   async function exportProgress() {
     // a refused database read (storage revoked, a corrupted store) used to go into the file as
@@ -2955,6 +3011,7 @@ export default function Home() {
     reader.readAsText(file);
   }
   skipRef.current = skipWord;
+  replayRef.current = () => { if (!chapterFinished) speak(targetWord, targetVoice); };
   runningRef.current = running;
   targetRef.current = targetWord;
   // the 320 ms done-window timer has cleared `finishing` but the next word is not rendered yet:
@@ -3037,6 +3094,8 @@ export default function Home() {
   // carried: the text comes from the done window of the word before, not from the box, so it is
   // graded even while a composition is open and leaves staleLen for that composition's commit
   function handleType(raw: string, carried = false) {
+    // a full-width letter on an English or Indonesian word is the learner's own letter (foldWidth)
+    const fold = (s: string) => practiceLang === "zh" ? foldTypography(s) : foldWidth(foldTypography(s));
     if (finishing.current || wordDone()) {
       // the box still shows the finished word; what follows it is the start of the next one.
       // An IME commit too: the next word committed inside the window used to be dropped and had
@@ -3046,7 +3105,7 @@ export default function Home() {
       // a carried word passed under an open composition: the box still shows the word before it,
       // so the commit that ends the composition is read behind that stale prefix here too
       if (!isComposing.current && staleLen.current > 0) { raw = typed + raw.slice(staleLen.current); staleLen.current = 0; }
-      if (!isComposing.current && raw.length > n && foldTypography(raw.slice(0, n)).toLowerCase() === foldTypography(targetWord).toLowerCase()) {
+      if (!isComposing.current && raw.length > n && fold(raw.slice(0, n)).toLowerCase() === fold(targetWord).toLowerCase()) {
         carry.current += raw.slice(n);
         if (input.current) input.current.value = raw.slice(0, n);
       }
@@ -3067,7 +3126,7 @@ export default function Home() {
       // still the rest of the word (h x l l o for hello): graded from an empty box each one was a
       // new slip, three of them brought the skip button after one typo. Keys that do not restart
       // the word are left to the flash, as before 3859db3; a restart (z then said) is graded
-      if (roll.base === "" && !foldTypography(targetWord).toLowerCase().startsWith(foldTypography(raw).toLowerCase())) return;
+      if (roll.base === "" && !fold(targetWord).toLowerCase().startsWith(fold(raw).toLowerCase())) return;
       cancelFlash(); prev = roll.base;
     }
     // the box still shows the previous word (or the rolled-back text) in front of
@@ -3080,13 +3139,24 @@ export default function Home() {
     // iOS and macOS smart punctuation type ’ for the apostrophe in driver's license and
     // – for the hyphen in cost-benefit analysis: folded the way the reader folds its texts
     raw = foldTypography(raw);
+    // ...and a full-width ｓａｉｄ on an English or Indonesian word is said: typed right it passes, a wrong
+    // full-width letter is an ordinary slip
+    if (practiceLang !== "zh") raw = foldWidth(raw);
     // Never let the buffer grow past the target: extra keystrokes are simply
     // ignored, the way every other typing trainer behaves.
     let kept = practiceLang === "zh" ? raw.replace(/[^㐀-鿿]/g, "") : raw.replace(/[^a-zA-Z0-9 '\-\.&]/g, "");
+    // CJK left in a Latin word's commit after that fold came from an input method (a Chinese one left on):
+    // its hanzi were dropped in silence, and a commit of hanzi and letters (了ai) was graded as typed, a red
+    // letter, a lapse and a 错词本 entry for a word the learner never got to type. It never counts as a miss
+    // now (below), and the notice says why — read here, before the clear that the letters kept would do
+    const imeText = practiceLang !== "zh" && IME_TEXT.test(raw);
     if (practiceLang === "zh" && !isComposing.current && /[a-zA-Z]/.test(raw)) {
-      setImeHint(true); window.clearTimeout(imeHintTimer.current);
-      imeHintTimer.current = window.setTimeout(() => setImeHint(false), 2500);
-    } else if (kept.length) { setImeHint(false); }
+      setImeHint("zh"); window.clearTimeout(imeHintTimer.current);
+      imeHintTimer.current = window.setTimeout(() => setImeHint(h => h === "zh" ? false : h), 2500);
+    } else if (imeText) { window.clearTimeout(imeHintTimer.current); setImeHint("latin"); }
+    // the Latin-word notice goes once a letter is graded on the word (a key typed on a Latin keyboard),
+    // not on a cancelled composition or a SPACE between words, which grade nothing
+    else if (practiceLang === "zh" ? kept.length : kept.length > prev.length && kept.trim()) { setImeHint(false); }
     // after a second slip the box keeps the right prefix (实 of 实现), and an IME then commits the
     // whole word again behind it (实实现): graded as an over-long commit, it flashed red on every
     // try until the learner deleted the prefix or committed only the rest — a whole-word commit
@@ -3098,6 +3168,17 @@ export default function Home() {
     // a single key past the end is still ignored, as soft mode types past a red letter
     const overlong = (practiceLang === "zh" ? kept.length : kept.replace(/ +$/, "").length) > targetWord.length && (practiceLang === "zh" || kept.length - prev.length > 1);
     const clean = kept.slice(0, targetWord.length);
+    const norm = (x: string) => practiceLang === "zh" ? x : x.toLowerCase();
+    const expected = norm(targetWord);
+    const current = norm(clean);
+    // an input method's commit is never a slip (no buzz, red letter, wrong-key count, lapse, 错词本 entry or
+    // chapter miss): the letters in it stay only where they go on with the word (了sa on said), and anything
+    // else puts the box back to the letters already graded. The clock runs on, the notice is up
+    if (imeText && (overlong || !expected.startsWith(current))) {
+      if (input.current && !isComposing.current) input.current.value = prev;
+      setTyped(prev);
+      return;
+    }
     if (autoSpeak && prev.length === 0 && clean.length > 0 && autoSpokenWord.current !== targetKey && !holdSpeech) {
       autoSpokenWord.current = targetKey;
       speak(targetWord, targetVoice);
@@ -3106,9 +3187,6 @@ export default function Home() {
     // which cancels it without a compositionend): it is made to hold exactly the graded text here,
     // since a state update to the same value renders nothing and the effect above would not run
     if (input.current && !isComposing.current && input.current.value !== clean) input.current.value = clean;
-    const norm = (x: string) => practiceLang === "zh" ? x : x.toLowerCase();
-    const expected = norm(targetWord);
-    const current = norm(clean);
     // a SPACE as the first key of a word is the between-words gesture (the veil treats it
     // so, and the pinyin box never sees one): graded as a letter it was a wrong first key,
     // and the flash that followed swallowed the right letters typed after it
@@ -3180,6 +3258,11 @@ export default function Home() {
     if (event.key === "Enter") { event.preventDefault(); if (!event.repeat && Date.now() - resumeFocus.at >= 320) skipWord(); return; }
     if (event.key === " " && (event.ctrlKey || event.metaKey)) {
       event.preventDefault(); speak(targetWord, targetVoice); return;
+    }
+    // ...and so does CTRL+J (⌃J, ⌘J), which no input method binds (onAnyKey says why): taken here, so the window
+    // handler, which sees it prevented, does not read the word a second time. A held key's repeats read nothing
+    if (event.code === "KeyJ" && (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey && !event.nativeEvent.defaultPrevented) {
+      event.preventDefault(); if (!event.repeat) speak(targetWord, targetVoice); return;
     }
   }
   // the meaning language lives in defByLearn per learning language, so switching back
@@ -3644,6 +3727,10 @@ export default function Home() {
     // the word within each chapter too: kept, a chapter-1 position survived the reset (the other
     // chapters' did not, their chapter now being 0), and the list reopened at word 8 of a fresh run
     try { localStorage.removeItem("ketiklab-chapters"); localStorage.removeItem("ketiklab-position"); } catch { /* ignore */ }
+    // 语速 starts over with it, at the 0.8× every learner starts at (no key): set here rather than through
+    // pickSpeechRate, which would read a sample aloud
+    speechRateRef.current = 0.8; setSpeechRate(0.8);
+    try { localStorage.removeItem("ketiklab-speech-rate"); } catch { /* ignore */ }
     if (reviewKeys) exitReview();
     setChapterTo(0);
     resetAll().then(refreshSrs).catch(() => {});
@@ -3715,7 +3802,7 @@ export default function Home() {
     [<kbd>ESC</kbd>, TX("暂停，离开打字框", "Jeda dan keluar dari kotak ketik", "Pause and leave the typing box", uiLang)],
     [<kbd>ENTER</kbd>, TX("跳过正在打的词：记为答错，计入“今日待复习”", "Lewati kata yang sedang diketik: dihitung salah, masuk “Perlu diulang hari ini”", "Skip the word you are typing: counted as missed, added to “Due today”", uiLang)],
     [<kbd>TAB</kbd>, TX("按住：显示隐藏的答案、发音或释义", "Tahan: tampilkan jawaban, lafal, atau arti yang disembunyikan", "Hold: show a hidden answer, pronunciation or meaning", uiLang)],
-    [<kbd>CTRL+SPACE</kbd>, TX("重听发音", "Dengar lafal lagi", "Hear the pronunciation again", uiLang)],
+    [<><kbd>CTRL+J</kbd> / <kbd>CTRL+SPACE</kbd></>, TX("重听发音", "Dengar lafal lagi", "Hear the pronunciation again", uiLang)],
     ...(zhNeeded ? [
       [<><kbd>{TX("SPACE", "SPASI", "SPACE", uiLang)}</kbd> <kbd>ENTER</kbd></>, TX("认读：认识了，下一个", "Kenali: sudah paham, lanjut", "Recognize: got it, next", uiLang)],
       [<><kbd>1</kbd>–<kbd>4</kbd></>, TX("选汉字：选对应位置的选项", "Pilih hanzi: pilih opsi di urutan itu", "Pick hanzi: choose the option in that position", uiLang)],
@@ -3858,9 +3945,16 @@ export default function Home() {
             canFocus={() => !pausedByButton.current && !leftByKey.current}
             isRunning={() => runningRef.current}
           /> : <>
-          <input ref={input} key={practiceLang} lang={practiceLang === "zh" ? "zh-CN" : practiceLang} placeholder={practiceLang === "zh" ? TX("请用拼音输入", "Ketik lewat pinyin", "Type through pinyin", uiLang) : ""} className={practiceLang === "zh" ? "ime-input" : "ghost-input"} defaultValue="" onChange={e=>{ if (!(e.nativeEvent as InputEvent).isComposing) isComposing.current = false; handleType(e.target.value); }} onCompositionStart={e=>{ isComposing.current = true; compStartLen.current = e.currentTarget.value.length; }} onCompositionEnd={e=>{ isComposing.current = false; handleType(e.currentTarget.value); }} onKeyDown={handleGhostKeys} onKeyUp={e => { if (e.key === "Tab") setReveal(false); }} onFocus={()=>{ isComposing.current = false; pausedByButton.current = false; leftByKey.current = false; setTypingFocus(true); resumeFocus.at = Date.now(); setRunning(true); }} onBlur={e=>{ setTypingFocus(false); setReveal(false); if (!finishing.current && !leftForControl(e)) { leftByKey.current = true; setRunning(false); } }} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label={PROMPTS[uiLang][practiceLang]} />
-          {imeHint ? <p className="hint ime-hint">{TX("请切换到中文输入法再输入", "Beralih dulu ke metode input Mandarin", "Switch to a Chinese input method first", uiLang)}</p> :
-          <p className="hint">{TX("直接敲键盘", "Langsung ketik", "Just type", uiLang)} <span>·</span> {inputMode === "soft" ? TX("打错按退格改", "salah? tekan Backspace", "Backspace fixes a mistake", uiLang) : TX("打错自动回退", "salah = mundur otomatis", "a mistake rolls back", uiLang)} &nbsp;&nbsp; ENTER <span>·</span> {TX("跳过", "lewati", "skip", uiLang)} &nbsp;&nbsp; {"CTRL+SPACE"} <span>·</span> {TX("重播发音", "ulang suara", "replay", uiLang)}</p>}
+          <input ref={input} key={practiceLang} lang={practiceLang === "zh" ? "zh-CN" : practiceLang} placeholder={practiceLang === "zh" ? TX("请用拼音输入", "Ketik lewat pinyin", "Type through pinyin", uiLang) : ""} className={practiceLang === "zh" ? "ime-input" : "ghost-input"} defaultValue="" onChange={e=>{ if (!(e.nativeEvent as InputEvent).isComposing) isComposing.current = false; handleType(e.target.value); }} onCompositionStart={e=>{ isComposing.current = true; compStartLen.current = e.currentTarget.value.length; }} onCompositionUpdate={e => {
+            // an input method holding two letters or more on an English or Indonesian word: the notice comes
+            // up before anything is committed. Not on a touch screen, whose keyboards compose plain Latin words
+            // for their suggestions, nor for one character (a dead key, the macOS accent menu)
+            if (practiceLang !== "zh" && !COARSE && e.data.length >= 2) { window.clearTimeout(imeHintTimer.current); setImeHint("latin"); }
+          }} onCompositionEnd={e=>{ isComposing.current = false; handleType(e.currentTarget.value); }} onKeyDown={handleGhostKeys} onKeyUp={e => { if (e.key === "Tab") setReveal(false); }} onFocus={()=>{ isComposing.current = false; pausedByButton.current = false; leftByKey.current = false; setTypingFocus(true); resumeFocus.at = Date.now(); setRunning(true); }} onBlur={e=>{ setTypingFocus(false); setReveal(false); if (!finishing.current && !leftForControl(e)) { leftByKey.current = true; setRunning(false); } }} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label={PROMPTS[uiLang][practiceLang]} />
+          {/* the notice the value names, not the word's language: in a mixed list it never gives the other one's advice */}
+          {imeHint === "zh" ? <p className="hint ime-hint">{TX("请切换到中文输入法再输入", "Beralih dulu ke metode input Mandarin", "Switch to a Chinese input method first", uiLang)}</p> :
+          imeHint === "latin" ? <p className="hint ime-hint" role="status">{TX("请先把输入法切到英文 · 刚才的输入不算错", "Ganti dulu ke keyboard huruf Latin · ketikan tadi tidak dihitung salah", "Switch your keyboard to English first · that input didn't count as a mistake", uiLang)}</p> :
+          <p className="hint">{TX("直接敲键盘", "Langsung ketik", "Just type", uiLang)} <span>·</span> {inputMode === "soft" ? TX("打错按退格改", "salah? tekan Backspace", "Backspace fixes a mistake", uiLang) : TX("打错自动回退", "salah = mundur otomatis", "a mistake rolls back", uiLang)} &nbsp;&nbsp; ENTER <span>·</span> {TX("跳过", "lewati", "skip", uiLang)} &nbsp;&nbsp; {"CTRL+J"} <span>·</span> {TX("重播发音", "ulang suara", "replay", uiLang)}</p>}
           </>}
           {wrongCountWord >= 3 && !(zhLadder && rung === "pinyin") && <button className="skip-btn" onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); skipWord(); }}>{uiLang === "zh" ? "跳过这个词" : uiLang === "id" ? "Lewati kata ini" : "Skip this word"} →</button>}
         </div>
@@ -3908,7 +4002,12 @@ export default function Home() {
               : <span>{uiLang === "zh" ? "想明天接着练：分享 → 添加到主屏幕" : uiLang === "id" ? "Biar besok tinggal buka: Bagikan → Tambahkan ke Layar Utama" : "To pick it up tomorrow: Share → Add to Home Screen"}</span>}
             <button className="install-no" onClick={() => { setInstallDone(true); try { localStorage.setItem("ketiklab-install", "done"); } catch { /* ignore */ } }} aria-label={TX("不用了", "Tidak usah", "No thanks", uiLang)}>✕</button>
           </p>}
-          {chWrongKeys.length > 0 && <div className="finish-wrong">{chWrongKeys.map(k => { const named = lookupKey(k); const info = named && !named.legacy ? named : itemInfo(k) || named; return <span key={k}><b lang={langAttr(info?.lang)}>{info ? info.text : k}</b><small className={info?.note ? "meaning-missing" : undefined} lang={langAttr(info?.meaningLang)}>{defTag(info?.label)}{info ? info.meaning : ""}</small></span>; })}</div>}
+          {/* each missed word can be heard again: its ▶ reads it through speak() (语速 applies) in the word's own
+              voice, named as 本章词表's ▶ is (a raw key no list names has nothing to read and gets none). A topic
+              word's bracketed gloss stays on the chip but is not read or named: the card and 本章词表 read "full",
+              not "full (after eating)". A click leaves the focus on the primary button below, so ENTER still
+              presses it as its keycap says; Tab reaches each ▶, where SPACE and ENTER play the word */}
+          {chWrongKeys.length > 0 && <div className="finish-wrong">{chWrongKeys.map(k => { const named = lookupKey(k); const info = named && !named.legacy ? named : itemInfo(k) || named; const spoken = !info ? "" : info.lang === "zh" ? info.text : info.text.replace(TRAILING_GLOSS, ""); return <span key={k}><b lang={langAttr(info?.lang)}>{info ? info.text : k}</b><small className={info?.note ? "meaning-missing" : undefined} lang={langAttr(info?.meaningLang)}>{defTag(info?.label)}{info ? info.meaning : ""}</small>{info && <button type="button" className={speakingWord === spoken ? "speaking" : undefined} onMouseDown={e => e.preventDefault()} onClick={() => speak(spoken, LANGUAGE_META[info.lang].voice)} aria-label={TX(`播放发音：${spoken}`, `Putar pelafalan: ${spoken}`, `Play pronunciation: ${spoken}`, uiLang)}>▶</button>}</span>; })}</div>}
           <div className="chapter-actions">
             {/* after a review: practise its missed words again or leave it; the chapter buttons belong to a chapter */}
             {!reviewKeys && <button onClick={retryChapter}>{uiLang === "zh" ? "重练本章" : uiLang === "id" ? "Ulangi bab" : "Retry chapter"}</button>}
@@ -4078,7 +4177,7 @@ export default function Home() {
       </Panel>}
 
       {view === "settings" && <Panel title={t.settings} eyebrow={EYEBROW.settings[uiLang]}>
-        <div className="settings-grid"><Setting title={MODAL_T[uiLang].title} detail={MODAL_T[uiLang].subtitle}>{/* the only setting whose button text names no subject: a screen reader's button list read a bare "Open" */}<button aria-label={`${uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"} · ${MODAL_T[uiLang].title}`} onClick={()=>setShowLangSetup(true)}>{uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"}</button></Setting><Setting title={TX("学习语言", "Bahasa belajar", "Learning language", uiLang)} detail={TX("中文、印尼语或英语", "Mandarin, Indonesia, atau Inggris", "Chinese, Indonesian or English", uiLang)}><select value={lang} onChange={e=>changeLanguage(e.target.value as Lang)}><option value="zh" lang="zh-CN">中文</option><option value="id" lang="id">Bahasa Indonesia</option><option value="en" lang="en">English</option></select></Setting><Setting title={TX("释义语言", "Bahasa arti", "Meaning language", uiLang)} detail={TX(`学${LANG_NAME.zh[settingsLang]}时显示的释义，每种学习语言分别记住`, `Arti saat belajar bahasa ${LANG_NAME.id[settingsLang]}; diingat per bahasa belajar`, `Meanings while learning ${LANG_NAME.en[settingsLang]}; remembered per learning language`, uiLang)}><select value={meaningFor(settingsLang) ?? ""} onChange={e => changeMeaning(e.target.value as MeaningLang, settingsLang)}>{meaningFor(settingsLang) === null && <option value="" disabled>{TX("请选择", "Pilih", "Choose", uiLang)}</option>}{LANG_CARDS.filter(c => c.code !== settingsLang).map(c => <option key={c.code} value={c.code} lang={htmlLang(c.code)}>{c.name}</option>)}<option value="none">{TX("不显示释义", "Tanpa arti", "No meaning", uiLang)}</option></select></Setting><Setting title={TX("附加释义", "Arti tambahan", "Extra meanings", uiLang)} detail={TX("在释义下方另起一行；英文释义只用于英文词", "Baris kecil di bawah arti; definisi Inggris hanya untuk kata bahasa Inggris", "Smaller lines under the meaning; the English definition is for English words", uiLang)}><select value={extraMeanings} onChange={e => setExtraMeanings(e.target.value as ExtraMeanings)}><option value="none">{TX("无", "Tidak ada", "None", uiLang)}</option><option value="def">{TX("英文释义", "Definisi Inggris", "English definition", uiLang)}</option><option value="all">{TX("全部语言", "Semua bahasa", "All languages", uiLang)}</option></select></Setting><Setting title={TX("释义", "Arti", "Meaning", uiLang)} detail={TX("默写和认读时照常显示", "Dikte dan Kenali tetap menampilkannya", "Dictation and Recognize still show it", uiLang)}><select value={meaningVisibility} onChange={e => setMeaningVisibility(e.target.value === "hidden" ? "hidden" : "shown")}><option value="shown">{TX("一直显示", "Selalu tampil", "Always shown", uiLang)}</option><option value="hidden">{TX("隐藏（按住 TAB 或点一下查看）", "Disembunyikan (tahan TAB atau ketuk untuk melihat)", "Hidden (hold TAB or tap to peek)", uiLang)}</option></select></Setting><Setting title={TX("默写时隐藏发音行", "Sembunyikan pelafalan saat dikte", "Hide pronunciation in dictation", uiLang)} detail={TX("只在“全隐藏”时生效，也不自动朗读，按 TAB 或 CTRL+SPACE 再听", "Hanya saat dikte Semua; kata tidak dibacakan sampai TAB atau CTRL+SPACE", "Only under Hide all; the word is not read aloud until TAB or CTRL+SPACE", uiLang)}><select value={hidePron ? "1" : "0"} onChange={e => setHidePron(e.target.value === "1")}><option value="0">{TX("关闭", "Mati", "Off", uiLang)}</option><option value="1">{TX("开启", "Nyala", "On", uiLang)}</option></select></Setting><Setting title={TX("主题", "Tema", "Theme", uiLang)} detail={TX("选择舒适的阅读模式", "Pilih mode yang nyaman", "Choose a comfortable reading mode", uiLang)}><button onClick={() => setSavedDark(!dark)}>{dark ? TX("浅色模式", "Mode terang", "Light mode", uiLang) : TX("深色模式", "Mode gelap", "Dark mode", uiLang)}</button></Setting><Setting title={TX("字号", "Ukuran huruf", "Text size", uiLang)} detail={TX("练习卡上的单词、发音和释义一起放大或缩小", "Kata, lafal, dan arti di kartu latihan ikut membesar atau mengecil", "Scales the word, pronunciation and meaning on the practice card together", uiLang)}><Choice value={fontSize} options={[["s", TX("小", "Kecil", "Small", uiLang)], ["m", TX("标准", "Standar", "Standard", uiLang)], ["l", TX("大", "Besar", "Large", uiLang)]]} onPick={pickFontSize} /></Setting><Setting title={TX("发音", "Pelafalan", "Pronunciation", uiLang)} detail={<><span lang={htmlLang(practiceLang)}>{LANGUAGE_META[practiceLang].label}</span> · 0.8×</>}><button onClick={()=>speak(targetWord,targetVoice)}>{TX("测试发音", "Tes suara", "Test sound", uiLang)} ▶</button></Setting><Setting title={TX("自动朗读", "Baca otomatis", "Auto-play pronunciation", uiLang)} detail={TX("出词时自动读一遍；关闭后点 ▶ 或按 Ctrl+Space 再听", "Kata dibacakan saat muncul; jika mati, tekan ▶ atau Ctrl+Space", "Reads each word as it appears; when off, press ▶ or Ctrl+Space to hear it", uiLang)}><Choice value={autoSpeak} options={[[true, TX("开启", "Nyala", "On", uiLang)], [false, TX("关闭", "Mati", "Off", uiLang)]]} onPick={pickAutoSpeak} /></Setting><Setting title={uiLang === "zh" ? "键盘音效" : uiLang === "id" ? "Suara ketik" : "Keyboard sound"} detail={TX("柔和 · 清脆 · 打字机 · 关", "lembut · renyah · mesin tik · mati", "soft · crisp · typewriter · off", uiLang)}><select value={soundProfile} onChange={e=>pickSound(e.target.value as SoundProfile)}><option value="soft">{TX("柔和", "Lembut", "Soft", uiLang)}</option><option value="crisp">{TX("清脆", "Renyah", "Crisp", uiLang)}</option><option value="typewriter">{TX("打字机", "Mesin tik", "Typewriter", uiLang)}</option><option value="off">{TX("关闭", "Mati", "Off", uiLang)}</option></select></Setting><Setting title={uiLang === "zh" ? "每词重复" : uiLang === "id" ? "Ulang tiap kata" : "Repeat each word"} detail={TX("连续打对几遍再进入下一个", "Berapa kali harus diketik benar sebelum lanjut ke kata berikutnya", "How many correct tries before the next word", uiLang)}><select value={loopTimes} onChange={e=>changeLoop(Number(e.target.value))}><option value={1}>1×</option><option value={2}>2×</option><option value={3}>3×</option></select></Setting><Setting className="setting-keys" title={TX("键盘快捷键", "Pintasan keyboard", "Keyboard shortcuts", uiLang)} detail={TX("练习时可以用的按键", "Tombol yang bisa dipakai saat latihan", "Keys you can use while practicing", uiLang)}><dl className="keys">{shortcutRows.map(([keys, what], i) => <div key={i}><dt>{keys}</dt><dd>{what}</dd></div>)}</dl></Setting><Setting title={TX("学习数据", "Data belajar", "Learning data", uiLang)} detail={TX("保存在本浏览器；登录后会同步到账号", "Tersimpan di browser ini; disinkronkan ke akun setelah masuk", "Kept in this browser; synced to your account when signed in", uiLang)}><button onClick={resetProgress}>{TX("重置进度", "Atur ulang progres", "Reset progress", uiLang)}</button></Setting></div>
+        <div className="settings-grid"><Setting title={MODAL_T[uiLang].title} detail={MODAL_T[uiLang].subtitle}>{/* the only setting whose button text names no subject: a screen reader's button list read a bare "Open" */}<button aria-label={`${uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"} · ${MODAL_T[uiLang].title}`} onClick={()=>setShowLangSetup(true)}>{uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"}</button></Setting><Setting title={TX("学习语言", "Bahasa belajar", "Learning language", uiLang)} detail={TX("中文、印尼语或英语", "Mandarin, Indonesia, atau Inggris", "Chinese, Indonesian or English", uiLang)}><select value={lang} onChange={e=>changeLanguage(e.target.value as Lang)}><option value="zh" lang="zh-CN">中文</option><option value="id" lang="id">Bahasa Indonesia</option><option value="en" lang="en">English</option></select></Setting><Setting title={TX("释义语言", "Bahasa arti", "Meaning language", uiLang)} detail={TX(`学${LANG_NAME.zh[settingsLang]}时显示的释义，每种学习语言分别记住`, `Arti saat belajar bahasa ${LANG_NAME.id[settingsLang]}; diingat per bahasa belajar`, `Meanings while learning ${LANG_NAME.en[settingsLang]}; remembered per learning language`, uiLang)}><select value={meaningFor(settingsLang) ?? ""} onChange={e => changeMeaning(e.target.value as MeaningLang, settingsLang)}>{meaningFor(settingsLang) === null && <option value="" disabled>{TX("请选择", "Pilih", "Choose", uiLang)}</option>}{LANG_CARDS.filter(c => c.code !== settingsLang).map(c => <option key={c.code} value={c.code} lang={htmlLang(c.code)}>{c.name}</option>)}<option value="none">{TX("不显示释义", "Tanpa arti", "No meaning", uiLang)}</option></select></Setting><Setting title={TX("附加释义", "Arti tambahan", "Extra meanings", uiLang)} detail={TX("在释义下方另起一行；英文释义只用于英文词", "Baris kecil di bawah arti; definisi Inggris hanya untuk kata bahasa Inggris", "Smaller lines under the meaning; the English definition is for English words", uiLang)}><select value={extraMeanings} onChange={e => setExtraMeanings(e.target.value as ExtraMeanings)}><option value="none">{TX("无", "Tidak ada", "None", uiLang)}</option><option value="def">{TX("英文释义", "Definisi Inggris", "English definition", uiLang)}</option><option value="all">{TX("全部语言", "Semua bahasa", "All languages", uiLang)}</option></select></Setting><Setting title={TX("释义", "Arti", "Meaning", uiLang)} detail={TX("默写和认读时照常显示", "Dikte dan Kenali tetap menampilkannya", "Dictation and Recognize still show it", uiLang)}><select value={meaningVisibility} onChange={e => setMeaningVisibility(e.target.value === "hidden" ? "hidden" : "shown")}><option value="shown">{TX("一直显示", "Selalu tampil", "Always shown", uiLang)}</option><option value="hidden">{TX("隐藏（按住 TAB 或点一下查看）", "Disembunyikan (tahan TAB atau ketuk untuk melihat)", "Hidden (hold TAB or tap to peek)", uiLang)}</option></select></Setting><Setting title={TX("默写时隐藏发音行", "Sembunyikan pelafalan saat dikte", "Hide pronunciation in dictation", uiLang)} detail={TX("只在“全隐藏”时生效，也不自动朗读，按 TAB 或 CTRL+J 再听", "Hanya saat dikte Semua; kata tidak dibacakan sampai TAB atau CTRL+J", "Only under Hide all; the word is not read aloud until TAB or CTRL+J", uiLang)}><select value={hidePron ? "1" : "0"} onChange={e => setHidePron(e.target.value === "1")}><option value="0">{TX("关闭", "Mati", "Off", uiLang)}</option><option value="1">{TX("开启", "Nyala", "On", uiLang)}</option></select></Setting><Setting title={TX("主题", "Tema", "Theme", uiLang)} detail={TX("选择舒适的阅读模式", "Pilih mode yang nyaman", "Choose a comfortable reading mode", uiLang)}><button onClick={() => setSavedDark(!dark)}>{dark ? TX("浅色模式", "Mode terang", "Light mode", uiLang) : TX("深色模式", "Mode gelap", "Dark mode", uiLang)}</button></Setting><Setting title={TX("字号", "Ukuran huruf", "Text size", uiLang)} detail={TX("练习卡上的单词、发音和释义一起放大或缩小", "Kata, lafal, dan arti di kartu latihan ikut membesar atau mengecil", "Scales the word, pronunciation and meaning on the practice card together", uiLang)}><Choice value={fontSize} options={[["s", TX("小", "Kecil", "Small", uiLang)], ["m", TX("标准", "Standar", "Standard", uiLang)], ["l", TX("大", "Besar", "Large", uiLang)]]} onPick={pickFontSize} /></Setting><Setting title={TX("发音", "Pelafalan", "Pronunciation", uiLang)} detail={<><span lang={htmlLang(practiceLang)}>{LANGUAGE_META[practiceLang].label}</span> · {String(speechRate)}×</>}><button onClick={()=>speak(targetWord,targetVoice)}>{TX("测试发音", "Tes suara", "Test sound", uiLang)} ▶</button></Setting><Setting title={TX("语速", "Kecepatan ucapan", "Speech rate", uiLang)} detail={TX("单词和短文朗读的快慢，默认 0.8×", "Seberapa cepat kata dan bacaan dibacakan; bawaan 0.8×", "How fast words and readings are read aloud; default 0.8×", uiLang)}><Choice value={speechRate} options={[[0.6, "0.6×"], [0.8, "0.8×"], [1, "1×"]]} onPick={pickSpeechRate} /></Setting><Setting title={TX("自动朗读", "Baca otomatis", "Auto-play pronunciation", uiLang)} detail={TX("出词时自动读一遍；关闭后点 ▶ 或按 Ctrl+J 再听", "Kata dibacakan saat muncul; jika mati, tekan ▶ atau Ctrl+J", "Reads each word as it appears; when off, press ▶ or Ctrl+J to hear it", uiLang)}><Choice value={autoSpeak} options={[[true, TX("开启", "Nyala", "On", uiLang)], [false, TX("关闭", "Mati", "Off", uiLang)]]} onPick={pickAutoSpeak} /></Setting><Setting title={uiLang === "zh" ? "键盘音效" : uiLang === "id" ? "Suara ketik" : "Keyboard sound"} detail={TX("柔和 · 清脆 · 打字机 · 仅提示音 · 关", "lembut · renyah · mesin tik · nada petunjuk · mati", "soft · crisp · typewriter · cues only · off", uiLang)}><select value={soundProfile} onChange={e=>pickSound(e.target.value as SoundProfile)}><option value="soft">{TX("柔和", "Lembut", "Soft", uiLang)}</option><option value="crisp">{TX("清脆", "Renyah", "Crisp", uiLang)}</option><option value="typewriter">{TX("打字机", "Mesin tik", "Typewriter", uiLang)}</option><option value="cues">{TX("仅提示音", "Hanya nada petunjuk", "Cues only", uiLang)}</option><option value="off">{TX("关闭", "Mati", "Off", uiLang)}</option></select></Setting><Setting title={uiLang === "zh" ? "每词重复" : uiLang === "id" ? "Ulang tiap kata" : "Repeat each word"} detail={TX("连续打对几遍再进入下一个", "Berapa kali harus diketik benar sebelum lanjut ke kata berikutnya", "How many correct tries before the next word", uiLang)}><select value={loopTimes} onChange={e=>changeLoop(Number(e.target.value))}><option value={1}>1×</option><option value={2}>2×</option><option value={3}>3×</option></select></Setting><Setting className="setting-keys" title={TX("键盘快捷键", "Pintasan keyboard", "Keyboard shortcuts", uiLang)} detail={TX("练习时可以用的按键", "Tombol yang bisa dipakai saat latihan", "Keys you can use while practicing", uiLang)}><dl className="keys">{shortcutRows.map(([keys, what], i) => <div key={i}><dt>{keys}</dt><dd>{what}</dd></div>)}</dl></Setting><Setting title={TX("学习数据", "Data belajar", "Learning data", uiLang)} detail={TX("保存在本浏览器；登录后会同步到账号", "Tersimpan di browser ini; disinkronkan ke akun setelah masuk", "Kept in this browser; synced to your account when signed in", uiLang)}><button onClick={resetProgress}>{TX("重置进度", "Atur ulang progres", "Reset progress", uiLang)}</button></Setting></div>
       </Panel>}
     </main>
 
