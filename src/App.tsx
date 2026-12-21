@@ -366,6 +366,9 @@ function dictGlosses(d: DictInfo, e: DictEntry): Partial<Record<Lang, string>> {
 function wordValue(word: Word, language: Lang) {
   return language === "zh" ? word.zh.split("；")[0] : word[language];
 }
+// "full (after eating)": the gloss in brackets after an English or Indonesian topic word tells the library
+// entries apart, but it is not part of what is typed or read aloud (trioItem moves it next to the pronunciation)
+const TRAILING_GLOSS = /\s*\(([^)]*)\)\s*$/;
 const trioGlosses = (w: Word, lg: Lang) => cleanGlosses({ zh: w.zh, id: w.id, en: w.en }, lg);
 
 // The language name that opens every stored pronunciation line ("普通话 · nǐ hǎo",
@@ -2163,11 +2166,11 @@ export default function Home() {
     const raw = wordValue(w, lg);
     // "full (after eating)": the gloss tells the library entries apart, but it is
     // not part of what gets typed — it moves next to the pronunciation instead
-    const gloss = lg === "zh" ? undefined : raw.match(/\s*\(([^)]*)\)\s*$/)?.[1];
+    const gloss = lg === "zh" ? undefined : raw.match(TRAILING_GLOSS)?.[1];
     const it: PracticeItem = {
       // its own namespace: a dictionary entry of the same spelling is a different word
       key: TRIO + w.en,
-      text: gloss ? raw.replace(/\s*\([^)]*\)\s*$/, "") : raw,
+      text: gloss ? raw.replace(TRAILING_GLOSS, "") : raw,
       sub: (lg === "zh" && zhToned(zhMap, wordValue(w, "zh"))
         ? `普通话 · ${zhToned(zhMap, wordValue(w, "zh"))}`
         : pronunciation(w, lg, uiLang)) + (gloss ? ` · (${gloss})` : ""),
@@ -3989,10 +3992,11 @@ export default function Home() {
             <button className="install-no" onClick={() => { setInstallDone(true); try { localStorage.setItem("ketiklab-install", "done"); } catch { /* ignore */ } }} aria-label={TX("不用了", "Tidak usah", "No thanks", uiLang)}>✕</button>
           </p>}
           {/* each missed word can be heard again: its ▶ reads it through speak() (语速 applies) in the word's own
-              voice, named as 本章词表's ▶ is (a raw key no list names has nothing to read and gets none). A click
-              leaves the focus on the primary button below, so ENTER still presses it as its keycap says; Tab
-              reaches each ▶, where SPACE and ENTER play the word */}
-          {chWrongKeys.length > 0 && <div className="finish-wrong">{chWrongKeys.map(k => { const named = lookupKey(k); const info = named && !named.legacy ? named : itemInfo(k) || named; return <span key={k}><b lang={langAttr(info?.lang)}>{info ? info.text : k}</b><small className={info?.note ? "meaning-missing" : undefined} lang={langAttr(info?.meaningLang)}>{defTag(info?.label)}{info ? info.meaning : ""}</small>{info && <button type="button" className={speakingWord === info.text ? "speaking" : undefined} onMouseDown={e => e.preventDefault()} onClick={() => speak(info.text, LANGUAGE_META[info.lang].voice)} aria-label={TX(`播放发音：${info.text}`, `Putar pelafalan: ${info.text}`, `Play pronunciation: ${info.text}`, uiLang)}>▶</button>}</span>; })}</div>}
+              voice, named as 本章词表's ▶ is (a raw key no list names has nothing to read and gets none). A topic
+              word's bracketed gloss stays on the chip but is not read or named: the card and 本章词表 read "full",
+              not "full (after eating)". A click leaves the focus on the primary button below, so ENTER still
+              presses it as its keycap says; Tab reaches each ▶, where SPACE and ENTER play the word */}
+          {chWrongKeys.length > 0 && <div className="finish-wrong">{chWrongKeys.map(k => { const named = lookupKey(k); const info = named && !named.legacy ? named : itemInfo(k) || named; const spoken = !info ? "" : info.lang === "zh" ? info.text : info.text.replace(TRAILING_GLOSS, ""); return <span key={k}><b lang={langAttr(info?.lang)}>{info ? info.text : k}</b><small className={info?.note ? "meaning-missing" : undefined} lang={langAttr(info?.meaningLang)}>{defTag(info?.label)}{info ? info.meaning : ""}</small>{info && <button type="button" className={speakingWord === spoken ? "speaking" : undefined} onMouseDown={e => e.preventDefault()} onClick={() => speak(spoken, LANGUAGE_META[info.lang].voice)} aria-label={TX(`播放发音：${spoken}`, `Putar pelafalan: ${spoken}`, `Play pronunciation: ${spoken}`, uiLang)}>▶</button>}</span>; })}</div>}
           <div className="chapter-actions">
             {/* after a review: practise its missed words again or leave it; the chapter buttons belong to a chapter */}
             {!reviewKeys && <button onClick={retryChapter}>{uiLang === "zh" ? "重练本章" : uiLang === "id" ? "Ulangi bab" : "Retry chapter"}</button>}
