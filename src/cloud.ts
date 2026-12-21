@@ -688,6 +688,8 @@ const SETTING_VALUES = new Map<string, readonly string[]>([
   ["ketiklab-autospeak", ["0"]],
   ["ketiklab-goal", ["10", "40"]],
   ["ketiklab-speech-rate", ["0.6", "1"]],
+  // (the sound profile is always written, 柔和 included)
+  ["ketiklab-sound-profile", ["soft", "crisp", "typewriter", "cues", "off"]],
 ]);
 export function storable(k: string, v: string): boolean {
   const allowed = SETTING_VALUES.get(k);
