@@ -214,6 +214,17 @@ await test("storable() takes a tombstone object and nothing else under that key"
   assert.equal(storable(FAV_OFF_KEY, "{"), false);
 });
 
+// a backup's device-only settings (SETTING_VALUES): only a value the app itself writes there lands on import
+await test("storable() takes the rates 语速 writes, 0.6 and 1 (0.8 is no key at all), and nothing else", () => {
+  for (const v of ["0.6", "1"]) assert.equal(storable("ketiklab-speech-rate", v), true, v);
+  for (const v of ["0.8", "2", "", "fast"]) assert.equal(storable("ketiklab-speech-rate", v), false, JSON.stringify(v));
+});
+
+await test("storable() takes the five 键盘音效 profiles, 仅提示音's cues included, and nothing else", () => {
+  for (const v of ["soft", "crisp", "typewriter", "cues", "off"]) assert.equal(storable("ketiklab-sound-profile", v), true, v);
+  for (const v of ["loud", ""]) assert.equal(storable("ketiklab-sound-profile", v), false, JSON.stringify(v));
+});
+
 await test("noteUnstarred / noteStarred write and clear this device's tombstone", () => {
   localStorage.clear();
   cloud.noteUnstarred([{ lang: "en", key: "apple", at: now + 1000 }]);
