@@ -193,10 +193,10 @@
    "fingerprint": "autopush-no-version-check",
    "title": "两设备并发 autoPush 读-合并-写无版本检查",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "246d370",
+   "reason": "12-22：写入以读到的 updated_at 为条件（无行时 insert），被拒则重读-合并-重写，第 4 轮退回原 upsert 兜底；test-merge 25/25，假 GoTrue+PostgREST 双设备/双标签页 5 个场景全部保住数据（修前 4 个丢）。未能对真后端验证（当日后端不可达）",
+   "date": "2026-12-22"
   },
   {
    "fingerprint": "site-yml-shared-concurrency-group",
@@ -7098,10 +7098,10 @@
    "fingerprint": "first-link-read-vs-other-device-push-last-writer-wins",
    "title": "设备 2 首绑的行读取在途时设备 1 挂载推送写入 → 设备 2 整行 upsert 盖掉设备 1 的 3 个错词与当日计数；设备 1 的 autoPush 因 canon==lastPushed 不补推，直到下次进面板",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "246d370",
+   "reason": "12-22：写入以读到的 updated_at 为条件（无行时 insert），被拒则重读-合并-重写，第 4 轮退回原 upsert 兜底；test-merge 25/25，假 GoTrue+PostgREST 双设备/双标签页 5 个场景全部保住数据（修前 4 个丢）。未能对真后端验证（当日后端不可达）",
+   "date": "2026-12-22"
   },
   {
    "fingerprint": "regloss-old-senses-zh-dict-headwords-keep-dict-name",
@@ -8377,10 +8377,10 @@
    "fingerprint": "push-ticket-per-tab-stale-write",
    "title": "pushGen 按标签页计：两标签页时 A 的过期挂载推送仍覆盖 B 已落地的推送（autopush-no-version-check 的变体）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "246d370",
+   "reason": "12-22：写入以读到的 updated_at 为条件（无行时 insert），被拒则重读-合并-重写，第 4 轮退回原 upsert 兜底；test-merge 25/25，假 GoTrue+PostgREST 双设备/双标签页 5 个场景全部保住数据（修前 4 个丢）。未能对真后端验证（当日后端不可达）",
+   "date": "2026-12-22"
   },
   {
    "fingerprint": "cloud-name-cut-only-on-profile-read",
@@ -8847,7 +8847,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。；12-22 复测：复习进行中（底栏隐藏）第 3–4 项 485–545 / id 495–555，均在 568 线内；仅暂停时底栏回到 504，选项 459–519（id 469–529）有 15–25 px 被底栏遮住，可滚动",
    "date": "2026-12-14"
   },
   {
@@ -10584,7 +10584,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。；12-22 复测：未开始时 455–506 与底栏 504 重叠 2 px；复习暂停时 512–563（id 522–573）全在底栏下，可滚动露出；运行中 445–497 无遮挡",
    "date": "2026-12-14"
   },
   {
@@ -11838,6 +11838,87 @@
    "commit": "5f4746d",
    "reason": "12-21 两读者 + 两位第三读者；act 中文首义 行为/行动 两读者分歧，由维护任务取 行为",
    "date": "2026-12-21"
+  },
+  {
+   "fingerprint": "backend-keepalive-dns-2026-12-22",
+   "title": "Backend keepalive 失败：vmfgemksmbcmwipvvyxh.supabase.co 无法解析（curl exit 6），登录与同步很可能中断",
+   "priority": "P0",
+   "status": "needs-owner",
+   "commit": "",
+   "reason": "12-22 22:22 UTC 推送触发的运行与重跑均失败；上次成功 12-21 11:15 UTC。SUPABASE_URL/KEY 未改、workflow 未改。只能由主人在 Supabase 控制台查看项目状态并恢复",
+   "date": "2026-12-22"
+  },
+  {
+   "fingerprint": "finish-play-button-30px-desktop",
+   "title": "完成卡错词 ▶ 在鼠标 / 宽于 640 px 时只有 30×30，低于规定的 40×40",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "36c7bb4",
+   "reason": "12-22：改为处处 var(--touch)；800 与 320 宽实测 40×40、无横向滚动",
+   "date": "2026-12-22"
+  },
+  {
+   "fingerprint": "ime-carry-hanzi-prefix-drops-letters",
+   "title": "完成窗口内输入法提交「他th」：携带从汉字处开始比对，th 被丢，随后 ank 记为打错",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "c90eb6c",
+   "reason": "12-22：携带先去掉输入法字符再比对，与 handleType 一致；无头浏览器：th 两字母判对、ank 完成 thank",
+   "date": "2026-12-22"
+  },
+  {
+   "fingerprint": "ime-notice-live-region-role-with-text",
+   "title": "输入法提示的 role=status 与文字在同一次变更里加上，读屏通常不播报",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "29ebd13",
+   "reason": "12-22：提示段三种状态都带 role=status；MutationObserver 确认不再出现 attributes:role 变更",
+   "date": "2026-12-22"
+  },
+  {
+   "fingerprint": "dictation-tab-note-clipped-mouse-narrow",
+   "title": "鼠标窄窗口（320/390）听写行末的 TAB 提示被裁切（en 完全看不见）",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "167ccb7",
+   "reason": "12-22：≤640 px 不论指针都不显示提示（卡片上的眼睛按钮自带名称）；108 视图溢出行 45→0，768/1280 提示仍在",
+   "date": "2026-12-22"
+  },
+  {
+   "fingerprint": "zh-nav-keyboard-icon-narrow-zh-ui",
+   "title": "中文界面底栏第一个图标 ⌨︎ 宽 19 px（id/en 31.8 px），lang=zh-CN 选了不同回退字体",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-22 布局扫屏发现；取决于设备字体，无头 Chromium 实测，未在真机确认",
+   "date": "2026-12-22"
+  },
+  {
+   "fingerprint": "zh-core-def-441-2026-12-22",
+   "title": "zh-core 441 行（def 无别处不同定义的行）双读：39 字段释义 / 定义错误",
+   "priority": "释义",
+   "status": "fixed",
+   "commit": "f4299e0",
+   "reason": "12-22 两读者 + 第三读者；6 个因中文库首义撞车回退或改窄（通信、意味、实在、左右 保留原值；局面、三角、取决于、光明 改窄）",
+   "date": "2026-12-22"
+  },
+  {
+   "fingerprint": "en-core-401-800-2026-12-22",
+   "title": "en-core 401–800 行三列双读：23 字段首义错",
+   "priority": "释义",
+   "status": "fixed",
+   "commit": "d29bbe7",
+   "reason": "12-22 两读者 + 第三读者；第三读者保留 vote def、increase idtrans、computer、claim、fit 整行、女士 idtrans、冲击 def",
+   "date": "2026-12-22"
+  },
+  {
+   "fingerprint": "en-gloss-overlap-annotation-2026-12-22",
+   "title": "英语首义重合 warning：awesome/fabulous 极好、attention/heed 注意、seeing/watch 看、mark/notation 记号、sale/sales 销售、wonder/questioning bertanya-tanya",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "按「正确性优先于唯一性」上线，同 12-15～21",
+   "date": "2026-12-22"
   }
  ]
 }
