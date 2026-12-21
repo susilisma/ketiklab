@@ -2838,6 +2838,10 @@ export default function Home() {
         if (ch !== chapterSafe) {
           setChapter(ch);
           try { const m = readChapters(); m[sourceKey] = ch; localStorage.setItem("ketiklab-chapters", JSON.stringify(m)); } catch { /* ignore */ }
+          // ...and the dictation 默写本章 put on the chapter goes with it, the run being the same: left on the old
+          // number, the finish card's 下一章 into that number kept 全隐藏 and its 重练本章 turned it off (setChapterTo)
+          const scope = dictationScope.current;
+          if (scope && scope.key === sourceKey && scope.chapter === chapterSafe && scope.lang === lang) dictationScope.current = { ...scope, chapter: ch };
         }
         const slot = at - ch * 20;
         // inside the done window the word is finished and its advance timer still holds the old
