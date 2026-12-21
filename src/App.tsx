@@ -640,7 +640,7 @@ export default function Home() {
   // 语速: every read-aloud goes through speak(), which reads the rate from the ref (a speak() held by a listener
   // from an earlier render, or the sample pickSpeechRate plays before the next render, still gets the choice in
   // force). 0.8 is no key at all, "0.6" or "1" otherwise, and anything else reads as 0.8; this device's choice
-  // (speech engines differ per device), kept in a backup but not synced
+  // (speech engines differ per device), kept in a backup but not synced, and put back to 0.8 by 重置进度
   const [speechRate, setSpeechRate] = useState<SpeechRate>(() => { try { const v = localStorage.getItem("ketiklab-speech-rate"); return v === "0.6" ? 0.6 : v === "1" ? 1 : 0.8; } catch { return 0.8; } });
   const speechRateRef = useRef(speechRate);
   // 每日目标: the words a day the sidebar bar, the plan's ring and week and the finish card count
@@ -3713,6 +3713,10 @@ export default function Home() {
     // the word within each chapter too: kept, a chapter-1 position survived the reset (the other
     // chapters' did not, their chapter now being 0), and the list reopened at word 8 of a fresh run
     try { localStorage.removeItem("ketiklab-chapters"); localStorage.removeItem("ketiklab-position"); } catch { /* ignore */ }
+    // 语速 starts over with it, at the 0.8× every learner starts at (no key): set here rather than through
+    // pickSpeechRate, which would read a sample aloud
+    speechRateRef.current = 0.8; setSpeechRate(0.8);
+    try { localStorage.removeItem("ketiklab-speech-rate"); } catch { /* ignore */ }
     if (reviewKeys) exitReview();
     setChapterTo(0);
     resetAll().then(refreshSrs).catch(() => {});
