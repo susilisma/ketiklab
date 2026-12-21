@@ -2882,7 +2882,9 @@ export default function Home() {
       else if (remaining.length && slot >= left && left > 0) setIndex(left - 1);
     }
     // an empty favourites list would fall back to the ladder while still labelled 我的收藏
-    if (!remaining.length) { sourceReq.current++; setSource("trio"); persistSource("trio"); }
+    // (the topic words are another list: a 默写本章 dictation on the favourites ends, or they came up all hidden.
+    // A review over the chapter's misses keeps it on its own words, and 退出复习 onto the topic words ends it)
+    if (!remaining.length) { if (!reviewKeys) endChapterDictation(); sourceReq.current++; setSource("trio"); persistSource("trio"); }
   }
   function changeLoop(n: number) {
     setLoopTimes(n); setLoopIx(0);
