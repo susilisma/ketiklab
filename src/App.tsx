@@ -2368,7 +2368,10 @@ export default function Home() {
     ? LANGS.find(l => l !== itemMeaningLang && !!item.glosses?.[l]) : undefined;
   // mousedown keeps focus where it is: the pinyin box or the App input
   const peekButton = (label: React.ReactNode) => <button type="button" className="meaning-peek" onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); setMeaningPeek(true); }}>{label}</button>;
-  const peekLabel = zhLadder ? TX("点一下查看释义", "Ketuk untuk melihat arti", "Tap to see the meaning", uiLang) : TX("按住 TAB 或点一下查看释义", "Tahan TAB atau ketuk untuk melihat arti", "Hold TAB or tap to see the meaning", uiLang);
+  // (a touch screen has no TAB to hold: the tap alone is named there)
+  const peekLabel = zhLadder || COARSE ? TX("点一下查看释义", "Ketuk untuk melihat arti", "Tap to see the meaning", uiLang) : TX("按住 TAB 或点一下查看释义", "Tahan TAB atau ketuk untuk melihat arti", "Hold TAB or tap to see the meaning", uiLang);
+  // the name of the eye on the card under dictation (peekAnswer)
+  const peekAnswerName = TX("显示答案", "Lihat jawaban", "Show the answer", uiLang);
   // Hide pronunciation in dictation: only under "hide all" on the steps that print a pronunciation
   // line, and the word is not read aloud on its own either until CTRL+SPACE or TAB
   // a word on a zh rung is not under dictation, so its speech is never held; the rule is per
@@ -3176,6 +3179,16 @@ export default function Home() {
       }, 350);
     }
   }
+  // the peek: TAB held in the App box, or the eye on the card, for a touch screen that has no TAB (a phone
+  // stuck in dictation could only miss three times and skip, never seeing the word until the finish card).
+  // The hidden letters, a hidden pronunciation line and the extra meaning lines show; under dictation the
+  // word is peeked, and a peek never scores (finishWord: no promotion, the 错词本 entry stays)
+  function peekAnswer() {
+    setReveal(true);
+    if (dictation !== "off" && !zhLadder) peeked.current = true;
+    // held speech: the TAB that shows the pronunciation line also plays it, once per word
+    if (holdSpeech && autoSpokenWord.current !== targetKey) { autoSpokenWord.current = targetKey; speak(targetWord, targetVoice); }
+  }
   function handleGhostKeys(event: React.KeyboardEvent<HTMLInputElement>) {
     if (isComposing.current || (event.nativeEvent as any).isComposing || event.key === "Process" || (event as any).keyCode === 229) return;
     // Shift+TAB and Escape leave the input, so the page stays reachable by keyboard
@@ -3184,13 +3197,7 @@ export default function Home() {
     // tried, ENTER skipped it as a miss because the fresh-card guard read running
     if (event.key === "Escape") { leftByKey.current = true; setRunning(false); input.current?.blur(); return; }
     if (event.key === "Tab" && event.shiftKey) { leftByKey.current = true; setRunning(false); return; }
-    if (event.key === "Tab") {
-      event.preventDefault(); setReveal(true);
-      if (dictation !== "off" && !zhLadder) peeked.current = true;
-      // held speech: the TAB that shows the pronunciation line also plays it, once per word
-      if (holdSpeech && autoSpokenWord.current !== targetKey) { autoSpokenWord.current = targetKey; speak(targetWord, targetVoice); }
-      return;
-    }
+    if (event.key === "Tab") { event.preventDefault(); peekAnswer(); return; }
     // a held key auto-repeats ~30/s and each repeat was a skip with a recorded lapse; and the
     // second of two quick ENTERs after a pause landed here, in the box the first had just
     // refocused, and skipped the half-typed word the first was meant to continue
@@ -3801,7 +3808,7 @@ export default function Home() {
         {/* neither group applies on a ladder rung: 认读 and 选汉字 type nothing, and 打拼音 rolls a wrong letter
             back whatever the correction setting — the toggle was shown there and did nothing. A dictation pill
             pressed here is the learner's own choice: it ends the chapter scope 默写本章 set (dictationScope) */}
-        {!zhLadder && <div className="mode-row"><span className="mode-group"><span>{uiLang === "zh" ? "默写" : uiLang === "id" ? "Dikte" : "Dictation"}</span>{([["off", uiLang === "zh" ? "关" : uiLang === "id" ? "Mati" : "Off"], ["all", uiLang === "zh" ? "全隐藏" : uiLang === "id" ? "Semua" : "Hide all"], ["vowel", practiceLang === "zh" ? TX("留首字", "Sisakan hanzi pertama", "First hanzi", uiLang) : uiLang === "zh" ? "隐元音" : uiLang === "id" ? "Vokal" : "Vowels"], ["random", uiLang === "zh" ? "随机" : uiLang === "id" ? "Acak" : "Random"]] as ["off" | "all" | "vowel" | "random", string][]).map(([mode, label]) => <button key={mode} className={(dictation === mode ? "active" : "") + (mode === "vowel" && practiceLang === "zh" ? " two-line" : "")} aria-pressed={dictation === mode} onClick={() => { dictationScope.current = null; setDictation(mode); setTimeout(() => input.current?.focus(), 20); }}>{mode === "vowel" && practiceLang === "zh" ? label.split(/ (?=\S+$)/).map((part, i) => <Fragment key={i}>{i ? " " : ""}<span>{part}</span></Fragment>) : label}</button>)}{dictation !== "off" && <em>{uiLang === "zh" ? "TAB 显示答案" : uiLang === "id" ? "TAB lihat jawaban" : "TAB to peek"}</em>}</span><span className="mode-sep" /><span className="mode-group"><span>{uiLang === "zh" ? "纠错" : uiLang === "id" ? "Koreksi" : "Correction"}</span>{([["strict", TX("自动回退", "Mundur otomatis", "Auto rollback", uiLang)], ["soft", uiLang === "zh" ? "退格改错" : uiLang === "id" ? "Backspace" : "Backspace"]] as ["strict" | "soft", string][]).map(([mode, label]) => <button key={mode} className={inputMode === mode ? "active" : ""} aria-pressed={inputMode === mode} onClick={() => { setInputMode(mode); setTyped(""); cancelFlash(); setTimeout(() => input.current?.focus(), 20); }}>{label}</button>)}{inputMode === "soft" && <em>{uiLang === "zh" ? "打错不清空，按退格改" : uiLang === "id" ? "Salah? tekan Backspace" : "Backspace to fix"}</em>}</span></div>}
+        {!zhLadder && <div className="mode-row"><span className="mode-group"><span>{uiLang === "zh" ? "默写" : uiLang === "id" ? "Dikte" : "Dictation"}</span>{([["off", uiLang === "zh" ? "关" : uiLang === "id" ? "Mati" : "Off"], ["all", uiLang === "zh" ? "全隐藏" : uiLang === "id" ? "Semua" : "Hide all"], ["vowel", practiceLang === "zh" ? TX("留首字", "Sisakan hanzi pertama", "First hanzi", uiLang) : uiLang === "zh" ? "隐元音" : uiLang === "id" ? "Vokal" : "Vowels"], ["random", uiLang === "zh" ? "随机" : uiLang === "id" ? "Acak" : "Random"]] as ["off" | "all" | "vowel" | "random", string][]).map(([mode, label]) => <button key={mode} className={(dictation === mode ? "active" : "") + (mode === "vowel" && practiceLang === "zh" ? " two-line" : "")} aria-pressed={dictation === mode} onClick={() => { dictationScope.current = null; setDictation(mode); setTimeout(() => input.current?.focus(), 20); }}>{mode === "vowel" && practiceLang === "zh" ? label.split(/ (?=\S+$)/).map((part, i) => <Fragment key={i}>{i ? " " : ""}<span>{part}</span></Fragment>) : label}</button>)}{dictation !== "off" && <em>{COARSE ? TX("点眼睛图标看答案", "Ketuk ikon mata untuk melihat jawaban", "Tap the eye to see the answer", uiLang) : uiLang === "zh" ? "TAB 显示答案" : uiLang === "id" ? "TAB lihat jawaban" : "TAB to peek"}</em>}</span><span className="mode-sep" /><span className="mode-group"><span>{uiLang === "zh" ? "纠错" : uiLang === "id" ? "Koreksi" : "Correction"}</span>{([["strict", TX("自动回退", "Mundur otomatis", "Auto rollback", uiLang)], ["soft", uiLang === "zh" ? "退格改错" : uiLang === "id" ? "Backspace" : "Backspace"]] as ["strict" | "soft", string][]).map(([mode, label]) => <button key={mode} className={inputMode === mode ? "active" : ""} aria-pressed={inputMode === mode} onClick={() => { setInputMode(mode); setTyped(""); cancelFlash(); setTimeout(() => input.current?.focus(), 20); }}>{label}</button>)}{inputMode === "soft" && <em>{uiLang === "zh" ? "打错不清空，按退格改" : uiLang === "id" ? "Salah? tekan Backspace" : "Backspace to fix"}</em>}</span></div>}
         {!chapterFinished && <>
         {/* the 打拼音 rung has its own box and no veil: on a touch screen the status line promised 点击继续 /
             点击卡片继续 while a tap anywhere on the card focused input.current, null on the ladder, and nothing
@@ -3818,6 +3825,12 @@ export default function Home() {
           })()}</b></div>}
           <div className="word-count">{String((index % learnItems.length) + 1).padStart(2,"0")} <span>/ {learnItems.length}</span></div>
           {/* ★ before ▶ in the DOM as on the card (the ★ sits 48 px left of the ▶): Tab used to reach the ▶ first and then jump back left */}
+          {/* ...and the eye before both, 48 px left of the ★ (on the narrow 输入法 card at the band's other end, see
+              globals.css): under dictation, on a Latin word or 输入法 (the ladder rungs have none), it does what holding
+              TAB does (peekAnswer), for the touch screens that have no TAB; pressed again it hides the answer, and the
+              word stays peeked. Like ★ and ▶ it keeps the focus in the box, so a phone's keyboard stays up, and on a
+              paused card it shows the answer without starting the clock */}
+          {dictation !== "off" && !zhLadder && !chapterFinished && <button type="button" className={reveal ? "peek-btn on" : "peek-btn"} aria-pressed={reveal} onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); if (reveal) setReveal(false); else peekAnswer(); }} aria-label={peekAnswerName} title={peekAnswerName}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 12C5 7.6 8.2 5.5 12 5.5s7 2.1 9.5 6.5c-2.5 4.4-5.7 6.5-9.5 6.5S5 16.4 2.5 12z" /><circle cx="12" cy="12" r="3.2" /></svg></button>}
           <button className={isFav ? "fav-btn on" : "fav-btn"} onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); toggleFav(); }} aria-label={isFav ? TX("取消收藏", "Hapus dari favorit", "Remove from favorites", uiLang) : TX("收藏", "Tambah ke favorit", "Add to favorites", uiLang)}>{isFav ? "★" : "☆"}</button>
           <button className={speakingWord === targetWord ? "sound speaking" : "sound"} onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); speak(); }} aria-label={TX("播放发音", "Putar pelafalan", "Play pronunciation", uiLang)}>▶</button>
           {speechBlocked && <button className="speech-unlock" onClick={e => { e.stopPropagation(); speechPrimed.current = false; setSpeechBlocked(false); speak(); }}>

@@ -103,7 +103,7 @@
 .target-word.shake{animation:word-shake .3s}
 /* ---- Chinese step ladder (for learners who don't read hanzi yet) ---- */
 .zh-ladder{position:relative;z-index:7;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:22px 0 4px}
-.sound,.fav-btn,.speech-unlock{z-index:7}
+.sound,.fav-btn,.peek-btn,.speech-unlock{z-index:7}
 .zh-ladder button{display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:7px 15px 7px 7px;font-size:12px;font-weight:650;transition:.15s}
 .zh-ladder button i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--muted);font-weight:800}
 .zh-ladder button:hover{border-color:var(--purple);color:var(--purple)}
@@ -217,6 +217,11 @@
 .fav-btn:hover{color:#7a5410;border-color:#e9ae4e}
 .fav-btn.on{color:#7a5410;border-color:#e9ae4e;background:color-mix(in srgb,#e9ae4e 12%,var(--surface))}
 .dark .fav-btn:hover,.dark .fav-btn.on{color:#e9ae4e}
+/* the eye under dictation (App.tsx peekAnswer): drawn as the ★ beside it, and lit in the accent while the answer shows. Its
+   hover is for a pointer that hovers: on a phone the one a tap leaves behind would look nearly like the lit state */
+.peek-btn{position:absolute;display:grid;place-items:center;padding:0;border:1px solid var(--line);background:var(--bg);color:var(--muted);border-radius:50%}
+@media(hover:hover){.peek-btn:hover{color:var(--purple);border-color:var(--purple)}}
+.peek-btn.on{color:var(--purple);border-color:var(--purple);background:var(--purple-soft)}
 .loop-dots{position:absolute;display:flex;gap:5px}
 .loop-dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
 .loop-dots i.on{background:var(--purple)}
@@ -448,7 +453,7 @@ button.profile:hover>i{color:var(--purple)}
 .word-card.zh-compact h1.target-word.zh{font-size:calc(var(--word-zh-ladder) * min(var(--font-scale,1), max(1, var(--font-scale,1) * var(--word-scale,1))))}
 /* a nine-glyph headword wrapped mid-word on a phone (App.tsx wordScale, 8 glyphs fit); wider screens hold it at full size */
 @media(max-width:640px){.word-card h1.target-word.zh{font-size:calc(var(--word-zh) * var(--font-scale,1) * var(--word-scale,1))}.word-card.zh-compact h1.target-word.zh{font-size:calc(var(--word-zh-ladder) * var(--font-scale,1) * var(--word-scale,1))}}
-.word-count{top:20px;left:max(clamp(12px,3vw,27px),calc(50% - 300px))}.sound{top:16px;right:max(clamp(12px,3vw,27px),calc(50% - 300px));width:40px;height:40px}.fav-btn{top:16px;right:max(calc(clamp(12px,3vw,27px) + 48px),calc(50% - 252px));width:40px;height:40px}.loop-dots{top:40px;left:max(clamp(12px,3vw,27px),calc(50% - 300px))}
+.word-count{top:20px;left:max(clamp(12px,3vw,27px),calc(50% - 300px))}.sound{top:16px;right:max(clamp(12px,3vw,27px),calc(50% - 300px));width:40px;height:40px}.fav-btn{top:16px;right:max(calc(clamp(12px,3vw,27px) + 48px),calc(50% - 252px));width:40px;height:40px}.peek-btn{top:16px;right:max(calc(clamp(12px,3vw,27px) + 96px),calc(50% - 204px));width:40px;height:40px}.loop-dots{top:40px;left:max(clamp(12px,3vw,27px),calc(50% - 300px))}
 /* in flow above the word, below the 16-56px button band: absolute at 62px sat on the first line of a narrow card; relative keeps its z-index above the veil */
 .speech-unlock{position:relative;display:inline-block;margin:8px 0 10px}
 .phonetic{margin:6px 0 18px}
@@ -463,6 +468,11 @@ button.profile:hover>i{color:var(--purple)}
 .word-card.zh-compact .zh-ladder{margin:16px 0 2px}
 /* 320×568 with the 输入法 mode-row (93 px) above the card (rules after the zh-compact margins they override): the 选汉字 second row sat 16 px under the fixed bottom bar (452–520 vs 504) and the idle 输入法 box 53 px under it (505–557); 48 px card padding and tighter rungs put both option rows above the bar (418–478) and lift the box to 471 */
 @media(max-width:344px){.word-card.zh-compact{--card-pad-t:48px}.word-card.zh-compact .zh-ladder{margin-top:8px}.word-card.zh-compact .zh-options button{padding:10px 4px}.word-card.zh-compact .ime-input{margin-top:8px}.word-card.zh-compact h1.target-word.zh{margin:2px 0 0}.word-card.zh-compact .meanings{margin-top:4px}}
+/* ...and there the word rides up into the 16-56px button band: the eye, 48px left of ★ as elsewhere, sat on the top of the hanzi
+   under it (every word at 320px, every word of two or more at 344px), where ★ further right meets only words of four or more
+   (five at 344px). On that card it sits at the band's other end, 8px right of the counter as ★ is 8px left of ▶, and meets the
+   same long words ★ does; it still comes before ★ from left to right, as in the DOM */
+@media(max-width:344px){.word-card.zh-compact .peek-btn{left:calc(clamp(12px,3vw,27px) + 48px);right:auto}}
 .word-card .meanings>span.meaning-extra{font-size:calc(clamp(13px,1.6vh,19px) * var(--font-scale,1));font-weight:500;color:var(--muted);line-height:1.45}
 .meaning-extra small{display:inline;margin:0 8px 0 0}.meaning-extra.example{font-style:italic}
 .word-card .meanings>span.meaning-missing{font-size:calc(clamp(13px,1.4vh,17px) * var(--font-scale,1));font-weight:500;color:var(--muted)}
