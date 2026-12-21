@@ -1748,7 +1748,8 @@
    "kepala",
    "direktur",
    "pimpinan"
-  ]
+  ],
+  "def": "the head of a department or office"
  },
  "工厂": {
   "idtrans": [
@@ -2212,7 +2213,8 @@
   "idtrans": [
    "kiriman pos",
    "surat"
-  ]
+  ],
+  "def": "letters and parcels sent by post; also email"
  },
  "邮政": {
   "idtrans": [
@@ -2407,7 +2409,8 @@
    "once",
    "a bit",
    "for a moment"
-  ]
+  ],
+  "def": "used after a verb to show a brief or casual action; once, a bit"
  },
  "资源": {
   "idtrans": [
@@ -3114,7 +3117,8 @@
    "talented person",
    "talent",
    "qualified personnel"
-  ]
+  ],
+  "def": "a talented or qualified person"
  },
  "机器": {
   "idtrans": [
@@ -3213,7 +3217,8 @@
    "days",
    "day",
    "life"
-  ]
+  ],
+  "def": "days; a period of time; one's life or livelihood"
  },
  "大概": {
   "idtrans": [
@@ -3957,7 +3962,8 @@
   "trans": [
    "make a statement",
    "speak"
-  ]
+  ],
+  "def": "to speak or make a statement, especially at a meeting"
  },
  "味道": {
   "idtrans": [
@@ -4359,11 +4365,11 @@
  "局面": {
   "idtrans": [
    "situasi",
-   "babak"
+   "keadaan"
   ],
   "trans": [
    "state of play",
-   "aspect"
+   "situation"
   ],
   "def": "the overall state of a game or of events"
  },
@@ -4495,7 +4501,8 @@
    "post",
    "position",
    "job"
-  ]
+  ],
+  "def": "a post or position of duty; one's job station"
  },
  "情节": {
   "idtrans": [
@@ -5468,7 +5475,8 @@
   "trans": [
    "extremely",
    "extreme"
-  ]
+  ],
+  "def": "to an extreme degree; extremely"
  },
  "标记": {
   "idtrans": [
@@ -5753,6 +5761,11 @@
   "idtrans": [
    "rekan seprofesi",
    "sejawat"
+  ],
+  "trans": [
+   "peer",
+   "person in the same trade",
+   "colleague"
   ]
  },
  "开创": {
@@ -5794,6 +5807,10 @@
   "idtrans": [
    "surga",
    "taman hiburan"
+  ],
+  "trans": [
+   "paradise",
+   "amusement park"
   ]
  },
  "亏损": {
@@ -5896,7 +5913,8 @@
   "idtrans": [
    "kebencian",
    "benci"
-  ]
+  ],
+  "def": "intense hatred or enmity; to hate"
  },
  "富裕": {
   "idtrans": [
@@ -6531,7 +6549,8 @@
   ],
   "trans": [
    "head of state"
-  ]
+  ],
+  "def": "the head of a state, such as a president or monarch"
  },
  "力气": {
   "idtrans": [
@@ -6633,7 +6652,8 @@
   "idtrans": [
    "merusak",
    "kerusakan"
-  ]
+  ],
+  "def": "to damage something so it no longer works properly"
  },
  "放大": {
   "idtrans": [
@@ -7180,7 +7200,8 @@
   "trans": [
    "burn down",
    "burn"
-  ]
+  ],
+  "def": "to destroy completely by fire"
  },
  "王室": {
   "idtrans": [
@@ -7330,7 +7351,8 @@
   "trans": [
    "House of Representatives",
    "lower house"
-  ]
+  ],
+  "def": "the lower house of a legislature, e.g. of the US Congress"
  },
  "体积": {
   "idtrans": [
@@ -7650,7 +7672,7 @@
    "enter",
    "import"
   ],
-  "def": "information put into a computer, or something contributed to a process"
+  "def": "to put data into a computer; to bring in from outside"
  },
  "重复": {
   "trans": [
@@ -7677,7 +7699,8 @@
   "trans": [
    "correspondence",
    "communication"
-  ]
+  ],
+  "def": "communication, by letters or by telecommunications"
  },
  "画面": {
   "trans": [
@@ -7828,6 +7851,11 @@
   "trans": [
    "bright",
    "promising"
+  ],
+  "idtrans": [
+   "cerah",
+   "terang",
+   "cahaya"
   ]
  },
  "成年": {
@@ -7865,14 +7893,19 @@
   "trans": [
    "flare up",
    "break out"
-  ]
+  ],
+  "def": "to flare up or break out suddenly (of an illness or temper)"
  },
  "为首": {
   "trans": [
    "headed by",
    "led by"
   ],
-  "def": "to be the leader of; headed by"
+  "def": "to be the leader of; headed by",
+  "idtrans": [
+   "dipimpin oleh",
+   "dikepalai oleh"
+  ]
  },
  "指望": {
   "trans": [
@@ -7884,12 +7917,20 @@
   "trans": [
    "virgin"
   ],
-  "def": "a person who has never had sex"
+  "def": "a person who has never had sex",
+  "idtrans": [
+   "perawan",
+   "gadis perawan"
+  ]
  },
  "取决于": {
   "trans": [
    "depend on",
    "be determined by"
+  ],
+  "idtrans": [
+   "tergantung pada",
+   "bergantung pada"
   ]
  },
  "钓鱼": {
@@ -19468,6 +19509,11 @@
    "one cent",
    "one minute",
    "one point"
+  ],
+  "idtrans": [
+   "satu sen",
+   "satu menit",
+   "satu poin"
   ]
  },
  "平反": {
@@ -20010,7 +20056,11 @@
   ]
  },
  "注意力": {
-  "def": "attention; the ability to concentrate on something"
+  "def": "attention; the ability to concentrate on something",
+  "idtrans": [
+   "perhatian",
+   "konsentrasi"
+  ]
  },
  "归来": {
   "def": "to return; to come back",
@@ -21642,7 +21692,8 @@
    "effect",
    "role",
    "function"
-  ]
+  ],
+  "def": "the effect or role that something has"
  },
  "现象": {
   "idtrans": [
@@ -21852,7 +21903,8 @@
    "memungut biaya",
    "biaya",
    "tarif"
-  ]
+  ],
+  "def": "to collect a fee; to charge for something"
  },
  "总部": {
   "idtrans": [
@@ -24500,8 +24552,7 @@
   ],
   "idtrans": [
    "teladan",
-   "contoh",
-   "lambang"
+   "contoh"
   ]
  },
  "协定": {
@@ -24886,6 +24937,11 @@
    "writing",
    "script",
    "characters"
+  ],
+  "idtrans": [
+   "tulisan",
+   "aksara",
+   "huruf"
   ]
  },
  "睡眠": {
@@ -25549,9 +25605,7 @@
  "三角": {
   "trans": [
    "triangular",
-   "triangle",
-   "trigon",
-   "trilateral"
+   "triangle"
   ]
  },
  "书信": {
@@ -25723,5 +25777,39 @@
    "meringkus",
    "menangkap"
   ]
+ },
+ "人员": {
+  "def": "people employed in an organization or engaged in a task; personnel"
+ },
+ "强奸": {
+  "idtrans": [
+   "pemerkosaan",
+   "memerkosa"
+  ]
+ },
+ "国籍": {
+  "idtrans": [
+   "kewarganegaraan",
+   "kebangsaan"
+  ]
+ },
+ "脖子": {
+  "trans": [
+   "neck"
+  ]
+ },
+ "坐下": {
+  "idtrans": [
+   "duduk"
+  ]
+ },
+ "公式": {
+  "def": "a rule or relationship expressed in symbols, as in mathematics or science"
+ },
+ "音乐家": {
+  "def": "a person who plays or composes music"
+ },
+ "还是": {
+  "def": "still; or (in questions); had better"
  }
 }
