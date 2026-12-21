@@ -445,6 +445,11 @@ function buildLadder(all: Word[], zhMap: Record<string, string>, lang: Lang, ste
 // 输入法, so "第 3 章" is not the same 20 words in both.
 // the reader's texts and a keyboard: ’ ‘ ʼ → ', “ ” → ", – — → -
 const foldTypography = (s: string) => s.replace(/[\u2018\u2019\u02BC]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, "-");
+// an input method in its full-width mode types ｓａｉｄ for said and U+3000 for a space: on an English or
+// Indonesian word that is the learner's own typing, folded to ASCII (FF01–FF5E less 0xFEE0) before it is graded
+const foldWidth = (s: string) => s.replace(/[\uFF01-\uFF5E]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\u3000/g, " ");
+// what is left after that fold that only an input method writes: CJK punctuation, kana, hanzi, hangul
+const IME_TEXT = /[\u3001-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/;
 // the reader's lines also carry a poet's accent (sunnèd, wreathèd) that no US or Indonesian
 // keyboard types: the grave is folded away on both sides, one precomposed letter to one plain
 // letter, so the letter colouring stays aligned. Headwords have no accents and keep foldTypography.
@@ -782,8 +787,12 @@ export default function Home() {
   const sourceReq = useRef(0);
   const isComposing = useRef(false);
   // Latin letters reaching the 输入法 box outside a composition (no Chinese input method on):
-  // they were dropped in silence and the learner typed on into nothing — a short notice instead
-  const [imeHint, setImeHint] = useState(false);
+  // they were dropped in silence and the learner typed on into nothing — a short notice instead ("zh").
+  // "latin" is the other way round: an input method left on over an English or Indonesian word held the
+  // letters (nothing reached the card) and its hanzi were dropped in silence, or, committed with letters
+  // (了ai), graded as a miss. Its text never counts now, and the notice stays until a letter is graded
+  // there or the word changes (no timer: switching the keyboard takes a moment)
+  const [imeHint, setImeHint] = useState<false | "zh" | "latin">(false);
   const imeHintTimer = useRef(0);
   // what the box holds, for the window-level key handler that has no render to read it from
   const typedRef = useRef("");
@@ -851,7 +860,9 @@ export default function Home() {
   // strict-mode flash timers so neither can act on the word that replaced it, and
   // start its repetitions, reveal and slip count from zero — the [index] effect
   // does the same but only fires when the index actually changes
-  const resetWordRun = () => { autoAdvance.current++; finishing.current = false; carry.current = ""; dropPinyinCarry(); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; cancelFlash(); setLoopIx(0); setReveal(false); setMeaningPeek(false); setWrongCountWord(0); if (nextPos.current !== null) { nextPos.current = null; setJudged(n => n + 1); } };
+  // ...and an input-method notice is about the word it came up on: left up, the 输入法 one told the English
+  // word an ENTER skip brought in to switch to a Chinese input method
+  const resetWordRun = () => { autoAdvance.current++; finishing.current = false; carry.current = ""; dropPinyinCarry(); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; cancelFlash(); setLoopIx(0); setReveal(false); setMeaningPeek(false); setWrongCountWord(0); window.clearTimeout(imeHintTimer.current); setImeHint(false); if (nextPos.current !== null) { nextPos.current = null; setJudged(n => n + 1); } };
   // every path that starts a list from its first word: the chapter's tally, its finish
   // card and its clock start over too — choosing the list that is already open used to
   // reset the index alone, so the old finish card stayed up or the tally ran to 25 / 20
@@ -1014,7 +1025,8 @@ export default function Home() {
     // a space typed between two words is the boundary, not the next word's first letter:
     // left in, it stopped the comparison at once and the whole carry was dropped, so the
     // letters that followed the window were graded as the start of the word and filed a lapse
-    const folded = foldTypography(c).replace(/^ +/, ""), want = targetWord.toLowerCase();
+    // (full-width letters folded as handleType folds them on an English or Indonesian word)
+    const folded = (practiceLang === "zh" ? foldTypography(c) : foldWidth(foldTypography(c))).replace(/^ +/, ""), want = targetWord.toLowerCase();
     let n = 0;
     while (n < folded.length && n < want.length && folded[n].toLowerCase() === want[n]) n++;
     if (!n) return;
@@ -1655,7 +1667,7 @@ export default function Home() {
   // forgot the slip already noted on it — the word then finished as a clean pass, the finish card
   // said 0 错 and the accuracy rose while the 错词本 and the SRS held its lapse
   const sameWordMoved = useRef(false);
-  useLayoutEffect(() => { if (sameWordMoved.current) { sameWordMoved.current = false; return; } setWrongCountWord(0); setReveal(false); setMeaningPeek(false); setLoopIx(0); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; slipOn.current = restoredSlip.current; restoredSlip.current = ""; }, [index]);
+  useLayoutEffect(() => { if (sameWordMoved.current) { sameWordMoved.current = false; return; } setWrongCountWord(0); setReveal(false); setMeaningPeek(false); setLoopIx(0); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; slipOn.current = restoredSlip.current; restoredSlip.current = ""; window.clearTimeout(imeHintTimer.current); setImeHint(false); }, [index]);
   useEffect(() => { try { localStorage.setItem("ketiklab-days", JSON.stringify(dayCounts)); } catch { /* ignore */ } }, [dayCounts]);
   // the class on <html> gives the body the dark background too (the rubber-band area
   // above and below the app on phones), and index.html sets it before the app mounts; the browser's bar follows
@@ -3037,6 +3049,8 @@ export default function Home() {
   // carried: the text comes from the done window of the word before, not from the box, so it is
   // graded even while a composition is open and leaves staleLen for that composition's commit
   function handleType(raw: string, carried = false) {
+    // a full-width letter on an English or Indonesian word is the learner's own letter (foldWidth)
+    const fold = (s: string) => practiceLang === "zh" ? foldTypography(s) : foldWidth(foldTypography(s));
     if (finishing.current || wordDone()) {
       // the box still shows the finished word; what follows it is the start of the next one.
       // An IME commit too: the next word committed inside the window used to be dropped and had
@@ -3046,7 +3060,7 @@ export default function Home() {
       // a carried word passed under an open composition: the box still shows the word before it,
       // so the commit that ends the composition is read behind that stale prefix here too
       if (!isComposing.current && staleLen.current > 0) { raw = typed + raw.slice(staleLen.current); staleLen.current = 0; }
-      if (!isComposing.current && raw.length > n && foldTypography(raw.slice(0, n)).toLowerCase() === foldTypography(targetWord).toLowerCase()) {
+      if (!isComposing.current && raw.length > n && fold(raw.slice(0, n)).toLowerCase() === fold(targetWord).toLowerCase()) {
         carry.current += raw.slice(n);
         if (input.current) input.current.value = raw.slice(0, n);
       }
@@ -3067,7 +3081,7 @@ export default function Home() {
       // still the rest of the word (h x l l o for hello): graded from an empty box each one was a
       // new slip, three of them brought the skip button after one typo. Keys that do not restart
       // the word are left to the flash, as before 3859db3; a restart (z then said) is graded
-      if (roll.base === "" && !foldTypography(targetWord).toLowerCase().startsWith(foldTypography(raw).toLowerCase())) return;
+      if (roll.base === "" && !fold(targetWord).toLowerCase().startsWith(fold(raw).toLowerCase())) return;
       cancelFlash(); prev = roll.base;
     }
     // the box still shows the previous word (or the rolled-back text) in front of
@@ -3080,13 +3094,24 @@ export default function Home() {
     // iOS and macOS smart punctuation type ’ for the apostrophe in driver's license and
     // – for the hyphen in cost-benefit analysis: folded the way the reader folds its texts
     raw = foldTypography(raw);
+    // ...and a full-width ｓａｉｄ on an English or Indonesian word is said: typed right it passes, a wrong
+    // full-width letter is an ordinary slip
+    if (practiceLang !== "zh") raw = foldWidth(raw);
     // Never let the buffer grow past the target: extra keystrokes are simply
     // ignored, the way every other typing trainer behaves.
     let kept = practiceLang === "zh" ? raw.replace(/[^㐀-鿿]/g, "") : raw.replace(/[^a-zA-Z0-9 '\-\.&]/g, "");
+    // CJK left in a Latin word's commit after that fold came from an input method (a Chinese one left on):
+    // its hanzi were dropped in silence, and a commit of hanzi and letters (了ai) was graded as typed, a red
+    // letter, a lapse and a 错词本 entry for a word the learner never got to type. It never counts as a miss
+    // now (below), and the notice says why — read here, before the clear that the letters kept would do
+    const imeText = practiceLang !== "zh" && IME_TEXT.test(raw);
     if (practiceLang === "zh" && !isComposing.current && /[a-zA-Z]/.test(raw)) {
-      setImeHint(true); window.clearTimeout(imeHintTimer.current);
-      imeHintTimer.current = window.setTimeout(() => setImeHint(false), 2500);
-    } else if (kept.length) { setImeHint(false); }
+      setImeHint("zh"); window.clearTimeout(imeHintTimer.current);
+      imeHintTimer.current = window.setTimeout(() => setImeHint(h => h === "zh" ? false : h), 2500);
+    } else if (imeText) { window.clearTimeout(imeHintTimer.current); setImeHint("latin"); }
+    // the Latin-word notice goes once a letter is graded on the word (a key typed on a Latin keyboard),
+    // not on a cancelled composition or a SPACE between words, which grade nothing
+    else if (practiceLang === "zh" ? kept.length : kept.length > prev.length && kept.trim()) { setImeHint(false); }
     // after a second slip the box keeps the right prefix (实 of 实现), and an IME then commits the
     // whole word again behind it (实实现): graded as an over-long commit, it flashed red on every
     // try until the learner deleted the prefix or committed only the rest — a whole-word commit
@@ -3098,6 +3123,17 @@ export default function Home() {
     // a single key past the end is still ignored, as soft mode types past a red letter
     const overlong = (practiceLang === "zh" ? kept.length : kept.replace(/ +$/, "").length) > targetWord.length && (practiceLang === "zh" || kept.length - prev.length > 1);
     const clean = kept.slice(0, targetWord.length);
+    const norm = (x: string) => practiceLang === "zh" ? x : x.toLowerCase();
+    const expected = norm(targetWord);
+    const current = norm(clean);
+    // an input method's commit is never a slip (no buzz, red letter, wrong-key count, lapse, 错词本 entry or
+    // chapter miss): the letters in it stay only where they go on with the word (了sa on said), and anything
+    // else puts the box back to the letters already graded. The clock runs on, the notice is up
+    if (imeText && (overlong || !expected.startsWith(current))) {
+      if (input.current && !isComposing.current) input.current.value = prev;
+      setTyped(prev);
+      return;
+    }
     if (autoSpeak && prev.length === 0 && clean.length > 0 && autoSpokenWord.current !== targetKey && !holdSpeech) {
       autoSpokenWord.current = targetKey;
       speak(targetWord, targetVoice);
@@ -3106,9 +3142,6 @@ export default function Home() {
     // which cancels it without a compositionend): it is made to hold exactly the graded text here,
     // since a state update to the same value renders nothing and the effect above would not run
     if (input.current && !isComposing.current && input.current.value !== clean) input.current.value = clean;
-    const norm = (x: string) => practiceLang === "zh" ? x : x.toLowerCase();
-    const expected = norm(targetWord);
-    const current = norm(clean);
     // a SPACE as the first key of a word is the between-words gesture (the veil treats it
     // so, and the pinyin box never sees one): graded as a letter it was a wrong first key,
     // and the flash that followed swallowed the right letters typed after it
@@ -3858,8 +3891,15 @@ export default function Home() {
             canFocus={() => !pausedByButton.current && !leftByKey.current}
             isRunning={() => runningRef.current}
           /> : <>
-          <input ref={input} key={practiceLang} lang={practiceLang === "zh" ? "zh-CN" : practiceLang} placeholder={practiceLang === "zh" ? TX("请用拼音输入", "Ketik lewat pinyin", "Type through pinyin", uiLang) : ""} className={practiceLang === "zh" ? "ime-input" : "ghost-input"} defaultValue="" onChange={e=>{ if (!(e.nativeEvent as InputEvent).isComposing) isComposing.current = false; handleType(e.target.value); }} onCompositionStart={e=>{ isComposing.current = true; compStartLen.current = e.currentTarget.value.length; }} onCompositionEnd={e=>{ isComposing.current = false; handleType(e.currentTarget.value); }} onKeyDown={handleGhostKeys} onKeyUp={e => { if (e.key === "Tab") setReveal(false); }} onFocus={()=>{ isComposing.current = false; pausedByButton.current = false; leftByKey.current = false; setTypingFocus(true); resumeFocus.at = Date.now(); setRunning(true); }} onBlur={e=>{ setTypingFocus(false); setReveal(false); if (!finishing.current && !leftForControl(e)) { leftByKey.current = true; setRunning(false); } }} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label={PROMPTS[uiLang][practiceLang]} />
-          {imeHint ? <p className="hint ime-hint">{TX("请切换到中文输入法再输入", "Beralih dulu ke metode input Mandarin", "Switch to a Chinese input method first", uiLang)}</p> :
+          <input ref={input} key={practiceLang} lang={practiceLang === "zh" ? "zh-CN" : practiceLang} placeholder={practiceLang === "zh" ? TX("请用拼音输入", "Ketik lewat pinyin", "Type through pinyin", uiLang) : ""} className={practiceLang === "zh" ? "ime-input" : "ghost-input"} defaultValue="" onChange={e=>{ if (!(e.nativeEvent as InputEvent).isComposing) isComposing.current = false; handleType(e.target.value); }} onCompositionStart={e=>{ isComposing.current = true; compStartLen.current = e.currentTarget.value.length; }} onCompositionUpdate={e => {
+            // an input method holding two letters or more on an English or Indonesian word: the notice comes
+            // up before anything is committed. Not on a touch screen, whose keyboards compose plain Latin words
+            // for their suggestions, nor for one character (a dead key, the macOS accent menu)
+            if (practiceLang !== "zh" && !COARSE && e.data.length >= 2) { window.clearTimeout(imeHintTimer.current); setImeHint("latin"); }
+          }} onCompositionEnd={e=>{ isComposing.current = false; handleType(e.currentTarget.value); }} onKeyDown={handleGhostKeys} onKeyUp={e => { if (e.key === "Tab") setReveal(false); }} onFocus={()=>{ isComposing.current = false; pausedByButton.current = false; leftByKey.current = false; setTypingFocus(true); resumeFocus.at = Date.now(); setRunning(true); }} onBlur={e=>{ setTypingFocus(false); setReveal(false); if (!finishing.current && !leftForControl(e)) { leftByKey.current = true; setRunning(false); } }} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label={PROMPTS[uiLang][practiceLang]} />
+          {/* the notice the value names, not the word's language: in a mixed list it never gives the other one's advice */}
+          {imeHint === "zh" ? <p className="hint ime-hint">{TX("请切换到中文输入法再输入", "Beralih dulu ke metode input Mandarin", "Switch to a Chinese input method first", uiLang)}</p> :
+          imeHint === "latin" ? <p className="hint ime-hint" role="status">{TX("请先把输入法切到英文 · 刚才的输入不算错", "Ganti dulu ke keyboard huruf Latin · ketikan tadi tidak dihitung salah", "Switch your keyboard to English first · that input didn't count as a mistake", uiLang)}</p> :
           <p className="hint">{TX("直接敲键盘", "Langsung ketik", "Just type", uiLang)} <span>·</span> {inputMode === "soft" ? TX("打错按退格改", "salah? tekan Backspace", "Backspace fixes a mistake", uiLang) : TX("打错自动回退", "salah = mundur otomatis", "a mistake rolls back", uiLang)} &nbsp;&nbsp; ENTER <span>·</span> {TX("跳过", "lewati", "skip", uiLang)} &nbsp;&nbsp; {"CTRL+SPACE"} <span>·</span> {TX("重播发音", "ulang suara", "replay", uiLang)}</p>}
           </>}
           {wrongCountWord >= 3 && !(zhLadder && rung === "pinyin") && <button className="skip-btn" onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); skipWord(); }}>{uiLang === "zh" ? "跳过这个词" : uiLang === "id" ? "Lewati kata ini" : "Skip this word"} →</button>}
