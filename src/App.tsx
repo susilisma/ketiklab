@@ -550,6 +550,13 @@ export default function Home() {
   const [chElapsed, setChElapsed] = useState(0);
   const [wrongCountWord, setWrongCountWord] = useState(0);
   const [dictation, setDictation] = useState<"off" | "all" | "vowel" | "random">("off");
+  // the chapter 默写本章 put under dictation (its list key, chapter and learning language): that dictation is
+  // the chapter's own and goes back to 关 when the learner leaves those words. null when there is none, or
+  // when the learner picked the dictation in the mode row, which makes it theirs for the session
+  const dictationScope = useRef<{ key: string; chapter: number; lang: Lang } | null>(null);
+  // `key`: the list being opened. The same list picked again keeps it (its chapter starts over, as 重练本章
+  // starts it). Refs and a state setter only, so the storage listener, mounted once, can call it too
+  const endChapterDictation = (key?: string) => { if (!dictationScope.current || key === dictationScope.current.key) return; dictationScope.current = null; setDictation("off"); };
   // "strict": a wrong key rolls the word back. "soft": wrong letters stay on screen
   // and BACKSPACE fixes them, which beginners need far more than the discipline.
   // read at mount, as the favourites and the counts are (018091c): restored by the mount effect,
@@ -1251,6 +1258,8 @@ export default function Home() {
           if (learn !== langRef.current) {
             langPicked.current = true;
             setLang(learn);
+            // another language's words: a 默写本章 dictation stays with the chapter it was for
+            endChapterDictation();
             // the other tab left its dictionary of the old language for the topic words (changeLanguage):
             // this tab kept its English words on the card under a select that said 中文
             // (the topic words' place is kept per language: the [posKey] effect restores the new one's)
@@ -2407,7 +2416,10 @@ export default function Home() {
     ? LANGS.find(l => l !== itemMeaningLang && !!item.glosses?.[l]) : undefined;
   // mousedown keeps focus where it is: the pinyin box or the App input
   const peekButton = (label: React.ReactNode) => <button type="button" className="meaning-peek" onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); setMeaningPeek(true); }}>{label}</button>;
-  const peekLabel = zhLadder ? TX("点一下查看释义", "Ketuk untuk melihat arti", "Tap to see the meaning", uiLang) : TX("按住 TAB 或点一下查看释义", "Tahan TAB atau ketuk untuk melihat arti", "Hold TAB or tap to see the meaning", uiLang);
+  // (a touch screen has no TAB to hold: the tap alone is named there)
+  const peekLabel = zhLadder || COARSE ? TX("点一下查看释义", "Ketuk untuk melihat arti", "Tap to see the meaning", uiLang) : TX("按住 TAB 或点一下查看释义", "Tahan TAB atau ketuk untuk melihat arti", "Hold TAB or tap to see the meaning", uiLang);
+  // the name of the eye on the card under dictation (peekAnswer)
+  const peekAnswerName = TX("显示答案", "Lihat jawaban", "Show the answer", uiLang);
   // Hide pronunciation in dictation: only under "hide all" on the steps that print a pronunciation
   // line, and the word is not read aloud on its own either until CTRL+J (or Ctrl/Cmd+Space) or TAB
   // a word on a zh rung is not under dictation, so its speech is never held; the rule is per
@@ -2874,6 +2886,10 @@ export default function Home() {
         if (ch !== chapterSafe) {
           setChapter(ch);
           try { const m = readChapters(); m[sourceKey] = ch; localStorage.setItem("ketiklab-chapters", JSON.stringify(m)); } catch { /* ignore */ }
+          // ...and the dictation 默写本章 put on the chapter goes with it, the run being the same: left on the old
+          // number, the finish card's 下一章 into that number kept 全隐藏 and its 重练本章 turned it off (setChapterTo)
+          const scope = dictationScope.current;
+          if (scope && scope.key === sourceKey && scope.chapter === chapterSafe && scope.lang === lang) dictationScope.current = { ...scope, chapter: ch };
         }
         const slot = at - ch * 20;
         // inside the done window the word is finished and its advance timer still holds the old
@@ -2918,7 +2934,9 @@ export default function Home() {
       else if (remaining.length && slot >= left && left > 0) setIndex(left - 1);
     }
     // an empty favourites list would fall back to the ladder while still labelled 我的收藏
-    if (!remaining.length) { sourceReq.current++; setSource("trio"); persistSource("trio"); }
+    // (the topic words are another list: a 默写本章 dictation on the favourites ends, or they came up all hidden.
+    // A review over the chapter's misses keeps it on its own words, and 退出复习 onto the topic words ends it)
+    if (!remaining.length) { if (!reviewKeys) endChapterDictation(); sourceReq.current++; setSource("trio"); persistSource("trio"); }
   }
   function changeLoop(n: number) {
     setLoopTimes(n); setLoopIx(0);
@@ -3044,6 +3062,10 @@ export default function Home() {
   }
   function setChapterTo(n: number) {
     const target = Math.max(0, Math.min(n, chapterCount - 1));
+    // another chapter is other words, and the dictation 默写本章 put on this one ends; the same chapter again
+    // (重练本章, the select re-picked, a 下一章 that wraps round a one-chapter list) is the same words and keeps it
+    const scope = dictationScope.current;
+    if (scope && (scope.chapter !== target || scope.key !== sourceKey || scope.lang !== lang)) endChapterDictation();
     sourceReq.current++;
     setChapter(target);
     try {
@@ -3062,9 +3084,13 @@ export default function Home() {
   }
   function retryChapter() { setChapterTo(chapterSafe); }
   // 默写本章: the chapter just typed with its words in view, typed again from memory — every word hidden
-  // (默写 全隐藏) and the run started over from its first word as 重练本章 starts it. The dictation stays
-  // on after it, as one picked in the mode row does, until the learner turns it off there
-  function dictateChapter() { setDictation("all"); retryChapter(); }
+  // (默写 全隐藏) and the run started over from its first word as 重练本章 starts it. The dictation is this
+  // chapter's (dictationScope): it stays through 重练本章, 练习错词 and 退出复习 back to the card, and goes back
+  // to 关 when the learner leaves these words — another chapter, list or learning language, a rung, 开始复习, a
+  // word opened from the library or the 错词本. It used to stay on like one picked in the mode row (ef8cf53):
+  // carried into 下一章 it turned twenty words never seen into a blind test, whose slips wrote SRS lapses and
+  // pushed real misses out of the 30-entry 错词本. A dictation button pressed in the mode row stays as before
+  function dictateChapter() { dictationScope.current = { key: sourceKey, chapter: chapterSafe, lang }; setDictation("all"); retryChapter(); }
   function nextChapter() { setChapterTo(chapterSafe + 1 >= chapterCount ? 0 : chapterSafe + 1); }
   // the chapter's finish card, when a review is started over it, for exitReview to put back
   // ...and a review started over a review (练习错词 on the review's own card) keeps what the first
@@ -3237,6 +3263,16 @@ export default function Home() {
       }, 350);
     }
   }
+  // the peek: TAB held in the App box, or the eye on the card, for a touch screen that has no TAB (a phone
+  // stuck in dictation could only miss three times and skip, never seeing the word until the finish card).
+  // The hidden letters, a hidden pronunciation line and the extra meaning lines show; under dictation the
+  // word is peeked, and a peek never scores (finishWord: no promotion, the 错词本 entry stays)
+  function peekAnswer() {
+    setReveal(true);
+    if (dictation !== "off" && !zhLadder) peeked.current = true;
+    // held speech: the TAB that shows the pronunciation line also plays it, once per word
+    if (holdSpeech && autoSpokenWord.current !== targetKey) { autoSpokenWord.current = targetKey; speak(targetWord, targetVoice); }
+  }
   function handleGhostKeys(event: React.KeyboardEvent<HTMLInputElement>) {
     if (isComposing.current || (event.nativeEvent as any).isComposing || event.key === "Process" || (event as any).keyCode === 229) return;
     // Shift+TAB and Escape leave the input, so the page stays reachable by keyboard
@@ -3245,13 +3281,7 @@ export default function Home() {
     // tried, ENTER skipped it as a miss because the fresh-card guard read running
     if (event.key === "Escape") { leftByKey.current = true; setRunning(false); input.current?.blur(); return; }
     if (event.key === "Tab" && event.shiftKey) { leftByKey.current = true; setRunning(false); return; }
-    if (event.key === "Tab") {
-      event.preventDefault(); setReveal(true);
-      if (dictation !== "off" && !zhLadder) peeked.current = true;
-      // held speech: the TAB that shows the pronunciation line also plays it, once per word
-      if (holdSpeech && autoSpokenWord.current !== targetKey) { autoSpokenWord.current = targetKey; speak(targetWord, targetVoice); }
-      return;
-    }
+    if (event.key === "Tab") { event.preventDefault(); peekAnswer(); return; }
     // a held key auto-repeats ~30/s and each repeat was a skip with a recorded lapse; and the
     // second of two quick ENTERs after a pause landed here, in the box the first had just
     // refocused, and skipped the half-typed word the first was meant to continue
@@ -3290,6 +3320,7 @@ export default function Home() {
   function changeLanguage(nextLanguage: Lang) {
     langPicked.current = true;
     setLang(nextLanguage);
+    endChapterDictation();
     // the topic words keep their place per language (posKey), so the [posKey] effect restores the new
     // language's word and tally in the chapter — and takes down the old language's finish card. It used
     // to start the chapter over at word 1 here, under the key the languages shared, which wiped the
@@ -3319,6 +3350,7 @@ export default function Home() {
     if (learn !== lang) {
       langPicked.current = true;
       setLang(learn);
+      endChapterDictation();
       // the list opened by a ?lib= link or saved earlier stays only when it is of the language chosen
       // (the [posKey] effect restores the topic chapter's place for this language, as changeLanguage says)
       leaveForeignDict(learn);
@@ -3363,6 +3395,7 @@ export default function Home() {
     try { localStorage.setItem("ketiklab-source", id); } catch { /* ignore */ }
   }
   function selectTrio(nextCategory: WordFilter) {
+    endChapterDictation(trioChapterKey(nextCategory, lang, zhStep));
     setSource("trio");
     persistSource("trio");
     changeCategory(nextCategory);
@@ -3380,6 +3413,7 @@ export default function Home() {
     }
     pendingIndex.current = null; pendingChapter.current = null;
     setLinkedMissing(null);
+    endChapterDictation(d.id);
     setDictWords(data);
     setSource(d.id);
     persistSource(d.id);
@@ -3391,6 +3425,7 @@ export default function Home() {
   }
   function selectFav() {
     sourceReq.current++; pendingIndex.current = null; pendingChapter.current = null;
+    endChapterDictation("fav");
     setLinkedMissing(null); setDictLoadError(null);
     setSource("fav"); persistSource("fav");
     setGlobalSearch(false);
@@ -3467,6 +3502,9 @@ export default function Home() {
     const step = stepForWord(w);
     const gi = indexOfWord(buildLadder(words, zhMap, lang, step, "all").list, w, lang);
     if (gi < 0) return;
+    // a word opened from elsewhere (here, gotoDictWord, jumpToItem, practiceWord, reviewOne) leaves the words a
+    // 默写本章 dictation was for, even when it lands in the same chapter: a run that starts from that word
+    endChapterDictation();
     if (step !== zhStep) setZhStep(step);
     sourceReq.current++;
     setLinkedMissing(null);
@@ -3486,6 +3524,7 @@ export default function Home() {
     if (req !== sourceReq.current) return;
     const gi = data.findIndex(e => e.name === key); if (gi < 0) return;
     setLinkedMissing(null);
+    endChapterDictation();
     if (source === d.id) moveWithinList(gi);
     else { pendingIndex.current = gi % 20; pendingChapter.current = Math.floor(gi / 20); slipOn.current = ""; writeChapter(d.id, pendingChapter.current); }
     setGlobalSearch(false);
@@ -3496,6 +3535,7 @@ export default function Home() {
   function jumpToItem(ix: number) {
     sourceReq.current++;
     setLinkedMissing(null);
+    endChapterDictation();
     moveWithinList(Math.max(0, ix));
     setReviewKeys(null); setTyped(""); resetWordRun();
     autoSpokenWord.current = null; setView("learn");
@@ -3521,6 +3561,7 @@ export default function Home() {
     const req = ++sourceReq.current;
     resolveReviewRefs([id]).then(refs => {
       if (!refs.length || req !== sourceReq.current) return;
+      endChapterDictation();
       keepFinishCard();
       setReviewRefs(refs); setReviewKeys(refs.map(r => r.key)); setReviewDueTotal(0);
       setChapterFinished(false); setChDone(0); setChSkipped(0); resetTomorrow(); setChWrongKeys([]); chapterStart.current = secondsRef.current;
@@ -3637,6 +3678,8 @@ export default function Home() {
     setReviewLoadFailed(!refs.length && !report.complete);
     if (!refs.length) return;
     sourceReq.current++;
+    // the due words are not the chapter's: a 默写本章 dictation ends here (练习错词 keeps it, being that chapter's misses)
+    endChapterDictation();
     keepFinishCard();
     setReviewRefs(refs);
     // the keys the resolved items keep: two keys for one word were counted as "1 / 2" otherwise
@@ -3655,8 +3698,9 @@ export default function Home() {
   // then wrote over the real position
   function exitReview() {
     // the saved dictionary whose file arrived during the review opens now (the [sourceKey] effect then
-    // places its own chapter and word); a language picked meanwhile leaves it, as at a word boundary
-    if (lateDict.current) { const open = lateDict.current; lateDict.current = null; open(); }
+    // places its own chapter and word); a language picked meanwhile leaves it, as at a word boundary.
+    // Opened, it is another list, and a 默写本章 dictation ends as it does for a list picked in the library
+    if (lateDict.current) { const open = lateDict.current; lateDict.current = null; if (open()) endChapterDictation(); }
     setReviewKeys(null); setReviewDueTotal(0);
     let ch = savedChapter(sourceKey);
     // the finish card the review was started over comes back, with its tally, when the list, the
@@ -3676,6 +3720,10 @@ export default function Home() {
     // ...or shrank (the word itself unstarred in the review): the chapter's last word, not a wrap-round
     const n = activeItems.slice(ch * 20, ch * 20 + 20).length;
     if (n && pos >= n) pos = n - 1;
+    // a 默写本章 dictation comes back with its chapter (练习错词 over the chapter's card), as setChapterTo keeps it.
+    // The chapter is read from storage, which another tab may have moved on meanwhile: other words, 关
+    const scope = dictationScope.current;
+    if (scope && (scope.chapter !== ch || scope.key !== sourceKey || scope.lang !== lang)) endChapterDictation();
     setChapter(ch);
     // a review started half-way through the chapter (开始复习 from the 错词本): the chapter's tally,
     // saved with its position, comes back with the word, as after a reload
@@ -3699,6 +3747,7 @@ export default function Home() {
     // whatever sat at that offset inside the current chapter
     const gi = indexOfWord(buildLadder(words, zhMap, lg, step, cat).list, w, lg);
     if (gi < 0) return;
+    endChapterDictation();
     if (step !== zhStep) setZhStep(step);
     sourceReq.current++;
     setLinkedMissing(null);
@@ -3855,8 +3904,9 @@ export default function Home() {
         {reviewKeys && <div className="review-banner"><span><span aria-hidden="true">◎ </span>{reviewItems && reviewItems.length ? `${t.reviewing} · ${reviewItems.length}${Math.max(reviewKeys.length, reviewDueTotal) > reviewItems.length ? ` / ${Math.max(reviewKeys.length, reviewDueTotal)}` : ""}` : TX("本列表没有到期的复习词", "Tidak ada kata yang perlu diulang di daftar ini", "Nothing due in this list", uiLang)}</span><button onClick={exitReview}>{t.exitReview}</button></div>}
         <div className="session-meta"><span><i className="live" />{chapterFinished ? (reviewKeys ? TX("复习完成", "Pengulangan selesai", "Review complete", uiLang) : TX("本章完成", "Bab selesai", "Chapter complete", uiLang)) : running ? TX("专注模式", "MODE FOKUS", "FOCUS MODE", uiLang) : startHint(seconds > 0 || typed.length > 0 || keptPinyinLetters().length > 0 || wrongCountWord > 0)}</span>{!reviewKeys && <span className="chapter-nav"><button onClick={() => setChapterTo(chapterSafe - 1)} disabled={chapterSafe === 0} aria-label={TX("上一章", "Bab sebelumnya", "Previous chapter", uiLang)}>‹</button><select className="chapter-select" value={chapterSafe} onChange={e => setChapterTo(Number(e.target.value))} aria-label={TX("跳到某一章", "Lompat ke bab", "Jump to chapter", uiLang)}>{Array.from({ length: chapterCount }, (_, ci) => <option key={ci} value={ci}>{narrowRow ? `${ci + 1}/${chapterCount}` : uiLang === "zh" ? `第 ${ci + 1} / ${chapterCount} 章` : uiLang === "id" ? `Bab ${ci + 1} / ${chapterCount}` : `Chapter ${ci + 1} / ${chapterCount}`}</option>)}</select><button onClick={() => setChapterTo(chapterSafe + 1)} disabled={chapterSafe >= chapterCount - 1} aria-label={TX("下一章", "Bab berikutnya", "Next chapter", uiLang)}>›</button><button type="button" ref={chapterListOpener} className="chapter-list-open" aria-haspopup="dialog" aria-disabled={!neighboursShown || undefined} title={neighboursShown ? chapterListName : practiceLang === "zh" && rung === "choose" ? TX("选汉字时不显示词表", "Daftar kata disembunyikan saat memilih hanzi", "Hidden while picking hanzi", uiLang) : TX("默写时不显示词表", "Daftar kata disembunyikan saat dikte", "Hidden while dictating", uiLang)} aria-label={chapterListName} onClick={() => { if (neighboursShown) setChapterListOpen(true); }}><span aria-hidden="true">☰</span><b>{chapterListName}</b></button></span>}<b className={seconds === 0 || chapterFinished ? "clock-idle" : undefined}>{String(Math.floor(seconds/60)).padStart(2,"0")}:{String(seconds%60).padStart(2,"0")}</b></div>
         {/* neither group applies on a ladder rung: 认读 and 选汉字 type nothing, and 打拼音 rolls a wrong letter
-            back whatever the correction setting — the toggle was shown there and did nothing */}
-        {!zhLadder && <div className="mode-row"><span className="mode-group"><span>{uiLang === "zh" ? "默写" : uiLang === "id" ? "Dikte" : "Dictation"}</span>{([["off", uiLang === "zh" ? "关" : uiLang === "id" ? "Mati" : "Off"], ["all", uiLang === "zh" ? "全隐藏" : uiLang === "id" ? "Semua" : "Hide all"], ["vowel", practiceLang === "zh" ? TX("留首字", "Sisakan hanzi pertama", "First hanzi", uiLang) : uiLang === "zh" ? "隐元音" : uiLang === "id" ? "Vokal" : "Vowels"], ["random", uiLang === "zh" ? "随机" : uiLang === "id" ? "Acak" : "Random"]] as ["off" | "all" | "vowel" | "random", string][]).map(([mode, label]) => <button key={mode} className={(dictation === mode ? "active" : "") + (mode === "vowel" && practiceLang === "zh" ? " two-line" : "")} aria-pressed={dictation === mode} onClick={() => { setDictation(mode); setTimeout(() => input.current?.focus(), 20); }}>{mode === "vowel" && practiceLang === "zh" ? label.split(/ (?=\S+$)/).map((part, i) => <Fragment key={i}>{i ? " " : ""}<span>{part}</span></Fragment>) : label}</button>)}{dictation !== "off" && <em>{uiLang === "zh" ? "TAB 显示答案" : uiLang === "id" ? "TAB lihat jawaban" : "TAB to peek"}</em>}</span><span className="mode-sep" /><span className="mode-group"><span>{uiLang === "zh" ? "纠错" : uiLang === "id" ? "Koreksi" : "Correction"}</span>{([["strict", TX("自动回退", "Mundur otomatis", "Auto rollback", uiLang)], ["soft", uiLang === "zh" ? "退格改错" : uiLang === "id" ? "Backspace" : "Backspace"]] as ["strict" | "soft", string][]).map(([mode, label]) => <button key={mode} className={inputMode === mode ? "active" : ""} aria-pressed={inputMode === mode} onClick={() => { setInputMode(mode); setTyped(""); cancelFlash(); setTimeout(() => input.current?.focus(), 20); }}>{label}</button>)}{inputMode === "soft" && <em>{uiLang === "zh" ? "打错不清空，按退格改" : uiLang === "id" ? "Salah? tekan Backspace" : "Backspace to fix"}</em>}</span></div>}
+            back whatever the correction setting — the toggle was shown there and did nothing. A dictation pill
+            pressed here is the learner's own choice: it ends the chapter scope 默写本章 set (dictationScope) */}
+        {!zhLadder && <div className="mode-row"><span className="mode-group"><span>{uiLang === "zh" ? "默写" : uiLang === "id" ? "Dikte" : "Dictation"}</span>{([["off", uiLang === "zh" ? "关" : uiLang === "id" ? "Mati" : "Off"], ["all", uiLang === "zh" ? "全隐藏" : uiLang === "id" ? "Semua" : "Hide all"], ["vowel", practiceLang === "zh" ? TX("留首字", "Sisakan hanzi pertama", "First hanzi", uiLang) : uiLang === "zh" ? "隐元音" : uiLang === "id" ? "Vokal" : "Vowels"], ["random", uiLang === "zh" ? "随机" : uiLang === "id" ? "Acak" : "Random"]] as ["off" | "all" | "vowel" | "random", string][]).map(([mode, label]) => <button key={mode} className={(dictation === mode ? "active" : "") + (mode === "vowel" && practiceLang === "zh" ? " two-line" : "")} aria-pressed={dictation === mode} onClick={() => { dictationScope.current = null; setDictation(mode); setTimeout(() => input.current?.focus(), 20); }}>{mode === "vowel" && practiceLang === "zh" ? label.split(/ (?=\S+$)/).map((part, i) => <Fragment key={i}>{i ? " " : ""}<span>{part}</span></Fragment>) : label}</button>)}{dictation !== "off" && <em>{COARSE ? TX("点眼睛图标看答案", "Ketuk ikon mata untuk melihat jawaban", "Tap the eye to see the answer", uiLang) : uiLang === "zh" ? "TAB 显示答案" : uiLang === "id" ? "TAB lihat jawaban" : "TAB to peek"}</em>}</span><span className="mode-sep" /><span className="mode-group"><span>{uiLang === "zh" ? "纠错" : uiLang === "id" ? "Koreksi" : "Correction"}</span>{([["strict", TX("自动回退", "Mundur otomatis", "Auto rollback", uiLang)], ["soft", uiLang === "zh" ? "退格改错" : uiLang === "id" ? "Backspace" : "Backspace"]] as ["strict" | "soft", string][]).map(([mode, label]) => <button key={mode} className={inputMode === mode ? "active" : ""} aria-pressed={inputMode === mode} onClick={() => { setInputMode(mode); setTyped(""); cancelFlash(); setTimeout(() => input.current?.focus(), 20); }}>{label}</button>)}{inputMode === "soft" && <em>{uiLang === "zh" ? "打错不清空，按退格改" : uiLang === "id" ? "Salah? tekan Backspace" : "Backspace to fix"}</em>}</span></div>}
         {!chapterFinished && <>
         {/* the 打拼音 rung has its own box and no veil: on a touch screen the status line promised 点击继续 /
             点击卡片继续 while a tap anywhere on the card focused input.current, null on the ladder, and nothing
@@ -3873,6 +3923,12 @@ export default function Home() {
           })()}</b></div>}
           <div className="word-count">{String((index % learnItems.length) + 1).padStart(2,"0")} <span>/ {learnItems.length}</span></div>
           {/* ★ before ▶ in the DOM as on the card (the ★ sits 48 px left of the ▶): Tab used to reach the ▶ first and then jump back left */}
+          {/* ...and the eye before both, 48 px left of the ★ (on the narrow 输入法 card at the band's other end, see
+              globals.css): under dictation, on a Latin word or 输入法 (the ladder rungs have none), it does what holding
+              TAB does (peekAnswer), for the touch screens that have no TAB; pressed again it hides the answer, and the
+              word stays peeked. Like ★ and ▶ it keeps the focus in the box, so a phone's keyboard stays up, and on a
+              paused card it shows the answer without starting the clock */}
+          {dictation !== "off" && !zhLadder && !chapterFinished && <button type="button" className={reveal ? "peek-btn on" : "peek-btn"} aria-pressed={reveal} onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); if (reveal) setReveal(false); else peekAnswer(); }} aria-label={peekAnswerName} title={peekAnswerName}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M2.5 12C5 7.6 8.2 5.5 12 5.5s7 2.1 9.5 6.5c-2.5 4.4-5.7 6.5-9.5 6.5S5 16.4 2.5 12z" /><circle cx="12" cy="12" r="3.2" /></svg></button>}
           <button className={isFav ? "fav-btn on" : "fav-btn"} onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); toggleFav(); }} aria-label={isFav ? TX("取消收藏", "Hapus dari favorit", "Remove from favorites", uiLang) : TX("收藏", "Tambah ke favorit", "Add to favorites", uiLang)}>{isFav ? "★" : "☆"}</button>
           <button className={speakingWord === targetWord ? "sound speaking" : "sound"} onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); speak(); }} aria-label={TX("播放发音", "Putar pelafalan", "Play pronunciation", uiLang)}>▶</button>
           {speechBlocked && <button className="speech-unlock" onClick={e => { e.stopPropagation(); speechPrimed.current = false; setSpeechBlocked(false); speak(); }}>
@@ -3909,7 +3965,7 @@ export default function Home() {
             {extrasShown && itemExtras.map(x => <span key={`${x.kind}:${x.label}`} className={`meaning-extra ${x.kind}`}><small>{x.label}</small><span lang={htmlLang(x.lang)}>{x.text}</span></span>)}
           </div>}
           {practiceLang === "zh" && <div className="zh-ladder" onClick={e => e.stopPropagation()}>
-            {ZH_STEPS.map(st => <button key={st.id} className={rung === st.id ? "on" : ""} aria-pressed={rung === st.id} disabled={!!reviewKeys && st.id === "read"} onClick={() => { if (finishing.current) return; setZhStep(st.id); setTyped(""); resetWordRun();
+            {ZH_STEPS.map(st => <button key={st.id} className={rung === st.id ? "on" : ""} aria-pressed={rung === st.id} disabled={!!reviewKeys && st.id === "read"} onClick={() => { if (finishing.current) return; if (st.id !== zhStep) endChapterDictation(); setZhStep(st.id); setTyped(""); resetWordRun();
               // the 打拼音 box focuses itself on mount; the 输入法 box did not, so a pill pressed with
               // the clock running left a veiled card ("press any key to continue") inside focus mode
               // with the header still saying 暂停 — the box is focused as 开始 focuses it
