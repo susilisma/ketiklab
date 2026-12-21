@@ -455,6 +455,7 @@ const foldTypography = (s: string) => s.replace(/[\u2018\u2019\u02BC]/g, "'").re
 const foldWidth = (s: string) => s.replace(/[\uFF01-\uFF5E]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)).replace(/\u3000/g, " ");
 // what is left after that fold that only an input method writes: CJK punctuation, kana, hanzi, hangul
 const IME_TEXT = /[\u3001-\u30FF\u3400-\u4DBF\u4E00-\u9FFF\uAC00-\uD7AF\uF900-\uFAFF]/;
+const IME_TEXT_ALL = new RegExp(IME_TEXT.source, "g");
 // the reader's lines also carry a poet's accent (sunnèd, wreathèd) that no US or Indonesian
 // keyboard types: the grave is folded away on both sides, one precomposed letter to one plain
 // letter, so the letter colouring stays aligned. Headwords have no accents and keep foldTypography.
@@ -1069,20 +1070,24 @@ export default function Home() {
     // imeCarried keeps the [index] effect, which runs after this one, from clearing it as the word before's
     const imeCarry = practiceLang !== "zh" && IME_TEXT.test(folded);
     if (imeCarry) { imeCarried.current = true; window.clearTimeout(imeHintTimer.current); setImeHint("latin"); }
+    // ...and the letters after them are matched as the word itself grades them (handleType keeps only the Latin
+    // letters of a commit, so 了he on the word grades "he"): matched with the hanzi in front, 他th inside the
+    // window stopped at 他, the "th" of thank was dropped and the "ank" typed next was a slip
+    const letters = imeCarry ? folded.replace(IME_TEXT_ALL, "").replace(/^ +/, "") : folded;
     let n = 0;
-    while (n < folded.length && n < want.length && folded[n].toLowerCase() === want[n]) n++;
+    while (n < letters.length && n < want.length && letters[n].toLowerCase() === want[n]) n++;
     if (!n) return;
     // an IME commit longer than the word (自信的了 for 自信的) is a different word, as handleType grades
     // it outside the window: dropped here too (no lapse), unless the rest starts the next word
-    if (practiceLang === "zh" && n === want.length && folded.length > n && !(nextItem && nextItem.lang === "zh" && nextItem.text.startsWith(folded.slice(n)))) return;
+    if (practiceLang === "zh" && n === want.length && letters.length > n && !(nextItem && nextItem.lang === "zh" && nextItem.text.startsWith(letters.slice(n)))) return;
     // the box is left alone while a composition is open: its stale prefix is cut by staleLen
     // when that composition ends, and the carried letters are graded here from their own text
-    if (!isComposing.current) input.current.value = folded.slice(0, n);
-    handleType(folded.slice(0, n), true);
+    if (!isComposing.current) input.current.value = letters.slice(0, n);
+    handleType(letters.slice(0, n), true);
     if (imeCarry) setImeHint("latin");
     // the carried letters completed this word outright (yes, no): what follows them was typed
     // for the word after, and dropping it graded that word's first letters as missing
-    if (n === want.length && folded.length > n) carry.current = folded.slice(n);
+    if (n === want.length && letters.length > n) carry.current = letters.slice(n);
   });
   // a word left behind while a composition is open: remember what the box still holds
   const markStale = () => { if (isComposing.current) staleLen.current = compStartLen.current; };
