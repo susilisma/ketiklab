@@ -209,6 +209,23 @@
 .finish-wrong span{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:7px 12px}
 .finish-wrong b{font-size:13px;color:var(--danger)}
 .finish-wrong small{color:var(--muted);max-width:150px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* each missed word carries a ▶ (App.tsx finish-wrong), drawn as 本章词表's is and filled while the word is read:
+   the chip is a grid, the word and its meaning on the left, the button across both rows. The ▶ needs room the
+   280px two-column box of .reading-complete>div did not leave, so the chips go two to a row as wide as the
+   widest, as the actions below do, and one to a row at 640px and narrower; a word longer than its row breaks
+   inside the chip instead of running out of the card, and a lone chip is centred. The button is a 40px touch
+   target at 640px and narrower or on a coarse pointer, 30px elsewhere */
+.chapter-complete>.finish-wrong{width:max-content;max-width:100%;grid-template-columns:repeat(2,minmax(0,1fr))}
+.finish-wrong>span{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px;align-items:center;justify-items:start;padding-right:7px;text-align:start}
+.finish-wrong>span:only-child{grid-column:1/-1;justify-self:center}
+.finish-wrong>span>b{grid-column:1;max-width:100%;overflow-wrap:anywhere}
+.finish-wrong>span>small{grid-column:1;max-width:min(150px,100%)}
+.finish-wrong>span>button{grid-column:2;grid-row:1/span 2;width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--purple);font-size:11px}
+.finish-wrong>span>button:hover{border-color:var(--purple)}
+.finish-wrong>span>button.speaking{background:var(--purple-fill);border-color:var(--purple-fill);color:#fff}
+.finish-wrong>span>button:focus-visible{outline:2px solid var(--purple);outline-offset:2px}
+@media(max-width:640px){.chapter-complete>.finish-wrong{grid-template-columns:minmax(0,1fr)}}
+@media(pointer:coarse),(max-width:640px){.finish-wrong>span>button{width:var(--touch);height:var(--touch)}}
 .chapter-select{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:4px 8px;font-weight:700;outline:0;max-width:170px}
 .chapter-select:hover{border-color:var(--purple)}
 

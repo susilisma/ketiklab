@@ -3964,7 +3964,11 @@ export default function Home() {
               : <span>{uiLang === "zh" ? "想明天接着练：分享 → 添加到主屏幕" : uiLang === "id" ? "Biar besok tinggal buka: Bagikan → Tambahkan ke Layar Utama" : "To pick it up tomorrow: Share → Add to Home Screen"}</span>}
             <button className="install-no" onClick={() => { setInstallDone(true); try { localStorage.setItem("ketiklab-install", "done"); } catch { /* ignore */ } }} aria-label={TX("不用了", "Tidak usah", "No thanks", uiLang)}>✕</button>
           </p>}
-          {chWrongKeys.length > 0 && <div className="finish-wrong">{chWrongKeys.map(k => { const named = lookupKey(k); const info = named && !named.legacy ? named : itemInfo(k) || named; return <span key={k}><b lang={langAttr(info?.lang)}>{info ? info.text : k}</b><small className={info?.note ? "meaning-missing" : undefined} lang={langAttr(info?.meaningLang)}>{defTag(info?.label)}{info ? info.meaning : ""}</small></span>; })}</div>}
+          {/* each missed word can be heard again: its ▶ reads it through speak() (语速 applies) in the word's own
+              voice, named as 本章词表's ▶ is (a raw key no list names has nothing to read and gets none). A click
+              leaves the focus on the primary button below, so ENTER still presses it as its keycap says; Tab
+              reaches each ▶, where SPACE and ENTER play the word */}
+          {chWrongKeys.length > 0 && <div className="finish-wrong">{chWrongKeys.map(k => { const named = lookupKey(k); const info = named && !named.legacy ? named : itemInfo(k) || named; return <span key={k}><b lang={langAttr(info?.lang)}>{info ? info.text : k}</b><small className={info?.note ? "meaning-missing" : undefined} lang={langAttr(info?.meaningLang)}>{defTag(info?.label)}{info ? info.meaning : ""}</small>{info && <button type="button" className={speakingWord === info.text ? "speaking" : undefined} onMouseDown={e => e.preventDefault()} onClick={() => speak(info.text, LANGUAGE_META[info.lang].voice)} aria-label={TX(`播放发音：${info.text}`, `Putar pelafalan: ${info.text}`, `Play pronunciation: ${info.text}`, uiLang)}>▶</button>}</span>; })}</div>}
           <div className="chapter-actions">
             {/* after a review: practise its missed words again or leave it; the chapter buttons belong to a chapter */}
             {!reviewKeys && <button onClick={retryChapter}>{uiLang === "zh" ? "重练本章" : uiLang === "id" ? "Ulangi bab" : "Retry chapter"}</button>}
