@@ -807,6 +807,9 @@ export default function Home() {
   // there or the word changes (no timer: switching the keyboard takes a moment)
   const [imeHint, setImeHint] = useState<false | "zh" | "latin">(false);
   const imeHintTimer = useRef(0);
+  // ...and the same notice for an input method's text carried out of the done window onto the next word: set by
+  // the carry effect for the commit it runs in, read by the [index] effect that runs after it in that commit
+  const imeCarried = useRef(false);
   // what the box holds, for the window-level key handler that has no render to read it from
   const typedRef = useRef("");
   // The IME box is uncontrolled and is only synced to `typed` between compositions.
@@ -1034,6 +1037,7 @@ export default function Home() {
   // the letters carried over from the previous word's done window are typed into the new word
   // as soon as it is up: the render that cleared the box is the one that put the new word in place
   useLayoutEffect(() => {
+    imeCarried.current = false;
     const c = carry.current;
     if (!c || finishing.current) return;
     carry.current = "";
@@ -1052,6 +1056,12 @@ export default function Home() {
     // letters that followed the window were graded as the start of the word and filed a lapse
     // (full-width letters folded as handleType folds them on an English or Indonesian word)
     const folded = (practiceLang === "zh" ? foldTypography(c) : foldWidth(foldTypography(c))).replace(/^ +/, ""), want = targetWord.toLowerCase();
+    // hanzi an input method committed inside the done window (了 after said) are never graded on this English or
+    // Indonesian word, only the letters the carry starts with. They came from the learner's input method all the
+    // same, so the notice says so, as it does for a commit on the word itself, and stays up over those letters;
+    // imeCarried keeps the [index] effect, which runs after this one, from clearing it as the word before's
+    const imeCarry = practiceLang !== "zh" && IME_TEXT.test(folded);
+    if (imeCarry) { imeCarried.current = true; window.clearTimeout(imeHintTimer.current); setImeHint("latin"); }
     let n = 0;
     while (n < folded.length && n < want.length && folded[n].toLowerCase() === want[n]) n++;
     if (!n) return;
@@ -1062,6 +1072,7 @@ export default function Home() {
     // when that composition ends, and the carried letters are graded here from their own text
     if (!isComposing.current) input.current.value = folded.slice(0, n);
     handleType(folded.slice(0, n), true);
+    if (imeCarry) setImeHint("latin");
     // the carried letters completed this word outright (yes, no): what follows them was typed
     // for the word after, and dropping it graded that word's first letters as missing
     if (n === want.length && folded.length > n) carry.current = folded.slice(n);
@@ -1692,7 +1703,7 @@ export default function Home() {
   // forgot the slip already noted on it — the word then finished as a clean pass, the finish card
   // said 0 错 and the accuracy rose while the 错词本 and the SRS held its lapse
   const sameWordMoved = useRef(false);
-  useLayoutEffect(() => { if (sameWordMoved.current) { sameWordMoved.current = false; return; } setWrongCountWord(0); setReveal(false); setMeaningPeek(false); setLoopIx(0); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; slipOn.current = restoredSlip.current; restoredSlip.current = ""; window.clearTimeout(imeHintTimer.current); setImeHint(false); }, [index]);
+  useLayoutEffect(() => { if (sameWordMoved.current) { sameWordMoved.current = false; return; } setWrongCountWord(0); setReveal(false); setMeaningPeek(false); setLoopIx(0); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; slipOn.current = restoredSlip.current; restoredSlip.current = ""; window.clearTimeout(imeHintTimer.current); setImeHint(imeCarried.current ? "latin" : false); }, [index]);
   useEffect(() => { try { localStorage.setItem("ketiklab-days", JSON.stringify(dayCounts)); } catch { /* ignore */ } }, [dayCounts]);
   // the class on <html> gives the body the dark background too (the rubber-band area
   // above and below the app on phones), and index.html sets it before the app mounts; the browser's bar follows
