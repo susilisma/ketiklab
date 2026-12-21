@@ -516,7 +516,9 @@ export async function saveName(userId: string, name: string) {
 
 /** Whole-progress blob; one row per account. "No row yet" and "could not ask" are
  *  kept apart: the first lets a device upload over the account, the second must not. */
-export async function loadProgress(userId: string): Promise<{ ok: true; data: ProgressBlob | null } | { ok: false; error: string; code?: string }> {
+// ...and the row's updated_at as read (`ver`): the version a write of a merge built on this read is conditional on
+// (saveProgress). null: no row. undefined: the answer carried none, and the write is the plain upsert it used to be
+export async function loadProgress(userId: string): Promise<{ ok: true; data: ProgressBlob | null; ver?: string | null } | { ok: false; error: string; code?: string }> {
   // the read has the write's guard (saveProgress): with no session auth-js sends the request
   // under the anonymous key, and the row policy answers it with an empty 200 whose Content-Range
   // says 0 rows — "no row yet" to the count check below, so 只用云端记录 wiped the device and
@@ -526,7 +528,7 @@ export async function loadProgress(userId: string): Promise<{ ok: true; data: Pr
   const live = await supabase.auth.getSession().then(({ data }) => withUser(data.session ?? null), () => null);
   if (live?.user.id !== userId) return { ok: false, error: "session missing" };
   const { data, error, count, status } = await supabase
-    .from("progress").select("data", { count: "exact" }).eq("user_id", userId).maybeSingle();
+    .from("progress").select("data,updated_at", { count: "exact" }).eq("user_id", userId).maybeSingle();
   // a gateway's HTML page arrives whole in error.message (as on a write, saveProgress): the
   // panel's keyword matching read "offline for maintenance" or "JWT" out of it and told the
   // learner to check the connection or sign in again; named for what it is instead
@@ -544,10 +546,31 @@ export async function loadProgress(userId: string): Promise<{ ok: true; data: Pr
   const row: unknown = data;
   const blob: unknown = typeof row === "object" && row !== null ? (row as { data?: unknown }).data : null;
   const filled = typeof blob === "object" && blob !== null && !Array.isArray(blob) && Object.keys(blob).length > 0;
-  return { ok: true, data: filled ? blob as ProgressBlob : null };
+  const at: unknown = typeof row === "object" && row !== null ? (row as { updated_at?: unknown }).updated_at : undefined;
+  return { ok: true, data: filled ? blob as ProgressBlob : null, ver: count === 0 ? null : typeof at === "string" && at ? at : undefined };
 }
 
-export async function saveProgress(userId: string, data: ProgressBlob) {
+/** A write refused because the row is no longer the one its merge was built on (saveProgress): read again, merge, retry. */
+const CONFLICT = "cloud write failed: row changed";
+const conflicted = (e: unknown) => e instanceof Error && e.message === CONFLICT;
+// how many read-merge-write rounds one push makes conditionally. The last round writes as the plain upsert did:
+// the condition cannot be tried against the live project from the sandbox it was written in, and if its
+// updated_at ever failed to match (a format the filter reads differently) every conditional write would be
+// refused and sync would stop for everyone; the old unconditional write after a few refusals keeps the worst
+// case where it was before (a race lost now and then), not below it
+const CAS_TRIES = 4;
+const casVer = (round: number, ver: string | null | undefined) => round < CAS_TRIES ? ver : undefined;
+
+// The row is one blob that every device and tab rewrites after a read and a merge: an unconditional upsert
+// wrote over a push that landed between this push's read and its write (another device's autoPush, the
+// stale mount push of another tab, a device's first link), and that device's practice was gone from the
+// account — and stayed gone, as it had nothing new to push (lastPushed). The write is now conditional on
+// the row it merged (`ver`, loadProgress): updated_at as read, which the progress_touch trigger renews on
+// every update, or no row at all (a plain insert, refused by the primary key once another device inserted).
+// A refusal throws CONFLICT and the caller reads, merges and writes again. No ticket or lock across tabs
+// is needed: a write from anywhere renews updated_at. ver undefined (the read carried no updated_at) keeps
+// the unconditional upsert
+export async function saveProgress(userId: string, data: ProgressBlob, ver?: string | null) {
   // a push that outlives the sign-out (the panel's mount push, signOut's own push past its 5 s
   // bound) reached here with no session and went out as the anonymous key, which the row policy
   // rejects: refused here instead, before anything is sent
@@ -556,7 +579,14 @@ export async function saveProgress(userId: string, data: ProgressBlob) {
   // gateway's or a captive portal's bodyless 200 parses to no error and no data. Counted as written, that
   // answer set 已同步, the last-sync time and lastPushed over a row that never changed, and autoPush saw
   // nothing left to send until the next change. Only the key is asked back, so the blob does not travel twice
-  const { data: rows, error, status } = await supabase.from("progress").upsert({ user_id: userId, data }, { onConflict: "user_id" }).select("user_id");
+  const table = supabase.from("progress");
+  // updated_at is sent as well, so that the version moves even on a project whose trigger is missing (the
+  // trigger, where it exists, overrides it with the server's now())
+  const { data: rows, error, status } = await (ver === undefined ? table.upsert({ user_id: userId, data }, { onConflict: "user_id" })
+    : ver === null ? table.insert({ user_id: userId, data })
+    : table.update({ data, updated_at: new Date().toISOString() }).eq("user_id", userId).eq("updated_at", ver)).select("user_id");
+  // another device inserted the row after this one read none (unique violation on the primary key)
+  if (error && ver === null && (error.code === "23505" || status === 409)) throw new Error(CONFLICT);
   // a gateway's HTML page (a 200 or a 5xx that is no PostgREST JSON) arrives whole in
   // error.message, and the panel's keyword matching read "expired" or "network error" out of
   // it and told the learner to request a new link or check the connection: such a body is
@@ -569,6 +599,8 @@ export async function saveProgress(userId: string, data: ProgressBlob) {
   if (error) throw Object.assign(new Error("cloud write failed: " + (/<[a-z!/]/i.test(error.message) ? "html body" : error.message)), { code: error.code || (status >= 400 ? String(status) : undefined) });
   // ...and an answer that does not hold this account's row did not come from the table: not written, so the
   // push throws as a refused write does, nothing is marked pushed, and the next tick sends it again
+  // ...but an empty list from PostgREST to a conditional update is its answer: no row was at the version read
+  if (ver && Array.isArray(rows) && rows.length === 0) throw new Error(CONFLICT);
   if (!Array.isArray(rows) || !rows.some(r => (r as { user_id?: unknown })?.user_id === userId)) throw new Error("cloud write failed: no row returned");
 }
 
@@ -1027,6 +1059,8 @@ export function unsyncedProgress(): boolean {
  *  anything. Reports whether the cloud holds progress this device does not.
  *  Throws when either request fails; nothing is written after a failed read. */
 export async function pushProgress(userId: string, own?: ProgressBlob, wait = true, wanted: () => boolean = () => true) {
+  // a write refused because the row changed after the read (saveProgress) reads, merges and writes again
+  for (let round = 1; ; round++) {
   const r = await loadProgress(userId);
   if (!r.ok) throw Object.assign(new Error("cloud read failed: " + r.error), { code: r.code });
   const cloud = await normalized(r.data ?? {}, wait);
@@ -1045,11 +1079,15 @@ export async function pushProgress(userId: string, own?: ProgressBlob, wait = tr
   // a push superseded while its read hung (autoPush gave up on it and pushed again) writes
   // nothing: its row and its copy of the device are both older than what landed since
   if (!wanted()) return { merged, cloudHasMore: false };
-  if (!sameBlob(merged, cloud) || !sameBlob(cloud, r.data ?? {})) await saveProgress(userId, { ...r.data, ...merged });
+  if (!sameBlob(merged, cloud) || !sameBlob(cloud, r.data ?? {})) {
+    try { await saveProgress(userId, { ...r.data, ...merged }, casVer(round, r.ver)); }
+    catch (e) { if (conflicted(e) && round < CAS_TRIES) continue; throw e; }
+  }
   if (joining) keepEpoch(cloud);
   lastPushed = canon(local);
   markPushed(userId, raw);
   return { merged, cloudHasMore: !coversProgress(local, cloud) };
+  }
 }
 
 /** Tie this device's data to the account. "merge" keeps everything from both sides
@@ -1076,6 +1114,9 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   // round trip is the account panel's profile read, before this call: the panel hands in the snapshot
   // it took ahead of that read, or a setting changed during it was put back the same way
   const settingsBefore = before ?? collectLocal();
+  // the read-merge-write is redone when the row changed after the read (saveProgress): a push of another device
+  // landing meanwhile was overwritten by this whole-row write, and that device, having nothing new, never re-pushed
+  for (let round = 1; ; round++) {
   const r = await loadProgress(userId);
   if (!r.ok) throw Object.assign(new Error("cloud read failed: " + r.error), { code: r.code });
   const cloud = await normalized(r.data ?? {});
@@ -1096,7 +1137,7 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   // written to storage too, on the paths that do not reload (Account reads the name there) — but only
   // once the account's row holds it: written before the upsert, a merge that then failed left the
   // other account's name on a device still linked to this one, and the next sign-in here pushed it
-  const nameHome = () => { if (wasLinked) try { localStorage.setItem("ketiklab-name", profileName); } catch { /* ignore */ } };
+  const nameHome = () => { if (wasLinked) try { localStorage.setItem("ketiklab-name", profileName ?? ""); } catch { /* ignore */ } };
   // a reload is only worth it when the marker stuck: with storage refused, the next
   // visit would link and reload all over again
   if (how === "replace") {
@@ -1133,7 +1174,8 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   // session was live when the request left), but the device is not tied to an account nobody is
   // signed in to any more — it stayed linked, and on a shared computer the next learner met the
   // "belongs to another account" card. The next typed sign-in links and merges again, idempotently.
-  if (!r.data) { await saveProgress(userId, local); markPushed(userId, raw); if (!signedInAs(userId)) return "same"; nameHome(); keepEpoch(cloud); linkDevice(userId); return "uploaded"; }
+  const retry = (e: unknown) => { if (conflicted(e) && round < CAS_TRIES) return true; throw e; };
+  if (!r.data) { try { await saveProgress(userId, local, casVer(round, r.ver)); } catch (e) { if (retry(e)) continue; } markPushed(userId, raw); if (!signedInAs(userId)) return "same"; nameHome(); keepEpoch(cloud); linkDevice(userId); return "uploaded"; }
   // progress merges with this device on top, as every later push does: with the cloud on
   // top its 30 mistakes came first and the words just missed here were cut by the cap.
   // The settings keys stay the account's choice, as before.
@@ -1144,7 +1186,7 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   const ownLangs = local["ketiklab-langs"];
   if (typeof ownLangs === "string" && storable("ketiklab-langs", ownLangs)) merged["ketiklab-langs"] = ownLangs;
   if (profileName || wasLinked) merged["ketiklab-name"] = profileName;
-  await saveProgress(userId, { ...r.data, ...merged }); // keys this build does not know stay in the row (see pushProgress)
+  try { await saveProgress(userId, { ...r.data, ...merged }, casVer(round, r.ver)); } catch (e) { if (retry(e)) continue; } // keys this build does not know stay in the row (see pushProgress)
   if (!signedInAs(userId)) return "same";
   nameHome(); keepEpoch(cloud); linkDevice(userId);
   if (linkedUid() !== userId || sameBlob(merged, local)) return "same";
@@ -1159,6 +1201,7 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   if (!shown()) { pendingRestore = { uid: userId, run: () => restore("changed") }; return "deferred"; }
   restore(false);
   return "reloading";
+  }
 }
 
 // Nothing in App pushes, so the cloud copy is refreshed from here: once a minute

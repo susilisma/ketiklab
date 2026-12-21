@@ -45,8 +45,16 @@ globalThis.setInterval = () => 0; // autoPush's minute tick would keep node aliv
 const dir = mkdtempSync(join(tmpdir(), "ketiklab-merge-"));
 writeFileSync(join(dir, "supabase-stub.mjs"), `
 const ok = async () => ({ data: { session: null }, error: null });
+// the tests below that write (the conditional push) put a session and a table in globalThis.__sb
+const sb = () => globalThis.__sb || {};
 export function createClient() {
-  return { auth: { onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }), getSession: ok, signOut: ok, initialize: ok } };
+  return {
+    auth: {
+      onAuthStateChange: (f) => { (globalThis.__sbEmit ??= []).push(f); return { data: { subscription: { unsubscribe() {} } } }; },
+      getSession: async () => ({ data: { session: sb().session ?? null }, error: null }), signOut: ok, initialize: ok,
+    },
+    from: (t) => sb().from(t),
+  };
 }`);
 writeFileSync(join(dir, "srs-stub.mjs"), "export async function resetAll() {}\n");
 let n = 0;
@@ -334,6 +342,94 @@ await test("resetCloudProgress marks a reset later than any this device has seen
   await cloud.resetCloudProgress("nobody").catch(() => {}); // the push is refused (no session): the mark stays
   assert.ok(Number(localStorage.getItem(EPOCH_KEY)) > now + 3600e3);
   localStorage.clear();
+});
+
+// ---- the conditional write: two devices' pushes of the one progress row ----
+// A fake progress table answering the query builder as PostgREST does: a read returns the row and its
+// updated_at, an update conditional on updated_at matches no row once another write renewed it, an insert
+// over an existing row is a unique violation. `between` runs once per write, after the read it builds on.
+function fakeTable(start) {
+  const t = { row: start, writes: 0, refused: 0, between: null, v: 0 };
+  const stamp = () => `2026-12-21T00:00:00.${String(++t.v).padStart(6, "0")}+00:00`;
+  if (t.row) t.row.updated_at = stamp();
+  t.land = (data) => { t.row = { user_id: "u1", data, updated_at: stamp() }; };
+  t.from = () => {
+    const q = { op: "select", eqs: {} };
+    const run = async () => {
+      if (q.op === "select") return t.row ? { data: { data: t.row.data, updated_at: t.row.updated_at }, count: 1, error: null, status: 200 } : { data: null, count: 0, error: null, status: 200 };
+      if (t.between) { const f = t.between; t.between = null; f(); }
+      if (q.op === "insert") { if (t.row) { t.refused++; return { data: null, error: { code: "23505", message: "duplicate key" }, status: 409 }; } t.land(q.v.data); }
+      else if (q.op === "update") { if (!t.row || t.row.updated_at !== q.eqs.updated_at) { t.refused++; return { data: [], error: null, status: 200 }; } t.land(q.v.data); }
+      else t.land(q.v.data);
+      t.writes++;
+      return { data: [{ user_id: "u1" }], error: null, status: 201 };
+    };
+    Object.assign(q, {
+      select() { return q; }, maybeSingle() { return q; },
+      eq(c, v) { q.eqs[c] = v; return q; },
+      upsert(v) { q.op = "upsert"; q.v = v; return q; }, insert(v) { q.op = "insert"; q.v = v; return q; }, update(v) { q.op = "update"; q.v = v; return q; },
+      then(res, rej) { return run().then(res, rej); },
+    });
+    return q;
+  };
+  return t;
+}
+const signedIn = (t) => {
+  const session = { access_token: "x", refresh_token: "r", user: { id: "u1" } };
+  globalThis.__sb = { session, from: t.from };
+  for (const f of globalThis.__sbEmit ?? []) f("SIGNED_IN", session);
+  localStorage.clear(); localStorage.setItem("ketiklab-sync-uid", "u1");
+};
+const rowDays = (t) => Object.keys(JSON.parse(t.row.data["ketiklab-days"] ?? "{}")).sort();
+cloud.setProgressNormalizer(async b => b);
+
+await test("a push whose read was overtaken by another device's write merges that write in, not over it", async () => {
+  const t = fakeTable({ user_id: "u1", data: blob({ "ketiklab-days": { "2026-11-30": 1 } }) });
+  signedIn(t);
+  localStorage.setItem("ketiklab-days", JSON.stringify({ "2026-12-01": 5 }));
+  // device B's push lands between this push's read and its write
+  t.between = () => t.land({ ...t.row.data, "ketiklab-days": JSON.stringify({ "2026-11-30": 1, "2026-12-02": 7 }) });
+  await cloud.pushProgress("u1");
+  assert.equal(t.refused, 1, "the first write was conditional on the row it read, and refused");
+  assert.deepEqual(rowDays(t), ["2026-11-30", "2026-12-01", "2026-12-02"]);
+});
+
+await test("a first insert that another device beat becomes a merge into its row", async () => {
+  const t = fakeTable(null);
+  signedIn(t);
+  localStorage.setItem("ketiklab-days", JSON.stringify({ "2026-12-01": 5 }));
+  t.between = () => t.land(blob({ "ketiklab-days": { "2026-12-02": 7 } }));
+  await cloud.pushProgress("u1");
+  assert.equal(t.refused, 1);
+  assert.deepEqual(rowDays(t), ["2026-12-01", "2026-12-02"]);
+});
+
+await test("a row changing under every round falls back, on the last round, to the unconditional write it used to make", async () => {
+  const t = fakeTable({ user_id: "u1", data: blob({ "ketiklab-days": { "2026-11-30": 1 } }) });
+  signedIn(t);
+  localStorage.setItem("ketiklab-days", JSON.stringify({ "2026-12-01": 5 }));
+  let n = 0;
+  const again = () => { n++; t.land({ ...t.row.data, "ketiklab-days": JSON.stringify({ "2026-11-30": 1, [`2026-10-${String(n).padStart(2, "0")}`]: 1 }) }); t.between = again; };
+  t.between = again;
+  await cloud.pushProgress("u1");
+  t.between = null;
+  assert.equal(t.refused, 3, "three conditional rounds were refused");
+  assert.equal(t.writes, 1, "the fourth wrote as the upsert did");
+  assert.ok(rowDays(t).includes("2026-12-01"), "this device's day is in the row");
+  assert.equal(cloud.unsyncedProgress(), false);
+});
+
+await test("a push with nothing new writes nothing, and a single device's pushes land as before", async () => {
+  const t = fakeTable(null);
+  signedIn(t);
+  localStorage.setItem("ketiklab-days", JSON.stringify({ "2026-12-05": 3 }));
+  await cloud.pushProgress("u1");
+  localStorage.setItem("ketiklab-days", JSON.stringify({ "2026-12-05": 3, "2026-12-06": 4 }));
+  await cloud.pushProgress("u1");
+  await cloud.pushProgress("u1");
+  assert.equal(t.writes, 2); assert.equal(t.refused, 0);
+  assert.deepEqual(rowDays(t), ["2026-12-05", "2026-12-06"]);
+  globalThis.__sb = undefined; localStorage.clear();
 });
 
 // ---- report ----
