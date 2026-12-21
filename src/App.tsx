@@ -645,7 +645,7 @@ export default function Home() {
   const fontScale = FONT_SCALE[fontSize];
   // 自动朗读: each word is read aloud as it comes up (the next one after a pass, the first letter of
   // one not yet read, a pass on the Chinese ladder). Off, only the learner's own ▶, CTRL+J (or Ctrl/Cmd+Space),
-  // a tap on the pinyin, the held-speech TAB, 测试发音 and the reader's ▶ speak. "0" when off, no key when on
+  // a tap on the pinyin, the held-speech TAB or eye, 测试发音 and the reader's ▶ speak. "0" when off, no key when on
   const [autoSpeak, setAutoSpeak] = useState(() => { try { return localStorage.getItem("ketiklab-autospeak") !== "0"; } catch { return true; } });
   // 语速: every read-aloud goes through speak(), which reads the rate from the ref (a speak() held by a listener
   // from an earlier render, or the sample pickSpeechRate plays before the next render, still gets the choice in
@@ -2421,7 +2421,7 @@ export default function Home() {
   // the name of the eye on the card under dictation (peekAnswer)
   const peekAnswerName = TX("显示答案", "Lihat jawaban", "Show the answer", uiLang);
   // Hide pronunciation in dictation: only under "hide all" on the steps that print a pronunciation
-  // line, and the word is not read aloud on its own either until CTRL+J (or Ctrl/Cmd+Space) or TAB
+  // line, and the word is not read aloud on its own either until CTRL+J (or Ctrl/Cmd+Space), TAB or the eye
   // a word on a zh rung is not under dictation, so its speech is never held; the rule is per
   // item because a mixed list (favourites) moves between languages from one word to the next
   const holdsSpeech = (it: PracticeItem) => hidePron && dictation === "all" && !onLadder(it);
