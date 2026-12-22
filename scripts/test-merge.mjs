@@ -450,6 +450,21 @@ await test("a linked device meeting a reset made on another device takes it, and
   globalThis.__sb = undefined; localStorage.clear();
 });
 
+await test("合并进这个账号 on a device linked to another account leaves that account's un-star tombstones behind", async () => {
+  const now = Date.now(), DAY = 864e5;
+  const st = (key, at) => ({ ...star("en", key), at });
+  const t = fakeTable({ user_id: "u1", data: { "ketiklab-fav": JSON.stringify([st("apple", now - 30 * DAY), st("pear", now - 30 * DAY)]) } });
+  signedIn(t);
+  localStorage.setItem("ketiklab-sync-uid", "uX"); // linked to another account, which un-starred apple yesterday
+  localStorage.setItem("ketiklab-fav", JSON.stringify([st("kiwi", now - 2 * DAY)]));
+  localStorage.setItem(FAV_OFF_KEY, JSON.stringify({ "en:apple": now - DAY }));
+  await cloud.linkThisDevice("u1", "merge", "Y");
+  assert.deepEqual(JSON.parse(t.row.data["ketiklab-fav"]).map(f => f.key).sort(), ["apple", "kiwi", "pear"], "the account keeps its own star");
+  assert.equal(t.row.data[FAV_OFF_KEY], undefined, "and gets no tombstone of the other account");
+  assert.equal(localStorage.getItem(FAV_OFF_KEY), null, "the device took the account's tombstones (none)");
+  globalThis.__sb = undefined; localStorage.clear();
+});
+
 // ---- report ----
 globalThis.setInterval = realSetInterval;
 rmSync(dir, { recursive: true, force: true });

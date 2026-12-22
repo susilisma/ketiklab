@@ -1151,6 +1151,10 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   // reset epoch (adoptEpoch), its own being another account's or none
   adoptEpoch(local, cloud);
   const wasLinked = linkedUid() !== null;
+  // ...and the un-star tombstones are lineage too: the ones a device linked to another account holds are that
+  // account's removals, and merged in they deleted this account's own stars (one starred here a month ago and
+  // un-starred there yesterday) and travelled on to every one of its devices. The device takes the account's.
+  if (wasLinked) delete local[FAV_OFF_KEY];
   // Account only links a device that is unlinked or linked to a different account, so
   // wasLinked means the name stored here is another person's: the account's own name
   // (even none) replaces it, or a nameless account was named after the previous user
@@ -1159,7 +1163,10 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   // written to storage too, on the paths that do not reload (Account reads the name there) — but only
   // once the account's row holds it: written before the upsert, a merge that then failed left the
   // other account's name on a device still linked to this one, and the next sign-in here pushed it
-  const nameHome = () => { if (wasLinked) try { localStorage.setItem("ketiklab-name", profileName ?? ""); } catch { /* ignore */ } };
+  const nameHome = () => { if (wasLinked) try {
+    localStorage.setItem("ketiklab-name", profileName ?? "");
+    if (typeof cloud[FAV_OFF_KEY] === "string") localStorage.setItem(FAV_OFF_KEY, cloud[FAV_OFF_KEY] as string); else localStorage.removeItem(FAV_OFF_KEY);
+  } catch { /* ignore */ } };
   // a reload is only worth it when the marker stuck: with storage refused, the next
   // visit would link and reload all over again
   if (how === "replace") {
