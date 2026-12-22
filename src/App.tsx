@@ -987,7 +987,10 @@ export default function Home() {
         // the 打拼音 box too: its hint names ENTER as the skip, but after Escape or a tap on the
         // hanzi the box is blurred and its own handler does not see the key
         const box = input.current ?? document.querySelector<HTMLInputElement>(".zh-typebox");
-        if (!box || (el && el !== document.body && el.closest("button, a, [role=button], summary"))) return;
+        // ...and on the finish card, where no box is left, ENTER is the card's main button (its printed keycap and
+        // 键盘快捷键 say so): a click on the card's blank space took the focus to <body> and ENTER then did nothing
+        if (!box) { const go = !el || el === document.body ? document.querySelector<HTMLButtonElement>(".chapter-complete .chapter-actions .go") : null; if (go) { e.preventDefault(); go.click(); } return; }
+        if (el && el !== document.body && el.closest("button, a, [role=button], summary")) return;
         e.preventDefault();
         // on an untouched card the veil says "press any key to start / continue": ENTER is that
         // key, not a skip that files a word the learner never tried as a miss and an SRS lapse —
