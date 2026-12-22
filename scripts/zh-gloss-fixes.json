@@ -541,7 +541,8 @@
    "warning",
    "admonition",
    "monition"
-  ]
+  ],
+  "def": "to warn or admonish"
  },
  "发热": {
   "trans": [
@@ -581,7 +582,8 @@
   ],
   "trans": [
    "live in seclusion"
-  ]
+  ],
+  "def": "to live in seclusion; to withdraw from society"
  },
  "尖端": {
   "idtrans": [
@@ -1036,7 +1038,8 @@
   "idtrans": [
    "kiamat",
    "akhir dunia"
-  ]
+  ],
+  "def": "the end of the world; doomsday"
  },
  "生计": {
   "trans": [
@@ -1857,7 +1860,8 @@
  "提炼": {
   "idtrans": [
    "pemurnian"
-  ]
+  ],
+  "def": "to refine or extract (oil, metal, sugar); to distill the essence of (ideas, writing)"
  },
  "召回": {
   "trans": [
@@ -8105,7 +8109,8 @@
    "praise",
    "commend",
    "acclaim"
-  ]
+  ],
+  "def": "to praise; to commend"
  },
  "促销": {
   "idtrans": [
@@ -8257,7 +8262,8 @@
   "trans": [
    "tranquility",
    "peace"
-  ]
+  ],
+  "def": "quiet and peaceful; tranquil"
  },
  "目睹": {
   "idtrans": [
@@ -8340,7 +8346,8 @@
    "indifferent",
    "cold",
    "apathetic"
-  ]
+  ],
+  "def": "indifferent; cold and detached"
  },
  "口罩": {
   "idtrans": [
@@ -8393,7 +8400,8 @@
   "trans": [
    "wander",
    "roam"
-  ]
+  ],
+  "def": "to wander from place to place with no fixed home"
  },
  "盟友": {
   "idtrans": [
@@ -8442,7 +8450,8 @@
   "idtrans": [
    "provokasi",
    "memprovokasi"
-  ]
+  ],
+  "def": "to provoke deliberately; a provocation"
  },
  "翅膀": {
   "trans": [
@@ -8523,7 +8532,8 @@
   "idtrans": [
    "monitor",
    "layar"
-  ]
+  ],
+  "def": "a screen that displays output from a computer or other device; a monitor"
  },
  "一点儿": {
   "trans": [
@@ -8727,7 +8737,8 @@
   ],
   "trans": [
    "admire"
-  ]
+  ],
+  "def": "to admire; to have great respect for"
  },
  "取缔": {
   "idtrans": [
@@ -8835,7 +8846,8 @@
   "trans": [
    "rise",
    "ascend"
-  ]
+  ],
+  "def": "to rise or go up (of the sun, a flag, etc.)"
  },
  "奴隶制": {
   "idtrans": [
@@ -9026,7 +9038,8 @@
    "tingkah laku",
    "sikap",
    "perilaku"
-  ]
+  ],
+  "def": "manner; bearing and behaviour"
  },
  "作文": {
   "idtrans": [
@@ -9214,7 +9227,8 @@
   ],
   "trans": [
    "survive"
-  ]
+  ],
+  "def": "to survive; to remain alive"
  },
  "引诱": {
   "idtrans": [
@@ -9393,7 +9407,8 @@
    "bermain sandiwara",
    "berakting",
    "bersandiwara"
-  ]
+  ],
+  "def": "to act in a play or film; (fig.) to put on an act"
  },
  "点心": {
   "trans": [
@@ -9822,7 +9837,8 @@
    "bring up",
    "raise",
    "rear"
-  ]
+  ],
+  "def": "to bring up or raise (a child)"
  },
  "叛变": {
   "idtrans": [
@@ -9890,7 +9906,8 @@
   "trans": [
    "premonition",
    "presentiment"
-  ]
+  ],
+  "def": "a premonition; to have a premonition"
  },
  "介意": {
   "idtrans": [
@@ -9906,7 +9923,8 @@
   ],
   "trans": [
    "provide for"
-  ]
+  ],
+  "def": "to provide for; to support (one's parents or family)"
  },
  "引渡": {
   "idtrans": [
@@ -10368,7 +10386,8 @@
  "编队": {
   "idtrans": [
    "formasi"
-  ]
+  ],
+  "def": "a formation (of aircraft, ships or troops)"
  },
  "驱赶": {
   "trans": [
@@ -10398,7 +10417,8 @@
    "mengambil",
    "mengekstrak",
    "menarik"
-  ]
+  ],
+  "def": "to extract or draw out (a part, sample or substance)"
  },
  "毒害": {
   "trans": [
@@ -10570,7 +10590,8 @@
    "hanyut",
    "terapung-apung",
    "arung jeram"
-  ]
+  ],
+  "def": "to drift or float on water; (sport) rafting"
  },
  "修饰": {
   "def": "to adorn or polish; (grammar) to modify",
@@ -10649,7 +10670,8 @@
   "idtrans": [
    "dendam",
    "kebencian"
-  ]
+  ],
+  "def": "resentment; a grudge or hatred held against someone"
  },
  "把持": {
   "trans": [
@@ -11001,7 +11023,8 @@
   "idtrans": [
    "duel",
    "pertarungan satu lawan satu"
-  ]
+  ],
+  "def": "a formal fight between two people with weapons to settle a quarrel; a duel"
  },
  "告发": {
   "idtrans": [
@@ -11242,7 +11265,8 @@
    "cunning",
    "sly",
    "crafty"
-  ]
+  ],
+  "def": "cunning; sly; crafty"
  },
  "猥亵": {
   "idtrans": [
@@ -11302,7 +11326,8 @@
   "trans": [
    "raise funds",
    "fundraising"
-  ]
+  ],
+  "def": "to collect donations; to raise funds for a cause"
  },
  "反常": {
   "def": "abnormal; unusual; not what is expected",
@@ -17101,7 +17126,8 @@
   "idtrans": [
    "menayangkan",
    "penayangan"
-  ]
+  ],
+  "def": "to show (a film); to screen"
  },
  "信托": {
   "idtrans": [
@@ -17154,7 +17180,8 @@
   "idtrans": [
    "memperdalam",
    "mendalami"
-  ]
+  ],
+  "def": "to deepen; to make or become deeper"
  },
  "紧缩": {
   "trans": [
@@ -17200,13 +17227,15 @@
   "idtrans": [
    "menitikberatkan",
    "menekankan"
-  ]
+  ],
+  "def": "to emphasize; to stress"
  },
  "红利": {
   "idtrans": [
    "dividen",
    "bonus"
-  ]
+  ],
+  "def": "a share of profits paid to shareholders; a dividend"
  },
  "抵押": {
   "idtrans": [
@@ -17223,7 +17252,8 @@
   "trans": [
    "let out",
    "release"
-  ]
+  ],
+  "def": "to let out; to release"
  },
  "栽培": {
   "trans": [
@@ -17260,7 +17290,8 @@
   "idtrans": [
    "rajin",
    "tekun"
-  ]
+  ],
+  "def": "hardworking; diligent"
  },
  "射线": {
   "def": "a ray of radiation"
@@ -17274,7 +17305,8 @@
  "切换": {
   "idtrans": [
    "beralih"
-  ]
+  ],
+  "def": "to switch (between modes, channels, screens)"
  },
  "索引": {
   "idtrans": [
@@ -17295,7 +17327,8 @@
   ],
   "idtrans": [
    "menembak mati"
-  ]
+  ],
+  "def": "to shoot dead"
  },
  "画廊": {
   "idtrans": [
@@ -17318,7 +17351,8 @@
   "trans": [
    "be competent for",
    "be qualified for"
-  ]
+  ],
+  "def": "to be competent for; to be qualified for (a job or task)"
  },
  "选定": {
   "def": "to select; to decide on",
@@ -17341,7 +17375,8 @@
   "trans": [
    "strive to",
    "try hard to"
-  ]
+  ],
+  "def": "to strive to; to try hard to"
  },
  "安息": {
   "idtrans": [
@@ -17363,7 +17398,8 @@
   "idtrans": [
    "bertepuk tangan",
    "tepuk tangan"
-  ]
+  ],
+  "def": "to applaud; to clap one's hands"
  },
  "旋律": {
   "idtrans": [
@@ -17427,7 +17463,8 @@
    "menyuruh",
    "memerintahkan",
    "berpesan"
-  ]
+  ],
+  "def": "to instruct; to tell someone to do something"
  },
  "奖章": {
   "idtrans": [
@@ -17542,7 +17579,8 @@
   "idtrans": [
    "bersembunyi",
    "laten"
-  ]
+  ],
+  "def": "to lie hidden or in wait; to be latent"
  },
  "基数": {
   "idtrans": [
@@ -17615,7 +17653,8 @@
   "idtrans": [
    "sifat bawaan",
    "pembawaan"
-  ]
+  ],
+  "def": "one's innate character; nature"
  },
  "纸张": {
   "trans": [
@@ -17638,7 +17677,8 @@
   "idtrans": [
    "terhambat",
    "terhalang"
-  ]
+  ],
+  "def": "to be hindered or blocked"
  },
  "指明": {
   "trans": [
@@ -17722,7 +17762,8 @@
    "makmur",
    "berkembang pesat",
    "maju"
-  ]
+  ],
+  "def": "prosperous; thriving; flourishing"
  },
  "收场": {
   "idtrans": [
@@ -17734,7 +17775,8 @@
  "无家可归": {
   "trans": [
    "homeless"
-  ]
+  ],
+  "def": "having no home; homeless"
  },
  "经销商": {
   "idtrans": [
@@ -17772,7 +17814,8 @@
    "bermusyawarah",
    "diskusi",
    "perundingan"
-  ]
+  ],
+  "def": "to discuss; to confer in order to reach a decision"
  },
  "国境": {
   "idtrans": [
@@ -17805,7 +17848,8 @@
   "trans": [
    "reverse side",
    "negative side"
-  ]
+  ],
+  "def": "the reverse side or back of something; the negative side"
  },
  "装载": {
   "idtrans": [
@@ -17934,7 +17978,8 @@
    "go hunting",
    "hunt",
    "hunting"
-  ]
+  ],
+  "def": "to go hunting; to hunt wild animals"
  },
  "拖欠": {
   "trans": [
@@ -17944,7 +17989,8 @@
   "idtrans": [
    "menunggak",
    "tunggakan"
-  ]
+  ],
+  "def": "to fall behind in paying; to owe (a debt, wages, rent)"
  },
  "消亡": {
   "trans": [
@@ -17956,7 +18002,8 @@
    "punah",
    "lenyap",
    "musnah"
-  ]
+  ],
+  "def": "to die out; to wither away and cease to exist"
  },
  "全景": {
   "trans": [
@@ -18076,7 +18123,8 @@
    "tidak berpengetahuan",
    "bodoh",
    "terbelakang"
-  ]
+  ],
+  "def": "ignorant; unenlightened; benighted"
  },
  "挑逗": {
   "idtrans": [
@@ -18187,7 +18235,8 @@
   "trans": [
    "poop",
    "defecate"
-  ]
+  ],
+  "def": "to defecate; to poop"
  },
  "旁观者": {
   "trans": [
@@ -18199,7 +18248,8 @@
    "pihak luar",
    "penonton",
    "pengamat"
-  ]
+  ],
+  "def": "a person who is present but not taking part; an onlooker"
  },
  "伯伯": {
   "def": "father's elder brother; uncle",
@@ -18230,7 +18280,8 @@
    "mengungguli",
    "berada di atas",
    "melampaui"
-  ]
+  ],
+  "def": "to place oneself above; override or dominate"
  },
  "咒语": {
   "idtrans": [
@@ -18271,7 +18322,8 @@
   "trans": [
    "hasty",
    "hurried"
-  ]
+  ],
+  "def": "hasty; hurried; done in a rush"
  },
  "液态": {
   "idtrans": [
@@ -18283,13 +18335,15 @@
   "idtrans": [
    "sindiran",
    "menyindir"
-  ]
+  ],
+  "def": "to allude to or insinuate indirectly, usually as veiled criticism"
  },
  "打赌": {
   "idtrans": [
    "bertaruh",
    "taruhan"
-  ]
+  ],
+  "def": "to bet; to make a wager"
  },
  "石墨": {
   "def": "graphite, a soft black form of carbon"
@@ -19904,7 +19958,8 @@
    "pulang kampung",
    "mudik",
    "kepulangan"
-  ]
+  ],
+  "def": "to return to one's hometown"
  },
  "邂逅": {
   "trans": [
@@ -22743,7 +22798,8 @@
    "cross-check",
    "verify",
    "collate"
-  ]
+  ],
+  "def": "to check and verify against a source or record"
  },
  "放射": {
   "idtrans": [
@@ -22755,7 +22811,8 @@
    "radiate",
    "emit",
    "radiation"
-  ]
+  ],
+  "def": "to radiate; to emit (light, heat, rays)"
  },
  "书局": {
   "idtrans": [
@@ -23211,7 +23268,8 @@
    "flowering",
    "blossoming",
    "florescence"
-  ]
+  ],
+  "def": "to bloom; to blossom"
  },
  "膝盖": {
   "trans": [
@@ -24997,7 +25055,8 @@
    "form",
    "shape",
    "pattern"
-  ]
+  ],
+  "def": "the outward shape or form of something"
  },
  "定向": {
   "idtrans": [
@@ -25172,7 +25231,8 @@
    "move house",
    "move",
    "relocation"
-  ]
+  ],
+  "def": "to move house; to relocate"
  },
  "撒谎": {
   "trans": [
@@ -25811,5 +25871,56 @@
  },
  "还是": {
   "def": "still; or (in questions); had better"
+ },
+ "不理": {
+  "def": "to ignore; to pay no attention to (deliberately)"
+ },
+ "出血": {
+  "def": "to bleed; bleeding, hemorrhage"
+ },
+ "勃起": {
+  "def": "(of the penis) to become erect; an erection"
+ },
+ "发烧": {
+  "def": "to have a fever; to run a temperature"
+ },
+ "大豆": {
+  "def": "the soybean plant or its edible protein-rich beans"
+ },
+ "大象": {
+  "def": "a very large animal with a trunk and tusks"
+ },
+ "完结": {
+  "def": "to end; to be finished"
+ },
+ "小猫": {
+  "def": "a kitten; a young cat"
+ },
+ "收养": {
+  "def": "to adopt (a child) or take in and raise; adoption"
+ },
+ "泡沫": {
+  "def": "froth or bubbles on a liquid; foam; (fig.) an economic bubble"
+ },
+ "空虚": {
+  "def": "a feeling of emptiness; hollow, void"
+ },
+ "行星": {
+  "def": "a large celestial body that orbits a star, such as Earth or Mars"
+ },
+ "认出": {
+  "def": "to recognize (someone or something seen before)"
+ },
+ "代表大会": {
+  "def": "a congress or conference of delegates"
+ },
+ "君主制": {
+  "def": "a system of government headed by a monarch; monarchy"
+ },
+ "圈套": {
+  "def": "a trap or snare set to trick someone; a ruse"
+ },
+ "失明": {
+  "def": "to lose one's sight; to go blind"
  }
 }
