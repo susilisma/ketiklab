@@ -5432,7 +5432,8 @@
   "file": {
    "idtrans": [
     "berkas",
-    "file"
+    "arsip",
+    "map"
    ]
   },
   "victim": {
@@ -11374,7 +11375,8 @@
    "trans": [
     "发现（discover 过去式）",
     "被发现"
-   ]
+   ],
+   "def": "past tense of discover"
   },
   "dry": {
    "idtrans": [
@@ -11448,6 +11450,11 @@
     "padat",
     "keras",
     "kokoh"
+   ],
+   "trans": [
+    "坚固",
+    "固体",
+    "结实"
    ]
   },
   "sport": {
@@ -14994,13 +15001,24 @@
     "peninggalan",
     "jasad"
    ],
-   "def": "what is left of something; a dead body"
+   "def": "what is left of something; a dead body",
+   "trans": [
+    "剩余物",
+    "遗体",
+    "遗迹"
+   ]
   },
   "ordered": {
    "idtrans": [
     "dipesan",
     "diperintahkan",
     "teratur"
+   ],
+   "def": "past tense of order",
+   "trans": [
+    "订购",
+    "命令",
+    "有序"
    ]
   },
   "jersey": {
@@ -15267,9 +15285,9 @@
   },
   "learned": {
    "idtrans": [
-    "terpelajar",
-    "berilmu",
-    "cendekia"
+    "belajar",
+    "mempelajari",
+    "terpelajar"
    ],
    "trans": [
     "学会（learn 过去式）",
@@ -15282,7 +15300,8 @@
     "terbuka",
     "dibuka",
     "membuka"
-   ]
+   ],
+   "def": "past tense of open"
   },
   "proper": {
    "idtrans": [
@@ -16762,6 +16781,10 @@
    "idtrans": [
     "permintaan",
     "permohonan"
+   ],
+   "trans": [
+    "请求",
+    "要求"
    ]
   },
   "cultural": {
@@ -16851,6 +16874,11 @@
   "electric": {
    "idtrans": [
     "listrik"
+   ],
+   "trans": [
+    "电",
+    "电动",
+    "电力"
    ]
   },
   "pair": {
@@ -17133,7 +17161,8 @@
     "申请",
     "应用",
     "应用程序"
-   ]
+   ],
+   "def": "a formal request, e.g. for a job or a place; a computer program for a particular task"
   },
   "condition": {
    "trans": [
@@ -18551,6 +18580,16 @@
     "想知道",
     "好奇",
     "奇迹"
+   ]
+  },
+  "arm": {
+   "def": "the part of the body from the shoulder to the hand"
+  },
+  "classic": {
+   "trans": [
+    "经典",
+    "名著",
+    "杰作"
    ]
   }
  },
