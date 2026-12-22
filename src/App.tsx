@@ -782,7 +782,7 @@ export default function Home() {
   const hadWrong = useRef(false);
   // TAB showed the hidden answer on this word (dictation, or the 打拼音 rung's peek): the owner's rule is
   // that a peek never scores, so the word that follows is neither a right answer nor a wrong one
-  const peeked = useRef(false);
+  const peeked = useRef(""); // the word a TAB peek showed (wordId): kept through resetWordRun, so a rung pill or a list round trip on the same word does not launder the peek
   const dictCache = useRef(new Map<string, DictEntry[]>());
   // the 🌐 load in flight, so toggling the button off and on mid-load joins it
   // instead of fetching the same ten files a second time
@@ -886,7 +886,7 @@ export default function Home() {
   // does the same but only fires when the index actually changes
   // ...and an input-method notice is about the word it came up on: left up, the 输入法 one told the English
   // word an ENTER skip brought in to switch to a Chinese input method
-  const resetWordRun = () => { autoAdvance.current++; finishing.current = false; carry.current = ""; dropPinyinCarry(); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; cancelFlash(); setLoopIx(0); setReveal(false); setMeaningPeek(false); setWrongCountWord(0); window.clearTimeout(imeHintTimer.current); setImeHint(false); if (nextPos.current !== null) { nextPos.current = null; setJudged(n => n + 1); } };
+  const resetWordRun = () => { autoAdvance.current++; finishing.current = false; carry.current = ""; dropPinyinCarry(); hadWrong.current = false; lapseRecorded.current = false; cancelFlash(); setLoopIx(0); setReveal(false); setMeaningPeek(false); setWrongCountWord(0); window.clearTimeout(imeHintTimer.current); setImeHint(false); if (nextPos.current !== null) { nextPos.current = null; setJudged(n => n + 1); } };
   // every path that starts a list from its first word: the chapter's tally, its finish
   // card and its clock start over too — choosing the list that is already open used to
   // reset the index alone, so the old finish card stayed up or the tally ran to 25 / 20
@@ -894,7 +894,7 @@ export default function Home() {
   // choosing a list anew is a fresh run: a slip remembered on its first word (whose lapse is
   // already written) must not grade the new run's perfect answer as missed. Not for a
   // language change, which also resets the chapter but keeps the slip by design.
-  const freshListRun = () => { resetChapterRun(); slipOn.current = ""; };
+  const freshListRun = () => { resetChapterRun(); slipOn.current = ""; peeked.current = ""; };
   const [speechBlocked, setSpeechBlocked] = useState(false);
   const speechPrimed = useRef(false);
   useEffect(() => {
@@ -1623,7 +1623,7 @@ export default function Home() {
       // Its last word ends the chapter: the card writes a fresh start then, as the finish card does
       const pending = !chapterFinished && nextPos.current !== null;
       const endsChapter = pending && nextPos.current === 0;
-      const done = chapterFinished || endsChapter ? 0 : chDone + (pending && (hadWrong.current || slipOn.current === wordId || (!recognizeOnly && !peeked.current)) ? 1 : 0);
+      const done = chapterFinished || endsChapter ? 0 : chDone + (pending && (hadWrong.current || slipOn.current === wordId || (!recognizeOnly && peeked.current !== wordId)) ? 1 : 0);
       const wrong = chapterFinished || endsChapter ? [] : pending && (hadWrong.current || slipOn.current === wordId) ? Array.from(new Set([...chWrongKeys, wordId])) : chWrongKeys;
       const skipped = chapterFinished || endsChapter ? 0 : chSkipped;
       // a slip on the word still being typed (a judged word's slip is in wrong above)
@@ -1721,7 +1721,7 @@ export default function Home() {
   // forgot the slip already noted on it — the word then finished as a clean pass, the finish card
   // said 0 错 and the accuracy rose while the 错词本 and the SRS held its lapse
   const sameWordMoved = useRef(false);
-  useLayoutEffect(() => { if (sameWordMoved.current) { sameWordMoved.current = false; return; } setWrongCountWord(0); setReveal(false); setMeaningPeek(false); setLoopIx(0); hadWrong.current = false; peeked.current = false; lapseRecorded.current = false; slipOn.current = restoredSlip.current; restoredSlip.current = ""; window.clearTimeout(imeHintTimer.current); setImeHint(imeCarried.current ? "latin" : false); }, [index]);
+  useLayoutEffect(() => { if (sameWordMoved.current) { sameWordMoved.current = false; return; } setWrongCountWord(0); setReveal(false); setMeaningPeek(false); setLoopIx(0); hadWrong.current = false; peeked.current = ""; lapseRecorded.current = false; slipOn.current = restoredSlip.current; restoredSlip.current = ""; window.clearTimeout(imeHintTimer.current); setImeHint(imeCarried.current ? "latin" : false); }, [index]);
   useEffect(() => { try { localStorage.setItem("ketiklab-days", JSON.stringify(dayCounts)); } catch { /* ignore */ } }, [dayCounts]);
   // the class on <html> gives the body the dark background too (the rubber-band area
   // above and below the app on phones), and index.html sets it before the app mounts; the browser's bar follows
@@ -2816,7 +2816,7 @@ export default function Home() {
     const lastRep = loopIx + 1 >= loopTimes;
     // a peeked answer is no recall (the owner's rule: a TAB peek never scores): it promoted the word in
     // the SRS, took it out of the 错词本 and counted as right. A slip on the word still counts as one
-    const peek = peeked.current;
+    const peek = peeked.current === wordId;
     // one review per word, not per repetition: a slip on any repetition is the
     // lapse, logged by noteSlip the moment it happens (this is the fallback); a clean
     // answer counts once the loop is done. 认读 only shows the word, so it is not a
@@ -2855,7 +2855,7 @@ export default function Home() {
       markStale();
       setTyped(""); setLoopIx(0);
       const wasWrong = hadWrong.current || slipOn.current === wordId;
-      hadWrong.current = false; lapseRecorded.current = false; slipOn.current = "";
+      hadWrong.current = false; lapseRecorded.current = false; slipOn.current = ""; peeked.current = "";
       advanceOrFinishChapter(wasWrong, wasWrong || (!recognizeOnly && !peek));
     }, 320);
   }
@@ -3060,7 +3060,7 @@ export default function Home() {
     // the skip is the word's verdict and its lapse is written: a later run of the same word
     // that leaves index at 0 (a one-word list retried, 练习错词 after a one-word review) never
     // passes the [index] effect, and the stale slip graded a perfect answer as missed
-    slipOn.current = "";
+    slipOn.current = ""; peeked.current = "";
     setAttempts(n => n + 1);
     unretire(wordId);
     setMistakes(m => Array.from(new Set([wordId, ...m])).slice(0, 30));
@@ -3088,7 +3088,7 @@ export default function Home() {
     // a new run of the chapter, like choosing the list anew: a slip remembered on its first
     // word (lapse already written) must not grade the run's perfect answer as missed — when
     // the index is already 0 the [index] reset that clears it does not fire
-    setIndex(0); setTyped(""); resetWordRun(); slipOn.current = ""; autoSpokenWord.current = null;
+    setIndex(0); setTyped(""); resetWordRun(); slipOn.current = ""; peeked.current = ""; autoSpokenWord.current = null;
     setTimeout(() => input.current?.focus(), 30);
   }
   function retryChapter() { setChapterTo(chapterSafe); }
@@ -3278,7 +3278,7 @@ export default function Home() {
   // word is peeked, and a peek never scores (finishWord: no promotion, the 错词本 entry stays)
   function peekAnswer() {
     setReveal(true);
-    if (dictation !== "off" && !zhLadder) peeked.current = true;
+    if (dictation !== "off" && !zhLadder) peeked.current = wordId;
     // held speech: the TAB that shows the pronunciation line also plays it, once per word
     if (holdSpeech && autoSpokenWord.current !== targetKey) { autoSpokenWord.current = targetKey; speak(targetWord, targetVoice); }
   }
@@ -3487,7 +3487,7 @@ export default function Home() {
     // the word asked for may be the one just slipped on (错词本 练习 →, the library card): a
     // fresh run of it, so the slip is forgotten here too, since setIndex to the same index
     // does not run the [index] reset
-    slipOn.current = "";
+    slipOn.current = ""; peeked.current = "";
     setIndex(gi % 20);
   }
   // Opening a word harder than the current rung is an explicit request for that
@@ -3519,7 +3519,7 @@ export default function Home() {
     setLinkedMissing(null);
     const key = trioChapterKey("all", lang, step);
     if (source === "trio" && key === sourceKey) moveWithinList(gi);
-    else { pendingIndex.current = gi % 20; pendingChapter.current = Math.floor(gi / 20); slipOn.current = ""; writeChapter(key, pendingChapter.current); }
+    else { pendingIndex.current = gi % 20; pendingChapter.current = Math.floor(gi / 20); slipOn.current = ""; peeked.current = ""; writeChapter(key, pendingChapter.current); }
     setGlobalSearch(false);
     setReviewKeys(null); setCategory("all"); setSource("trio"); persistSource("trio");
     setTyped(""); resetWordRun(); autoSpokenWord.current = null;
@@ -3535,7 +3535,7 @@ export default function Home() {
     setLinkedMissing(null);
     endChapterDictation();
     if (source === d.id) moveWithinList(gi);
-    else { pendingIndex.current = gi % 20; pendingChapter.current = Math.floor(gi / 20); slipOn.current = ""; writeChapter(d.id, pendingChapter.current); }
+    else { pendingIndex.current = gi % 20; pendingChapter.current = Math.floor(gi / 20); slipOn.current = ""; peeked.current = ""; writeChapter(d.id, pendingChapter.current); }
     setGlobalSearch(false);
     setDictWords(data); setReviewKeys(null); setSource(d.id); persistSource(d.id);
     setTyped(""); resetWordRun(); autoSpokenWord.current = null;
@@ -3574,7 +3574,7 @@ export default function Home() {
       keepFinishCard();
       setReviewRefs(refs); setReviewKeys(refs.map(r => r.key)); setReviewDueTotal(0);
       setChapterFinished(false); setChDone(0); setChSkipped(0); resetTomorrow(); setChWrongKeys([]); chapterStart.current = secondsRef.current;
-      setIndex(0); setTyped(""); resetWordRun(); slipOn.current = ""; autoSpokenWord.current = null;
+      setIndex(0); setTyped(""); resetWordRun(); slipOn.current = ""; peeked.current = ""; autoSpokenWord.current = null;
       setView("learn"); setRunning(true);
       setTimeout(() => input.current?.focus(), 40);
     }).catch(() => {});
@@ -3697,7 +3697,7 @@ export default function Home() {
     // the slip remembered for the word at index 0 belongs to the list it happened in: kept, a
     // review that opens on the same word graded its perfect answer as a miss (setIndex(0)
     // while index is 0 does not run the [index] reset)
-    setIndex(0); setTyped(""); resetWordRun(); slipOn.current = ""; autoSpokenWord.current = null;
+    setIndex(0); setTyped(""); resetWordRun(); slipOn.current = ""; peeked.current = ""; autoSpokenWord.current = null;
     setView("learn"); setRunning(true);
     setTimeout(() => input.current?.focus(), 40);
   }
@@ -3742,7 +3742,7 @@ export default function Home() {
     if (restore) { setFinishedChapter(kept.chapter); setChElapsed(kept.elapsed); setRunning(false); }
     chapterStart.current = secondsRef.current - (mid?.el ?? 0);
     // same as startReview: the slip noted inside the review must not grade the list's word
-    setIndex(pos); setTyped(""); resetWordRun(); slipOn.current = ""; autoSpokenWord.current = null;
+    setIndex(pos); setTyped(""); resetWordRun(); slipOn.current = ""; peeked.current = ""; autoSpokenWord.current = null;
     // the banner's button took the focus without pausing (leftForControl): the list's card gets it back,
     // as a rung pill gives it back — the clock ran on behind a veiled card in focus mode
     if (!restore) refocusBox();
@@ -3765,7 +3765,7 @@ export default function Home() {
     else {
       pendingIndex.current = gi % 20;
       pendingChapter.current = Math.floor(gi / 20);
-      slipOn.current = "";
+      slipOn.current = ""; peeked.current = "";
       writeChapter(key, pendingChapter.current);
       if (cat !== category) setCategory(cat);
       if (source !== "trio") { setSource("trio"); persistSource("trio"); }
@@ -3998,7 +3998,7 @@ export default function Home() {
             onPass={() => { pausedByButton.current = false; leftByKey.current = false; if (finishing.current) return false; finishWord(); }}
             onSkip={skipWord}
             onMiss={() => { if (finishing.current) return; if (!hadWrong.current) noteSlip(); setWrongCountWord(n => n + 1); }}
-            onPeek={() => { peeked.current = true; }}
+            onPeek={() => { peeked.current = wordId; }}
             onSpeak={() => speak()}
             autoSpeak={autoSpeak}
             onLeave={() => { leftByKey.current = true; setRunning(false); }}
