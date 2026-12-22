@@ -508,10 +508,10 @@
    "fingerprint": "due-today-means-due-now",
    "title": "「今日待复习」实为「此刻到期」（srs.ts getStats）",
    "priority": "P3",
-   "status": "deferred",
-   "reason": "12-14 主人授权自定：到期按本地日界计：到期那天的 04:00。昨晚答的词今早就能复习；「今日待复习」数到今天结束；完成卡的「明天」按同一日界。改 srs.ts 并写测试。",
+   "status": "fixed",
+   "reason": "12-14 主人授权自定：到期按本地日界计：到期那天的 04:00。昨晚答的词今早就能复习；「今日待复习」数到今天结束；完成卡的「明天」按同一日界。改 srs.ts 并写测试。；12-23 复核：srs.ts 已实现主人规则（失误后 10 分钟内答对升到第 1 档；到期按本地 04:00 日界；今日待复习数到今天结束；错词本答对即出；旧备份不覆盖新行），无头浏览器打包 srs.ts 逐项验证通过，关闭",
    "date": "2026-12-14",
-   "commit": ""
+   "commit": "已在 main（早于浅克隆起点 8ca7517）"
   },
   {
    "fingerprint": "review-page-contradictory-empty-state",
@@ -2992,9 +2992,9 @@
    "fingerprint": "mistake-book-entry-never-clears",
    "title": "错词本条目答对后不清除；无到期词时「开始复习」永远重放同一列表（F1）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：错词本条目在之后一次答对（该行离开失误状态）时移出；没有到期词时「开始复习」要说明没有可复习的词，不再重放同一列表。",
+   "status": "fixed",
+   "commit": "已在 main（早于浅克隆起点 8ca7517）",
+   "reason": "12-14 主人授权自定：错词本条目在之后一次答对（该行离开失误状态）时移出；没有到期词时「开始复习」要说明没有可复习的词，不再重放同一列表。；12-23 复核：srs.ts 已实现主人规则（失误后 10 分钟内答对升到第 1 档；到期按本地 04:00 日界；今日待复习数到今天结束；错词本答对即出；旧备份不覆盖新行），无头浏览器打包 srs.ts 逐项验证通过，关闭",
    "date": "2026-12-14"
   },
   {
@@ -7323,18 +7323,18 @@
    "fingerprint": "lapse-retry-within-10-min-keeps-the-lapse",
    "title": "srs.ts 早答分支也作用于 step −1 的 10 分钟行：错后 1 分钟答对仍 −1 / +10 min，练习错词 既不升档也不被完成卡计入",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：失误行（step −1）在 10 分钟重试内答对也升档，「练习错词」就是设计好的重试。改 srs.ts 并写测试。",
+   "status": "fixed",
+   "commit": "已在 main（早于浅克隆起点 8ca7517）",
+   "reason": "12-14 主人授权自定：失误行（step −1）在 10 分钟重试内答对也升档，「练习错词」就是设计好的重试。改 srs.ts 并写测试。；12-23 复核：srs.ts 已实现主人规则（失误后 10 分钟内答对升到第 1 档；到期按本地 04:00 日界；今日待复习数到今天结束；错词本答对即出；旧备份不覆盖新行），无头浏览器打包 srs.ts 逐项验证通过，关闭",
    "date": "2026-12-14"
   },
   {
    "fingerprint": "due-time-is-answer-time-plus-24h",
    "title": "dueAt = 答题时刻 + 24 h：23:30 答对的词次日 07:00 不到期",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：到期按本地日界计：到期那天的 04:00。昨晚答的词今早就能复习；「今日待复习」数到今天结束；完成卡的「明天」按同一日界。改 srs.ts 并写测试。",
+   "status": "fixed",
+   "commit": "已在 main（早于浅克隆起点 8ca7517）",
+   "reason": "12-14 主人授权自定：到期按本地日界计：到期那天的 04:00。昨晚答的词今早就能复习；「今日待复习」数到今天结束；完成卡的「明天」按同一日界。改 srs.ts 并写测试。；12-23 复核：srs.ts 已实现主人规则（失误后 10 分钟内答对升到第 1 档；到期按本地 04:00 日界；今日待复习数到今天结束；错词本答对即出；旧备份不覆盖新行），无头浏览器打包 srs.ts 逐项验证通过，关闭",
    "date": "2026-12-14"
   },
   {
@@ -7846,9 +7846,9 @@
    "fingerprint": "lapse-retry-within-10-min-kept",
    "title": "完成卡后立刻 练习错词 打对：lapse 行仍 step −1、11 分钟后再到期（srs.ts:116 早答规则套在 10 分钟重试上）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：失误行（step −1）在 10 分钟重试内答对也升档，「练习错词」就是设计好的重试。改 srs.ts 并写测试。",
+   "status": "fixed",
+   "commit": "已在 main（早于浅克隆起点 8ca7517）",
+   "reason": "12-14 主人授权自定：失误行（step −1）在 10 分钟重试内答对也升档，「练习错词」就是设计好的重试。改 srs.ts 并写测试。；12-23 复核：srs.ts 已实现主人规则（失误后 10 分钟内答对升到第 1 档；到期按本地 04:00 日界；今日待复习数到今天结束；错词本答对即出；旧备份不覆盖新行），无头浏览器打包 srs.ts 逐项验证通过，关闭",
    "date": "2026-12-14"
   },
   {
@@ -9088,9 +9088,9 @@
    "fingerprint": "srs-interval-is-24h-not-a-local-day-across-dst",
    "title": "srs.ts dueAt = now + INTERVALS × 24 h，非日历日：夏令时切换的两夜（答题在午夜前后一小时内）阶梯落到错误的本地日（春季两天后 / 秋季同一天再到期），完成卡仍说 明天；仅影响 DST 时区的英语侧学习者，zh / id 时区无影响",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：到期按本地日界计：到期那天的 04:00。昨晚答的词今早就能复习；「今日待复习」数到今天结束；完成卡的「明天」按同一日界。改 srs.ts 并写测试。",
+   "status": "fixed",
+   "commit": "已在 main（早于浅克隆起点 8ca7517）",
+   "reason": "12-14 主人授权自定：到期按本地日界计：到期那天的 04:00。昨晚答的词今早就能复习；「今日待复习」数到今天结束；完成卡的「明天」按同一日界。改 srs.ts 并写测试。；12-23 复核：srs.ts 已实现主人规则（失误后 10 分钟内答对升到第 1 档；到期按本地 04:00 日界；今日待复习数到今天结束；错词本答对即出；旧备份不覆盖新行），无头浏览器打包 srs.ts 逐项验证通过，关闭",
    "date": "2026-12-14"
   },
   {
@@ -10132,9 +10132,9 @@
    "fingerprint": "lapse-retry-inside-10-min-stays-lapsed",
    "title": "srs.ts:119/125：失误词在 +10 min 重试到期前答对（完成卡 练习错词 正是如此）走 kept 分支：行留 step -1、dueAt 不变，10 min 内徽标再亮，需第三次答对才到 step 0；完成卡与之一致（不声称）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：失误行（step −1）在 10 分钟重试内答对也升档，「练习错词」就是设计好的重试。改 srs.ts 并写测试。",
+   "status": "fixed",
+   "commit": "已在 main（早于浅克隆起点 8ca7517）",
+   "reason": "12-14 主人授权自定：失误行（step −1）在 10 分钟重试内答对也升档，「练习错词」就是设计好的重试。改 srs.ts 并写测试。；12-23 复核：srs.ts 已实现主人规则（失误后 10 分钟内答对升到第 1 档；到期按本地 04:00 日界；今日待复习数到今天结束；错词本答对即出；旧备份不覆盖新行），无头浏览器打包 srs.ts 逐项验证通过，关闭",
    "date": "2026-12-14"
   },
   {
@@ -11845,7 +11845,7 @@
    "priority": "P0",
    "status": "needs-owner",
    "commit": "",
-   "reason": "12-22 22:22 UTC 推送触发的运行与重跑均失败；上次成功 12-21 11:15 UTC。SUPABASE_URL/KEY 未改、workflow 未改。只能由主人在 Supabase 控制台查看项目状态并恢复",
+   "reason": "12-22 22:22 UTC 推送触发的运行与重跑均失败；上次成功 12-21 11:15 UTC。SUPABASE_URL/KEY 未改、workflow 未改。只能由主人在 Supabase 控制台查看项目状态并恢复；12-23：12-22 09:06 UTC 与 22:15 UTC（推送 22def13 触发）仍报域名不解析，已推送通知；代码与 workflow 未动",
    "date": "2026-12-22"
   },
   {
@@ -11919,6 +11919,69 @@
    "commit": "",
    "reason": "按「正确性优先于唯一性」上线，同 12-15～21",
    "date": "2026-12-22"
+  },
+  {
+   "fingerprint": "linked-device-never-follows-reset-epoch",
+   "title": "重置进度后，其他已链接设备永远拿不到账号的重置时间戳：之后每次推送都被当作「重置前」丢弃，练习永不上云，合并到本机 再把它清掉",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "2a881ea",
+   "reason": "审计发现、复核复现（test-merge 新例修前失败、修后通过；无头浏览器 + 假 GoTrue/PostgREST）：已链接设备推送遇到更新的纪元即接受重置（清本机进度键、记纪元、通知 App 清内存计数），其后练习正常上云",
+   "date": "2026-12-23"
+  },
+  {
+   "fingerprint": "merge-into-account-carries-other-accounts-fav-tombstones",
+   "title": "设备原链接 X 账号，Y 登录选 合并进这个账号：X 的取消收藏墓碑一并并入，删掉 Y 自己更早的星标并随 Y 的行传到 Y 的所有设备",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "69625f4",
+   "reason": "审计发现、复核复现；墓碑与纪元同为账号谱系：wasLinked 时不并入本机墓碑，写入后本机取账号的墓碑；test-merge 新例 + 无头浏览器验证",
+   "date": "2026-12-23"
+  },
+  {
+   "fingerprint": "tab-peek-laundered-by-rung-pill",
+   "title": "打拼音 / 输入法（默写）按住 TAB 偷看后点当前档位按钮或换档往返，再打对：偷看被 resetWordRun 清掉，词记为答对（SRS step 0、出错词本、计入本章）",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "ad2c2f5",
+   "reason": "审计发现、复核三种复现：peeked 改存词 id，resetWordRun 不清，换词 / 新一轮清；修后不计分，正常答题仍计分",
+   "date": "2026-12-23"
+  },
+  {
+   "fingerprint": "finish-card-enter-dead-after-body-click",
+   "title": "完成卡上点一下空白处（焦点到 body）后按 ENTER 无反应，而卡上印着 Enter 键帽、快捷键表也这么写",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "22def13",
+   "reason": "无输入框且焦点在 body 时 ENTER 按完成卡主按钮；聚焦按钮仍用自身 ENTER",
+   "date": "2026-12-23"
+  },
+  {
+   "fingerprint": "zh-plus-def-null-233",
+   "title": "zh-plus 233 行 def 为 null（约 i 999–1238），附加释义选「英文释义」时这些词无定义行",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-23 读者顺带指出；不是错误释义，补写需按「双写 + 第三读者」新写，排入后续",
+   "date": "2026-12-23"
+  },
+  {
+   "fingerprint": "en-gloss-overlap-annotation-2026-12-23",
+   "title": "英语首义重合 warning：electric/electricity 电、solid/stable 坚固、request/solicitation 请求、remains/residue 剩余物 新增，belajar 扩大",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "均为正确义项，按「中文库以外正确性优先」上线；Build check 一条 warning 注解",
+   "date": "2026-12-23"
+  },
+  {
+   "fingerprint": "gloss-fixes-2026-12-23",
+   "title": "释义修正 2026-12-23：zh-plus def 78 个字段、en-core 801–1200 行 12 个字段",
+   "priority": "P1",
+   "status": "fixed",
+   "commit": "35e6e9d, 4ea1b2d",
+   "reason": "两读者独立通读 + 第三读者裁定，每处至少两位读者同值；值钉入 zh-gloss-fixes.json / en-gloss-fixes.json",
+   "date": "2026-12-23"
   }
  ]
 }
