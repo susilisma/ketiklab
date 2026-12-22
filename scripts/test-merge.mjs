@@ -432,6 +432,24 @@ await test("a push with nothing new writes nothing, and a single device's pushes
   globalThis.__sb = undefined; localStorage.clear();
 });
 
+await test("a linked device meeting a reset made on another device takes it, and its later practice reaches the account", async () => {
+  const at = String(Date.now() - 86400e3);
+  const t = fakeTable({ user_id: "u1", data: { [EPOCH_KEY]: at, "ketiklab-state": JSON.stringify({ correct: 0, attempts: 0, mistakes: [] }), "ketiklab-days": "{}", "ketiklab-chapters": "{}" } });
+  signedIn(t); // linked to u1, no epoch: practice from before the reset
+  localStorage.setItem("ketiklab-days", JSON.stringify({ "2026-11-01": 30 }));
+  localStorage.setItem("ketiklab-state", JSON.stringify({ correct: 30, attempts: 30, mistakes: ["en:old"] }));
+  const r = await cloud.pushProgress("u1");
+  assert.deepEqual(rowDays(t), [], "the old practice did not come back into the row");
+  assert.equal(localStorage.getItem(EPOCH_KEY), at, "the device took the account's epoch");
+  assert.equal(localStorage.getItem("ketiklab-days"), "{}", "and cleared its own copy");
+  assert.equal(r.cloudHasMore, false);
+  localStorage.setItem("ketiklab-days", JSON.stringify({ "2026-12-20": 40 }));
+  await cloud.pushProgress("u1");
+  assert.deepEqual(rowDays(t), ["2026-12-20"], "practice after the reset reaches the account");
+  assert.equal(cloud.unsyncedProgress(), false);
+  globalThis.__sb = undefined; localStorage.clear();
+});
+
 // ---- report ----
 globalThis.setInterval = realSetInterval;
 rmSync(dir, { recursive: true, force: true });

@@ -640,6 +640,21 @@ const resetAt = (v: unknown) => { const n = typeof v === "string" && /^[1-9]\d{0
 function adoptEpoch(copy: ProgressBlob, account: ProgressBlob) { if (resetAt(account[EPOCH_KEY])) copy[EPOCH_KEY] = account[EPOCH_KEY]; else delete copy[EPOCH_KEY]; }
 /** ...and so does the device's own storage, once it has joined. */
 function keepEpoch(account: ProgressBlob) { try { if (resetAt(account[EPOCH_KEY])) localStorage.setItem(EPOCH_KEY, account[EPOCH_KEY] as string); else localStorage.removeItem(EPOCH_KEY); } catch { /* ignore */ } }
+/** A device already linked meets a reset made on another device (the account's epoch is newer than its own):
+ *  the merge has just dropped this device's progress as from before that reset, so the device takes the reset
+ *  too — its progress keys cleared in storage, the account's epoch kept, and App told (RESET_FOLLOWED) to clear
+ *  the counts it holds in memory. Without this the device never learned the epoch: every later push dropped its
+ *  new practice the same way, for as long as it stayed linked, and 合并到本机 then cleared it here as well. */
+export const RESET_FOLLOWED = "ketiklab-reset-followed";
+function followReset(account: ProgressBlob): boolean {
+  try {
+    for (const [k, v] of Object.entries(CLEARED)) localStorage.setItem(k, v as string);
+    localStorage.removeItem("ketiklab-position");
+    keepEpoch(account);
+  } catch { return false; }
+  try { window.dispatchEvent(new Event(RESET_FOLLOWED)); } catch { /* ignore */ }
+  return true;
+}
 
 /** Device-local, deliberately not in SYNCED_KEYS: which account the data on this
  *  device belongs to. Absent means anonymous data that may join the first account
@@ -1084,6 +1099,13 @@ export async function pushProgress(userId: string, own?: ProgressBlob, wait = tr
     catch (e) { if (conflicted(e) && round < CAS_TRIES) continue; throw e; }
   }
   if (joining) keepEpoch(cloud);
+  // ...a device already linked takes a reset made elsewhere the same way, once its push has landed
+  else if (resetAt(cloud[EPOCH_KEY]) > resetAt(local[EPOCH_KEY]) && followReset(cloud)) {
+    const now = collectLocal();
+    lastPushed = canon(now);
+    markPushed(userId, now);
+    return { merged, cloudHasMore: !coversProgress(now, cloud) };
+  }
   lastPushed = canon(local);
   markPushed(userId, raw);
   return { merged, cloudHasMore: !coversProgress(local, cloud) };

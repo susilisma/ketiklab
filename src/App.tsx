@@ -3,7 +3,7 @@ import type { Lang, MeaningLang, Word, WordCategory, ReadingPiece, DictEntry, Di
 import { recordReview, getStats, getDueKeys, deleteRecords, renameRecords, resetAll, getAllRecords, restoreRecords, REVIEW_CAP, dayBoundary, endOfToday, type SrsStats, type ReviewRecord } from "./srs";
 import { keyClick, errorBeep, successChime, setSoundProfile, initSoundPref, type SoundProfile } from "./sounds";
 import { Account } from "./Account";
-import { EPOCH_KEY, FAV_OFF_KEY, favOffs, renameFavOffs, mergeProgress, noteStarred, noteUnstarred, onAccountWanted, resetCloudProgress, syncedAccount, sessionEnded, onSessionEnded, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
+import { EPOCH_KEY, FAV_OFF_KEY, favOffs, renameFavOffs, mergeProgress, noteStarred, noteUnstarred, onAccountWanted, resetCloudProgress, RESET_FOLLOWED, syncedAccount, sessionEnded, onSessionEnded, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
 import { ZhSteps, ZH_STEPS, dropPinyinCarry, keepOffline, keptPinyinLetters, leftForControl, pinyinCarry, pinyinNext, resumeFocus, uncontrolled, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
 // first Chinese senses that were re-glossed since topic words were keyed by the hanzi typed
 // (old sense → English headword): a hanzi-era row like zh:直走 names no current word, and
@@ -1275,7 +1275,11 @@ export default function Home() {
       } catch { /* a value this tab cannot read is left to the next write */ }
     };
     window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+    // 重置进度 on another device, met by this one's push (cloud.ts followReset): storage is cleared already, and
+    // the counts held here would otherwise be written straight back by the persisting effects
+    const onResetFollowed = () => { setCorrect(0); setAttempts(0); setMistakes([]); setDayCounts({}); setSessionWords(0); };
+    window.addEventListener(RESET_FOLLOWED, onResetFollowed);
+    return () => { window.removeEventListener("storage", onStorage); window.removeEventListener(RESET_FOLLOWED, onResetFollowed); };
   }, []);
 
   const refreshSrs = () => { getStats().then(setSrs).catch(() => {}); };
