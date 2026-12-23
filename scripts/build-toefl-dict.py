@@ -184,9 +184,13 @@ def pin(entry, pins):
 
 
 def enrich(entry, pool):
-    """Copy the Indonesian glosses and the US pronunciation of the pool's row for this headword."""
+    """Copy the Indonesian glosses and the US pronunciation of the pool's row for this headword. A word
+    the pool does not have keeps the pronunciation it has, or gets one from the module the pool uses."""
     src = pool.get(entry["name"].lower())
     if not src:
+        if not entry.get("usphone"):
+            from ipa import ipa                          # needs cmudict and wordfreq; --refresh does without
+            entry["usphone"] = ipa(entry["name"])
         return entry
     for field in ("idtrans", "usphone"):
         if src.get(field):

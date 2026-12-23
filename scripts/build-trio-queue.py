@@ -20,9 +20,9 @@ warnings.filterwarnings("ignore")
 
 import wn
 from wordfreq import zipf_frequency, top_n_list
-import cmudict
 from pypinyin import pinyin, Style
 
+from ipa import ipa
 from us_spelling import FORMS
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -103,31 +103,7 @@ def fits_pos(pos, g):
 def clean_zh(g):
     return bool(HAN.match(g)) and len(g) <= ZH_MAX_LEN and not ZH_FRAGMENT.search(g)
 
-# ---------------------------------------------------------------- phonetics
-ARPA2IPA = {
-    "AA":"ɑ","AE":"æ","AH":"ə","AO":"ɔ","AW":"aʊ","AY":"aɪ","B":"b","CH":"tʃ","D":"d",
-    "DH":"ð","EH":"ɛ","ER":"ɝ","EY":"eɪ","F":"f","G":"ɡ","HH":"h","IH":"ɪ","IY":"i",
-    "JH":"dʒ","K":"k","L":"l","M":"m","N":"n","NG":"ŋ","OW":"oʊ","OY":"ɔɪ","P":"p",
-    "R":"r","S":"s","SH":"ʃ","T":"t","TH":"θ","UH":"ʊ","UW":"u","V":"v","W":"w",
-    "Y":"j","Z":"z","ZH":"ʒ",
-}
-CMU = cmudict.dict()
-
-def ipa(word):
-    prons = CMU.get(word)
-    if not prons:
-        return ""
-    out, stressed = [], False
-    for ph in prons[0]:
-        stress = ph[-1] if ph[-1].isdigit() else ""
-        base = ph[:-1] if ph[-1].isdigit() else ph
-        if stress == "1" and not stressed:
-            out.append("ˈ"); stressed = True
-        elif stress == "2":
-            out.append("ˌ")
-        out.append(ARPA2IPA.get(base, ""))
-    return "".join(out)
-
+# ---------------------------------------------------------------- readings
 FIXES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pinyin-fixes.json"), encoding="utf-8"))
 def toned(zh):
     # readings pypinyin guesses wrong are pinned in pinyin-fixes.json (see build-zh-dicts.py)

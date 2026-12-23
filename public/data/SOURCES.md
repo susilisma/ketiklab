@@ -44,6 +44,15 @@ driver's license, queue → line, public transport → public transportation, me
 wrote the American term from the Chinese and Indonesian; an American editor and a teacher of Chinese and Indonesian then read
 every row. The renames are in `src/en-renames.json` and `src/en-dict-renames.json`.
 
+美式音标（2026-12-24 起）：`scripts/ipa.py` 把 CMUdict 的读音写成学习词典的样式（love /lʌv/、number /ˈnʌmbɚ/、bedroom /ˈbɛdˌrum/），重音符号放在音节前，单音节词不标重音。此前的写法把重音标在元音前、把 love 写成 /ləv/，全部重写，并给 1,328 个没有音标的词条补上。
+11,482 条音标由两位读者分别逐条检查、第三位裁定分歧，CMUdict 没有或不合适的约 780 条记在 `scripts/ipa-fixes.json`（优先于 CMUdict）。`scripts/check-ipa.py` 在每次推送时检查每个英文词条都有音标、写法一致。
+American transcriptions, since 2026-12-24: `scripts/ipa.py` writes the readings of CMUdict the way a learner's dictionary
+prints them (love /lʌv/, number /ˈnʌmbɚ/, bedroom /ˈbɛdˌrum/), with the stress mark before the syllable and none on a word of
+one syllable. The earlier ones put it before the vowel and spelled love /ləv/; all were rewritten and 1,328 rows that had
+none have one. Two readers checked 11,482 transcriptions independently and a third settled where they differed; about 780
+that CMUdict lacks or has in another sense are in `scripts/ipa-fixes.json`, which goes before it. `scripts/check-ipa.py`
+checks on every push that each English row has a transcription in this one notation.
+
 | 用途 | 来源 | 授权 |
 |---|---|---|
 | 英文释义 English definitions | [Open English WordNet 2024](https://en-word.net/) | CC BY 4.0 |
@@ -58,7 +67,7 @@ official word list is used in them, and none uses an examination trademark as it
 
 `en-business.json`
 
-词条、中文释义与印尼语释义**全部由本项目自行编写**（商务语域）；只有美式音标取自 CMUdict。
+词条、中文释义与印尼语释义**全部由本项目自行编写**（商务语域）；只有美式音标取自 CMUdict（`scripts/ipa.py`）。
 Headwords and both the Chinese and Indonesian glosses are **entirely authored in-house**
 for business register; only the US pronunciations come from CMUdict.
 
@@ -83,10 +92,10 @@ examination trademark.
 | 印尼语释义 Indonesian glosses | 本站 en-* 词库 / this site's en-* libraries ([Wordnet Bahasa](https://github.com/omwn)) | MIT |
 
 提取时已排除该来源的助记内容（【词根】【拓展】【词源】【辨析】【形近】）及其音标转写；
-音标与印尼语释义改由开放数据补齐：音标取自本站 en-* 词库，2026-12-07 起另从 CMUdict 直接补入只有一种读音的词头，2100 词中覆盖 1979 词；印尼语释义覆盖 1463 词。
+音标与印尼语释义改由开放数据补齐：音标与本站 en-* 词库出自同一脚本（`scripts/ipa.py`，CMUdict），2100 词全部覆盖；印尼语释义覆盖 1463 词。
 The source's mnemonics and its own phonetic transcriptions are excluded. Pronunciations come
-from this site's en-* libraries and, since 2026-12-07, directly from CMUdict for headwords with a
-single reading, covering 1979 of the 2100 entries; Indonesian glosses cover 1463.
+from the same script as those of this site's en-* libraries (`scripts/ipa.py`, CMUdict) and cover all
+2100 entries; Indonesian glosses cover 1463.
 
 ## 中文与印尼语词库 / Chinese and Indonesian libraries
 

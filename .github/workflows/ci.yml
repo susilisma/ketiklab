@@ -122,6 +122,10 @@ jobs:
       - name: Check American spelling and the rename tables
         run: python3 scripts/check-us-spelling.py --annotate
 
+      # every English word carries an American transcription, in one notation (scripts/ipa.py)
+      - name: Check the English transcriptions
+        run: python3 scripts/check-ipa.py --annotate
+
       - name: Commit the regenerated lockfile
         if: github.event_name == 'push'
         env:

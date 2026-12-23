@@ -253,3 +253,7 @@ jobs:
       # table that no longer matches the lists the app reads it against
       - name: Check American spelling and the rename tables
         run: python3 scripts/check-us-spelling.py --annotate
+
+      # every English word carries an American transcription, in one notation (scripts/ipa.py)
+      - name: Check the English transcriptions
+        run: python3 scripts/check-ipa.py --annotate
