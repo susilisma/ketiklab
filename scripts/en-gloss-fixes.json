@@ -6527,7 +6527,8 @@
   "accurate": {
    "idtrans": [
     "akurat",
-    "saksama"
+    "tepat",
+    "cermat"
    ]
   },
   "lane": {
@@ -15108,8 +15109,7 @@
   },
   "affect": {
    "idtrans": [
-    "memengaruhi",
-    "mempengaruhi"
+    "memengaruhi"
    ],
    "def": "to have an influence on; to change"
   },
@@ -18722,6 +18722,26 @@
     "aktor",
     "pemeran",
     "pemain"
+   ]
+  },
+  "papers": {
+   "idtrans": [
+    "dokumen",
+    "surat-surat",
+    "berkas"
+   ]
+  },
+  "assistance": {
+   "idtrans": [
+    "bantuan",
+    "pertolongan",
+    "dukungan"
+   ]
+  },
+  "replace": {
+   "idtrans": [
+    "mengganti",
+    "menggantikan"
    ]
   }
  },
