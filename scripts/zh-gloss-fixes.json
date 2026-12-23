@@ -178,6 +178,9 @@
  "邻居": {
   "idtrans": [
    "tetangga"
+  ],
+  "trans": [
+   "neighbor"
   ]
  },
  "医药": {
@@ -458,7 +461,7 @@
   ]
  },
  "品味": {
-  "def": "to savour; (noun) one's taste or refinement",
+  "def": "to savor; (noun) one's taste or refinement",
   "trans": [
    "good taste",
    "taste"
@@ -821,7 +824,7 @@
   "trans": [
    "gloomy",
    "overcast",
-   "sombre"
+   "somber"
   ],
   "idtrans": [
    "mendung",
@@ -1299,6 +1302,9 @@
   "idtrans": [
    "katalog",
    "daftar isi"
+  ],
+  "trans": [
+   "catalog"
   ]
  },
  "剩余": {
@@ -1541,7 +1547,7 @@
   "idtrans": [
    "inci"
   ],
-  "def": "a unit of length equal to one twelfth of a foot (2.54 centimetres)"
+  "def": "a unit of length equal to one twelfth of a foot (2.54 centimeters)"
  },
  "卫星": {
   "trans": [
@@ -1715,7 +1721,7 @@
   "trans": [
    "dysentery"
   ],
-  "def": "dysentery; an intestinal infection causing severe diarrhoea with blood"
+  "def": "dysentery; an intestinal infection causing severe diarrhea with blood"
  },
  "医务室": {
   "idtrans": [
@@ -2183,6 +2189,10 @@
    "rencana",
    "program",
    "rancangan"
+  ],
+  "trans": [
+   "plan",
+   "program"
   ]
  },
  "少年": {
@@ -2446,7 +2456,10 @@
    "tingkah laku",
    "perbuatan"
   ],
-  "def": "the manner in which a person or animal acts or conducts itself"
+  "def": "the manner in which a person or animal acts or conducts itself",
+  "trans": [
+   "behavior"
+  ]
  },
  "人类": {
   "idtrans": [
@@ -3262,6 +3275,10 @@
    "penilaian",
    "menilai",
    "keputusan"
+  ],
+  "trans": [
+   "judgment",
+   "assessment"
   ]
  },
  "品牌": {
@@ -3278,7 +3295,7 @@
    "film director",
    "director"
   ],
-  "def": "the person who directs a film, play or television programme"
+  "def": "the person who directs a film, play or television program"
  },
  "一份": {
   "idtrans": [
@@ -3481,6 +3498,10 @@
   "idtrans": [
    "modernisasi",
    "memodernkan"
+  ],
+  "trans": [
+   "modernize",
+   "develop"
   ]
  },
  "讨厌": {
@@ -3544,6 +3565,9 @@
   "idtrans": [
    "memasang",
    "menginstal"
+  ],
+  "trans": [
+   "install"
   ]
  },
  "改造": {
@@ -3904,7 +3928,7 @@
    "tall building",
    "building"
   ],
-  "def": "a large multi-storey building"
+  "def": "a large multistory building"
  },
  "带领": {
   "idtrans": [
@@ -4477,7 +4501,7 @@
    "knight",
    "cavalier"
   ],
-  "def": "a man given a rank of honour, originally a mounted soldier in armour"
+  "def": "a man given a rank of honor, originally a mounted soldier in armor"
  },
  "地产": {
   "idtrans": [
@@ -5670,7 +5694,7 @@
   "trans": [
    "please"
   ],
-  "def": "please (when asking a favour); to entrust someone with a task"
+  "def": "please (when asking a favor); to entrust someone with a task"
  },
  "某人": {
   "idtrans": [
@@ -8429,6 +8453,10 @@
   "idtrans": [
    "mengintai",
    "pengintaian"
+  ],
+  "trans": [
+   "scout",
+   "reconnoiter"
   ]
  },
  "大米": {
@@ -9039,7 +9067,7 @@
    "sikap",
    "perilaku"
   ],
-  "def": "manner; bearing and behaviour"
+  "def": "manner; bearing and behavior"
  },
  "作文": {
   "idtrans": [
@@ -9270,7 +9298,7 @@
   "idtrans": [
    "mencicipi"
   ],
-  "def": "taste food or drink carefully to enjoy or judge its flavour; savour",
+  "def": "taste food or drink carefully to enjoy or judge its flavor; savor",
   "trans": [
    "savor",
    "sample",
@@ -9658,6 +9686,10 @@
   "idtrans": [
    "satu episode",
    "episode"
+  ],
+  "trans": [
+   "episode",
+   "installment"
   ]
  },
  "在世": {
@@ -10119,6 +10151,9 @@
   "idtrans": [
    "pupuk kimia",
    "pupuk"
+  ],
+  "trans": [
+   "fertilizer"
   ]
  },
  "惩处": {
@@ -10280,7 +10315,7 @@
    "rempah-rempah",
    "bumbu"
   ],
-  "def": "aromatic substances used to flavour food; spices"
+  "def": "aromatic substances used to flavor food; spices"
  },
  "军衔": {
   "idtrans": [
@@ -12665,7 +12700,10 @@
    "anemia",
    "kurang darah"
   ],
-  "def": "anemia; a deficiency of red blood cells or haemoglobin"
+  "def": "anemia; a deficiency of red blood cells or hemoglobin",
+  "trans": [
+   "anemia"
+  ]
  },
  "音符": {
   "idtrans": [
@@ -12844,7 +12882,7 @@
    "box",
    "compartment"
   ],
-  "def": "a private box in a theatre; a private room in a restaurant or karaoke; a train compartment",
+  "def": "a private box in a theater; a private room in a restaurant or karaoke; a train compartment",
   "idtrans": [
    "ruang privat",
    "kompartemen"
@@ -12922,7 +12960,7 @@
   "idtrans": [
    "teh hitam"
   ],
-  "def": "black tea; fully oxidised tea"
+  "def": "black tea; fully oxidized tea"
  },
  "音调": {
   "trans": [
@@ -13541,7 +13579,7 @@
   "idtrans": [
    "linen"
   ],
-  "def": "flax, a plant whose fibre is woven into linen; linen"
+  "def": "flax, a plant whose fiber is woven into linen; linen"
  },
  "俘获": {
   "def": "to capture or take prisoner; to seize",
@@ -13657,7 +13695,7 @@
    "berputar-putar",
    "bermanuver"
   ],
-  "def": "to circle or wheel around; room to manoeuvre",
+  "def": "to circle or wheel around; room to maneuver",
   "trans": [
    "circle around"
   ]
@@ -13685,7 +13723,7 @@
   ]
  },
  "招待所": {
-  "def": "a guesthouse run by an organisation for visitors",
+  "def": "a guesthouse run by an organization for visitors",
   "idtrans": [
    "wisma tamu",
    "penginapan",
@@ -14004,11 +14042,10 @@
  },
  "硫磺": {
   "trans": [
-   "sulphur",
    "sulfur",
    "brimstone"
   ],
-  "def": "sulphur, a yellow non-metallic element"
+  "def": "sulfur, a yellow non-metallic element"
  },
  "花边": {
   "trans": [
@@ -14346,7 +14383,7 @@
    "nimble",
    "deft"
   ],
-  "def": "nimble and skilful with the hands; dexterous"
+  "def": "nimble and skillful with the hands; dexterous"
  },
  "禁食": {
   "trans": [
@@ -14855,6 +14892,10 @@
    "edema",
    "sembap",
    "bengkak air"
+  ],
+  "trans": [
+   "edema",
+   "hydrops"
   ]
  },
  "蛋壳": {
@@ -15204,7 +15245,7 @@
    "menderu",
    "bersiul"
   ],
-  "def": "to whistle or howl, of wind; to whizz past"
+  "def": "to whistle or howl, of wind; to whiz past"
  },
  "执行者": {
   "idtrans": [
@@ -15254,7 +15295,8 @@
   "idtrans": [
    "kapal perang",
    "kapal tempur"
-  ]
+  ],
+  "def": "large and heavily armored warship"
  },
  "神经质": {
   "idtrans": [
@@ -15954,6 +15996,10 @@
    "beriklan",
    "memasang iklan",
    "mengiklankan"
+  ],
+  "trans": [
+   "advertise",
+   "promote"
   ]
  },
  "垃圾箱": {
@@ -16039,7 +16085,7 @@
    "manajemen keuangan",
    "pengelolaan keuangan"
   ],
-  "def": "the management of an organisation's finances"
+  "def": "the management of an organization's finances"
  },
  "侍候": {
   "idtrans": [
@@ -16169,7 +16215,10 @@
   "idtrans": [
    "uap air"
   ],
-  "def": "water vapour; moisture in the air"
+  "def": "water vapor; moisture in the air",
+  "trans": [
+   "vapor"
+  ]
  },
  "蝴蝶结": {
   "idtrans": [
@@ -16246,14 +16295,14 @@
  },
  "灰白色": {
   "trans": [
-   "greyish white",
-   "pale grey",
+   "grayish white",
+   "pale gray",
    "ashen"
   ],
   "idtrans": [
    "putih keabu-abuan"
   ],
-  "def": "a greyish white colour"
+  "def": "a grayish white color"
  },
  "茶树": {
   "trans": [
@@ -16793,7 +16842,7 @@
    "titik pusat",
    "titik tengah"
   ],
-  "def": "the central point; the centre"
+  "def": "the central point; the center"
  },
  "自然语言": {
   "trans": [
@@ -16870,7 +16919,7 @@
    "glowing with health",
    "beaming"
   ],
-  "def": "with one's face glowing with health and vigour; radiant"
+  "def": "with one's face glowing with health and vigor; radiant"
  },
  "染发剂": {
   "trans": [
@@ -17029,6 +17078,10 @@
   "idtrans": [
    "pelanggaran ringan",
    "tindak pidana ringan"
+  ],
+  "trans": [
+   "misdemeanor",
+   "infraction"
   ]
  },
  "不动": {
@@ -17071,7 +17124,7 @@
    "merah tua",
    "merah pekat"
   ],
-  "def": "a deep red colour; crimson"
+  "def": "a deep red color; crimson"
  },
  "登岸": {
   "idtrans": [
@@ -17749,7 +17802,7 @@
    "mulia",
    "terhormat"
   ],
-  "def": "honourable and distinguished; of high rank or worthy of great respect; noble"
+  "def": "honorable and distinguished; of high rank or worthy of great respect; noble"
  },
  "定额": {
   "idtrans": [
@@ -19095,7 +19148,7 @@
   ]
  },
  "水气": {
-  "def": "water vapour; moisture in the air",
+  "def": "water vapor; moisture in the air",
   "trans": [
    "water vapor",
    "moisture"
@@ -19204,7 +19257,7 @@
   ]
  },
  "栋梁": {
-  "def": "a person who is a pillar of the state or an organisation; ridgepole and beam",
+  "def": "a person who is a pillar of the state or an organization; ridgepole and beam",
   "trans": [
    "pillar",
    "mainstay",
@@ -19527,6 +19580,10 @@
   "idtrans": [
    "mengkhususkan diri",
    "berspesialisasi"
+  ],
+  "trans": [
+   "specialize",
+   "narrow"
   ]
  },
  "帘子": {
@@ -19636,6 +19693,9 @@
    "mencermati",
    "mengamati dengan cermat",
    "memeriksa"
+  ],
+  "trans": [
+   "scrutinize"
   ]
  },
  "间歇": {
@@ -19981,7 +20041,7 @@
   ]
  },
  "梦想": {
-  "def": "a cherished hope or ambition that one longs to fulfil; dream of"
+  "def": "a cherished hope or ambition that one longs to fulfill; dream of"
  },
  "场合": {
   "def": "a particular occasion, setting or situation in which something happens",
@@ -20039,6 +20099,10 @@
   "idtrans": [
    "pusat",
    "tengah"
+  ],
+  "trans": [
+   "center",
+   "midpoint"
   ]
  },
  "修道院": {
@@ -20143,7 +20207,7 @@
   ]
  },
  "余地": {
-  "def": "room for manoeuvre; leeway",
+  "def": "room for maneuver; leeway",
   "trans": [
    "leeway",
    "room"
@@ -20203,6 +20267,9 @@
   "idtrans": [
    "ton",
    "ton metrik"
+  ],
+  "trans": [
+   "metric ton"
   ]
  },
  "凉鞋": {
@@ -20308,6 +20375,10 @@
    "vitalitas",
    "semangat",
    "tenaga"
+  ],
+  "trans": [
+   "energy",
+   "vigor"
   ]
  },
  "局部": {
@@ -21727,7 +21798,7 @@
   ],
   "trans": [
    "central",
-   "centre",
+   "center",
    "middle"
   ]
  },
@@ -22671,7 +22742,6 @@
   ],
   "trans": [
    "mom",
-   "mum",
    "mama"
   ],
   "def": "an informal word for one's mother"
@@ -23195,8 +23265,7 @@
  "滋味": {
   "trans": [
    "flavor",
-   "relish",
-   "flavour"
+   "relish"
   ]
  },
  "寒冷": {
@@ -23287,8 +23356,7 @@
  "力争": {
   "trans": [
    "strive",
-   "endeavor",
-   "endeavour"
+   "endeavor"
   ]
  },
  "淹没": {
@@ -23336,8 +23404,7 @@
  "力求": {
   "trans": [
    "strive",
-   "endeavor",
-   "endeavour"
+   "endeavor"
   ]
  },
  "精度": {
@@ -23772,8 +23839,7 @@
  "选购": {
   "trans": [
    "shop",
-   "patronize",
-   "patronise"
+   "patronize"
   ]
  },
  "盛宴": {
@@ -24665,6 +24731,9 @@
   "idtrans": [
    "organisasi",
    "perkumpulan"
+  ],
+  "trans": [
+   "organization"
   ]
  },
  "堕落": {
@@ -24863,6 +24932,10 @@
   "idtrans": [
    "bui",
    "penjara"
+  ],
+  "trans": [
+   "jail",
+   "jailhouse"
   ]
  },
  "相关性": {
@@ -25242,8 +25315,7 @@
  },
  "支票": {
   "trans": [
-   "cheque",
-   "check"
+   "check (for payment)"
   ]
  },
  "机翼": {
@@ -25515,6 +25587,10 @@
    "surat izin",
    "izin",
    "lisensi"
+  ],
+  "trans": [
+   "license",
+   "permit"
   ]
  },
  "排水沟": {
@@ -25785,6 +25861,9 @@
   "idtrans": [
    "senti",
    "sentimeter"
+  ],
+  "trans": [
+   "centimeter"
   ]
  },
  "加速": {
@@ -25797,6 +25876,10 @@
   "idtrans": [
    "selera",
    "rasa"
+  ],
+  "trans": [
+   "flavor",
+   "taste"
   ]
  },
  "开除": {
@@ -25876,7 +25959,11 @@
   "def": "to ignore; to pay no attention to (deliberately)"
  },
  "出血": {
-  "def": "to bleed; bleeding, hemorrhage"
+  "def": "to bleed; bleeding, hemorrhage",
+  "trans": [
+   "bleeding",
+   "hemorrhage"
+  ]
  },
  "勃起": {
   "def": "(of the penis) to become erect; an erection"
@@ -25885,7 +25972,11 @@
   "def": "to have a fever; to run a temperature"
  },
  "大豆": {
-  "def": "the soybean plant or its edible protein-rich beans"
+  "def": "the soybean plant or its edible protein-rich beans",
+  "trans": [
+   "soy",
+   "soybean"
+  ]
  },
  "大象": {
   "def": "a very large animal with a trunk and tusks"
@@ -25909,7 +26000,10 @@
   "def": "a large celestial body that orbits a star, such as Earth or Mars"
  },
  "认出": {
-  "def": "to recognize (someone or something seen before)"
+  "def": "to recognize (someone or something seen before)",
+  "trans": [
+   "recognize"
+  ]
  },
  "代表大会": {
   "def": "a congress or conference of delegates"
@@ -25922,5 +26016,175 @@
  },
  "失明": {
   "def": "to lose one's sight; to go blind"
+ },
+ "飞机": {
+  "trans": [
+   "airplane",
+   "plane"
+  ]
+ },
+ "机场": {
+  "trans": [
+   "airport",
+   "airdrome"
+  ]
+ },
+ "广告": {
+  "trans": [
+   "ad",
+   "advertisement"
+  ]
+ },
+ "速度": {
+  "def": "distance traveled per unit time"
+ },
+ "劳动": {
+  "trans": [
+   "labor",
+   "toil"
+  ]
+ },
+ "数学": {
+  "trans": [
+   "mathematics",
+   "math"
+  ]
+ },
+ "毫米": {
+  "trans": [
+   "millimeter"
+  ]
+ },
+ "奇迹": {
+  "def": "a marvelous event manifesting a supernatural act of a divine agent"
+ },
+ "提问": {
+  "trans": [
+   "ask",
+   "inquire"
+  ]
+ },
+ "幽默": {
+  "trans": [
+   "humor"
+  ]
+ },
+ "公尺": {
+  "trans": [
+   "meter"
+  ]
+ },
+ "珠宝": {
+  "trans": [
+   "jewelry"
+  ]
+ },
+ "全球化": {
+  "trans": [
+   "globalization"
+  ]
+ },
+ "传言": {
+  "trans": [
+   "rumor",
+   "hearsay"
+  ]
+ },
+ "轮胎": {
+  "trans": [
+   "tire"
+  ]
+ },
+ "氧化": {
+  "trans": [
+   "oxidation",
+   "oxidization"
+  ]
+ },
+ "大便": {
+  "trans": [
+   "feces",
+   "stool"
+  ]
+ },
+ "白金": {
+  "def": "a heavy precious metallic element; gray-white and resistant to corroding; occurs in some nickel and copper ores and is also found native in some deposits"
+ },
+ "白血病": {
+  "trans": [
+   "leukemia"
+  ]
+ },
+ "象牙": {
+  "def": "a hard smooth ivory colored dentin that makes up most of the tusks of elephants and walruses"
+ },
+ "模具": {
+  "trans": [
+   "mold",
+   "cast"
+  ]
+ },
+ "格言": {
+  "trans": [
+   "aphorism",
+   "apothegm"
+  ]
+ },
+ "商业化": {
+  "trans": [
+   "commercialize",
+   "market"
+  ]
+ },
+ "城市化": {
+  "trans": [
+   "urbanization"
+  ]
+ },
+ "威士忌": {
+  "trans": [
+   "whiskey"
+  ]
+ },
+ "公升": {
+  "trans": [
+   "liter"
+  ]
+ },
+ "长颈鹿": {
+  "def": "tallest living quadruped; having a spotted coat and small horns and very long neck and legs; of savannas of tropical Africa"
+ },
+ "剽窃": {
+  "trans": [
+   "plagiarize",
+   "lift"
+  ]
+ },
+ "雌激素": {
+  "trans": [
+   "estrogen"
+  ]
+ },
+ "广告商": {
+  "trans": [
+   "advertiser",
+   "adman"
+  ]
+ },
+ "软体动物": {
+  "trans": [
+   "mollusk",
+   "shellfish"
+  ]
+ },
+ "血红蛋白": {
+  "trans": [
+   "hemoglobin"
+  ]
+ },
+ "麻药": {
+  "trans": [
+   "anesthetic"
+  ]
  }
 }

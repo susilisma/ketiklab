@@ -66,6 +66,8 @@ import wn
 from wordfreq import top_n_list, zipf_frequency
 from pypinyin import pinyin, Style
 
+from us_spelling import american, american_glosses
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 DATA = os.path.join(ROOT, "public", "data")
 
@@ -263,9 +265,9 @@ def main():
             pass
         (kept if headed else pool).append({
             "name": word,
-            "trans": en_g[:3],          # shown to zh / en interface users
+            "trans": american_glosses(en_g)[:3],   # shown to zh / en interface users
             "idtrans": id_g[:3],        # shown to id interface users
-            "def": definition,
+            "def": american(definition),
             "usphone": toned(word),     # the card's phonetic line
         })
 

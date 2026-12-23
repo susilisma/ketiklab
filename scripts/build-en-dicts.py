@@ -18,6 +18,8 @@ import wn
 from wordfreq import zipf_frequency, top_n_list
 import cmudict
 
+from us_spelling import american
+
 OUT = os.path.join(os.path.dirname(__file__), "..", "public", "data")
 
 def annotate_coverage(manifest):
@@ -74,6 +76,9 @@ def us_spellings(word):
     return out
 
 def ipa(word):
+    if " " in word:                                  # a phrase, word by word: cash flow
+        parts = [ipa(w) for w in word.split()]
+        return " ".join(parts) if all(parts) else ""
     prons = CMU.get(word)
     if not prons:
         for alt in us_spellings(word):
@@ -131,7 +136,7 @@ def entry(w, en, cmn, idn):
         head = bool(lemmas) and lemmas[0].lower() == w
         score = rank - (2 if head else 0)
         if pick is None or score < pick[0]:
-            pick = (score, zh, idg, (syn.definition() or "").strip())
+            pick = (score, zh, idg, american((syn.definition() or "").strip()))
         if head and rank == 0:
             break
     if pick is None:
@@ -171,6 +176,31 @@ WITHDRAWN = set("""lucifer bach kylie raj meg amelia veronica brit rick levant m
 afghan airbus chevy fag welch andromeda heller tod
 shit crap asshole bitch piss goddamn bastard cunt whore pussy slut homo faggot boob shite
 pissing arse shitty pissed""".split())
+# American spelling only (the owner's rule, 2026-12-21). src/en-dict-renames.json names every
+# British headword these lists have held and its American form; the app reads the same file to
+# move a learner's progress from one key to the other, so a pair is never deleted from it.
+RENAMES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "en-dict-renames.json")
+
+def american_rows(buckets):
+    """The rows of a British headword under its American spelling, in the place the British one
+    earned. Where one of these lists already holds the American form (colour beside color, flavour
+    in en-upper and flavor in en-plus) the British row goes and the American row keeps its own
+    glosses."""
+    with open(RENAMES, encoding="utf-8") as f:
+        renames = json.load(f)
+    held = {row["name"] for rows in buckets.values() for row in rows}
+    for key, rows in buckets.items():
+        kept = []
+        for row in rows:
+            us = renames.get(row["name"])
+            if us in held:
+                continue
+            if us:
+                held.add(us)
+                row = {**row, "name": us, "usphone": ipa(us) or row["usphone"]}
+            kept.append(row)
+        buckets[key] = kept
+
 # ultra-high-frequency function words carry no learning value in a typing trainer
 STOP = set("""the be to of and a in that have i it for not on with he as you do at this but his by
 from they we say her she or an will my one all would there their what so up out if about who get which go me
@@ -200,6 +230,7 @@ def build():
             continue
         seen.add(w)
         buckets[band[0]].append(row)
+    american_rows(buckets)
 
     # business library: headwords AND glosses authored in-house (business
     # register), English definition borrowed from Open English WordNet

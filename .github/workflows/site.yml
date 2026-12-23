@@ -248,3 +248,8 @@ jobs:
           python3 scripts/check-gloss-collisions.py --check --annotate --base-ref "$BEFORE" --lang en
           python3 scripts/check-gloss-collisions.py --check --annotate --base-ref "$BEFORE" --lang id
           python3 scripts/check-gloss-collisions.py --check --annotate --base-ref "$BEFORE" --lang zh --strict
+      # English on the site is American only (the owner's rule of 2026-12-21): a British spelling
+      # in a headword, a definition, a gloss or a translation fails the check, and so does a rename
+      # table that no longer matches the lists the app reads it against
+      - name: Check American spelling and the rename tables
+        run: python3 scripts/check-us-spelling.py --annotate

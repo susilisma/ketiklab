@@ -914,6 +914,14 @@ export function renameFavOffs(v: unknown, moves: Map<string, string>, now = Date
   for (const [id, t] of [...off]) { const to = moves.get(id); if (to && to !== id && (off.get(to) ?? 0) < t) { off.set(to, t); changed = true; } }
   return changed ? favOffText(off) : v;
 }
+/** The stars of one copy after the same moves; `to` is the keys the moves end on. A learner who starred two
+ *  spellings of a word and un-starred one of them has, once the two are one key, a star and a tombstone that is
+ *  often the later of the two: the next merge took the star they kept for a removed one, on every device. It is
+ *  dated just after the tombstone. Under any other key a star and a tombstone mean what they say. */
+export function keepMovedStars<T>(favs: T[], offs: unknown, to: Iterable<string>, now = Date.now()): T[] {
+  const off = favOffs(typeof offs === "string" ? offs : undefined, now), ends = new Set(to);
+  return favs.map((f) => { const id = favId(f), t = off.get(id); return t !== undefined && ends.has(id) && t >= starredAt(f) ? { ...f, at: t + 1 } : f; });
+}
 
 export function mergeProgress(base: ProgressBlob, over: ProgressBlob): ProgressBlob {
   const out: ProgressBlob = {};

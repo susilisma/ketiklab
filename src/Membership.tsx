@@ -187,7 +187,7 @@ export function Membership({ uiLang, onSignIn }: Props) {
     <section className="member-card">
       <div className="card-head">
         <div>
-          <b>{T(uiLang, "推广返佣", "Program referral", "Referral programme")}</b>
+          <b>{T(uiLang, "推广返佣", "Program referral", "Referral program")}</b>
           <small>{T(uiLang, `每成功推荐一位会员，你得 ${PLAN.commission * 100}% 分成`,
                             `Setiap anggota baru dari tautanmu memberi komisi ${PLAN.commission * 100}%`,
                             `${PLAN.commission * 100}% of every membership sold through your link`)}</small>

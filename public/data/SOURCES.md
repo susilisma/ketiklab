@@ -23,6 +23,15 @@ place or celestial body, or a slur) are listed in the script's `WITHDRAWN` set s
 bring them back: 20 on 2026-12-15 (1 in en-core, 10 in en-upper, 9 in en-academic), and on 2026-12-18 15 slurs
 and words whose only everyday sense is vulgar (4 in en-core, 6 in en-plus, 2 in en-upper, 3 in en-academic).
 
+英语只用美式拼写（主人 2026-12-21 的规则）：2026-12-24 起，词库里的英式词头改为美式。美式词头本库已有的（colour 旁边的 color），撤下英式行，共 75 行；没有的（cancelled → canceled）改名，共 13 行。另有几个美国词典不列为首选的写法（aunty、cashflow、glamor）同样处理，计在内。对照表是 `src/en-dict-renames.json`：重建脚本按它改，应用的键迁移按它把学习者的进度、收藏和错词本移到美式词头，所以表里的词对不能删。释义里的英式拼写由 `scripts/british-forms.json` 换成美式，`scripts/check-us-spelling.py` 在每次推送时检查。
+English is American only (the owner's rule of 2026-12-21). Since 2026-12-24 the British headwords of the
+English lists are their American forms: 73 rows went where the American headword was already in a list
+(colour beside color) and 13 were renamed (cancelled → canceled), counting a few variants American dictionaries
+do not lead with (aunty, cashflow, glamor). `src/en-dict-renames.json` is the table:
+the build scripts apply it and the app's key migration moves a learner's progress, favorites and 错词本
+entries by it, so a pair is never deleted from it. British spellings in definitions and glosses become
+American through `scripts/british-forms.json`, and `scripts/check-us-spelling.py` checks every push.
+
 | 用途 | 来源 | 授权 |
 |---|---|---|
 | 英文释义 English definitions | [Open English WordNet 2024](https://en-word.net/) | CC BY 4.0 |
@@ -62,10 +71,10 @@ examination trademark.
 | 印尼语释义 Indonesian glosses | 本站 en-* 词库 / this site's en-* libraries ([Wordnet Bahasa](https://github.com/omwn)) | MIT |
 
 提取时已排除该来源的助记内容（【词根】【拓展】【词源】【辨析】【形近】）及其音标转写；
-音标与印尼语释义改由开放数据补齐：音标取自本站 en-* 词库，2026-12-07 起另从 CMUdict 直接补入只有一种读音的词头，2100 词中覆盖 1979 词；印尼语释义覆盖 1446 词。
+音标与印尼语释义改由开放数据补齐：音标取自本站 en-* 词库，2026-12-07 起另从 CMUdict 直接补入只有一种读音的词头，2100 词中覆盖 1979 词；印尼语释义覆盖 1463 词。
 The source's mnemonics and its own phonetic transcriptions are excluded. Pronunciations come
 from this site's en-* libraries and, since 2026-12-07, directly from CMUdict for headwords with a
-single reading, covering 1979 of the 2100 entries; Indonesian glosses cover 1446.
+single reading, covering 1979 of the 2100 entries; Indonesian glosses cover 1463.
 
 ## 中文与印尼语词库 / Chinese and Indonesian libraries
 
@@ -84,7 +93,7 @@ Only a sense the headword leads in the wordnet is published (omw-cmn lists a syn
 code-point order, all but 24 of the 19,969 synsets with more than one, so leading is almost
 always a matter of spelling). Words that only belong to a synset and are
 not yet in a library (3,415 on 2026-12-14) are written by the same script to
-`queue/zh-candidates.json` at the repository root, under the sources and licences in the table
+`queue/zh-candidates.json` at the repository root, under the sources and licenses in the table
 below; they are unreviewed and not part of the site.
 
 2026-12-07 起另有 738 个高频词条不是生成的：其中 650 个的英文与印尼语直接取自本站主题词汇中
@@ -130,7 +139,7 @@ On 2026-12-19 the five non-standard spellings kept above were renamed to their K
 ramadhan → ramadan, sekedar → sekadar, mie → mi, nafas → napas, merk → merek (glosses unchanged). The
 renames are recorded in `src/id-renames.json`: no script generates this file, so that table is the record
 of them and an added headword must not bring an old spelling back. The app's key migration reads it to move
-a learner's progress, favourites and 错词本 entries from `id:ramadhan` and the others to the new headwords.
+a learner's progress, favorites and 错词本 entries from `id:ramadhan` and the others to the new headwords.
 
 `zh-pinyin.json` 的拼音由 [pypinyin](https://github.com/mozillazg/python-pinyin)（MIT）生成，
 难度分级由 wordfreq（Apache-2.0）的中文词频得出。

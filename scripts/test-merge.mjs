@@ -265,6 +265,29 @@ await test("renameFavOffs: a moved star's tombstone follows it, the old id kept 
   assert.deepEqual(favs(mergeProgress(blob({ "ketiklab-fav": [star("id", "mie")] }), blob({ "ketiklab-fav": [], [FAV_OFF_KEY]: out }))), []);
 });
 
+await test("keepMovedStars: the spelling a learner kept outlives the un-star of the other one", () => {
+  const moves = new Map([["en:colour", "en:color"]]);
+  const copy = (kept, gone) => { // one device: `kept` starred two days ago, `gone` un-starred yesterday; the keys then become one
+    const off = cloud.renameFavOffs(JSON.stringify({ [`en:${gone}`]: now - DAY }), moves, now);
+    const stars = [star("en", kept === "colour" ? "color" : kept, { at: now - 2 * DAY }), star("en", "achieve", { at: now - 3 * DAY })];
+    return { stars, off, kept: cloud.keepMovedStars(stars, off, moves.values(), now) };
+  };
+  for (const [kept, gone] of [["color", "colour"], ["colour", "color"]]) {
+    const c = copy(kept, gone);
+    const mine = blob({ "ketiklab-fav": c.kept, [FAV_OFF_KEY]: c.off }), row = blob({ "ketiklab-fav": [star("en", "achieve", { at: now - 3 * DAY })] });
+    assert.deepEqual(favs(mergeProgress(row, mine)), ["en:achieve", "en:color"], `keeps ${kept}, un-starred ${gone}`);
+    assert.deepEqual(favs(mergeProgress(mine, row)), ["en:achieve", "en:color"]);
+    // without the new date it was lost
+    assert.deepEqual(favs(mergeProgress(row, blob({ "ketiklab-fav": c.stars, [FAV_OFF_KEY]: c.off }))), ["en:achieve"]);
+    // a second pass changes nothing
+    assert.deepEqual(cloud.keepMovedStars(c.kept, c.off, moves.values(), now), c.kept);
+  }
+  // a star and a later tombstone under a key no move ends on stay as they are
+  const s = [star("en", "apple", { at: now - 2 * DAY })];
+  assert.deepEqual(cloud.keepMovedStars(s, JSON.stringify({ "en:apple": now - DAY }), moves.values(), now), s);
+  assert.deepEqual(cloud.keepMovedStars(s, undefined, moves.values(), now), s);
+});
+
 // ---- 重置进度 while signed in: the reset epoch ----
 const old = blob({ "ketiklab-state": state(120, 150, ["en:a", "en:b"]), "ketiklab-days": { "2026-12-01": 40, "2026-12-02": 30 }, "ketiklab-chapters": { "trio:all": 7 }, "ketiklab-fav": [star("en", "kept")], "ketiklab-loop": "3" });
 const R = String(now - 60000);

@@ -23,6 +23,8 @@ from wordfreq import zipf_frequency, top_n_list
 import cmudict
 from pypinyin import pinyin, Style
 
+from us_spelling import FORMS
+
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 LIVE = os.path.join(ROOT, "public", "data", "words.json")
 QUEUE = os.path.join(ROOT, "queue", "words.json")
@@ -314,7 +316,7 @@ def main():
         if len(picked) >= WORDS:
             break
         seen_scan += 1
-        if len(w) < 3 or not ASCII_WORD.match(w) or w.lower() in EN or w in STOP or w in PROFANITY:
+        if len(w) < 3 or not ASCII_WORD.match(w) or w.lower() in EN or w in STOP or w in PROFANITY or w in FORMS:
             continue
         z = zipf_frequency(w, "en")
         if z >= ZIPF_CEILING:          # function-word tier, no clean single sense
