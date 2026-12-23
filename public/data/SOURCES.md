@@ -61,6 +61,11 @@ checks on every push that each English row has a transcription in this one notat
 | 词频分档 Frequency banding | [wordfreq 3.x](https://github.com/rspeer/wordfreq) | Apache-2.0 |
 | 美式音标 US pronunciation | [CMUdict](https://github.com/cmusphinx/cmudict) | BSD-2-Clause |
 
+2026-12-24 起约 500 条英文释义不再出自词网：两人核对托福词条时认为太难、绕圈、被截断或给了少见义项的，换成自行编写的浅近释义（`scripts/en-gloss-fixes.json` 里有 `def` 的词条）。
+Since 2026-12-24 about 500 English definitions no longer come from the wordnet: where two readers of the
+TOEFL entries found one hard, circular, cut off or about a rare sense, a plain one written in-house took its
+place (the entries with a `def` in `scripts/en-gloss-fixes.json`).
+
 以上四个词表按词频 Zipf 值分档，不使用任何考试机构的官方词表。
 Those four libraries select by objective Zipf frequency bands. No examination board's
 official word list is used in them, and none uses an examination trademark as its name.
@@ -70,6 +75,10 @@ official word list is used in them, and none uses an examination trademark as it
 词条、中文释义与印尼语释义**全部由本项目自行编写**（商务语域）；只有美式音标取自 CMUdict（`scripts/ipa.py`）。
 Headwords and both the Chinese and Indonesian glosses are **entirely authored in-house**
 for business register; only the US pronunciations come from CMUdict.
+
+2026-12-24 起 346 个词条都有英文释义，同样自行编写（两人独立撰写，第三人裁定）。
+Since 2026-12-24 all 346 entries also have an English definition, written in-house the same way
+(twice independently, settled by a third person).
 
 | 用途 | 来源 | 授权 |
 |---|---|---|
@@ -89,13 +98,19 @@ examination trademark.
 |---|---|---|
 | 词头与中文释义 Headwords and Chinese glosses | 上述第三方 PDF / the third-party PDF | 未获授权 / none established |
 | 美式音标 US pronunciation | 本站 en-* 词库 / this site's en-* libraries ([CMUdict](https://github.com/cmusphinx/cmudict)) | BSD-2-Clause |
-| 印尼语释义 Indonesian glosses | 本站 en-* 词库 / this site's en-* libraries ([Wordnet Bahasa](https://github.com/omwn)) | MIT |
+| 印尼语释义 Indonesian glosses | 本站 en-* 词库 / this site's en-* libraries ([Wordnet Bahasa](https://github.com/omwn))，其余自行编写 / the rest written in-house | MIT |
+| 英文释义 English definitions | 自行编写，少数沿用本站 en-* 词库（[Open English WordNet](https://en-word.net/)） / written in-house, a few kept from this site's en-* libraries | CC BY 4.0 |
 
 提取时已排除该来源的助记内容（【词根】【拓展】【词源】【辨析】【形近】）及其音标转写；
-音标与印尼语释义改由开放数据补齐：音标与本站 en-* 词库出自同一脚本（`scripts/ipa.py`，CMUdict），2100 词全部覆盖；印尼语释义覆盖 1463 词。
+音标与印尼语释义改由开放数据补齐：音标与本站 en-* 词库出自同一脚本（`scripts/ipa.py`，CMUdict），2100 词全部覆盖。
+2026-12-24 起每个词条都有印尼语释义，1372 条有英文释义（其余 728 条核对后补上）：来源里没有的由两人各自独立撰写、第三人裁定；从本站词库借来的英文释义由两人逐条对照本条的中文释义核对，不合义项或太难读的改写。
 The source's mnemonics and its own phonetic transcriptions are excluded. Pronunciations come
 from the same script as those of this site's en-* libraries (`scripts/ipa.py`, CMUdict) and cover all
-2100 entries; Indonesian glosses cover 1463.
+2100 entries. Since 2026-12-24 every entry has an Indonesian gloss and 1372 have an
+English definition (the other 728 follow once they are checked): what the
+sources lacked was written twice independently and settled by a third person, and the definitions borrowed
+from this site's en-* libraries were each checked by two readers against the Chinese gloss of the entry and
+rewritten where they gave another sense or were hard to read.
 
 ## 中文与印尼语词库 / Chinese and Indonesian libraries
 
