@@ -38,7 +38,9 @@ permissions:
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # a host that accepts and never answers takes the four calls 400 s; at 5 minutes GitHub
+    # cancelled the job before it had printed why
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
         with:
