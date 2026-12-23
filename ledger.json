@@ -11843,9 +11843,9 @@
    "fingerprint": "backend-keepalive-dns-2026-12-22",
    "title": "Backend keepalive 失败：vmfgemksmbcmwipvvyxh.supabase.co 无法解析（curl exit 6），登录与同步很可能中断",
    "priority": "P0",
-   "status": "needs-owner",
-   "commit": "",
-   "reason": "12-22 22:22 UTC 推送触发的运行与重跑均失败；上次成功 12-21 11:15 UTC。SUPABASE_URL/KEY 未改、workflow 未改。只能由主人在 Supabase 控制台查看项目状态并恢复；12-23：12-22 09:06 UTC 与 22:15 UTC（推送 22def13 触发）仍报域名不解析，已推送通知；代码与 workflow 未动；12-23 10:16 UTC 主人恢复项目后，12:46 UTC 手动触发的运行（#51335793238）成功。写入式 keepalive 仍等主人批准，项目下次被暂停的风险仍在",
+   "status": "fixed",
+   "commit": "7bf4a5f, 650c5c8, 07ea290",
+   "reason": "12-22 22:22 UTC 推送触发的运行与重跑均失败；上次成功 12-21 11:15 UTC。SUPABASE_URL/KEY 未改、workflow 未改。只能由主人在 Supabase 控制台查看项目状态并恢复；12-23：12-22 09:06 UTC 与 22:15 UTC（推送 22def13 触发）仍报域名不解析，已推送通知；代码与 workflow 未动；12-23 10:16 UTC 主人恢复项目后，12:46 UTC 手动触发的运行（#51335793238）成功。写入式 keepalive 仍等主人批准，项目下次被暂停的风险仍在；12-23 主人批准后：18:05 UTC 在 SQL 编辑器运行保活表与 public.keepalive()（回读核对：一行计数器、RLS 开、匿名 key 只能调用这一个函数），18:14 UTC 三个提交推到 main，Backend keepalive 运行 51404011164 成功，日志「The database took the write: ping N」；之后每天四次真正写库。Supabase 不承诺写了就不暂停：项目到 12-31 仍在线且运行一直为绿，才算风险消除",
    "date": "2026-12-22"
   },
   {
