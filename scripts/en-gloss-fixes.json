@@ -2111,6 +2111,11 @@
     "perintah",
     "instruksi",
     "komando"
+   ],
+   "trans": [
+    "命令",
+    "指令",
+    "指挥"
    ]
   },
   "ending": {
@@ -6144,6 +6149,11 @@
   "festival": {
    "idtrans": [
     "festival"
+   ],
+   "trans": [
+    "节日",
+    "节庆",
+    "音乐节"
    ]
   },
   "regional": {
@@ -11529,6 +11539,11 @@
     "mengerikan",
     "buruk sekali",
     "parah"
+   ],
+   "trans": [
+    "糟糕",
+    "可怕的",
+    "极差的"
    ]
   },
   "treated": {
@@ -11588,6 +11603,10 @@
     "hutan",
     "rimba",
     "belantara"
+   ],
+   "trans": [
+    "森林",
+    "林地"
    ]
   },
   "intelligence": {
@@ -11606,6 +11625,10 @@
     "samudra",
     "lautan",
     "laut"
+   ],
+   "trans": [
+    "海洋",
+    "大洋"
    ]
   },
   "appearance": {
@@ -11649,6 +11672,10 @@
    "idtrans": [
     "tertinggi",
     "agung"
+   ],
+   "trans": [
+    "最高",
+    "至高无上的"
    ]
   },
   "update": {
@@ -15315,6 +15342,11 @@
     "belokan",
     "pembelokan",
     "putaran"
+   ],
+   "trans": [
+    "转弯",
+    "拐弯处",
+    "旋转"
    ]
   },
   "dumb": {
@@ -16909,6 +16941,11 @@
     "alternatif",
     "pilihan",
     "opsi"
+   ],
+   "trans": [
+    "替代选择",
+    "替代方案",
+    "可供选择的"
    ]
   },
   "steel": {
@@ -18597,6 +18634,25 @@
     "berguna",
     "bermanfaat",
     "berfaedah"
+   ]
+  },
+  "industrial": {
+   "trans": [
+    "工业",
+    "产业"
+   ]
+  },
+  "minimum": {
+   "trans": [
+    "最低限度",
+    "最少",
+    "最小值"
+   ]
+  },
+  "harry": {
+   "trans": [
+    "骚扰",
+    "侵扰"
    ]
   }
  },
