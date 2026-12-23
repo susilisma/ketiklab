@@ -171,11 +171,13 @@ ROMAN_WORDS = {"mix"}
 # headwords withdrawn by the owner's rule (2026-12-14): their everyday sense is a personal
 # name, brand, place or celestial body, or a slur. Two of three readers agreed on each (2026-12-15).
 # The second line: slurs and words whose everyday sense is only vulgar, 2 of 3 readers (2026-12-18).
+# The last line: words Americans do not use (lorry, petrol), 2026-12-24; what Americans say has its own row.
 # Homographs with a common ordinary sense (miller, sawyer, adobe, dal) stay.
 WITHDRAWN = set("""lucifer bach kylie raj meg amelia veronica brit rick levant marseille somerset
 afghan airbus chevy fag welch andromeda heller tod
 shit crap asshole bitch piss goddamn bastard cunt whore pussy slut homo faggot boob shite
-pissing arse shitty pissed""".split())
+pissing arse shitty pissed
+rubbish kirk guinea randy petrol chap mack dixie lorry motorway fortnight telly advert gran daft dodgy hackney nan veg quid centenary exchequer shire croft crore lakh pip""".split())
 # American spelling only (the owner's rule, 2026-12-21). src/en-dict-renames.json names every
 # British headword these lists have held and its American form; the app reads the same file to
 # move a learner's progress from one key to the other, so a pair is never deleted from it.

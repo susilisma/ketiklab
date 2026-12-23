@@ -1913,10 +1913,13 @@ export default function Home() {
     // a corrected dictionary headword (DICT_RENAMES), checked against the dictionaries below. `homes`
     // is the rows that hold the current one, for the star that moves there
     const dictMoves = new Set<string>();
+    // a word corrected as a topic word and in a dictionary (accommodation): a bare key is the
+    // dictionary's, while a topic star (renameFavs reads `moves` for it) goes to the topic word
+    const both = new Map<string, string>();
     const homes = new Map<string, { d: DictInfo; e: DictEntry }[]>();
     for (const lg of LANGS) for (const [old, cur] of DICT_RENAMES[lg] ?? []) {
       const from = `${lg}:${old}`, to = `${lg}:${cur}`;
-      if (old !== cur && held.has(from) && !moves.has(from)) { moves.set(from, to); dictMoves.add(from); homes.set(to, []); }
+      if (old !== cur && held.has(from)) { (moves.has(from) ? both : moves).set(from, to); dictMoves.add(from); homes.set(to, []); }
     }
     // older still: a Chinese topic word was keyed by the hanzi typed ("实现", made "zh:实现"
     // by the database upgrade), the shape a zh-* dictionary entry uses — so such a row is
@@ -1957,7 +1960,8 @@ export default function Home() {
       if (!data) { try { data = await loadDict(d); dictCache.current.set(d.id, data); } catch { unsafe.add(d.lang); continue; } }
       for (const e of data) { const k = `${d.lang}:${e.name}`; taken.add(k); homes.get(k)?.push({ d, e }); }
     }
-    const keyed = new Map(Array.from(moves).flatMap(([from, to]): [string, string][] => {
+    const keyed = new Map(Array.from(moves).flatMap(([from, topic]): [string, string][] => {
+      const to = both.get(from) ?? topic;
       if (isTrio(from)) return [[from, to]];
       if (unsafe.has(langOf(from))) return [];
       const full = from.includes(":") ? from : `zh:${from}`;

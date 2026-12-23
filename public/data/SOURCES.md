@@ -32,6 +32,18 @@ the build scripts apply it and the app's key migration moves a learner's progres
 entries by it, so a pair is never deleted from it. British spellings in definitions and glosses become
 American through `scripts/british-forms.json`, and `scripts/check-us-spelling.py` checks every push.
 
+2026-12-24 起，用词与释义也以美国人的说法为准，不只是拼写：英国人才用的 28 个词头撤下（petrol、lorry、fortnight、rubbish、telly、quid 等；美国的说法本库另有词条），
+barrow、accommodation 改名为 wheelbarrow、accommodations；football、lift、flat、purse、pants 等约 190 行先给美国的意思，英国的意思排在后面或在英文释义里注明；
+主题词汇有 57 个词头改为美国说法（driving license → driver's license、queue → line、public transport → public transportation、metro → subway）。
+由一位没有看过改动的读者按中文与印尼语写出美国说法，另两位分别以美国编辑和中印（尼）双语教师的身份逐行复核后定稿。改名的对照在 `src/en-renames.json` 与 `src/en-dict-renames.json`。
+Since 2026-12-24 the words and meanings are the American ones too, not only the spelling. 28 headwords only the British
+use left the lists (petrol, lorry, fortnight, rubbish, telly, quid ...; the American word has its own row), barrow and
+accommodation became wheelbarrow and accommodations, and about 190 rows such as football, lift, flat, purse and pants lead with the
+American sense, the British one second or marked in the definition. 57 topic words took the American name (driving license →
+driver's license, queue → line, public transport → public transportation, metro → subway). One reader who had not seen the changes
+wrote the American term from the Chinese and Indonesian; an American editor and a teacher of Chinese and Indonesian then read
+every row. The renames are in `src/en-renames.json` and `src/en-dict-renames.json`.
+
 | 用途 | 来源 | 授权 |
 |---|---|---|
 | 英文释义 English definitions | [Open English WordNet 2024](https://en-word.net/) | CC BY 4.0 |

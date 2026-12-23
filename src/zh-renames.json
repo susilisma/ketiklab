@@ -251,7 +251,7 @@
  "健壮": "robust",
  "趋势": "tendency",
  "用工身份": "employment status",
- "定期合同": "fixed term contract",
+ "定期合同": "fixed-term contract",
  "附近": "near",
  "妊娠": "pregnancy",
  "敲门": "knock",
@@ -419,7 +419,7 @@
  "温柔的": "gentle",
  "勇敢的": "brave",
  "谨慎的": "cautious",
- "调皮的": "cheeky",
+ "调皮的": "mischievous",
  "准时的": "punctual",
  "非法的": "illegal",
  "住宅的": "residential",
@@ -659,5 +659,13 @@
  "进化的": "evolutionary",
  "海洋的": "oceanic",
  "虐待狂的": "sadistic",
- "法律上的": "juridical"
+ "法律上的": "juridical",
+ "驾驶证": "driver's license",
+ "招标委员会": "procurement committee",
+ "定期劳动合同": "fixed-term contract",
+ "假期": "holiday",
+ "休假": "vacation",
+ "年假": "paid vacation",
+ "节日津贴": "holiday bonus",
+ "小壶": "jug"
 }
