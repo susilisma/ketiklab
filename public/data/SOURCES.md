@@ -53,6 +53,13 @@ none have one. Two readers checked 11,482 transcriptions independently and a thi
 that CMUdict lacks or has in another sense are in `scripts/ipa-fixes.json`, which goes before it. `scripts/check-ipa.py`
 checks on every push that each English row has a transcription in this one notation.
 
+2026-12-24 起四个词频表与商务表的 9,494 个词头又由两位读者各通读一遍。两人都认为只作人名、地名、品牌、缩写碎片或粗俗词的 125 个撤下（anna、jimmy、tesla、cant、sept 等；
+dal、sawyer 这类另有普通义的留下），17 个改成美国人的写法（august → August、atm → ATM，记在 `src/en-dict-renames.json`），两人改法一致的约 200 条把常用义放到首位（tip 小费、tissue 纸巾、volume 音量）。
+On 2026-12-24 two people each read all 9,494 headwords of the four frequency lists and the business list once more. 125 that both knew only as a
+name, a place, a brand, a clipped form or a vulgar word left the lists (anna, jimmy, tesla, cant, sept; words with a plain sense beside the name,
+such as dal and sawyer, stay), 17 took the form Americans write (august → August, atm → ATM, in `src/en-dict-renames.json`), and about 200 cards
+on which both asked for the same change now lead with the everyday sense (tip, tissue, volume).
+
 | 用途 | 来源 | 授权 |
 |---|---|---|
 | 英文释义 English definitions | [Open English WordNet 2024](https://en-word.net/) | CC BY 4.0 |
