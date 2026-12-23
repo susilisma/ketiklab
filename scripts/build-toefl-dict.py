@@ -27,6 +27,8 @@ DATA = os.path.join(ROOT, "public", "data")
 OUT = os.path.join(DATA, "en-toefl.json")
 # existing dictionaries, all built from openly licensed sources, used to enrich
 ENRICH_FROM = ("en-core", "en-plus", "en-upper", "en-academic", "en-business")
+# British headword -> American (the site is American only); shared with build-en-dicts.py and the app
+RENAMES = os.path.join(ROOT, "src", "en-dict-renames.json")
 
 # running heads, page numbers and the source's own marketing furniture
 FURNITURE = re.compile(
@@ -220,10 +222,12 @@ def main():
         sys.exit("usage: build-toefl-dict.py <wordlist.pdf>")
 
     pool, pins = load_pool(), load_pins()
+    with io.open(RENAMES, encoding="utf-8") as f:
+        renames = json.load(f)
 
     seen, out, dropped = set(), [], []
     for e in parse(sys.argv[1]):
-        word = e["word"].strip()
+        word = renames.get(e["word"].strip(), e["word"].strip())
         trans = glosses(e["body"])
         if not word or not trans:
             dropped.append(word)

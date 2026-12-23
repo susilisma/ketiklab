@@ -16,7 +16,11 @@ export type Word = {
   source: string;
 };
 
-export type DictEntry = { name: string; trans: string[]; idtrans?: string[]; def?: string; usphone?: string };
+export type DictEntry = {
+  name: string; trans: string[]; idtrans?: string[]; def?: string; usphone?: string;
+  // not in the files: the headword before a rename, on a row read from a file older than it (App.tsx currentRows)
+  was?: string;
+};
 
 export type DictInfo = {
   id: string;

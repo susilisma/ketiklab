@@ -37,7 +37,7 @@
     "maaf",
     "menyesal"
    ],
-   "def": "feeling regret or sympathy; said to apologise"
+   "def": "feeling regret or sympathy; said to apologize"
   },
   "training": {
    "trans": [
@@ -287,7 +287,7 @@
    "idtrans": [
     "pendiri"
    ],
-   "def": "a person who starts an organisation or institution"
+   "def": "a person who starts an organization or institution"
   },
   "formal": {
    "trans": [
@@ -450,7 +450,7 @@
    "idtrans": [
     "ungu"
    ],
-   "def": "the colour between red and blue"
+   "def": "the color between red and blue"
   },
   "discrimination": {
    "trans": [
@@ -500,7 +500,7 @@
     "besi",
     "setrika"
    ],
-   "def": "a strong grey metal; a tool heated to smooth clothes"
+   "def": "a strong gray metal; a tool heated to smooth clothes"
   },
   "flat": {
    "trans": [
@@ -602,7 +602,7 @@
    "idtrans": [
     "perusahaan"
    ],
-   "def": "a business organisation that sells goods or services"
+   "def": "a business organization that sells goods or services"
   },
   "wild": {
    "trans": [
@@ -818,13 +818,14 @@
   "defense": {
    "trans": [
     "防御",
+    "国防",
     "辩护"
    ],
    "idtrans": [
     "pertahanan",
     "pembelaan"
    ],
-   "def": "protecting against attack"
+   "def": "the act of protecting against attack, or a country's military forces"
   },
   "despite": {
    "trans": [
@@ -1049,7 +1050,7 @@
    "idtrans": [
     "hijau"
    ],
-   "def": "the colour of grass"
+   "def": "the color of grass"
   },
   "group": {
    "trans": [
@@ -1112,7 +1113,7 @@
     "memegang",
     "menahan"
    ],
-   "def": "to have in your hands; to organise"
+   "def": "to have in your hands; to organize"
   },
   "human": {
    "trans": [
@@ -2267,7 +2268,7 @@
    "idtrans": [
     "memakai"
    ],
-   "def": "having clothes, shoes or jewellery on the body"
+   "def": "having clothes, shoes or jewelry on the body"
   },
   "demand": {
    "trans": [
@@ -2354,7 +2355,7 @@
    "idtrans": [
     "mode"
    ],
-   "def": "the style of clothes or behaviour that is popular at a particular time"
+   "def": "the style of clothes or behavior that is popular at a particular time"
   },
   "hearing": {
    "trans": [
@@ -2451,7 +2452,7 @@
    "trans": [
     "银"
    ],
-   "def": "a shiny grey-white precious metal"
+   "def": "a shiny gray-white precious metal"
   },
   "artist": {
    "idtrans": [
@@ -2775,7 +2776,7 @@
     "味道",
     "品尝"
    ],
-   "def": "the flavour of food or drink in the mouth",
+   "def": "the flavor of food or drink in the mouth",
    "idtrans": [
     "rasa",
     "cita rasa",
@@ -3279,15 +3280,6 @@
    ],
    "def": "a school or college for special training"
   },
-  "favourite": {
-   "trans": [
-    "最喜爱的"
-   ],
-   "idtrans": [
-    "favorit"
-   ],
-   "def": "liked more than any other"
-  },
   "crown": {
    "trans": [
     "王冠"
@@ -3302,7 +3294,7 @@
     "优雅",
     "恩典"
    ],
-   "def": "a smooth, attractive way of moving; also kindness or God's favour"
+   "def": "a smooth, attractive way of moving; also kindness or God's favor"
   },
   "identify": {
    "trans": [
@@ -3623,13 +3615,6 @@
    ],
    "def": "an officer in charge of a group of soldiers or a military operation"
   },
-  "defence": {
-   "trans": [
-    "防御",
-    "国防"
-   ],
-   "def": "the act of protecting against attack, or a country's military forces"
-  },
   "democracy": {
    "trans": [
     "民主"
@@ -3712,21 +3697,11 @@
     "penyelesaian"
    ]
   },
-  "grey": {
-   "trans": [
-    "灰色"
-   ],
-   "def": "the colour between black and white, like ash",
-   "idtrans": [
-    "abu-abu",
-    "kelabu"
-   ]
-  },
   "gray": {
    "trans": [
     "灰色"
    ],
-   "def": "the colour between black and white, like ash",
+   "def": "the color between black and white, like ash",
    "idtrans": [
     "abu-abu",
     "kelabu"
@@ -4075,7 +4050,7 @@
     "圣人",
     "圣徒"
    ],
-   "def": "a person honoured by the Christian church for a holy life",
+   "def": "a person honored by the Christian church for a holy life",
    "idtrans": [
     "santo",
     "santa",
@@ -4295,11 +4270,6 @@
     "推理"
    ]
   },
-  "organisation": {
-   "idtrans": [
-    "organisasi"
-   ]
-  },
   "reducing": {
    "trans": [
     "减少"
@@ -4356,7 +4326,7 @@
    "trans": [
     "腐败"
    ],
-   "def": "dishonest or illegal behaviour by people in power, such as taking bribes"
+   "def": "dishonest or illegal behavior by people in power, such as taking bribes"
   },
   "impression": {
    "idtrans": [
@@ -4456,7 +4426,7 @@
     "激进的",
     "根本的"
    ],
-   "def": "favouring extreme change; also thorough and fundamental",
+   "def": "favoring extreme change; also thorough and fundamental",
    "idtrans": [
     "radikal",
     "mendasar"
@@ -4627,7 +4597,7 @@
    "trans": [
     "纪录片"
    ],
-   "def": "a film or programme giving facts about real events"
+   "def": "a film or program giving facts about real events"
   },
   "domain": {
    "trans": [
@@ -4685,7 +4655,7 @@
    "idtrans": [
     "kerajinan"
    ],
-   "def": "an activity that involves making things skilfully by hand"
+   "def": "an activity that involves making things skillfully by hand"
   },
   "equity": {
    "idtrans": [
@@ -9970,17 +9940,6 @@
     "pengarang"
    ]
   },
-  "centre": {
-   "idtrans": [
-    "pusat",
-    "tengah"
-   ],
-   "trans": [
-    "中心",
-    "中央"
-   ],
-   "def": "the middle point or part of something"
-  },
   "claim": {
    "idtrans": [
     "klaim",
@@ -12938,16 +12897,6 @@
     "batu bara"
    ]
   },
-  "colour": {
-   "idtrans": [
-    "warna"
-   ],
-   "trans": [
-    "颜色",
-    "色彩"
-   ],
-   "def": "the quality such as red, blue or green that things have"
-  },
   "gallery": {
    "idtrans": [
     "galeri",
@@ -13915,13 +13864,6 @@
     "pameran",
     "eksibisi",
     "ekspo"
-   ]
-  },
-  "honour": {
-   "idtrans": [
-    "kehormatan",
-    "penghormatan",
-    "menghormati"
    ]
   },
   "improving": {
@@ -15641,18 +15583,6 @@
     "surya"
    ]
   },
-  "labour": {
-   "trans": [
-    "劳动",
-    "劳工"
-   ],
-   "def": "productive work, especially physical work done for wages",
-   "idtrans": [
-    "tenaga kerja",
-    "kerja",
-    "buruh"
-   ]
-  },
   "lawyer": {
    "idtrans": [
     "pengacara",
@@ -17332,13 +17262,15 @@
   "story": {
    "idtrans": [
     "cerita",
-    "kisah"
+    "kisah",
+    "lantai"
    ],
    "trans": [
     "故事",
-    "叙述"
+    "叙述",
+    "楼层"
    ],
-   "def": "an account of events, real or imagined"
+   "def": "an account of events, real or imagined; a floor of a building"
   },
   "post": {
    "trans": [
@@ -17627,7 +17559,7 @@
     "戏剧",
     "剧"
    ],
-   "def": "a play for theatre, television or radio"
+   "def": "a play for theater, television or radio"
   },
   "internal": {
    "idtrans": [
@@ -17776,14 +17708,6 @@
     "条目"
    ]
   },
-  "programme": {
-   "trans": [
-    "节目",
-    "计划",
-    "方案"
-   ],
-   "def": "a plan of activities, or a show on television or radio"
-  },
   "latter": {
    "idtrans": [
     "yang terakhir",
@@ -17822,18 +17746,6 @@
     "引言",
     "导论"
    ]
-  },
-  "theatre": {
-   "idtrans": [
-    "teater",
-    "gedung teater"
-   ],
-   "trans": [
-    "剧院",
-    "戏院",
-    "戏剧"
-   ],
-   "def": "a building where plays are performed; drama as an art"
   },
   "eggs": {
    "trans": [
@@ -18131,18 +18043,6 @@
    "idtrans": [
     "menggigit",
     "gigitan"
-   ]
-  },
-  "favour": {
-   "idtrans": [
-    "bantuan",
-    "kebaikan",
-    "dukungan"
-   ],
-   "trans": [
-    "帮忙",
-    "恩惠",
-    "偏爱"
    ]
   },
   "symbol": {
@@ -18536,9 +18436,6 @@
   "efficiency": {
    "def": "the ability to do something well without wasting time, money or energy"
   },
-  "behaviour": {
-   "def": "the way someone or something acts"
-  },
   "threatened": {
    "def": "past tense of threaten; also in danger",
    "trans": [
@@ -18658,6 +18555,9 @@
     "侵扰"
    ],
    "def": "to keep annoying or attacking someone; harass"
+  },
+  "speed": {
+   "def": "distance traveled per unit time"
   }
  },
  "en-plus": {
@@ -18864,17 +18764,6 @@
     "tunawisma"
    ],
    "def": "having no home to live in"
-  },
-  "realise": {
-   "trans": [
-    "意识到",
-    "实现"
-   ],
-   "idtrans": [
-    "menyadari",
-    "mewujudkan"
-   ],
-   "def": "to become aware of something; to make something happen"
   },
   "emperor": {
    "trans": [
@@ -19452,7 +19341,7 @@
    "idtrans": [
     "menghitung"
    ],
-   "def": "to find a number or amount using maths"
+   "def": "to find a number or amount using math"
   },
   "cancel": {
    "trans": [
@@ -19464,7 +19353,7 @@
    ],
    "def": "to decide that a planned event will not happen"
   },
-  "cancelled": {
+  "canceled": {
    "trans": [
     "取消",
     "撤销"
@@ -19492,7 +19381,7 @@
    "idtrans": [
     "semen"
    ],
-   "def": "a grey powder mixed with water and sand to make concrete"
+   "def": "a gray powder mixed with water and sand to make concrete"
   },
   "certificate": {
    "trans": [
@@ -19555,7 +19444,7 @@
    "idtrans": [
     "sirkus"
    ],
-   "def": "a travelling show with acrobats, clowns and animals"
+   "def": "a traveling show with acrobats, clowns and animals"
   },
   "civilization": {
    "trans": [
@@ -19599,7 +19488,7 @@
     "pintar",
     "cerdik"
    ],
-   "def": "quick to learn and understand; skilful"
+   "def": "quick to learn and understand; skillful"
   },
   "climb": {
    "trans": [
@@ -20334,7 +20223,7 @@
     "tata kelola",
     "pemerintahan"
    ],
-   "def": "the way an organisation or country is managed"
+   "def": "the way an organization or country is managed"
   },
   "graduated": {
    "trans": [
@@ -20664,7 +20553,7 @@
     "kesatria",
     "ksatria"
    ],
-   "def": "a man given a rank of honour, originally a mounted soldier in armour"
+   "def": "a man given a rank of honor, originally a mounted soldier in armor"
   },
   "lawsuit": {
    "trans": [
@@ -20743,17 +20632,6 @@
     "meminjamkan"
    ],
    "def": "to let someone use something for a time"
-  },
-  "licence": {
-   "trans": [
-    "执照",
-    "许可证"
-   ],
-   "idtrans": [
-    "lisensi",
-    "izin"
-   ],
-   "def": "an official document giving permission"
   },
   "lime": {
    "trans": [
@@ -21019,7 +20897,7 @@
     "sebagian",
     "berat sebelah"
    ],
-   "def": "not complete; favouring one side"
+   "def": "not complete; favoring one side"
   },
   "petty": {
    "trans": [
@@ -21183,7 +21061,7 @@
    ],
    "def": "to keep something safe or in its original state; jam"
   },
-  "programmes": {
+  "programs": {
    "trans": [
     "节目",
     "计划"
@@ -21192,7 +21070,7 @@
     "program",
     "acara"
    ],
-   "def": "plural of programme: broadcasts or plans"
+   "def": "plural of program: broadcasts or plans"
   },
   "propose": {
    "trans": [
@@ -21213,7 +21091,7 @@
    "idtrans": [
     "psikologis"
    ],
-   "def": "relating to the mind and how it affects behaviour"
+   "def": "relating to the mind and how it affects behavior"
   },
   "publish": {
    "trans": [
@@ -21454,7 +21332,7 @@
     "bijaksana",
     "masuk akal"
    ],
-   "def": "showing good judgement"
+   "def": "showing good judgment"
   },
   "sexuality": {
    "trans": [
@@ -22623,7 +22501,7 @@
     "realistis"
    ]
   },
-  "travelling": {
+  "traveling": {
    "trans": [
     "旅行"
    ],
@@ -22633,16 +22511,6 @@
     "berjalan"
    ],
    "def": "going from place to place, especially on a trip"
-  },
-  "travelled": {
-   "trans": [
-    "旅行"
-   ],
-   "def": "went from one place to another (past tense of travel)",
-   "idtrans": [
-    "bepergian",
-    "melakukan perjalanan"
-   ]
   },
   "crop": {
    "trans": [
@@ -22695,7 +22563,7 @@
     "lada",
     "merica"
    ],
-   "def": "a hot-tasting powder made from dried berries, used to flavour food"
+   "def": "a hot-tasting powder made from dried berries, used to flavor food"
   },
   "acquire": {
    "idtrans": [
@@ -23001,7 +22869,8 @@
   },
   "organize": {
    "trans": [
-    "组织"
+    "组织",
+    "安排"
    ],
    "idtrans": [
     "mengatur",
@@ -23511,12 +23380,6 @@
    ]
   },
   "catalog": {
-   "idtrans": [
-    "katalog",
-    "daftar"
-   ]
-  },
-  "catalogue": {
    "idtrans": [
     "katalog",
     "daftar"
@@ -25028,16 +24891,6 @@
     "承认"
    ]
   },
-  "colours": {
-   "trans": [
-    "颜色（colour 复数）",
-    "旗帜"
-   ],
-   "idtrans": [
-    "warna"
-   ],
-   "def": "shades such as red, blue and green (plural of colour)"
-  },
   "eliminate": {
    "trans": [
     "消除",
@@ -25920,7 +25773,7 @@
    "idtrans": [
     "gajah"
    ],
-   "def": "a very large grey animal with a long trunk"
+   "def": "a very large gray animal with a long trunk"
   },
   "fabric": {
    "trans": [
@@ -25986,16 +25839,6 @@
    "idtrans": [
     "provinsi",
     "daerah"
-   ]
-  },
-  "realised": {
-   "idtrans": [
-    "terwujud",
-    "menyadari"
-   ],
-   "trans": [
-    "意识到（realise 过去式）",
-    "实现"
    ]
   },
   "rotation": {
@@ -26168,8 +26011,8 @@
   },
   "specialized": {
    "trans": [
-    "专门",
-    "专业"
+    "专门的",
+    "专业化的"
    ],
    "idtrans": [
     "khusus",
@@ -27338,11 +27181,6 @@
     "ilmu bumi"
    ]
   },
-  "harbour": {
-   "idtrans": [
-    "pelabuhan"
-   ]
-  },
   "hazard": {
    "idtrans": [
     "bahaya",
@@ -27468,7 +27306,7 @@
    "idtrans": [
     "kegilaan"
    ],
-   "def": "the state of being mentally ill; very foolish behaviour"
+   "def": "the state of being mentally ill; very foolish behavior"
   },
   "portable": {
    "def": "easy to carry or move",
@@ -27616,17 +27454,6 @@
    "trans": [
     "被提名人",
     "候选人"
-   ]
-  },
-  "offence": {
-   "trans": [
-    "罪行",
-    "冒犯"
-   ],
-   "def": "a crime",
-   "idtrans": [
-    "pelanggaran",
-    "tindak pidana"
    ]
   },
   "pirate": {
@@ -27893,18 +27720,6 @@
    ],
    "def": "the reason for doing something"
   },
-  "neighbourhood": {
-   "trans": [
-    "街区",
-    "社区",
-    "附近"
-   ],
-   "idtrans": [
-    "lingkungan",
-    "kawasan",
-    "sekitar"
-   ]
-  },
   "oppose": {
    "idtrans": [
     "menentang",
@@ -28160,18 +27975,6 @@
     "sopan",
     "beradab"
    ]
-  },
-  "recognise": {
-   "idtrans": [
-    "mengenali",
-    "mengakui"
-   ],
-   "trans": [
-    "认出",
-    "承认",
-    "认可"
-   ],
-   "def": "to know someone or something because you have seen it before"
   },
   "subsidiary": {
    "trans": [
@@ -28837,15 +28640,6 @@
    ],
    "def": "an idea that is suggested to explain something but not yet proven"
   },
-  "learnt": {
-   "idtrans": [
-    "belajar",
-    "mempelajari"
-   ],
-   "trans": [
-    "学（learn 过去式）"
-   ]
-  },
   "marsh": {
    "idtrans": [
     "rawa",
@@ -28919,7 +28713,8 @@
   },
   "behavioral": {
    "trans": [
-    "行为"
+    "行为的",
+    "行为方面的"
    ],
    "idtrans": [
     "perilaku"
@@ -28952,7 +28747,7 @@
     "memudar",
     "luntur"
    ],
-   "def": "to lose colour, strength or brightness gradually"
+   "def": "to lose color, strength or brightness gradually"
   },
   "fringe": {
    "trans": [
@@ -28967,7 +28762,13 @@
   },
   "fulfill": {
    "idtrans": [
-    "memenuhi"
+    "memenuhi",
+    "mewujudkan"
+   ],
+   "trans": [
+    "满足",
+    "履行",
+    "实现"
    ]
   },
   "irony": {
@@ -28975,17 +28776,6 @@
     "ironi"
    ],
    "def": "a situation or use of words in which the result is the opposite of what is expected"
-  },
-  "judgement": {
-   "trans": [
-    "判断",
-    "判决"
-   ],
-   "idtrans": [
-    "penilaian",
-    "putusan"
-   ],
-   "def": "an opinion formed after thinking"
   },
   "maple": {
    "trans": [
@@ -29347,7 +29137,7 @@
    "idtrans": [
     "diberkati"
    ],
-   "def": "made holy; enjoying God's favour"
+   "def": "made holy; enjoying God's favor"
   },
   "unexpected": {
    "idtrans": [
@@ -29814,13 +29604,6 @@
     "bergaris"
    ]
   },
-  "organised": {
-   "idtrans": [
-    "terorganisasi",
-    "teratur"
-   ],
-   "def": "arranged or planned in an orderly way"
-  },
   "overwhelming": {
    "idtrans": [
     "luar biasa",
@@ -29905,7 +29688,8 @@
   "traveled": {
    "idtrans": [
     "bepergian"
-   ]
+   ],
+   "def": "went from one place to another (past tense of travel)"
   },
   "apology": {
    "idtrans": [
@@ -32273,7 +32057,7 @@
     "探险",
     "勘探"
    ],
-   "def": "the act of travelling or searching to discover something"
+   "def": "the act of traveling or searching to discover something"
   },
   "humor": {
    "idtrans": [
@@ -33701,7 +33485,7 @@
    "def": "a tool for making holes in hard materials"
   },
   "diameter": {
-   "def": "a straight line through the centre of a circle from one side to the other"
+   "def": "a straight line through the center of a circle from one side to the other"
   },
   "glorious": {
    "idtrans": [
@@ -34020,6 +33804,22 @@
    "idtrans": [
     "gereja Skotlandia"
    ]
+  },
+  "pit": {
+   "def": "a sizable hole (usually in the ground)"
+  },
+  "miracle": {
+   "def": "a marvelous event manifesting a supernatural act of a divine agent"
+  },
+  "velocity": {
+   "def": "distance traveled per unit time"
+  },
+  "armor": {
+   "idtrans": [
+    "baju zirah",
+    "lapis baja"
+   ],
+   "def": "metal covering worn to protect the body in battle; protective metal on a vehicle or ship"
   }
  },
  "en-academic": {
@@ -34033,15 +33833,6 @@
     "tanpa hukum",
     "kacau balau"
    ]
-  },
-  "cheque": {
-   "trans": [
-    "支票"
-   ],
-   "idtrans": [
-    "cek"
-   ],
-   "def": "a printed form ordering a bank to pay money from your account"
   },
   "abrupt": {
    "trans": [
@@ -34106,15 +33897,6 @@
     "buaya"
    ],
    "def": "a large reptile like a crocodile"
-  },
-  "analyse": {
-   "trans": [
-    "分析"
-   ],
-   "idtrans": [
-    "menganalisis"
-   ],
-   "def": "to examine in detail"
   },
   "ancestor": {
    "trans": [
@@ -34417,17 +34199,6 @@
    ],
    "def": "relating to a contract"
   },
-  "cosy": {
-   "trans": [
-    "舒适",
-    "温馨"
-   ],
-   "idtrans": [
-    "nyaman",
-    "hangat"
-   ],
-   "def": "comfortable and warm"
-  },
   "cot": {
    "trans": [
     "婴儿床",
@@ -34438,17 +34209,6 @@
     "ranjang lipat"
    ],
    "def": "a small bed for a baby"
-  },
-  "counsellor": {
-   "trans": [
-    "顾问",
-    "辅导员"
-   ],
-   "idtrans": [
-    "konselor",
-    "penasihat"
-   ],
-   "def": "a person trained to give advice"
   },
   "crabs": {
    "trans": [
@@ -34896,7 +34656,7 @@
     "rami",
     "ganja"
    ],
-   "def": "a plant used for rope and fibre"
+   "def": "a plant used for rope and fiber"
   },
   "hijab": {
    "trans": [
@@ -35146,17 +34906,6 @@
    ],
    "def": "a motorcycle"
   },
-  "mould": {
-   "trans": [
-    "模具",
-    "霉菌"
-   ],
-   "idtrans": [
-    "cetakan",
-    "jamur"
-   ],
-   "def": "a container for shaping; a fungus on old food"
-  },
   "mural": {
    "trans": [
     "壁画"
@@ -35277,7 +35026,7 @@
    "idtrans": [
     "liontin"
    ],
-   "def": "a piece of jewellery hung on a chain"
+   "def": "a piece of jewelry hung on a chain"
   },
   "percussion": {
    "trans": [
@@ -35672,7 +35421,7 @@
    "idtrans": [
     "kain tweed"
    ],
-   "def": "a thick woollen cloth"
+   "def": "a thick woolen cloth"
   },
   "unanswered": {
    "trans": [
@@ -36061,7 +35810,7 @@
    "idtrans": [
     "karamel"
    ],
-   "def": "sugar heated until it turns brown, used to flavour food"
+   "def": "sugar heated until it turns brown, used to flavor food"
   },
   "charismatic": {
    "trans": [
@@ -36511,17 +36260,6 @@
     "kerahasiaan"
    ]
   },
-  "counselling": {
-   "trans": [
-    "咨询",
-    "辅导"
-   ],
-   "idtrans": [
-    "konseling",
-    "penyuluhan",
-    "bimbingan"
-   ]
-  },
   "cracker": {
    "trans": [
     "薄脆饼干",
@@ -36665,16 +36403,6 @@
     "tidak stabil"
    ]
   },
-  "specialised": {
-   "trans": [
-    "专门的",
-    "专业化的"
-   ],
-   "idtrans": [
-    "khusus",
-    "terspesialisasi"
-   ]
-  },
   "stout": {
    "trans": [
     "结实的",
@@ -36714,17 +36442,6 @@
     "cemas",
     "tidak tenang"
    ]
-  },
-  "ageing": {
-   "trans": [
-    "老化",
-    "变老",
-    "陈化"
-   ],
-   "idtrans": [
-    "penuaan"
-   ],
-   "def": "the process of growing old"
   },
   "barring": {
    "trans": [
@@ -37134,7 +36851,7 @@
     "伪装",
     "迷彩"
    ],
-   "def": "colours or patterns that hide people or things by making them look like their surroundings"
+   "def": "colors or patterns that hide people or things by making them look like their surroundings"
   },
   "cultivate": {
    "idtrans": [
@@ -37259,7 +36976,7 @@
     "伏都教",
     "巫毒"
    ],
-   "def": "a religion practised in Haiti and parts of Africa involving magic and spirits",
+   "def": "a religion practiced in Haiti and parts of Africa involving magic and spirits",
    "idtrans": [
     "vudu"
    ]
@@ -37969,14 +37686,6 @@
    "idtrans": [
     "mencincang",
     "memotong"
-   ]
-  },
-  "civilisation": {
-   "trans": [
-    "文明"
-   ],
-   "idtrans": [
-    "peradaban"
    ]
   },
   "conserve": {
@@ -39385,7 +39094,7 @@
     "meringkik"
    ]
   },
-  "cancelling": {
+  "canceling": {
    "idtrans": [
     "membatalkan"
    ]
@@ -39607,7 +39316,8 @@
    "idtrans": [
     "ampelas",
     "amril"
-   ]
+   ],
+   "def": "a hard gray-black mineral consisting of corundum and either hematite or magnetite; used as an abrasive (especially as a…"
   },
   "gall": {
    "trans": [
@@ -40408,7 +40118,7 @@
     "disuling",
     "hasil penyulingan"
    ],
-   "def": "purified by heating into vapour and cooling back into liquid"
+   "def": "purified by heating into vapor and cooling back into liquid"
   },
   "equator": {
    "trans": [
@@ -40691,7 +40401,7 @@
     "光谱（spectrum 复数）",
     "范围"
    ],
-   "def": "bands of colours produced when light is split (plural of spectrum)"
+   "def": "bands of colors produced when light is split (plural of spectrum)"
   },
   "stomp": {
    "idtrans": [
@@ -41347,7 +41057,7 @@
     "rona",
     "semburat"
    ],
-   "def": "a slight shade or small amount of a colour"
+   "def": "a slight shade or small amount of a color"
   },
   "wilt": {
    "trans": [
@@ -42100,12 +41810,6 @@
     "melemahkan"
    ]
   },
-  "emphasised": {
-   "idtrans": [
-    "ditekankan",
-    "ditegaskan"
-   ]
-  },
   "foresee": {
    "idtrans": [
     "meramalkan",
@@ -42182,7 +41886,7 @@
    ],
    "def": "a sloping position or direction"
   },
-  "spelt": {
+  "spelled": {
    "idtrans": [
     "mengeja"
    ]
@@ -42297,17 +42001,6 @@
     "tak tertahankan",
     "tidak dapat ditoleransi"
    ]
-  },
-  "minimise": {
-   "trans": [
-    "最小化",
-    "减到最少"
-   ],
-   "idtrans": [
-    "meminimalkan",
-    "memperkecil"
-   ],
-   "def": "to reduce something to the smallest possible amount"
   },
   "mutilation": {
    "trans": [
@@ -42562,7 +42255,8 @@
    "idtrans": [
     "kapal perang",
     "kapal tempur"
-   ]
+   ],
+   "def": "large and heavily armored warship"
   },
   "byte": {
    "trans": [
@@ -42917,7 +42611,7 @@
     "perkiraan",
     "taksiran"
    ],
-   "def": "a rough calculation or judgement of a value or amount"
+   "def": "a rough calculation or judgment of a value or amount"
   },
   "astounding": {
    "trans": [
@@ -43023,16 +42717,6 @@
   "cucumber": {
    "trans": [
     "黄瓜"
-   ]
-  },
-  "enquiry": {
-   "trans": [
-    "询问",
-    "调查"
-   ],
-   "idtrans": [
-    "pertanyaan",
-    "penyelidikan"
    ]
   },
   "hurdle": {
@@ -44269,19 +43953,10 @@
     "主题的"
    ]
   },
-  "acknowledgement": {
+  "acknowledgment": {
    "idtrans": [
     "pengakuan",
     "ucapan terima kasih"
-   ]
-  },
-  "behavioural": {
-   "trans": [
-    "行为的",
-    "行为方面的"
-   ],
-   "idtrans": [
-    "perilaku"
    ]
   },
   "calves": {
@@ -44453,12 +44128,6 @@
    "idtrans": [
     "dilunasi",
     "dibayar kembali"
-   ]
-  },
-  "analogue": {
-   "idtrans": [
-    "analog",
-    "padanan"
    ]
   },
   "archival": {
@@ -44798,12 +44467,6 @@
     "bercahaya"
    ]
   },
-  "sizeable": {
-   "idtrans": [
-    "cukup besar",
-    "lumayan besar"
-   ]
-  },
   "adoptive": {
    "trans": [
     "收养的"
@@ -45025,15 +44688,6 @@
    "trans": [
     "叛乱分子",
     "起义者"
-   ]
-  },
-  "organisational": {
-   "trans": [
-    "组织的",
-    "组织上的"
-   ],
-   "idtrans": [
-    "keorganisasian"
    ]
   },
   "palsy": {
@@ -45419,15 +45073,6 @@
    "idtrans": [
     "pemeliharaan perdamaian",
     "penjagaan perdamaian"
-   ]
-  },
-  "utilised": {
-   "trans": [
-    "利用（utilise 过去式）"
-   ],
-   "idtrans": [
-    "dimanfaatkan",
-    "digunakan"
    ]
   },
   "utopian": {
@@ -46244,7 +45889,8 @@
   "beige": {
    "idtrans": [
     "krem"
-   ]
+   ],
+   "def": "of a light grayish-brown color"
   },
   "exaggeration": {
    "idtrans": [
@@ -47440,17 +47086,6 @@
    ],
    "def": "making a sick person well"
   },
-  "modelled": {
-   "trans": [
-    "塑造（model 过去式）",
-    "模仿"
-   ],
-   "def": "shaped or formed",
-   "idtrans": [
-    "dibentuk",
-    "dimodelkan"
-   ]
-  },
   "cretaceous": {
    "trans": [
     "白垩纪",
@@ -48418,12 +48053,6 @@
     "ketenangan"
    ]
   },
-  "aeroplane": {
-   "idtrans": [
-    "pesawat terbang",
-    "pesawat"
-   ]
-  },
   "amplify": {
    "idtrans": [
     "memperkuat",
@@ -48586,7 +48215,8 @@
    "idtrans": [
     "cokelat keabu-abuan",
     "menagih utang"
-   ]
+   ],
+   "def": "horse of a dull brownish gray color"
   },
   "shiva": {
    "idtrans": [
@@ -48945,13 +48575,6 @@
    "idtrans": [
     "sapi jantan muda",
     "lembu kebiri"
-   ]
-  },
-  "signalling": {
-   "idtrans": [
-    "pemberian isyarat",
-    "pensinyalan",
-    "isyarat"
    ]
   },
   "accession": {
@@ -50185,6 +49808,9 @@
     "terak",
     "sanga"
    ]
+  },
+  "sulfate": {
+   "def": "a salt or ester of sulfuric acid"
   }
  },
  "en-upper": {
@@ -50196,15 +49822,6 @@
     "menganalisis"
    ],
    "def": "to examine something in detail to understand it"
-  },
-  "humour": {
-   "trans": [
-    "幽默"
-   ],
-   "idtrans": [
-    "humor"
-   ],
-   "def": "the quality of being funny"
   },
   "swamp": {
    "trans": [
@@ -50287,15 +49904,6 @@
     "puncak"
    ],
    "def": "the highest point"
-  },
-  "apologise": {
-   "trans": [
-    "道歉"
-   ],
-   "idtrans": [
-    "meminta maaf"
-   ],
-   "def": "to say sorry"
   },
   "apprentice": {
    "trans": [
@@ -50569,7 +50177,7 @@
     "berkampanye",
     "kampanye"
    ],
-   "def": "organised activity to win an election or support"
+   "def": "organized activity to win an election or support"
   },
   "canned": {
    "trans": [
@@ -51087,17 +50695,6 @@
     "berkilat"
    ],
    "def": "shining on and off"
-  },
-  "flavour": {
-   "trans": [
-    "味道",
-    "风味"
-   ],
-   "idtrans": [
-    "rasa",
-    "cita rasa"
-   ],
-   "def": "how food tastes"
   },
   "flirt": {
    "trans": [
@@ -51631,7 +51228,7 @@
     "bagasi",
     "koper"
    ],
-   "def": "bags you take when travelling"
+   "def": "bags you take when traveling"
   },
   "lush": {
    "trans": [
@@ -51761,15 +51358,6 @@
     "bandel"
    ],
    "def": "behaving badly (of a child)"
-  },
-  "neighbour": {
-   "trans": [
-    "邻居"
-   ],
-   "idtrans": [
-    "tetangga"
-   ],
-   "def": "a person living next to you"
   },
   "neural": {
    "trans": [
@@ -52381,7 +51969,7 @@
    "idtrans": [
     "juru bicara"
    ],
-   "def": "a person who speaks for an organisation"
+   "def": "a person who speaks for an organization"
   },
   "spooky": {
    "trans": [
@@ -52474,7 +52062,7 @@
    "idtrans": [
     "koper"
    ],
-   "def": "a case for carrying clothes when travelling"
+   "def": "a case for carrying clothes when traveling"
   },
   "sunk": {
    "trans": [
@@ -53279,12 +52867,6 @@
     "mulia"
    ]
   },
-  "honourable": {
-   "idtrans": [
-    "terhormat",
-    "mulia"
-   ]
-  },
   "infectious": {
    "trans": [
     "传染性的"
@@ -53412,7 +52994,8 @@
    "idtrans": [
     "meminimalkan",
     "memperkecil"
-   ]
+   ],
+   "def": "to reduce something to the smallest possible amount"
   },
   "restrict": {
    "idtrans": [
@@ -53719,7 +53302,7 @@
     "terpenuhi",
     "puas"
    ],
-   "def": "achieved or carried out what was hoped for or required (past tense of fulfil)"
+   "def": "achieved or carried out what was hoped for or required (past tense of fulfill)"
   },
   "fulfilling": {
    "trans": [
@@ -53729,16 +53312,6 @@
     "memuaskan"
    ],
    "def": "giving a feeling of satisfaction"
-  },
-  "fulfil": {
-   "trans": [
-    "履行",
-    "实现"
-   ],
-   "idtrans": [
-    "memenuhi",
-    "mewujudkan"
-   ]
   },
   "insufficient": {
    "idtrans": [
@@ -53760,12 +53333,6 @@
     "修改",
     "修正",
     "变更"
-   ]
-  },
-  "neighbouring": {
-   "idtrans": [
-    "bertetangga",
-    "berdekatan"
    ]
   },
   "seminar": {
@@ -53853,7 +53420,7 @@
     "iris",
     "selaput pelangi"
    ],
-   "def": "the coloured part around the pupil of the eye"
+   "def": "the colored part around the pupil of the eye"
   },
   "pinch": {
    "trans": [
@@ -53914,17 +53481,6 @@
     "mengetuk",
     "ketukan"
    ]
-  },
-  "armour": {
-   "trans": [
-    "盔甲",
-    "装甲"
-   ],
-   "idtrans": [
-    "baju zirah",
-    "lapis baja"
-   ],
-   "def": "metal covering worn to protect the body in battle; protective metal on vehicles"
   },
   "bind": {
    "trans": [
@@ -54826,11 +54382,6 @@
     "tahan lama"
    ]
   },
-  "fibre": {
-   "idtrans": [
-    "serat"
-   ]
-  },
   "gradual": {
    "idtrans": [
     "bertahap",
@@ -54997,7 +54548,7 @@
     "讽刺",
     "讽刺作品"
    ],
-   "def": "the use of humour or exaggeration to criticise people or ideas; a work that does this"
+   "def": "the use of humor or exaggeration to criticize people or ideas; a work that does this"
   },
   "sarcasm": {
    "idtrans": [
@@ -55814,12 +55365,6 @@
     "aspal"
    ]
   },
-  "favourable": {
-   "idtrans": [
-    "menguntungkan",
-    "baik"
-   ]
-  },
   "fungus": {
    "idtrans": [
     "jamur",
@@ -55924,16 +55469,6 @@
    "idtrans": [
     "memberdayakan",
     "memberi wewenang"
-   ]
-  },
-  "organise": {
-   "trans": [
-    "组织",
-    "安排"
-   ],
-   "idtrans": [
-    "mengatur",
-    "menyelenggarakan"
    ]
   },
   "peaked": {
@@ -56755,6 +56290,9 @@
    "idtrans": [
     "dimanfaatkan",
     "digunakan"
+   ],
+   "trans": [
+    "利用（utilize 过去式）"
    ]
   },
   "consolidated": {
@@ -58147,13 +57685,6 @@
     "model rambut"
    ]
   },
-  "honoured": {
-   "idtrans": [
-    "terhormat",
-    "dihormati",
-    "dimuliakan"
-   ]
-  },
   "insulting": {
    "idtrans": [
     "menghina",
@@ -58182,18 +57713,6 @@
    "trans": [
     "无意义的",
     "毫无意义"
-   ]
-  },
-  "modelling": {
-   "idtrans": [
-    "pemodelan",
-    "pembuatan model",
-    "hasil cetakan"
-   ],
-   "trans": [
-    "建模",
-    "模特工作",
-    "造型"
    ]
   },
   "pentagon": {
@@ -58798,8 +58317,11 @@
   },
   "organizational": {
    "idtrans": [
-    "organisasi",
     "keorganisasian"
+   ],
+   "trans": [
+    "组织的",
+    "组织上的"
    ]
   },
   "archbishop": {
@@ -60042,7 +59564,8 @@
    "idtrans": [
     "rasa tajam",
     "aroma menyengat"
-   ]
+   ],
+   "def": "the taste experience when a savory condiment is taken into the mouth"
   },
   "tolerant": {
    "idtrans": [
@@ -60492,12 +60015,6 @@
    "trans": [
     "州",
     "行政区"
-   ]
-  },
-  "colourful": {
-   "idtrans": [
-    "berwarna-warni",
-    "penuh warna"
    ]
   },
   "comrade": {
@@ -61249,18 +60766,6 @@
     "pembajakan"
    ]
   },
-  "practise": {
-   "idtrans": [
-    "berlatih",
-    "mempraktikkan",
-    "menjalankan"
-   ],
-   "trans": [
-    "练习",
-    "实践",
-    "从事"
-   ]
-  },
   "rave": {
    "idtrans": [
     "meracau",
@@ -61677,14 +61182,14 @@
   },
   "modeled": {
    "idtrans": [
-    "dimodelkan",
-    "ditiru"
+    "dibentuk",
+    "dimodelkan"
    ],
    "trans": [
-    "仿照的",
-    "模仿的",
-    "造型的"
-   ]
+    "塑造（model 过去式）",
+    "模仿"
+   ],
+   "def": "shaped or formed"
   },
   "monumental": {
    "idtrans": [
@@ -62489,12 +61994,6 @@
     "putar"
    ]
   },
-  "storey": {
-   "idtrans": [
-    "lantai",
-    "tingkat"
-   ]
-  },
   "suicidal": {
    "idtrans": [
     "ingin bunuh diri"
@@ -63042,6 +62541,17 @@
     "lelaki"
    ],
    "def": "(informal, British) a man; a fellow"
+  },
+  "mold": {
+   "trans": [
+    "模具",
+    "霉菌"
+   ],
+   "idtrans": [
+    "cetakan",
+    "jamur"
+   ],
+   "def": "a container for shaping; a fungus on old food"
   }
  },
  "en-toefl": {
