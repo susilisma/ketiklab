@@ -150,6 +150,19 @@ renames are recorded in `src/id-renames.json`: no script generates this file, so
 of them and an added headword must not bring an old spelling back. The app's key migration reads it to move
 a learner's progress, favorites and 错词本 entries from `id:ramadhan` and the others to the new headwords.
 
+`indonesian.json` 2026-12-24 起每个词都有英文释义（`entrans`）：两人各自独立写完全部 2,634 个词，第三人逐词裁定，不取自任何词典；
+两人都说太泛或有误的中文释义同时改正（288 个，多为 di- 被动词写成主动、-nya 漏掉“他（她）的”）。撤下 13 个词头：只作人名或专名的词
+（sri、nanda、damar、puan、metro、mega、fitri），笑声与英语原词（hehe、haha、wow），后缀 kah，拼写变体 kayanya、makannya。六个只写了半截的
+说法改成整个说法，记在 `src/id-renames.json`：gara → gara-gara、cita → cita-cita、alun → alun-alun、bertanggung → bertanggung jawab、
+siapapun → siapa pun、tuanya → orang tua。
+Since 2026-12-24 every word has an English meaning (`entrans`): two people wrote all 2,634 independently and a third
+settled each word; no dictionary was copied. Chinese glosses they found vague or wrong were corrected at the same time
+(288, mostly di- passives given as actives and -nya without "his/her"). 13 headwords left the list: names
+(sri, nanda, damar, puan, metro, mega, fitri), laughs and English words (hehe, haha, wow), the suffix kah and the spellings
+kayanya and makannya. Six headwords that were only half of an expression became the whole one, recorded in
+`src/id-renames.json`: gara → gara-gara, cita → cita-cita, alun → alun-alun, bertanggung → bertanggung jawab,
+siapapun → siapa pun, tuanya → orang tua.
+
 `zh-pinyin.json` 的拼音由 [pypinyin](https://github.com/mozillazg/python-pinyin)（MIT）生成，
 难度分级由 wordfreq（Apache-2.0）的中文词频得出。
 

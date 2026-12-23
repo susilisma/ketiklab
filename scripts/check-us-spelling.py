@@ -39,8 +39,8 @@ def texts(data):
             if lang == "en":
                 yield where + " headword", row["name"]
             yield where + " def", row.get("def") or ""
-            for gloss in row.get("trans") or []:
-                yield where + " trans", gloss
+            for gloss in (row.get("trans") or []) + (row.get("entrans") or []):
+                yield where + " gloss", gloss
     for path in ("public/data/words.json", "queue/words.json"):
         for word in load(path):
             # a queued word may be a plain list: English, Indonesian, Chinese, category, level

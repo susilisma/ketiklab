@@ -86,7 +86,6 @@ T = {
     "coverage": {"zh": "释义列：{parts}。", "id": "Kolom arti: {parts}.", "en": "Meaning column: {parts}."},
     "no_meaning": {"zh": "暂无释义", "id": "tanpa arti", "en": "no meaning"},
     "missing": {"zh": "暂无{label}", "id": "{label} belum tersedia", "en": "No {label} yet"},
-    "only": {"zh": "这个词库只有{label}。", "id": "Daftar ini hanya punya {label}.", "en": "This list has {label}s only."},
     "cols_trio": {"zh": ("印尼语", "中文释义"), "id": ("Mandarin", "Pinyin", "Arti Bahasa Indonesia"), "en": ("Chinese", "Pinyin", "English")},
     "cols_read": {"zh": ("篇名", "作者", "年代", "语言", "开头"), "id": ("Judul", "Penulis", "Era", "Bahasa", "Baris pertama"), "en": ("Title", "Author", "Era", "Language", "Opening line")},
     "read_desc": {
@@ -252,17 +251,14 @@ def default_def(ui, learn):
 
 
 def meaning_chain(lang, row_lang):
-    """[(field, language of its text)] in the app's fallback order for a page in `lang` on a `row_lang` list, plus
-    whether the list lacks the reader's language entirely. trans is Chinese on en/id lists and English on zh lists."""
-    trans = "en" if row_lang == "zh" else "zh"
+    """[(field, language of its text)] in the app's fallback order for a page in `lang` on a `row_lang` list.
+    trans is Chinese on en/id lists and English on zh lists; the Indonesian list has its English in entrans."""
     reader = default_def(lang, row_lang)
     if reader is None:  # same-language page: the audience the list is actually for
-        return {"zh": [("idtrans", "id")], "id": [("trans", "zh")], "en": [("def", "def"), ("idtrans", "id")]}[lang], False
+        return {"zh": [("idtrans", "id")], "id": [("trans", "zh")], "en": [("def", "def"), ("idtrans", "id")]}[lang]
     if reader == "id":
-        return ([("idtrans", "id"), ("def", "def")] if row_lang == "en" else [("idtrans", "id")]), False
-    if reader == trans:
-        return [("trans", trans)], False
-    return [("trans", trans)], True  # an English reader on the Indonesian list, which has Chinese meanings only
+        return [("idtrans", "id"), ("def", "def")] if row_lang == "en" else [("idtrans", "id")]
+    return [("entrans" if reader == "en" and row_lang == "id" else "trans", reader)]
 
 
 def gloss_text(e, field, text_lang):
@@ -287,7 +283,7 @@ def pct(k, n):
 
 def meaning_column(lang, row, entries):
     """(header, cell(entry) -> html, coverage sentence) for the one meaning column of a library page."""
-    chain, only = meaning_chain(lang, row["lang"])
+    chain = meaning_chain(lang, row["lang"])
     labels = T["meaning"][lang]
     have = [sum(1 for e in entries if gloss_text(e, f, tl)) for f, tl in chain]
     lead_i = next((i for i, k in enumerate(have) if k), 0)
@@ -312,8 +308,7 @@ def meaning_column(lang, row, entries):
         left = rest
     if left:
         parts.append(f"{T['no_meaning'][lang]} {pct(len(left), n)}")
-    sentence = fmt("coverage", lang, parts=" · ".join(parts))
-    return header, cell, (fmt("only", lang, label=header) + " " + sentence) if only else sentence
+    return header, cell, fmt("coverage", lang, parts=" · ".join(parts))
 
 
 # the same palette and dark switch as the app (index.html reads ketiklab-dark before paint, or with none saved

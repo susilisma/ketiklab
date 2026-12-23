@@ -17,7 +17,9 @@ export type Word = {
 };
 
 export type DictEntry = {
-  name: string; trans: string[]; idtrans?: string[]; def?: string; usphone?: string;
+  // trans is Chinese in the English and Indonesian lists and English in the Chinese ones; idtrans is
+  // Indonesian; entrans is the English of the Indonesian list
+  name: string; trans: string[]; idtrans?: string[]; entrans?: string[]; def?: string; usphone?: string;
   // not in the files: the headword before a rename, on a row read from a file older than it (App.tsx currentRows)
   was?: string;
 };
@@ -34,7 +36,7 @@ export type DictInfo = {
   length: number;
   file: string;
   // entries with a non-empty meaning per language: zh = Chinese trans (en-*, indonesian),
-  // id = idtrans, en = English trans (zh-*), def = English definition
+  // id = idtrans, en = English trans (zh-*) or entrans (indonesian), def = English definition
   coverage?: { zh: number; id: number; en: number; def: number };
 };
 

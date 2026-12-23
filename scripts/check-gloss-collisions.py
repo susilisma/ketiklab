@@ -18,8 +18,9 @@ widens; an overlap main already had stays quiet until someone resolves it.
 
 Collisions are counted per meaning line within one headword language, since
 that is what a single card shows: for the zh libraries, trans is the English line
-and idtrans the Indonesian one; for en and id libraries the same two fields carry
-whatever that library's readers are shown. Libraries of different headword
+and idtrans the Indonesian one; for en libraries they are the Chinese and the
+Indonesian line, and for the Indonesian library trans is the Chinese line and
+entrans the English one. Libraries of different headword
 languages never collide with each other: their cards ask for different words. A
 headword listed in two libraries of one language is one word, not two cards that
 collide.
@@ -52,9 +53,9 @@ from collections import defaultdict
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 DATA = os.path.join(ROOT, "public", "data")
 
-# the two fields a card can print as its meaning line; "the word, not a definition",
+# the fields a card can print as its meaning line; "the word, not a definition",
 # so def is not among them: it is never the line the learner answers from
-FIELDS = ("trans", "idtrans")
+FIELDS = ("trans", "idtrans", "entrans")
 
 ADVICE = ("The commoner word keeps the plain gloss; give the rarer one a narrower gloss that "
           "is still right, or choose another right gloss for the new row. Never make a "

@@ -387,10 +387,10 @@ function rowsByName(data: DictEntry[]): Map<string, DictEntry> {
 const dictSub = (d: DictInfo, e: DictEntry) => d.lang === "zh"
   ? (e.usphone ? `普通话 · ${e.usphone}` : "普通话")
   : e.usphone ? `American English · /${e.usphone}/` : (d.lang === "id" ? "Bahasa Indonesia" : "American English");
-// trans is English in a zh dictionary and Chinese in the others
+// trans is English in a zh dictionary and Chinese in the others; the Indonesian one has its English in entrans
 function dictGlosses(d: DictInfo, e: DictEntry): Partial<Record<Lang, string>> {
-  const tr = e.trans.join(d.lang === "zh" ? "; " : "；"), idt = (e.idtrans || []).join("; ");
-  return cleanGlosses(d.lang === "zh" ? { en: tr, id: idt } : { zh: tr, id: idt }, d.lang);
+  const tr = e.trans.join(d.lang === "zh" ? "; " : "；"), idt = (e.idtrans || []).join("; "), en = (e.entrans || []).join("; ");
+  return cleanGlosses(d.lang === "zh" ? { en: tr, id: idt } : { zh: tr, id: idt, en }, d.lang);
 }
 
 function wordValue(word: Word, language: Lang) {
@@ -2728,8 +2728,8 @@ export default function Home() {
   const globalResults: { src: string; key: string; text: string; sub: string; meaning: string; meaningLang?: Lang; note: boolean; label?: string; lang: Lang; dictName?: string; rank: number }[] = [];
   let globalTotal = 0;
   if (globalSearch && gq) {
-    // a hit matches on the headword or on any of its meanings (idtrans too, so Indonesian
-    // readers can search in Indonesian) and shows the one meaning line this learner reads
+    // a hit matches on the headword or on any of its meanings (idtrans and entrans too, so a reader
+    // can search in Indonesian or English) and shows the one meaning line this learner reads
     for (const w of practisedOnce(words, lang)) {
       const text = wordValue(w, lang), hay = `${w.en} ${w.id} ${w.zh}`;
       if (!hay.toLowerCase().includes(gq)) continue;
@@ -2739,7 +2739,7 @@ export default function Home() {
     for (const d of dicts) {
       const data = allDicts[d.id]; if (!data) continue;
       for (const e of data) {
-        const hay = `${e.name} ${e.trans.join(" ")} ${(e.idtrans || []).join(" ")}`;
+        const hay = `${e.name} ${e.trans.join(" ")} ${(e.idtrans || []).join(" ")} ${(e.entrans || []).join(" ")}`;
         if (!hay.toLowerCase().includes(gq)) continue;
         const m = listMeaning({ lang: d.lang, glosses: dictGlosses(d, e), def: e.def, meaning: "", dictId: d.id });
         // the pronunciation line as the practice card prints it: usphone is pinyin in a zh list,

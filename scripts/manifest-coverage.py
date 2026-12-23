@@ -4,7 +4,8 @@
 row["coverage"] = {"zh", "id", "en", "def"}: how many entries carry a non-empty
 meaning in that language, so the picker can say what a reader will actually see.
   trans   -> Chinese in the en-* and Indonesian libraries, English in zh-* (lang "zh")
-  idtrans -> Indonesian;  def -> the English definition
+  idtrans -> Indonesian;  entrans -> English, in the Indonesian library
+  def     -> the English definition
 
 row["length"] is set to the file's entry count as well: a withdrawal that deletes
 rows from a library file without rebuilding it (2026-12-18) otherwise leaves the
@@ -29,7 +30,7 @@ def coverage(entries, lang):
     return {
         "zh": 0 if lang == "zh" else trans,
         "id": sum(1 for e in entries if filled(e.get("idtrans"))),
-        "en": trans if lang == "zh" else 0,
+        "en": trans if lang == "zh" else sum(1 for e in entries if filled(e.get("entrans"))),
         "def": sum(1 for e in entries if filled(e.get("def"))),
     }
 

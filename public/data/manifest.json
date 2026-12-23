@@ -8,12 +8,12 @@
   "description_id": "Kata umum bahasa Indonesia · urut frekuensi",
   "description_en": "Common Indonesian words · ordered by frequency",
   "lang": "id",
-  "length": 2634,
+  "length": 2621,
   "file": "indonesian.json",
   "coverage": {
-   "zh": 2634,
+   "zh": 2621,
    "id": 0,
-   "en": 0,
+   "en": 2621,
    "def": 0
   }
  },
