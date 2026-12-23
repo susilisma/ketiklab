@@ -36642,8 +36642,15 @@
   },
   "berth": {
    "idtrans": [
-    "tempat berlabuh",
-    "dermaga"
+    "tempat tidur",
+    "ranjang",
+    "tempat berlabuh"
+   ],
+   "def": "a bed on a ship or train, often one of several built one above another; also a place in a harbor where a ship stays",
+   "trans": [
+    "卧铺",
+    "铺位",
+    "泊位"
    ]
   },
   "proficiency": {
