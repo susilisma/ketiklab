@@ -1894,7 +1894,7 @@
   "accident": {
    "idtrans": [
     "kecelakaan",
-    "nahas"
+    "musibah"
    ]
   },
   "corporate": {
@@ -18590,6 +18590,13 @@
     "经典",
     "名著",
     "杰作"
+   ]
+  },
+  "useful": {
+   "idtrans": [
+    "berguna",
+    "bermanfaat",
+    "berfaedah"
    ]
   }
  },
