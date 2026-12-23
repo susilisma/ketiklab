@@ -2796,7 +2796,7 @@
    "priority": "P2",
    "status": "deferred",
    "commit": "",
-   "reason": "12-16 进度：en-core 全库已读完（12-15 0–1299 改 845 处；12-16 1300–2588 改 540 处）。剩 en-plus 全库。12-14 主人授权自定规则照旧；12-23 每小时 19 时：en-core 1201–1300 的 idtrans 双读完，改 2 处（useful、accident，d3a69bd），下一步是同段的 trans、def",
+   "reason": "12-16 进度：en-core 全库已读完（12-15 0–1299 改 845 处；12-16 1300–2588 改 540 处）。剩 en-plus 全库。12-14 主人授权自定规则照旧；12-23 每小时 19 时：en-core 1201–1300 的 idtrans 双读完，改 2 处（useful、accident，d3a69bd），下一步是同段的 trans、def；12-23 每小时 21 时：en-core 1201–1300 的 trans 双读完，改 11 处（0c81c0a），下一步是同段 def",
    "date": "2026-12-16"
   },
   {
