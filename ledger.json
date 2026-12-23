@@ -2796,7 +2796,7 @@
    "priority": "P2",
    "status": "deferred",
    "commit": "",
-   "reason": "12-16 进度：en-core 全库已读完（12-15 0–1299 改 845 处；12-16 1300–2588 改 540 处）。剩 en-plus 全库。12-14 主人授权自定规则照旧",
+   "reason": "12-16 进度：en-core 全库已读完（12-15 0–1299 改 845 处；12-16 1300–2588 改 540 处）。剩 en-plus 全库。12-14 主人授权自定规则照旧；12-23 每小时 19 时：en-core 1201–1300 的 idtrans 双读完，改 2 处（useful、accident，d3a69bd），下一步是同段的 trans、def",
    "date": "2026-12-16"
   },
   {
@@ -11845,7 +11845,7 @@
    "priority": "P0",
    "status": "needs-owner",
    "commit": "",
-   "reason": "12-22 22:22 UTC 推送触发的运行与重跑均失败；上次成功 12-21 11:15 UTC。SUPABASE_URL/KEY 未改、workflow 未改。只能由主人在 Supabase 控制台查看项目状态并恢复；12-23：12-22 09:06 UTC 与 22:15 UTC（推送 22def13 触发）仍报域名不解析，已推送通知；代码与 workflow 未动",
+   "reason": "12-22 22:22 UTC 推送触发的运行与重跑均失败；上次成功 12-21 11:15 UTC。SUPABASE_URL/KEY 未改、workflow 未改。只能由主人在 Supabase 控制台查看项目状态并恢复；12-23：12-22 09:06 UTC 与 22:15 UTC（推送 22def13 触发）仍报域名不解析，已推送通知；代码与 workflow 未动；12-23 10:16 UTC 主人恢复项目后，12:46 UTC 手动触发的运行（#51335793238）成功。写入式 keepalive 仍等主人批准，项目下次被暂停的风险仍在",
    "date": "2026-12-22"
   },
   {
