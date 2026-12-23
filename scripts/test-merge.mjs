@@ -5,7 +5,7 @@
 //
 // No test framework and no bundler: src/cloud.ts is transpiled with the TypeScript compiler the
 // repo already has (typescript.transpileModule, types stripped, nothing checked), its two imports
-// (supabase-js and ./srs) are pointed at stubs, and the browser globals its start-up touches are
+// (./backend, supabase-js in the commits before it, and ./srs) are pointed at stubs, and the browser globals its start-up touches are
 // faked in memory, so nothing here reaches the network. When git is at hand, rows without the
 // newer keys are also merged by the cloud.ts of the commit before them (BASELINE) and must come
 // out exactly as they did there.
@@ -47,7 +47,8 @@ writeFileSync(join(dir, "supabase-stub.mjs"), `
 const ok = async () => ({ data: { session: null }, error: null });
 // the tests below that write (the conditional push) put a session and a table in globalThis.__sb
 const sb = () => globalThis.__sb || {};
-export function createClient() {
+export { createBackend as createClient };
+export function createBackend() {
   return {
     auth: {
       onAuthStateChange: (f) => { (globalThis.__sbEmit ??= []).push(f); return { data: { subscription: { unsubscribe() {} } } }; },
@@ -60,7 +61,7 @@ writeFileSync(join(dir, "srs-stub.mjs"), "export async function resetAll() {}\n"
 let n = 0;
 async function load(source) {
   const js = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText
-    .replace(/from\s+["']@supabase\/supabase-js["']/, `from "./supabase-stub.mjs"`)
+    .replace(/from\s+["'](@supabase\/supabase-js|\.\/backend)["']/, `from "./supabase-stub.mjs"`)
     .replace(/from\s+["']\.\/srs["']/, `from "./srs-stub.mjs"`);
   const file = join(dir, `cloud-${n++}.mjs`);
   writeFileSync(file, js);

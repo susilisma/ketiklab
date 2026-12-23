@@ -1,6 +1,6 @@
 // Supabase-backed accounts. Everything here degrades gracefully: if the network
 // is down or the project is unreachable the app keeps working from localStorage.
-import { createClient, type Session } from "@supabase/supabase-js";
+import { createBackend, type Session } from "./backend";
 import { resetAll } from "./srs";
 
 export const SUPABASE_URL = "https://vmfgemksmbcmwipvvyxh.supabase.co";
@@ -114,12 +114,7 @@ const heldLink = (() => {
   } catch { return ""; }
 })();
 
-export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
-  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
-  // offline, postgrest-js retries a read 3 times (1/2/4 s) before failing: the account page said nothing for 14 s
-  db: { retry: false },
-  global: { fetch: fetchWithGatewayStatus },
-});
+export const supabase = createBackend(SUPABASE_URL, SUPABASE_KEY, fetchWithGatewayStatus);
 
 // member_until / ref_code are no longer read (the membership page is unused): optional so nothing else has to change
 export type Profile = { id: string; name: string; member_until?: string | null; ref_code?: string | null };
