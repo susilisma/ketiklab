@@ -3089,8 +3089,9 @@
   },
   "lay": {
    "trans": [
+    "放",
     "放置",
-    "躺（lie 过去式）"
+    "铺设"
    ],
    "idtrans": [
     "meletakkan"
@@ -4901,6 +4902,10 @@
   "giant": {
    "idtrans": [
     "raksasa"
+   ],
+   "trans": [
+    "巨大",
+    "巨人"
    ]
   },
   "hook": {
@@ -6404,6 +6409,11 @@
   "revenue": {
    "idtrans": [
     "pendapatan"
+   ],
+   "trans": [
+    "收入",
+    "营收",
+    "税收"
    ]
   },
   "strange": {
@@ -10217,6 +10227,11 @@
     "biasa",
     "lazim",
     "umum"
+   ],
+   "trans": [
+    "通常",
+    "平常的",
+    "常见的"
    ]
   },
   "customer": {
@@ -11734,6 +11749,10 @@
   "hero": {
    "idtrans": [
     "pahlawan"
+   ],
+   "trans": [
+    "英雄",
+    "勇士"
    ]
   },
   "increasing": {
@@ -11753,6 +11772,11 @@
     "lembut",
     "lunak",
     "empuk"
+   ],
+   "trans": [
+    "软",
+    "柔软",
+    "柔和"
    ]
   },
   "supported": {
@@ -11798,6 +11822,11 @@
    "idtrans": [
     "keemasan",
     "emas"
+   ],
+   "trans": [
+    "金色",
+    "金的",
+    "黄金般的"
    ]
   },
   "grant": {
@@ -11813,7 +11842,12 @@
     "tumbuh",
     "matang"
    ],
-   "def": "past participle of grow; fully developed"
+   "def": "past participle of grow; fully developed",
+   "trans": [
+    "成年",
+    "长大的",
+    "成熟的"
+   ]
   },
   "lying": {
    "idtrans": [
@@ -11890,6 +11924,11 @@
     "melakukan",
     "menampilkan",
     "tampil"
+   ],
+   "trans": [
+    "表演",
+    "执行",
+    "履行"
    ]
   },
   "recorded": {
@@ -11938,6 +11977,11 @@
    "idtrans": [
     "palsu",
     "tiruan"
+   ],
+   "trans": [
+    "假",
+    "伪造的",
+    "赝品"
    ]
   },
   "focused": {
@@ -12043,6 +12087,10 @@
    "idtrans": [
     "pada dasarnya",
     "intinya"
+   ],
+   "trans": [
+    "基本上",
+    "从根本上说"
    ]
   },
   "bird": {
@@ -12109,6 +12157,10 @@
    "idtrans": [
     "juara",
     "jagoan"
+   ],
+   "trans": [
+    "冠军",
+    "优胜者"
    ]
   },
   "charged": {
@@ -12154,6 +12206,11 @@
     "perjuangan",
     "berjuang",
     "pergulatan"
+   ],
+   "trans": [
+    "挣扎",
+    "斗争",
+    "奋斗"
    ]
   },
   "suicide": {
@@ -14930,6 +14987,11 @@
     "juru masak",
     "koki",
     "memasak"
+   ],
+   "trans": [
+    "做饭",
+    "烹饪",
+    "厨师"
    ]
   },
   "special": {
@@ -15646,6 +15708,10 @@
     "marah",
     "berang",
     "murka"
+   ],
+   "trans": [
+    "生气",
+    "愤怒的"
    ]
   },
   "fox": {
@@ -18627,6 +18693,11 @@
    "idtrans": [
     "daya tarik",
     "pesona"
+   ],
+   "trans": [
+    "吸引力",
+    "呼吁",
+    "上诉"
    ]
   },
   "mistake": {
@@ -18651,6 +18722,11 @@
    "idtrans": [
     "mogok kerja",
     "pemogokan"
+   ],
+   "trans": [
+    "罢工",
+    "打",
+    "击"
    ]
   },
   "taxes": {
@@ -18675,6 +18751,10 @@
     "aktor",
     "pemeran",
     "pemain"
+   ],
+   "trans": [
+    "演员",
+    "艺人"
    ]
   },
   "papers": {
@@ -18755,6 +18835,19 @@
    "trans": [
     "火",
     "火灾"
+   ]
+  },
+  "shopping": {
+   "trans": [
+    "购物",
+    "买东西"
+   ]
+  },
+  "emotional": {
+   "trans": [
+    "情感",
+    "情绪化的",
+    "激动的"
    ]
   }
  },
