@@ -826,7 +826,10 @@ export default function Home() {
   // gap got the previous run's +1 on the new card. Every reset of the count moves the run on,
   // and a row from an earlier run is not counted.
   const tomorrowRun = useRef(0);
-  const resetTomorrow = (n = 0) => { tomorrowRun.current++; setChTomorrow(n); };
+  // ...and the learner's day (srs.ts dayBoundary) the count was made on: past 04:00 the words typed
+  // before it come back today, so the count starts again there
+  const tomorrowDay = useRef(0);
+  const resetTomorrow = (n = 0) => { tomorrowRun.current++; tomorrowDay.current = dayBoundary(); setChTomorrow(n); };
   const secondsRef = useRef(0);
   const pendingIndex = useRef<number | null>(null);
   // the chapter that goes with pendingIndex: gotoDictWord / gotoTrioWord / practiceWord write it to
@@ -1372,8 +1375,10 @@ export default function Home() {
     // tomorrow is the learner's next day, 04:00 to 04:00 (srs.ts dayBoundary), the boundary the
     // schedule itself uses: a 12–36 h window counted a word answered at 01:00 and due at 04:00 the
     // same morning as "tomorrow" by one boundary and not by the other
-    const now = Date.now();
-    if (r.dueAt >= endOfToday(now) && r.dueAt < dayBoundary(now, 2)) setChTomorrow(n => n + 1);
+    const now = Date.now(), day = dayBoundary(now);
+    if (r.dueAt < endOfToday(now) || r.dueAt >= dayBoundary(now, 2)) return;
+    const sameDay = tomorrowDay.current === day; tomorrowDay.current = day;
+    setChTomorrow(n => (sameDay ? n : 0) + 1);
   };
   // Rows come due while the app stays open (a lapse 10 minutes on, a PWA left open overnight)
   // and the counts used to move only after the next answer: the badge, the 到期 tile and
@@ -1570,8 +1575,9 @@ export default function Home() {
   // ...and the chapter's tally beside it: a reload (or the installed app closed and reopened)
   // half-way through a chapter brought the word back but not the words done, missed and the
   // seconds spent before it, so the finish card reported the words after the reload alone
-  // ("10 词 · 0 错" after 1 missed and 1 skipped before it) with no 练习错词 button. The 明日
-  // count is not kept: it names rows this run wrote, and a run that wrote none says so
+  // ("10 词 · 0 错" after 1 missed and 1 skipped before it) with no 练习错词 button. The words that
+  // come back tomorrow are part of it: left out, the card of a chapter reloaded after 5 words
+  // counted all 20 as done and promised 15 of them
   const savedSlip = (key: string, ch: number, pos: number) => {
     const v = positionOf(key);
     if (!v || typeof v !== "object") return "";
@@ -1581,7 +1587,7 @@ export default function Home() {
   const savedTally = (key: string, ch: number) => {
     const v = positionOf(key);
     if (!v || typeof v !== "object") return null;
-    const p = v as { ch?: unknown; done?: unknown; wrong?: unknown; el?: unknown; skip?: unknown };
+    const p = v as { ch?: unknown; done?: unknown; wrong?: unknown; el?: unknown; skip?: unknown; tm?: unknown };
     if (Number(p.ch) !== ch) return null;
     const done = Math.min(20, Math.max(0, Math.floor(Number(p.done)) || 0));
     const skipped = Math.min(20 - done, Math.max(0, Math.floor(Number(p.skip)) || 0));
@@ -1589,7 +1595,10 @@ export default function Home() {
     // a chapter gone through on 认读 comes back with its time alone (the position write keeps it)
     if (!done && !skipped && !el) return null;
     const wrong = (done || skipped) && Array.isArray(p.wrong) ? Array.from(new Set(p.wrong.filter(validMistakeKey))).slice(0, 20) : [];
-    return { done, wrong, el, skipped };
+    // only a count made today: of a chapter left half-way last night, the words typed then come back today
+    const t = (p.tm && typeof p.tm === "object" ? p.tm : {}) as { day?: unknown; n?: unknown };
+    const tomorrow = t.day === dayBoundary() ? Math.min(done, Math.max(0, Math.floor(Number(t.n)) || 0)) : 0;
+    return { done, wrong, el, skipped, tomorrow };
   };
   const readSavedReading = (): { id: string; line: number; auto: boolean } | null => {
     try {
@@ -1638,7 +1647,7 @@ export default function Home() {
     // the tally saved with the position comes back with it (a position handed over directly
     // is a fresh run of the chapter, as choosing the list anew is)
     const kept = pendingIndex.current == null ? savedTally(posKey, ch) : null;
-    setChapterFinished(false); setChDone(kept?.done ?? 0); setChSkipped(kept?.skipped ?? 0); resetTomorrow(); setChWrongKeys(kept?.wrong ?? []); setWrongCountWord(0);
+    setChapterFinished(false); setChDone(kept?.done ?? 0); setChSkipped(kept?.skipped ?? 0); resetTomorrow(kept?.tomorrow ?? 0); setChWrongKeys(kept?.wrong ?? []); setWrongCountWord(0);
     chapterStart.current = secondsRef.current - (kept?.el ?? 0);
     skipPositionWrite.current = true;
     // a position handed over directly is final: a clamp left behind by a list that never
@@ -1683,8 +1692,11 @@ export default function Home() {
       const skipped = chapterFinished || endsChapter ? 0 : chSkipped;
       // a slip on the word still being typed (a judged word's slip is in wrong above)
       const slip = !chapterFinished && !pending && slipOn.current && slipOn.current === wordId ? wordId : "";
-      const cur = m[posKey] as { ch?: unknown; pos?: unknown; done?: unknown; wrong?: unknown; skip?: unknown; slip?: unknown } | undefined;
-      if (cur && typeof cur === "object" && cur.ch === chapter && cur.pos === pos && (cur.done ?? 0) === done && (cur.skip ?? 0) === skipped && JSON.stringify(cur.wrong ?? []) === JSON.stringify(wrong) && (cur.slip ?? "") === slip) return;
+      // the words of the chapter that come back tomorrow, with the day that is counted from (savedTally).
+      // A row lands after the word was judged and written here, so the count re-runs this effect
+      const tm = chapterFinished || endsChapter || !chTomorrow ? undefined : { day: tomorrowDay.current, n: chTomorrow };
+      const cur = m[posKey] as { ch?: unknown; pos?: unknown; done?: unknown; wrong?: unknown; skip?: unknown; slip?: unknown; tm?: unknown } | undefined;
+      if (cur && typeof cur === "object" && cur.ch === chapter && cur.pos === pos && (cur.done ?? 0) === done && (cur.skip ?? 0) === skipped && JSON.stringify(cur.wrong ?? []) === JSON.stringify(wrong) && (cur.slip ?? "") === slip && JSON.stringify(cur.tm) === JSON.stringify(tm)) return;
       // another tab (or the installed app beside a browser tab) moved this list to another chapter:
       // neither key is in the storage listener, and this tab's write, under its own chapter, left
       // the stored chapter and position disagreeing — the next visit opened the other tab's chapter
@@ -1694,10 +1706,10 @@ export default function Home() {
       // a chapter gone through on 认读 has its clock and no tally (recognition is no answer): its time
       // is kept with the place too, or a reload half-way lost the time spent before it from the card
       // (the skips beside the words done, only when there are any: the record keeps its shape otherwise)
-      writePosition(m, posKey, done || skipped || pos || slip ? { ch: chapter, pos, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skipped ? { skip: skipped } : {}), ...(slip ? { slip } : {}) } : { ch: chapter, pos });
+      writePosition(m, posKey, done || skipped || pos || slip ? { ch: chapter, pos, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skipped ? { skip: skipped } : {}), ...(slip ? { slip } : {}), ...(tm ? { tm } : {}) } : { ch: chapter, pos });
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, posKey, chapterFinished, chapter, judged, chDone, chSkipped, chWrongKeys.length, slipMark]);
+  }, [index, posKey, chapterFinished, chapter, judged, chDone, chSkipped, chWrongKeys.length, slipMark, chTomorrow]);
   // the favourites moved under a review started over them (★ on a review word puts it at the front, an
   // unstar in another tab): the saved place follows the word the review was started on. The position
   // write sits reviews out and wordBeforeReview is a ref, so exitReview alone could follow the word; a
@@ -2825,7 +2837,9 @@ export default function Home() {
             const m = readPositions();
             const done = chDone + (answered ? 1 : 0), wrong = wasWrong ? Array.from(new Set([...chWrongKeys, wordId])) : chWrongKeys;
             const skip = chSkipped + (skipped ? 1 : 0);
-            writePosition(m, posKey, { ch: chapter, pos: index % 20 + 1, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skip ? { skip } : {}) });
+            // (the count for tomorrow as that effect left it: chTomorrow here is from before this word's row landed)
+            const back = savedTally(posKey, chapter)?.tomorrow;
+            writePosition(m, posKey, { ch: chapter, pos: index % 20 + 1, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skip ? { skip } : {}), ...(back ? { tm: { day: dayBoundary(), n: back } } : {}) });
           } catch { /* ignore */ }
           return;
         }
@@ -3816,7 +3830,7 @@ export default function Home() {
     // a review started half-way through the chapter (开始复习 from the 错词本): the chapter's tally,
     // saved with its position, comes back with the word, as after a reload
     const mid = restore ? null : savedTally(posKey, ch);
-    setChapterFinished(restore); setChDone(restore ? kept.done : mid?.done ?? 0); setChSkipped(restore ? kept.skipped : mid?.skipped ?? 0); setChWrongKeys(restore ? kept.wrong : mid?.wrong ?? []); resetTomorrow(restore ? kept.tomorrow : 0);
+    setChapterFinished(restore); setChDone(restore ? kept.done : mid?.done ?? 0); setChSkipped(restore ? kept.skipped : mid?.skipped ?? 0); setChWrongKeys(restore ? kept.wrong : mid?.wrong ?? []); resetTomorrow(restore ? kept.tomorrow : mid?.tomorrow ?? 0);
     // the card has no word to type, so the clock stops as it does when a chapter ends
     if (restore) { setFinishedChapter(kept.chapter); setChElapsed(kept.elapsed); setRunning(false); }
     chapterStart.current = secondsRef.current - (mid?.el ?? 0);
