@@ -6154,7 +6154,8 @@
     "节日",
     "节庆",
     "音乐节"
-   ]
+   ],
+   "def": "a special day or period when people celebrate something, often with performances"
   },
   "regional": {
    "idtrans": [
@@ -6254,7 +6255,8 @@
   "launch": {
    "idtrans": [
     "meluncurkan"
-   ]
+   ],
+   "def": "to send a rocket, missile or spacecraft into the air or into space"
   },
   "season": {
    "idtrans": [
@@ -11514,7 +11516,7 @@
     "campuran",
     "mencampur"
    ],
-   "def": "a combination of different things"
+   "def": "to put two or more different things together so that they combine"
   },
   "purchase": {
    "idtrans": [
@@ -16934,7 +16936,8 @@
    "trans": [
     "先进",
     "高级"
-   ]
+   ],
+   "def": "modern and highly developed, or at a high or difficult level"
   },
   "alternative": {
    "idtrans": [
@@ -18653,7 +18656,8 @@
    "trans": [
     "骚扰",
     "侵扰"
-   ]
+   ],
+   "def": "to keep annoying or attacking someone; harass"
   }
  },
  "en-plus": {
