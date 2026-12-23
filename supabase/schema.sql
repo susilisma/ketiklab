@@ -9,8 +9,10 @@
 --
 -- The first project (spnvuseebxnacjfmfupm) was paused by the free plan after a week without
 -- API traffic on 2026-08-30 and permanently frozen on 2026-11-28, unnoticed until a sign-in
--- failed on 2026-12-11. .github/workflows/keepalive.yml now makes one request a day so that
--- cannot repeat, and fails loudly when the project stops answering.
+-- failed on 2026-12-11. The second was paused on 2026-12-21 although a check called it daily:
+-- the calls never ran a statement that succeeded. .github/workflows/keepalive.yml now writes to
+-- a one-row counter four times a day (public.keepalive, at the end of this file), and fails
+-- loudly when the project stops answering.
 --
 -- The second project (vmfgemksmbcmwipvvyxh, Singapore, created 2026-12-14) is the one
 -- src/cloud.ts points at. It started empty: the accounts and cloud copies of the first were
@@ -133,3 +135,42 @@ do $$ begin
     alter table public.profiles add constraint profiles_name_length check (length(name) <= 200);
   end if;
 end $$;
+
+-- Keepalive. Supabase pauses a Free project that shows too little "user database activity" over
+-- seven days; its docs (guides/platform/free-project-pausing) count user queries, say "a few user
+-- requests to the database each day" is typically enough, and promise nothing. This project was
+-- paused on 2026-12-21, seven days after it was created, although .github/workflows/keepalive.yml
+-- had called it daily: the Auth server's /health never reaches Postgres, and a read of profiles
+-- with the anonymous key is refused (42501), so nothing it sent was a query that ran. The check
+-- now calls public.keepalive() four times a day: it adds one to the counter below and answers with
+-- the new count, a write that commits. The row is all the anonymous key may touch; it holds no
+-- account's data. Invoker's rights rather than security definer, so the Security Advisor has no
+-- definer function open to signed-out users to warn about: anon itself may read this row and
+-- change its two counters, through the function or directly, and nothing else.
+create table if not exists public.keepalive (
+  id         smallint primary key default 1 check (id = 1),
+  pings      bigint not null default 0,
+  pinged_at  timestamptz not null default now()
+);
+alter table public.keepalive enable row level security;
+insert into public.keepalive (id) values (1) on conflict (id) do nothing;
+
+revoke all on public.keepalive from anon, authenticated;
+grant select (id, pings, pinged_at), update (pings, pinged_at) on public.keepalive to anon;
+
+drop policy if exists "keepalive read" on public.keepalive;
+create policy "keepalive read" on public.keepalive
+  for select to anon using (id = 1);
+
+drop policy if exists "keepalive ping" on public.keepalive;
+create policy "keepalive ping" on public.keepalive
+  for update to anon using (id = 1) with check (id = 1);
+
+create or replace function public.keepalive() returns bigint
+language sql volatile security invoker set search_path = '' as $$
+  update public.keepalive set pings = pings + 1, pinged_at = now()
+  where id = 1
+  returning pings;
+$$;
+revoke execute on function public.keepalive() from public, anon, authenticated;
+grant execute on function public.keepalive() to anon;

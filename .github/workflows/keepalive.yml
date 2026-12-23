@@ -1,15 +1,24 @@
 name: Backend keepalive
 
-# Sign-in and sync run on a free Supabase project. Supabase pauses a free project after a
-# week without traffic and freezes it for good about 90 days later: the first project
-# (spnvuseebxnacjfmfupm) was paused on 2026-08-30 and frozen on 2026-11-28, and sign-in was
-# down that whole time without anyone being told. One small database read a day keeps the
-# project awake, and a red run here is the alarm if it is ever paused or gone again.
-# It also runs whenever src/cloud.ts changes, so a new project is checked the moment its
-# URL and key go in. The publishable key it reads is the one shipped in the site's bundle.
+# Sign-in and sync run on a free Supabase project. Supabase pauses a free project that shows too
+# little "user database activity" over seven days, and a paused project's host stops resolving,
+# exactly as a deleted one's does. The first project (spnvuseebxnacjfmfupm) was paused on
+# 2026-08-30 and frozen on 2026-11-28, and sign-in was down that whole time without anyone being
+# told. The second (vmfgemksmbcmwipvvyxh) was paused on 2026-12-21, seven days after it was
+# created, although this workflow had called it every day: its two requests were the Auth
+# server's /health, which never reaches Postgres, and a read of profiles that the anonymous key
+# has no grant for, which Postgres refused (42501). Neither counted as activity.
+#
+# So the check now writes. Four times a day it calls public.keepalive() (supabase/schema.sql),
+# which adds one to a one-row counter, the only thing the anonymous key may touch, and answers
+# with the new count. Supabase's docs say "a few user requests to the database each day" is
+# typically enough and promise nothing; a red run here is still the alarm if the project is ever
+# paused or gone again, and Supabase mails a warning about a day before it pauses one.
+# It also runs whenever src/cloud.ts or this file changes, so a new project is checked the moment
+# its URL and key go in. The publishable key it reads is the one shipped in the site's bundle.
 on:
   schedule:
-    - cron: "17 2 * * *"   # 09:17 WIB, daily
+    - cron: "17 1,7,13,19 * * *"   # 08:17, 14:17, 20:17 and 02:17 WIB; GitHub often starts late
   push:
     branches: [main]
     paths:
@@ -29,7 +38,7 @@ jobs:
         with:
           sparse-checkout: src/cloud.ts
           sparse-checkout-cone-mode: false
-      - name: Query the project the site is built against
+      - name: Write to the project the site is built against
         shell: bash
         run: |
           set -u
@@ -40,40 +49,51 @@ jobs:
             exit 1
           fi
           host=${url#https://}; host=${host%%/*}
-          get() {  # path, body file: prints the HTTP status, returns curl's exit code
-            curl -s -o "$2" -w '%{http_code}' --max-time 30 --retry 2 --retry-all-errors --retry-delay 5 \
-              -H "apikey: $key" "$url$1"
+          call() {  # method, path, body file: prints the HTTP status, returns curl's exit code
+            local data=()
+            if [ "$1" = POST ]; then data=(-H "Content-Type: application/json" --data '{}'); fi
+            curl -s -o "$3" -w '%{http_code}' --max-time 30 --retry 2 --retry-all-errors --retry-delay 5 \
+              -X "$1" -H "apikey: $key" "${data[@]}" "$url$2"
           }
-          rc=0; auth=$(get /auth/v1/health auth.txt) || rc=$?
+          rc=0; auth=$(call GET /auth/v1/health auth.txt) || rc=$?
           if [ "$rc" = 6 ]; then
-            echo "::error::$host does not resolve: the Supabase project is frozen or deleted, so sign-in and sync are down. Restore it in the Supabase dashboard if it still offers that; otherwise create a new project, run supabase/schema.sql in its SQL editor, and put its Project URL and publishable key in src/cloud.ts."
+            echo "::error::$host does not resolve, so sign-in and sync are down. A paused Supabase project and a deleted one look the same from outside: open the project in the Supabase dashboard (an owner's account). If it shows as paused, Restore project brings it back with its data and settings; Supabase pauses a free project after a week with too little database activity. If it is gone, create a new project, run supabase/schema.sql in its SQL editor, and put its Project URL and publishable key in src/cloud.ts."
             exit 1
           fi
-          rc2=0; rest=$(get "/rest/v1/profiles?select=id&limit=1" rest.txt) || rc2=$?
-          echo "auth/v1/health   curl $rc, HTTP $auth: $(head -c 160 auth.txt 2>/dev/null)"
-          echo "rest/v1/profiles curl $rc2, HTTP $rest: $(head -c 160 rest.txt 2>/dev/null)"
+          rc2=0; ping=$(call POST /rest/v1/rpc/keepalive ping.txt) || rc2=$?
+          echo "auth/v1/health        curl $rc, HTTP $auth: $(head -c 160 auth.txt 2>/dev/null)"
+          echo "rest/v1/rpc/keepalive curl $rc2, HTTP $ping: $(head -c 160 ping.txt 2>/dev/null)"
           fail=0
           if [ "$auth" != 200 ]; then
-            echo "::error::Supabase Auth on $host answered HTTP $auth (curl exit $rc), so sign-in is down. If the dashboard shows the project as paused, restore it there: a paused free project is frozen for good about 90 days later."
+            echo "::error::Supabase Auth on $host answered HTTP $auth (curl exit $rc), so sign-in is down. If the dashboard shows the project as paused, restore it there."
             fail=1
           fi
-          case "$rest" in
-            200) echo "The database answered." ;;
-            401|403)
-              if grep -q '42501' rest.txt; then
-                echo "The database answered (permission denied to the anonymous key, which is expected)."
+          case "$ping" in
+            200)
+              if grep -Eq '^[0-9]+$' ping.txt; then
+                echo "The database took the write: ping $(cat ping.txt)."
               else
-                echo "::error::The REST API on $host refused the key in src/cloud.ts (HTTP $rest): the publishable key is wrong or revoked, so sign-in and sync fail too."
+                echo "::error::public.keepalive() on $host answered HTTP 200 without a count, so it may not have written anything: $(head -c 160 ping.txt)"
                 fail=1
               fi ;;
             404)
-              echo "::error::The profiles table is missing on $host: run supabase/schema.sql in the project's SQL editor."
+              echo "::error::public.keepalive() is missing on $host: run supabase/schema.sql in the project's SQL editor. Until it runs, nothing keeps the free project from being paused."
+              fail=1 ;;
+            401|403)
+              if grep -q '42501' ping.txt; then
+                echo "::error::The anonymous key may not run public.keepalive() or update its row on $host (42501): run supabase/schema.sql in the project's SQL editor."
+              else
+                echo "::error::The REST API on $host refused the key in src/cloud.ts (HTTP $ping): the publishable key is wrong or revoked, so sign-in and sync fail too."
+              fi
+              fail=1 ;;
+            540)
+              echo "::error::$host answered HTTP 540: the Supabase project is paused, so sign-in and sync are down. Restore project in the Supabase dashboard (an owner's account) brings it back with its data and settings."
               fail=1 ;;
             *)
-              echo "::error::The database behind $host answered HTTP $rest (curl exit $rc2)."
+              echo "::error::The database behind $host answered HTTP $ping (curl exit $rc2)."
               fail=1 ;;
           esac
           if [ "$fail" = 0 ]; then
-            echo "Backend $host is up: auth HTTP $auth, database HTTP $rest." >> "$GITHUB_STEP_SUMMARY"
+            echo "Backend $host is up: auth HTTP $auth, keepalive write $(cat ping.txt)." >> "$GITHUB_STEP_SUMMARY"
           fi
           exit $fail
