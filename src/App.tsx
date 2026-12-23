@@ -1210,7 +1210,11 @@ export default function Home() {
             // language (the dialog, or changeLanguage before the manifest named this list's language)
             // remembered once it has loaded: a ?lib= that could not be fetched used to be
             // saved as the source, and every later visit fell back to the topic words in silence
-            const apply = () => { if (linked) persistSource(d.id); setDictWords(data); setSource(d.id); };
+            // ...with its own chapter and word in the same update: the [posKey] effect places the learner after the
+            // paint, and until then the list stood at the topic words' index — another word (07 / 20, found) between
+            // the topic word and the learner's own (04 / 20, start), 70–100 ms of it on a slow phone, on every visit.
+            // The effect still runs, finds the card where it would put it, and brings the tally and the slip
+            const apply = () => { if (linked) persistSource(d.id); setDictWords(data); setSource(d.id); const ch = savedChapter(d.id); setChapter(ch); setIndex(savedPosition(d.id, ch)); };
             const held = () => { if (langPicked.current && d.lang !== langRef.current) { if (!linked) persistSource("trio"); return false; } apply(); return true; };
             // a review session is not a choice of list: started before this file arrived (a slow network),
             // it bumped sourceReq too, and the saved dictionary was dropped with "trio" written over the
