@@ -256,7 +256,7 @@ const viewHref = (v: View): string => {
 // address bar, so a bookmark or a reload does not replay them; the values apply on the first
 // render. ?view= is a view's own address (viewHref) and stays when it names one, so a reload
 // or a bookmark reopens that view; /?view=library|mistakes|settings… used to land on the learn view.
-const ENTRY: { ui: Lang | null; learn: Lang | null; lib: string | null; libLang: Lang | null; step: ZhStep | null; view: View } = (() => {
+const ENTRY: { ui: Lang | null; learn: Lang | null; chosen: boolean; lib: string | null; libLang: Lang | null; step: ZhStep | null; view: View } = (() => {
   try {
     const p = new URLSearchParams(location.search);
     const ui = p.get("ui"), learn = p.get("learn"), lib = p.get("lib"), view = p.get("view"), step = p.get("step");
@@ -300,12 +300,14 @@ const ENTRY: { ui: Lang | null; learn: Lang | null; lib: string | null; libLang:
     return {
       ui: entryUi,
       learn: isLang(learn) ? learn : null,
+      // a choice was saved before this page opened: it outranks what the link names
+      chosen,
       lib,
       libLang,
       step: ZH_STEPS.some(st => st.id === step) ? step as ZhStep : null,
       view: isView(view) ? view : "learn",
     };
-  } catch { return { ui: null, learn: null, lib: null, libLang: null, step: null, view: "learn" }; }
+  } catch { return { ui: null, learn: null, chosen: false, lib: null, libLang: null, step: null, view: "learn" }; }
 })();
 // the browser's own bar (meta theme-color): the brand purple of index.html and the manifest in the light theme,
 // the page's background (--bg) in the dark one, where a purple band used to sit over the near-black page
@@ -1160,7 +1162,18 @@ export default function Home() {
         // the learner changed the learning language while the manifest was on its way: the list saved
         // for the old language is not restored under the new one (changeLanguage sees it off itself
         // once the manifest is here); the saved list is forgotten as that change forgets it
-        if (d && !sourceReq.current && langPicked.current && d.lang !== langRef.current) persistSource("trio");
+        // ...and so is the list an earlier visit left behind when a ?learn= link names another language and
+        // nothing has been chosen on this device yet: a visitor who had closed the dialog on a Chinese list
+        // and then followed /?learn=en got that list again, 没有 on the card under a select and a dialog on
+        // English, and the next visit was back in Chinese although a link's language is remembered. A list of
+        // the language named still opens, and so does a returning learner's (a saved choice outranks the link).
+        // `chosen` is read at load: the dialog saved before the manifest is here does not bring the list back.
+        // Only a list nothing was typed in goes that way: /xhs/ and /ig/ name a language on every visit, and a
+        // visitor who had opened 托福必考词 there by hand and was at word 4 lost it each time they came back
+        // (saving the dialog on this page is a choice, and that one drops the list whatever its place)
+        const begun = (id: string) => { const v = positionOf(id) as { ch?: unknown; pos?: unknown; done?: unknown } | number | undefined; return v && typeof v === "object" ? !!(Number(v.ch) || Number(v.pos) || Number(v.done)) : !!Number(v); };
+        const langNamed = langPicked.current || (!linked && !!ENTRY.learn && !ENTRY.chosen && !!d && (!!localStorage.getItem("ketiklab-langs") || !begun(d.id)));
+        if (d && !sourceReq.current && langNamed && d.lang !== langRef.current) persistSource("trio");
         else if (d && !sourceReq.current) {
           // a first visit from that page is a visit to learn that list's language — and so is the
           // return visit of a learner who closed the dialog on it: the English list came back with
