@@ -3443,6 +3443,12 @@ export default function Home() {
     autoSpokenWord.current = null;
     setSpeakingWord(null);
     writeLangs(uiLang, nextLanguage, defByLearn);
+    // no meaning language for it, chosen or defaulted (中文 under a 中文 interface): the dialog asks now, as it
+    // does on a load and when a ?lib= link names such a language. The pick left it to the card's own
+    // 选择释义语言, and the whole dialog then met the learner on the next visit, over the card they had come
+    // back to, and on every visit after that until it was answered. The card rests meanwhile: the select is
+    // exempt from the blur pause (leftForControl), so a running clock would count on under the dialog
+    if (!defByLearn[nextLanguage] && !defaultDef(uiLang, nextLanguage, browserTag())) { setRunning(false); setShowLangSetup(true); return; }
     // the box's onFocus starts the clock, so an unconditional focus here turned a pick on an idle
     // card into a session (focus mode, 暂停, the timer running) nobody had begun: only a running
     // card gets its box back (the header select is a leftForControl, so the clock kept going)
