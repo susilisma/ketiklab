@@ -25,21 +25,9 @@ const swVersion = () => ({
   },
 });
 
-// supabase-js builds a realtime and a storage client in createClient (and a functions client on demand);
-// the app uses auth and PostgREST alone, so those three libraries are bundled as the stubs in
-// src/supabase-unused.ts. Types still come from the real packages.
-const unusedSupabase = resolve("src/supabase-unused.ts");
-
 export default defineConfig({
   base: "./",
   plugins: [react(), tailwindcss(), swVersion()],
-  resolve: {
-    alias: {
-      "@supabase/realtime-js": unusedSupabase,
-      "@supabase/storage-js": unusedSupabase,
-      "@supabase/functions-js": unusedSupabase,
-    },
-  },
   build: {
     outDir: "dist",
     emptyOutDir: true,

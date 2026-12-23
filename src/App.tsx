@@ -1232,9 +1232,8 @@ export default function Home() {
   useEffect(() => {
     let alive = true;
     mounted.current = true;
-    // the two files are fetched side by side but reported separately: the practice card only
-    // needs words.json, and readings.json (31 kB) used to hold the loading screen open with it
-    // — and take the whole app down with it when it alone failed
+    // the practice card only needs words.json: readings.json has its own effect (askReadings) and its
+    // own error, or it alone, failing, took the whole app down
     fetch(DATA + "words.json").then(r => r.json()).then((w: Word[]) => {
       if (!alive) return;
       // an error object or an empty list where the content should be: reported like a failed
@@ -1242,16 +1241,6 @@ export default function Home() {
       if (!Array.isArray(w) || !w.length) { setDataError(true); return; }
       setWords(currentRows(w, x => x.en, en => EN_RENAME.get(en), (x, en) => ({ ...x, en })));
     }).catch(() => { if (alive) setDataError(true); });
-    fetch(DATA + "readings.json").then(r => r.json()).then((r: ReadingPiece[]) => {
-      if (!alive) return;
-      if (!Array.isArray(r) || !r.length) { setReadingsError(true); return; }
-      // open on a reading in the language being learned: r[0] is the English Sonnet 18, which every
-      // learner of Chinese or Indonesian got from the sidebar and from /zh/readings and /id/readings.
-      // langRef, not lang: this effect runs once, before the saved learning language is restored.
-      // The piece and the line the learner was on come first (ketiklab-reading, this device only):
-      // a reload used to put 鹿柴 2/4 back to the first piece of the language at its first line
-      openReadings(r);
-    }).catch(() => { if (alive) setReadingsError(true); });
     loadManifest();
     { const sp = initSoundPref(); setSoundProfileState(sp.profile); }
     // whole numbers only: a 3.5 from a hand-edited backup drew three dots and asked for four passes
@@ -1331,6 +1320,29 @@ export default function Home() {
     // the default piece too: it was marked current inside a folded group on the first open
     else if (r.length) { const first = r.find(pc => pc.lang === langRef.current) ?? r[0]; readingDefaulted.current = true; setReadingId(first.id); setOpenReadingGroup(`lang:${first.lang}`); }
   };
+  // readings.json (207 kB) is for the Reading view alone: fetched side by side with the words it took a
+  // share of a slow line while the first card waited for them. It is asked for when that view opens, or
+  // else two seconds after the words are in, so that the view opens at once; the retry button asks the same way
+  const askReadings = () => {
+    setReadingsError(false);
+    fetch(DATA + "readings.json").then(r => r.json()).then((r: ReadingPiece[]) => {
+      if (!mounted.current) return;
+      if (!Array.isArray(r) || !r.length) { setReadingsError(true); return; }
+      // open on a reading in the language being learned: r[0] is the English Sonnet 18, which every
+      // learner of Chinese or Indonesian got from the sidebar and from /zh/readings and /id/readings.
+      // The piece and the line the learner was on come first (ketiklab-reading, this device only):
+      // a reload used to put 鹿柴 2/4 back to the first piece of the language at its first line
+      openReadings(r);
+    }).catch(() => { if (mounted.current) setReadingsError(true); });
+  };
+  const readingsAsked = useRef(false);
+  useEffect(() => {
+    if (readingsAsked.current || (view !== "articles" && !words.length)) return;
+    const ask = () => { readingsAsked.current = true; askReadings(); };
+    if (view === "articles") { ask(); return; }
+    const later = setTimeout(ask, 2000);
+    return () => clearTimeout(later);
+  }, [view, words.length]);
   // a reading not yet begun follows the learning language, as it does on load — on every path
   // that changes it, not only the dialog's save: the readings arrive before the manifest, so a
   // first visit from the landing page's ?ui=zh&lib=en-core link had defaulted to 登鹳雀楼 by the
@@ -4217,7 +4229,7 @@ export default function Home() {
       {view === "articles" && !readings.length && <section className="reading-panel"><div className="empty" role="status"><b aria-hidden="true">{readingsError ? "⚠" : "⏳"}</b><h2>{readingsError
         ? TX("阅读篇目加载失败", "Bacaan gagal dimuat", "Readings failed to load", uiLang)
         : TX("正在加载阅读篇目…", "Memuat bacaan…", "Loading readings…", uiLang)}</h2>
-        {readingsError && <p><button className="primary" onClick={() => { setReadingsError(false); fetch(DATA + "readings.json").then(r => r.json()).then((r: ReadingPiece[]) => { if (Array.isArray(r) && r.length) openReadings(r); else setReadingsError(true); }).catch(() => setReadingsError(true)); }}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></p>}
+        {readingsError && <p><button className="primary" onClick={askReadings}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></p>}
       </div></section>}
       {view === "articles" && readings.length > 0 && <section className="reading-panel">
         <div className="reading-heading">

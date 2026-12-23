@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { Session } from "@supabase/supabase-js";
+import type { Session } from "./backend";
 import { supabase, currentSession, loadProfile, type Profile } from "./cloud";
 import payJson from "./data/pay.json";
 import "./Membership.css";
