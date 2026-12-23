@@ -3034,7 +3034,11 @@
    "trans": [
     "暴风雨"
    ],
-   "def": "very bad weather with strong wind and rain, thunder or snow"
+   "def": "very bad weather with strong wind and rain, thunder or snow",
+   "idtrans": [
+    "badai",
+    "angin ribut"
+   ]
   },
   "committed": {
    "trans": [
@@ -6343,7 +6347,7 @@
   "apartment": {
    "idtrans": [
     "apartemen",
-    "flat"
+    "rumah susun"
    ]
   },
   "finance": {
@@ -11927,8 +11931,7 @@
   },
   "chapter": {
    "idtrans": [
-    "bab",
-    "pasal"
+    "bab"
    ]
   },
   "fake": {
@@ -12044,8 +12047,7 @@
   },
   "bird": {
    "idtrans": [
-    "burung",
-    "unggas"
+    "burung"
    ],
    "trans": [
     "鸟",
@@ -15060,9 +15062,8 @@
   },
   "mode": {
    "idtrans": [
-    "modus",
-    "cara",
-    "mode"
+    "mode",
+    "cara"
    ]
   },
   "stream": {
@@ -17682,7 +17683,12 @@
     "牢固",
     "可靠"
    ],
-   "def": "safe; protected from danger or harm"
+   "def": "safe; protected from danger or harm",
+   "idtrans": [
+    "aman",
+    "terjamin",
+    "kokoh"
+   ]
   },
   "bob": {
    "idtrans": [
@@ -18168,6 +18174,11 @@
    "trans": [
     "时代",
     "年代"
+   ],
+   "idtrans": [
+    "era",
+    "zaman",
+    "masa"
    ]
   },
   "shirt": {
@@ -18658,6 +18669,60 @@
     "侵扰"
    ],
    "def": "to keep annoying or attacking someone; harass"
+  },
+  "appeal": {
+   "idtrans": [
+    "daya tarik",
+    "pesona"
+   ]
+  },
+  "mistake": {
+   "idtrans": [
+    "kesalahan",
+    "kekeliruan",
+    "kekhilafan"
+   ]
+  },
+  "milk": {
+   "idtrans": [
+    "susu"
+   ]
+  },
+  "payment": {
+   "idtrans": [
+    "pembayaran",
+    "bayaran"
+   ]
+  },
+  "strike": {
+   "idtrans": [
+    "mogok kerja",
+    "pemogokan"
+   ]
+  },
+  "taxes": {
+   "idtrans": [
+    "pajak"
+   ]
+  },
+  "conflict": {
+   "idtrans": [
+    "konflik",
+    "pertikaian",
+    "perselisihan"
+   ]
+  },
+  "scientific": {
+   "idtrans": [
+    "ilmiah"
+   ]
+  },
+  "actor": {
+   "idtrans": [
+    "aktor",
+    "pemeran",
+    "pemain"
+   ]
   }
  },
  "en-plus": {
