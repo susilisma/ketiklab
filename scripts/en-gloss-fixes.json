@@ -545,6 +545,7 @@
   },
   "delivery": {
    "trans": [
+    "送货",
     "交付",
     "分娩"
    ],
@@ -12331,6 +12332,11 @@
     "penting",
     "pokok",
     "esensial"
+   ],
+   "trans": [
+    "必不可少",
+    "必要的",
+    "基本的"
    ]
   },
   "largely": {
@@ -12364,6 +12370,10 @@
     "tidak mampu",
     "tidak bisa",
     "tidak dapat"
+   ],
+   "trans": [
+    "不能",
+    "无法"
    ]
   },
   "upset": {
@@ -12385,6 +12395,10 @@
     "pendidikan",
     "edukatif",
     "bersifat mendidik"
+   ],
+   "trans": [
+    "教育",
+    "有教育意义的"
    ]
   },
   "entertainment": {
@@ -12418,6 +12432,11 @@
     "wilayah",
     "daerah",
     "teritori"
+   ],
+   "trans": [
+    "领土",
+    "领地",
+    "地区"
    ]
   },
   "bell": {
@@ -12425,6 +12444,10 @@
     "bel",
     "lonceng",
     "genta"
+   ],
+   "trans": [
+    "铃",
+    "钟"
    ]
   },
   "bond": {
@@ -12432,6 +12455,11 @@
     "ikatan",
     "obligasi",
     "hubungan"
+   ],
+   "trans": [
+    "纽带",
+    "联系",
+    "债券"
    ]
   },
   "careful": {
@@ -15228,7 +15256,12 @@
     "perdagangan",
     "urusan"
    ],
-   "def": "handling or taking action about something; also doing business"
+   "def": "handling or taking action about something; also doing business",
+   "trans": [
+    "处理",
+    "交易",
+    "打交道"
+   ]
   },
   "info": {
    "idtrans": [
@@ -15246,9 +15279,8 @@
    ],
    "def": "something offered, such as a product, service or gift",
    "trans": [
-    "供品",
-    "祭品",
-    "奉献"
+    "提供的产品",
+    "供品"
    ]
   },
   "affect": {
@@ -19155,6 +19187,12 @@
     "情感",
     "情绪化的",
     "激动的"
+   ]
+  },
+  "academic": {
+   "trans": [
+    "学术",
+    "学业的"
    ]
   }
  },
