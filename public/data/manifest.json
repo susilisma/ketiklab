@@ -2,18 +2,18 @@
  {
   "id": "indonesian",
   "name": "印尼语高频词汇",
-  "description": "印尼语常用词 · 按词频排序",
+  "description": "印尼语常用词",
   "name_id": "Kosakata Indonesia frekuensi tinggi",
   "name_en": "High-frequency Indonesian",
-  "description_id": "Kata umum bahasa Indonesia · urut frekuensi",
-  "description_en": "Common Indonesian words · ordered by frequency",
+  "description_id": "Kata umum bahasa Indonesia",
+  "description_en": "Common Indonesian words",
   "lang": "id",
-  "length": 2621,
+  "length": 3756,
   "file": "indonesian.json",
   "coverage": {
-   "zh": 2621,
+   "zh": 3756,
    "id": 0,
-   "en": 2621,
+   "en": 3756,
    "def": 0
   }
  },

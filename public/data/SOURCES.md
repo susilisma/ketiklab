@@ -199,6 +199,15 @@ kayanya and makannya. Six headwords that were only half of an expression became 
 `src/id-renames.json`: gara → gara-gara, cita → cita-cita, alun → alun-alun, bertanggung → bertanggung jawab,
 siapapun → siapa pun, tuanya → orang tua.
 
+`indonesian.json` 2026-12-24 另加 1135 个常用词（di、ke、ya、komputer、mengirim 等）：按 wordfreq 的印尼语词频列出本库没有的词，每个由两人各自独立判断该不该收并写出中文、英文释义，
+第三人裁定，1337 个里留下这些；人名、地名、品牌、缩写和英语词不收，非标准拼写换成标准形式（dibawah → di bawah）。随后两位读者通读全部新卡，另两人只看释义猜词，
+再由一人处理他们指出的地方。新词接在表尾，学习者原来的位置不变。释义自行编写。
+1,135 more everyday words were added on 2026-12-24 (di, ke, ya, komputer, mengirim …): the commonest words of wordfreq's Indonesian
+ranking the list did not have, each judged and glossed in Chinese and English by two people independently and settled by a third, who
+kept these of 1,337. Names, places, brands, abbreviations and English words were left out, and a non-standard spelling gave way to
+the standard one (dibawah → di bawah). Two readers then read every new card, two more people guessed the words from the meanings alone,
+and another settled what they flagged. The new words stand at the end of the list, so no learner's place moves. The glosses are our own.
+
 `zh-pinyin.json` 的拼音由 [pypinyin](https://github.com/mozillazg/python-pinyin)（MIT）生成，
 难度分级由 wordfreq（Apache-2.0）的中文词频得出。
 
