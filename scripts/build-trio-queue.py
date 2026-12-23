@@ -134,13 +134,38 @@ def toned(zh):
 
 # PUEBI-style, without a morphological analyser: V·CV (bu·ku), VC·CV (kan·tor), VC·CCV
 # (in·stru·men); ng, ny, kh, sy are one consonant (sa·ngat, ting·gal, a·khir); the
-# diphthongs ai/au/ei/oi stay together only at the end of a word (pan·dai, pu·lau) and
-# every other vowel pair is two syllables (bu·ah, ma·in, di·a). Prefixes come out
+# diphthongs ai/au/ei/oi stay together at the end of a word (pan·dai, pu·lau), at the end of
+# the stem before a suffix (pa·kai·an, ke·pu·lau·an, me·nga·cau·kan) and in the roots listed in
+# ROOT_DIPHTHONGS (sau·da·ra, ba·gai·ma·na); every other vowel pair is two syllables (bu·ah,
+# ma·in, di·a, and per·ba·i·kan, whose stem is baik). Prefixes come out
 # phonologically (me·ngam·bil), which is what a reading hint needs. The old rule split
 # only at V-C-V, so "mencapai" came out as menca·pai and "kantor" not at all.
 VOWELS = set("aeiou")
 DIGRAPHS = ("ng", "ny", "kh", "sy")
 FINAL_DIPHTHONGS = ("ai", "au", "ei", "oi")
+# a stem that ends in ai or au, with the suffixes it takes (pe·ni·lai·an, me·lam·bai·kan) ...
+STEM_DIPHTHONG = re.compile(r"(?:ai|au)(?=(?:kan|an|i|nya|pun|lah|kah)$)")
+# ... but kebaikan, perbaikan, kenaikan and kelaikan are baik, naik, laik + an,
+K_STEM = re.compile(r"^(?:ke|per|pe)(?:b|n|l)aikan$")
+# and the -i of memercayai or menyukai is a suffix after a stem in -a, a syllable of its own (the
+# stems are written as they stand after me-, which swallows a first p, t, k or s)
+I_SUFFIX = re.compile(r"(?:ercaya|suka|nyuka|luka|cinta|jumpa|[kg]uasa|punya|warna|[tn]anda|nama|biaya)i$")
+# roots KBBI prints with the diphthong whole (sau·da·ra, ba·gai·ma·na, ma·lai·kat, au·dit ...)
+ROOT_DIPHTHONGS = {"audi": "au", "auto": "au", "saudara": "au", "daulat": "au", "kausa": "au", "klausa": "au",
+                   "klausul": "au", "fauna": "au", "trauma": "au", "bagaimana": "ai", "malaikat": "ai",
+                   "gairah": "ai", "kontainer": "ai", "neuro": "eu", "leukemia": "eu", "pneumo": "eu"}
+
+# English words Indonesian took over unread: the rule made four syllables of headphone
+ENGLISH = {"headphone": "head·phone", "grounded": "ground·ed", "theory": "the·o·ry", "regulatory": "reg·u·la·to·ry", "vape": ""}
+
+def _diphthongs(w):
+    """Index of the first letter of every diphthong inside the word (the one that ends it is FINAL_DIPHTHONGS')."""
+    at = {m.start() for m in STEM_DIPHTHONG.finditer(w)} if not K_STEM.search(w) else set()
+    for root, pair in ROOT_DIPHTHONGS.items():
+        i = w.find(root)
+        if i >= 0:
+            at.add(i + root.index(pair))
+    return at
 # consonant clusters that can open a syllable (KBBI: in·stru·men, ab·strak, per·sne·ling,
 # rit·sle·ting, des·krip·tif, an·jlok; ph for the foreign del·phi); sf, sm, tg, db, skl, spl cannot
 ONSETS = {"pr", "br", "tr", "dr", "kr", "gr", "fr", "pl", "bl", "kl", "gl", "fl",
@@ -150,8 +175,13 @@ def _syllabify(word):
     w = word.lower()
     if not w.isalpha():
         return ""
-    units, i = [], 0
+    if w in ENGLISH:
+        return ENGLISH[w]
+    units, i, whole = [], 0, _diphthongs(w)
+    together = set()                 # units whose vowel runs on into the next one
     while i < len(w):
+        if i in whole:
+            together.add(len(units))
         if w[i] not in VOWELS and w[i:i + 2] in DIGRAPHS:
             units.append(w[i:i + 2]); i += 2
         else:
@@ -167,7 +197,7 @@ def _syllabify(word):
             break
         cons = j - k - 1
         if cons == 0:
-            if not (j == n - 1 and u + units[j] in FINAL_DIPHTHONGS):
+            if k not in together and not (j == n - 1 and u + units[j] in FINAL_DIPHTHONGS and not I_SUFFIX.search(w)):
                 cuts.add(k + 1)
         elif cons == 1:
             cuts.add(k + 1)
