@@ -2796,7 +2796,7 @@
    "priority": "P2",
    "status": "deferred",
    "commit": "",
-   "reason": "12-16 进度：en-core 全库已读完（12-15 0–1299 改 845 处；12-16 1300–2588 改 540 处）。剩 en-plus 全库。12-14 主人授权自定规则照旧；12-23 每小时 19 时：en-core 1201–1300 的 idtrans 双读完，改 2 处（useful、accident，d3a69bd），下一步是同段的 trans、def；12-23 每小时 21 时：en-core 1201–1300 的 trans 双读完，改 11 处（0c81c0a），下一步是同段 def；12-24 每小时 01 时：en-core 1301–1600 的 idtrans 双读完，改 21 处（a1d3cca、9838e30；jersey、deserve 三人三值未改），下一步是 1301–1600 的 trans，再 def",
+   "reason": "12-24 更正：en-plus 全库 12-16 已读完，旧说明「剩 en-plus 全库」过期。12-16 进度：en-core 全库已读完（12-15 0–1299 改 845 处；12-16 1300–2588 改 540 处）。12-14 主人授权自定规则照旧；12-23 每小时 19 时：en-core 1201–1300 的 idtrans 双读完，改 2 处（useful、accident，d3a69bd），下一步是同段的 trans、def；12-23 每小时 21 时：en-core 1201–1300 的 trans 双读完，改 11 处（0c81c0a），下一步是同段 def；12-24 每小时 01 时：en-core 1301–1600 的 idtrans 双读完，改 21 处（a1d3cca、9838e30；jersey、deserve 三人三值未改），下一步是 1301–1600 的 trans，再 def",
    "date": "2026-12-16"
   },
   {
@@ -3550,10 +3550,10 @@
    "fingerprint": "american-english-label-on-british-rows",
    "title": "0507488 统一为 American English 后：en-plus/upper/academic 无 usphone 的行恰是英式拼写（organised、programmes、offence、jewellery…）也标 American English；设置页发音详情仍「English · 0.8×」；阅读筛选按钮仍 Indonesia",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "18bb1cc",
+   "reason": "12-24 主人会话：88 个英式词头撤下 75、改名 13，进度随 src/en-dict-renames.json 迁移；全站英文释义与中文库英文行不再有英式拼写（scripts/check-us-spelling.py 每次推送检查 1,605 个词形）",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "en-dicts-rare-sense-likely-rows",
@@ -4223,12 +4223,12 @@
   },
   {
    "fingerprint": "usphone-empty-string-rows",
-   "title": "50 行 usphone 为 \"\"（英式拼写不在 CMUdict）",
+   "title": "usphone 为空的英文行（en-plus 1、en-upper 1、en-academic 17、en-business 3、en-toefl 121）与没有音标的主题词 1,180 行",
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
-   "date": "2026-12-14"
+   "reason": "12-24 主人会话：英式拼写那批已随 18bb1cc 消失；其余连同全部音标的记法（重音符放在元音前、ʌ 印成 ə）正在主人会话里整体重做，维护任务不要动 usphone / phonetic",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "en-toefl-pos-label-spacing",
@@ -11392,10 +11392,10 @@
    "fingerprint": "idsyllables-au-split",
    "title": "印尼语音节切分把 au 拆开（walaupun → wa·la·u·pun，KBBI 为 wa·lau·pun）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-15 观察：全部 idSyllables 与 12-06 现行规则一致；改规则会改全库，需先核对 12-06 定规则的理由",
-   "date": "2026-12-15"
+   "status": "fixed",
+   "commit": "f5a7422",
+   "reason": "12-24 主人会话：61 行的读音把双元音拆开（wa·la·u·pun），按音节规则重算；切分规则只改 au/ai/oi 在同一语素内的情形",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "daily-words-double-read-paused-12-15",
@@ -11982,6 +11982,24 @@
    "commit": "35e6e9d, 4ea1b2d",
    "reason": "两读者独立通读 + 第三读者裁定，每处至少两位读者同值；值钉入 zh-gloss-fixes.json / en-gloss-fixes.json",
    "date": "2026-12-23"
+  },
+  {
+   "fingerprint": "chapter-place-is-an-index",
+   "title": "章节位置按序号存：词库撤下行后，学到一半的人回来会跳过最多 25 个词一次（App.tsx ketiklab-chapter）",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-24 主人会话复查美式英语发布时发现；跳过的词仍在词库里、下一轮会再出现。要改得把位置改存词头，另做",
+   "date": "2026-12-24"
+  },
+  {
+   "fingerprint": "tab-of-yesterdays-build-retires-renamed-row",
+   "title": "发布时还开着昨天版本的标签页，在两种窄情形下会把改名词的到期行清掉（旧代码改不了）",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-24 主人会话：旧页面写回的旧键，新版下一次答题前会迁走（resolveReviewRefs）；剩下的窄情形只在改名发布当天可能出现，接受",
+   "date": "2026-12-24"
   }
  ]
 }
