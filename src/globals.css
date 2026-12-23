@@ -555,6 +555,9 @@ select.meaning-pick{border:1.5px solid color-mix(in srgb,var(--purple) 45%,var(-
 @media(min-width:641px) and (max-width:1279px) and (max-height:800px){.nav{height:50px}}
 /* landscape phones: the stats row is un-pinned and the page may scroll vertically */
 @media(max-height:560px){.metrics{margin-top:12px}}
+/* a phone held sideways: the browser centres the pinyin box it focuses, and at 360 px of height the word and its meaning
+   went behind the header. The box brings the lines above it along, and nothing stops under the sticky header */
+@media(max-height:560px){html{scroll-padding-top:56px}.zh-typebox{scroll-margin-top:240px}}
 /* views */
 .panel{width:100%;max-width:var(--panel-w);margin:0 auto;padding:clamp(18px,3.5vh,34px) var(--page-x) 40px}
 .reading-panel{width:100%;max-width:var(--reading-w);margin:0 auto;padding:clamp(18px,3vh,30px) var(--page-x) 40px}
