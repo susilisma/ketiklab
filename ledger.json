@@ -4225,9 +4225,9 @@
    "fingerprint": "usphone-empty-string-rows",
    "title": "usphone 为空的英文行（en-plus 1、en-upper 1、en-academic 17、en-business 3、en-toefl 121）与没有音标的主题词 1,180 行",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-24 主人会话：英式拼写那批已随 18bb1cc 消失；其余连同全部音标的记法（重音符放在元音前、ʌ 印成 ə）正在主人会话里整体重做，维护任务不要动 usphone / phonetic",
+   "status": "fixed",
+   "commit": "d13184c",
+   "reason": "全部英文行都有音标，check-ipa.py 每次推送检查",
    "date": "2026-12-24"
   },
   {
@@ -4488,8 +4488,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "reason": "12-24 复核：每次发布带改名时会重取三个中文词库（压缩后约 220 KB）；不影响进度",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "first-link-chapter-precedence",
@@ -4621,10 +4621,10 @@
    "fingerprint": "header-lang-change-skips-meaning-dialog",
    "title": "顶栏切换到没有释义默认值的学习语言时不开对话框（卡内选择器兜底），但下次刷新 restore effect 打开完整语言设置对话框，每次刷新都开直到选定（App.tsx changeLanguage/restore effect）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "bf739a0",
+   "reason": "选语言时就问释义语言",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "start-then-click-away-enter-skips",
@@ -5001,8 +5001,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "reason": "12-24 复核：只在首次打开的一瞬间出现，数字随即改正，不值得改",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "single-dict-fail-generic-banner",
@@ -5314,10 +5314,10 @@
    "fingerprint": "readings-cta-first-visit-language",
    "title": "/id/readings/ 与 /en/readings/ 的 打开练习（/?ui=id&view=articles，无 learn=）首访打开中文诗 登鹳雀楼，关对话框仍留在上面",
    "priority": "P3",
-   "status": "deferred",
+   "status": "refuted",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "reason": "12-24 复核：设计如此，改成带语言的链接反而更差",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "dict-idtrans-malay-only-remaining-d2",
@@ -6053,10 +6053,10 @@
    "fingerprint": "learn-link-with-unsaved-foreign-list",
    "title": "无 ketiklab-langs 时 ?lib= 关掉对话框留下 ketiklab-source=zh-core，再用 /?learn=en 链接进入：select en、对话框 English，卡片却是中文列表（没有 / Core Chinese）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "afc18c6",
+   "reason": "没练过的旧词库让位给链接语言，练过的保留",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "strict-flash-lockout-drops-fast-keys",
@@ -7386,10 +7386,10 @@
    "fingerprint": "dup-typed-text-after-parenthetical",
    "title": "practisedOnce 按原始字段去重而卡片打去括号文本：en 已有 full / full (after eating) 等 3 对同打",
    "priority": "P3",
-   "status": "deferred",
+   "status": "refuted",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "reason": "12-24 复核：两张卡是不同义项，卡上有说明；收藏共用一颗星的问题另立一条",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "review-dedupe-merges-dict-and-topic-same-spelling",
@@ -7521,10 +7521,10 @@
    "fingerprint": "late-dictionary-one-frame-stale-index",
    "title": "保存的词典文件晚于 words.json 到达时，列表先以主题列表的下标画一帧（07/20）再由 [sourceKey] 效应改为 04/20（App.tsx:1062）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "a57298d",
+   "reason": "慢机 8 次加载 8 次闪错词 → 0 次",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "seo-language-switcher-links-no-lang",
@@ -7568,8 +7568,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "reason": "12-24 复核：只是把刚关掉的问题晚一次访问再问，卡上本身就在问",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "gloss-candidates-2026-11-05",
@@ -8845,10 +8845,10 @@
    "fingerprint": "zh-choose-six-glyph-review-below-568-fold",
    "title": "选汉字 复习模式 320×568：六字选项第 3–4 项越过 568 折叠线（7b2cb5b 后 zh/en 565–567 入线内，id 横幅多一行仍 575：下 7 px，原 591/601）",
    "priority": "P3",
-   "status": "deferred",
+   "status": "fixed",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。；12-22 复测：复习进行中（底栏隐藏）第 3–4 项 485–545 / id 495–555，均在 568 线内；仅暂停时底栏回到 504，选项 459–519（id 469–529）有 15–25 px 被底栏遮住，可滚动",
-   "date": "2026-12-14"
+   "reason": "12-24 复测已不再出现，此前的版式改动已修好",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "zh-choose-distractor-above-rung-level",
@@ -8872,10 +8872,10 @@
    "fingerprint": "grid-foreign-dict-select-stays",
    "title": "已保存的英语学习者在词库格点 中文核心词：卡片练中文（没有 / Core Chinese、ketiklab-source=zh-core），页眉 select 与 设置 学习语言 仍显示 English（selectDict App.tsx:2543-2564 不动 lang）；刷新后仍然",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "5586a05",
+   "reason": "两个语言下拉都显示所开词库的语言，可以选回来",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "gloss-2026-11-22-agree",
@@ -9466,10 +9466,10 @@
    "fingerprint": "finish-card-tomorrow-count-restarts-after-mid-chapter-reload",
    "title": "打拼音 章中刷新后完成卡 明天 计数只数刷新后写的行（15 对 20），done / wrong / el 随 ketiklab-position 恢复而 tm 不随（App.tsx:1172 有意：只报本次运行写的行；仅少报）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "7a7e0b0",
+   "reason": "重载后接着算；页面开着跨过 04:00、最后几词全错或跳过时仍会预告明天，未处理",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "restore-records-accepts-empty-word-keys",
@@ -9486,8 +9486,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "reason": "12-24 复核：要先有一版在跑、再发布、再点到还没载入的部分才会遇到，重载即好；修法会让缓存变大",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "gloss-keep-flags-2026-11-28",
@@ -9682,10 +9682,10 @@
    "fingerprint": "legacy-paishou-favourite-loses-pinyin-line-after-unpin",
    "title": "6f5d565 后 拍手 不再是首义且为 zh-upper 词头不钉：从未升级过的旧设备上 {key:拍手,lang:zh} 收藏留旧键，卡片仍可练（拍手 / applaud）但发音行为空（基线迁到 trio:applaud 显示 pāi shǒu）；反向 鼓掌 星从 trio:applause 掌声 变为正确的 trio:applaud 鼓掌",
    "priority": "P3",
-   "status": "deferred",
+   "status": "refuted",
    "commit": "",
-   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
-   "date": "2026-12-14"
+   "reason": "12-24 重现不出",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "learn-click-away-leaves-focus-mode-veiled",
@@ -9745,10 +9745,10 @@
    "fingerprint": "header-language-select-enters-focus-mode-and-starts-clock",
    "title": "页眉学习语言 select 一改（未打字）即进专注模式：changeLanguage 30 ms 后 refocus 输入框，onFocus setRunning(true)，侧栏 / 底栏消失、页眉 暂停、时钟开走；375 触屏同（底栏只能靠 暂停 找回）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-19 复核仍复现；本轮未修（上限与优先级）。12-14 主人授权自定",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "152557e",
+   "reason": "原症状早前已修；补上选中文后 SPACE 与 1–4 没反应",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "gloss-keep-star-2026-12-01",
@@ -9918,8 +9918,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "reason": "12-24 复核：只在计时头一秒内可能出现的一个词，记录不受影响",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "print-dark-accent-literals-not-reset",
@@ -10143,8 +10143,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "reason": "12-24 复核：横屏手机高度不够，内容可以滚动；挡住词的那一处已由 7a3d3af 修好",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "gloss-keep-star-2026-12-05",
@@ -10294,10 +10294,10 @@
    "fingerprint": "word-scale-has-no-floor",
    "title": "wordScale = fitLetters / longestToken（App.tsx:1836-1838，globals.css:430 手机生效）无下限：375 宽单个无连字符 >40 字母 token 或 >22 字 zh 首义会缩到 12 px 以下（合成 45 字母 10.79 px、23 字 10.24 px）；现有数据最长 token 25 字母（19.4 px）、zh 首义 9 字（29.6 px），线上不会触及",
    "priority": "P3",
-   "status": "deferred",
+   "status": "fixed",
    "commit": "",
-   "reason": "12-19 复核仍复现；本轮未修（上限与优先级）。12-14 主人授权自定",
-   "date": "2026-12-14"
+   "reason": "12-24 复测已不再出现",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "session-dies-between-visits-no-sentence",
@@ -10476,8 +10476,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
-   "date": "2026-12-14"
+   "reason": "12-24 复核：只在打开「附加释义」时可见，不挡操作；托福与核心英语的长定义正由主人会话改短",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "toefl-idtrans-stale-after-pool-fixes-a321963",
@@ -10584,8 +10584,8 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。；12-22 复测：未开始时 455–506 与底栏 504 重叠 2 px；复习暂停时 512–563（id 522–573）全在底栏下，可滚动露出；运行中 445–497 无遮挡",
-   "date": "2026-12-14"
+   "reason": "12-24 复核：只在 320 宽且未开始时，聚焦后浏览器会滚到输入框",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "gloss-split-keep-2026-12-10",
@@ -11999,6 +11999,33 @@
    "status": "deferred",
    "commit": "",
    "reason": "12-24 主人会话：旧页面写回的旧键，新版下一次答题前会迁走（resolveReviewRefs）；剩下的窄情形只在改名发布当天可能出现，接受",
+   "date": "2026-12-24"
+  },
+  {
+   "fingerprint": "star-shared-by-same-typed-text",
+   "title": "同形异义的两张主题词卡（full 满 / full (after eating) 饱）共用一颗星：在一张上取消，另一张也没了",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "12-24 导航复核时发现；收藏按打出的字母认词（App.tsx 的 favKey 一带），按键认词即可，要顾及旧收藏",
+   "date": "2026-12-24"
+  },
+  {
+   "fingerprint": "zh-ladder-pinyin-rung-landscape-hides-word",
+   "title": "手机横屏时「打拼音」这一步把词和释义挡在页头后面",
+   "priority": "P2",
+   "status": "fixed",
+   "commit": "7a3d3af",
+   "reason": "12-24 主人会话",
+   "date": "2026-12-24"
+  },
+  {
+   "fingerprint": "zh-review-icon-half-size",
+   "title": "中文界面侧栏「间隔复习」图标约为旁边一半大",
+   "priority": "P3",
+   "status": "fixed",
+   "commit": "637c862",
+   "reason": "12-24 主人会话",
    "date": "2026-12-24"
   }
  ]
