@@ -188,6 +188,11 @@ export function dropPinyinCarry() { pinyinCarry.current = ""; kept.key = ""; spa
 // box, so neither needs the pause; Safari never moves focus to a button and never blurs here at all
 export const FOCUS_CONTROLS = "header, .zh-ladder, .review-banner";
 export const leftForControl = (e: { relatedTarget: EventTarget | null }) => e.relatedTarget instanceof Element && !!e.relatedTarget.closest(FOCUS_CONTROLS);
+// the header's language select keeps the focus a pick left on it, and a printable key there is meant for the
+// card, as on the page body (langPick in the App's onAnyKey, which puts the focus in the card's box). 认读 and
+// 选汉字 have no box: after a pick of 中文 the SPACE and the 1–4 their status line asks for did nothing until
+// the learner clicked the card. Arrows still pick a language
+const onLangSelect = (el: Element | null) => !!el && el.tagName === "SELECT" && !!el.closest("label.language");
 export function keptPinyinLetters(): string { return kept.key.startsWith("pinyin\u0000") ? kept.typed : ""; }
 const foldPinyin = (s: string) => s.normalize("NFD").toLowerCase().split(UMLAUT_U).join("v").replace(/[^a-z]/g, "");
 
@@ -354,7 +359,8 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
       const t = e.target instanceof HTMLElement ? e.target : null;
       // fields, dialogs and a control the learner tabbed to keep their own keys;
       // a button that was merely clicked still lets SPACE advance
-      if (t && t.closest("[role=dialog], input, textarea, select, [contenteditable=true]")) return;
+      // ...except SPACE on the header's language select (onLangSelect)
+      if (t && t.closest("[role=dialog], input, textarea, select, [contenteditable=true]") && !(e.key === " " && onLangSelect(t))) return;
       if (t && t !== document.body && !t.classList.contains("zh-go") && t.closest("button, a, [role=button]") && !byPointer.current) return;
       e.preventDefault();
       // a paused card is continued, not passed (按空格继续)
@@ -440,7 +446,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
       if (e.key === " " && (e.ctrlKey || e.metaKey) && !e.repeat) { e.preventDefault(); onSpeak(); return; }
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.key < "1" || e.key > "4") return;
       const el = document.activeElement as HTMLElement | null;
-      if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable || el.closest("[role=dialog]"))) return;
+      if (el && !onLangSelect(el) && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable || el.closest("[role=dialog]"))) return;
       const o = options[Number(e.key) - 1];
       if (!o) return;
       e.preventDefault();
