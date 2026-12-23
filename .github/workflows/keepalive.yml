@@ -1,24 +1,30 @@
 name: Backend keepalive
 
 # Sign-in and sync run on a free Supabase project. Supabase pauses a free project that shows too
-# little "user database activity" over seven days, and a paused project's host stops resolving,
-# exactly as a deleted one's does. The first project (spnvuseebxnacjfmfupm) was paused on
+# little "user database activity" over a week, and from outside a paused project looks like a
+# deleted one: its host stops resolving. The first project (spnvuseebxnacjfmfupm) was paused on
 # 2026-08-30 and frozen on 2026-11-28, and sign-in was down that whole time without anyone being
 # told. The second (vmfgemksmbcmwipvvyxh) was paused on 2026-12-21, seven days after it was
-# created, although this workflow had called it every day: its two requests were the Auth
-# server's /health, which never reaches Postgres, and a read of profiles that the anonymous key
-# has no grant for, which Postgres refused (42501). Neither counted as activity.
+# created, and resumed on 2026-12-23, although this workflow had reached it two to four times a
+# day: its requests were the Auth server's /health, which never reaches Postgres, and a read of
+# profiles that the anonymous key has no grant for, which Postgres refused (42501). None of them
+# ran a statement that succeeded.
 #
 # So the check now writes. Four times a day it calls public.keepalive() (supabase/schema.sql),
 # which adds one to a one-row counter, the only thing the anonymous key may touch, and answers
-# with the new count. Supabase's docs say "a few user requests to the database each day" is
-# typically enough and promise nothing; a red run here is still the alarm if the project is ever
-# paused or gone again, and Supabase mails a warning about a day before it pauses one.
-# It also runs whenever src/cloud.ts or this file changes, so a new project is checked the moment
+# with the new count: a write that commits. Supabase's docs say "a few user requests to the
+# database each day" is typically enough and promise nothing. The same run still reads profiles
+# and progress, so a missing table or a key that stops working turns it red, and a red run is the
+# alarm if the project is ever paused or gone again. Supabase's docs also say it mails the
+# project's owner a warning before a pause (about a week ahead; copies from November 2026 came a
+# day ahead) and a notice after it, to the address of the Supabase account.
+# It runs whenever src/cloud.ts or this file changes too, so a new project is checked the moment
 # its URL and key go in. The publishable key it reads is the one shipped in the site's bundle.
+# GitHub starts scheduled runs late at busy times, and in a public repository it switches them off
+# after 60 days without a commit; the daily maintenance commits keep that from happening.
 on:
   schedule:
-    - cron: "17 1,7,13,19 * * *"   # 08:17, 14:17, 20:17 and 02:17 WIB; GitHub often starts late
+    - cron: "17 1,7,13,19 * * *"   # 08:17, 14:17, 20:17 and 02:17 WIB, often started late
   push:
     branches: [main]
     paths:
@@ -55,25 +61,30 @@ jobs:
             curl -s -o "$3" -w '%{http_code}' --max-time 30 --retry 2 --retry-all-errors --retry-delay 5 \
               -X "$1" -H "apikey: $key" "${data[@]}" "$url$2"
           }
+          resume="Open the project in the Supabase dashboard with an owner's account: if it shows as paused, Resume project brings it back with its data and settings, until the date the paused page gives (when this project was paused on 2026-12-21 that was 2028-01-26; the first project had 90 days)."
           rc=0; auth=$(call GET /auth/v1/health auth.txt) || rc=$?
           if [ "$rc" = 6 ]; then
-            echo "::error::$host does not resolve, so sign-in and sync are down. A paused Supabase project and a deleted one look the same from outside: open the project in the Supabase dashboard (an owner's account). If it shows as paused, Restore project brings it back with its data and settings; Supabase pauses a free project after a week with too little database activity. If it is gone, create a new project, run supabase/schema.sql in its SQL editor, and put its Project URL and publishable key in src/cloud.ts."
+            echo "::error::$host does not resolve, so sign-in and sync are down. From outside, a paused Supabase project looks the same as a deleted one. $resume Supabase pauses a free project after a week with too little database activity. If the project is gone, create a new one, run supabase/schema.sql in its SQL editor, and put its Project URL and publishable key in src/cloud.ts."
             exit 1
           fi
           rc2=0; ping=$(call POST /rest/v1/rpc/keepalive ping.txt) || rc2=$?
+          rc3=0; prof=$(call GET "/rest/v1/profiles?select=id&limit=1" profiles.txt) || rc3=$?
+          rc4=0; prog=$(call GET "/rest/v1/progress?select=user_id&limit=1" progress.txt) || rc4=$?
           echo "auth/v1/health        curl $rc, HTTP $auth: $(head -c 160 auth.txt 2>/dev/null)"
           echo "rest/v1/rpc/keepalive curl $rc2, HTTP $ping: $(head -c 160 ping.txt 2>/dev/null)"
+          echo "rest/v1/profiles      curl $rc3, HTTP $prof: $(head -c 160 profiles.txt 2>/dev/null)"
+          echo "rest/v1/progress      curl $rc4, HTTP $prog: $(head -c 160 progress.txt 2>/dev/null)"
           fail=0
           if [ "$auth" != 200 ]; then
-            echo "::error::Supabase Auth on $host answered HTTP $auth (curl exit $rc), so sign-in is down. If the dashboard shows the project as paused, restore it there."
+            echo "::error::Supabase Auth on $host answered HTTP $auth (curl exit $rc), so sign-in is down. $resume"
             fail=1
           fi
           case "$ping" in
             200)
-              if grep -Eq '^[0-9]+$' ping.txt; then
+              if [[ $(cat ping.txt 2>/dev/null) =~ ^[0-9]+$ ]]; then
                 echo "The database took the write: ping $(cat ping.txt)."
               else
-                echo "::error::public.keepalive() on $host answered HTTP 200 without a count, so it may not have written anything: $(head -c 160 ping.txt)"
+                echo "::error::public.keepalive() on $host answered HTTP 200 without a count, so it may not have written anything: $(head -c 160 ping.txt 2>/dev/null)"
                 fail=1
               fi ;;
             404)
@@ -87,13 +98,39 @@ jobs:
               fi
               fail=1 ;;
             540)
-              echo "::error::$host answered HTTP 540: the Supabase project is paused, so sign-in and sync are down. Restore project in the Supabase dashboard (an owner's account) brings it back with its data and settings."
+              echo "::error::$host answered HTTP 540: the Supabase project is paused, so sign-in and sync are down. $resume"
               fail=1 ;;
             *)
               echo "::error::The database behind $host answered HTTP $ping (curl exit $rc2)."
               fail=1 ;;
           esac
+          table() {  # table, HTTP status, body file, curl exit: the app's two tables are there and closed to the anonymous key
+            case "$2" in
+              401|403)
+                if grep -q '42501' "$3"; then
+                  echo "public.$1 is there, and the anonymous key is refused as it should be."
+                else
+                  echo "::error::The REST API on $host refused the key in src/cloud.ts reading public.$1 (HTTP $2): the publishable key is wrong or revoked, so sign-in and sync fail too."
+                  return 1
+                fi ;;
+              200)
+                if [ "$(cat "$3" 2>/dev/null)" = "[]" ]; then
+                  echo "public.$1 is there; the anonymous key may read it but sees no row."
+                else
+                  echo "::error::The anonymous key can read rows of public.$1 on $host: row level security or the grants differ from supabase/schema.sql. Run it again in the project's SQL editor and check the table's policies."
+                  return 1
+                fi ;;
+              404)
+                echo "::error::The table public.$1 is missing on $host: run supabase/schema.sql in the project's SQL editor."
+                return 1 ;;
+              *)
+                echo "::error::Reading public.$1 on $host answered HTTP $2 (curl exit $4)."
+                return 1 ;;
+            esac
+          }
+          table profiles "$prof" profiles.txt "$rc3" || fail=1
+          table progress "$prog" progress.txt "$rc4" || fail=1
           if [ "$fail" = 0 ]; then
-            echo "Backend $host is up: auth HTTP $auth, keepalive write $(cat ping.txt)." >> "$GITHUB_STEP_SUMMARY"
+            echo "Backend $host is up: auth HTTP $auth, keepalive write $(cat ping.txt), profiles and progress there." >> "$GITHUB_STEP_SUMMARY"
           fi
           exit $fail

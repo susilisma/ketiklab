@@ -5,20 +5,21 @@
 --   profiles  (id      = the auth user id, name)   loadProfile / saveName
 --   progress  (user_id = the auth user id, data)   loadProgress / saveProgress — data is the
 --             whole-progress JSON blob (the SYNCED_KEYS of localStorage)
--- Row level security keeps each signed-in user to their own row; the anon key alone sees nothing.
+-- Row level security keeps each signed-in user to their own row. The anon key alone sees no
+-- account's data: all it may touch is the public.keepalive counter at the end of this file.
 --
--- The first project (spnvuseebxnacjfmfupm) was paused by the free plan after a week without
--- API traffic on 2026-08-30 and permanently frozen on 2026-11-28, unnoticed until a sign-in
--- failed on 2026-12-11. The second was paused on 2026-12-21 although a check called it daily:
--- the calls never ran a statement that succeeded. .github/workflows/keepalive.yml now writes to
--- a one-row counter four times a day (public.keepalive, at the end of this file), and fails
--- loudly when the project stops answering.
+-- The first project (spnvuseebxnacjfmfupm) was paused by the free plan for inactivity on
+-- 2026-08-30 and permanently frozen on 2026-11-28, unnoticed until a sign-in failed on
+-- 2026-12-11. The second was paused on 2026-12-21 and resumed on 2026-12-23, although a check
+-- had called it two to four times a day: none of the calls ran a statement that succeeded.
+-- .github/workflows/keepalive.yml now writes to a one-row counter four times a day
+-- (public.keepalive), and fails loudly when the project stops answering.
 --
 -- The second project (vmfgemksmbcmwipvvyxh, Singapore, created 2026-12-14) is the one
 -- src/cloud.ts points at. It started empty: the accounts and cloud copies of the first were
 -- gone with it. What this file does not set, and a rebuild repeats in the dashboard:
 --   creating the project   "Enable Data API" on; "Grant API access to new tables automatically"
---                          off (the grants at the end of this file are all the app needs);
+--                          off (the grants in this file are all the app needs);
 --                          "Enable RLS on new tables automatically" on
 --   Authentication → URL Configuration
 --                          Site URL https://ketiklab.com (where a confirmation link lands),
@@ -139,14 +140,17 @@ end $$;
 -- Keepalive. Supabase pauses a Free project that shows too little "user database activity" over
 -- seven days; its docs (guides/platform/free-project-pausing) count user queries, say "a few user
 -- requests to the database each day" is typically enough, and promise nothing. This project was
--- paused on 2026-12-21, seven days after it was created, although .github/workflows/keepalive.yml
--- had called it daily: the Auth server's /health never reaches Postgres, and a read of profiles
--- with the anonymous key is refused (42501), so nothing it sent was a query that ran. The check
--- now calls public.keepalive() four times a day: it adds one to the counter below and answers with
--- the new count, a write that commits. The row is all the anonymous key may touch; it holds no
+-- paused on 2026-12-21, a week after it was created, and resumed on 2026-12-23, although
+-- .github/workflows/keepalive.yml had called it two to four times a day: the Auth server's
+-- /health never reaches Postgres, and a read of profiles with the anonymous key is refused
+-- (42501), so none of its requests ran a statement that succeeded. The check now calls
+-- public.keepalive() four times a day: it adds one to the counter below and answers with the
+-- new count, a write that commits. The row is all the anonymous key may touch; it holds no
 -- account's data. Invoker's rights rather than security definer, so the Security Advisor has no
 -- definer function open to signed-out users to warn about: anon itself may read this row and
--- change its two counters, through the function or directly, and nothing else.
+-- change its two counters, through the function or directly, and nothing else. A direct write
+-- cannot jam the count: keepalive() starts again at 1 from any value outside 0..999999999999,
+-- so a huge or negative number stored by anyone holding the public key is gone at the next ping.
 create table if not exists public.keepalive (
   id         smallint primary key default 1 check (id = 1),
   pings      bigint not null default 0,
@@ -168,7 +172,9 @@ create policy "keepalive ping" on public.keepalive
 
 create or replace function public.keepalive() returns bigint
 language sql volatile security invoker set search_path = '' as $$
-  update public.keepalive set pings = pings + 1, pinged_at = now()
+  update public.keepalive
+  set pings = case when pings between 0 and 999999999999 then pings + 1 else 1 end,
+      pinged_at = now()
   where id = 1
   returning pings;
 $$;
