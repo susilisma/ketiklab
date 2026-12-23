@@ -80,10 +80,10 @@ single reading, covering 1979 of the 2100 entries; Indonesian glosses cover 1463
 
 `zh-core.json` · `zh-plus.json` · `zh-upper.json`
 
-生成部分由 `scripts/build-zh-dicts.py` 产出，可完整复现：按 wordfreq 的中文词频选词，释义经 ILI 在三个开放词网之间对齐；下述 744 个人工词条不出自词网，重建时由脚本保留，只有读音按 pypinyin 和 `scripts/pinyin-fixes.json` 重新生成。
+生成部分由 `scripts/build-zh-dicts.py` 产出，可完整复现：按 wordfreq 的中文词频选词，释义经 ILI 在三个开放词网之间对齐；下述 1,084 个人工词条不出自词网，重建时由脚本保留，只有读音按 pypinyin 和 `scripts/pinyin-fixes.json` 重新生成。
 The generated rows come from `scripts/build-zh-dicts.py` and are fully reproducible: headwords are
 selected by Chinese corpus frequency and the glosses are aligned across three open wordnets
-through ILI. The 744 hand-sourced rows described below have no wordnet source; a rebuild carries
+through ILI. The 1,084 hand-sourced rows described below have no wordnet source; a rebuild carries
 them over, regenerating only their readings from pypinyin and `scripts/pinyin-fixes.json`.
 
 只发布词网中以该词为首的义项（omw-cmn 把同一义项的词按码位排序，约两万个多词义项里只有 24 个例外，为首与否几乎只是字形的先后）。
@@ -109,6 +109,15 @@ twice independently and kept only where a third reader agreed. Those glosses are
 Six more were added on 2026-12-14 (认为, 成为, 情况, 真的, 通过, 所有): written twice
 independently, merged by a third reader, then challenged by three more from the side of Chinese
 usage, of Indonesian and of the card as a cue. Those glosses are our own.
+
+2026-12-24 再加 340 个高频词（就是、这些、一起、继续、内容 等）：按词频列出生成器没有的常用词，每个由两人独立撰写英文、
+印尼语与英文定义，第三人裁定，463 个里留 340 个；随后两位教师通读全部卡片，两位只看释义猜词，第五人处理他们指出的地方。
+为了不与新卡共用首位释义，72 处旧释义同时收窄。释义自行编写。
+Another 340 high-frequency words were added on 2026-12-24 (就是, 这些, 一起, 继续, 内容 …): of 463 common words
+the generator never reached, each written twice independently (English, Indonesian and an English
+definition) and settled by a third reader, 340 were kept; two teachers then read every card, two more people
+guessed the words from the meanings alone, and a fifth settled what they flagged. 72 glosses of older
+rows were narrowed at the same time so that no two cards lead with the same meaning. Those glosses are our own.
 
 | 用途 | 来源 | 授权 |
 |---|---|---|

@@ -134,13 +134,13 @@
   "description_id": "Kata Mandarin paling sering dipakai",
   "description_en": "Highest-frequency Chinese words",
   "lang": "zh",
-  "length": 1590,
+  "length": 1930,
   "file": "zh-core.json",
   "coverage": {
    "zh": 0,
-   "id": 1590,
-   "en": 1590,
-   "def": 1590
+   "id": 1930,
+   "en": 1930,
+   "def": 1930
   }
  },
  {
@@ -158,7 +158,7 @@
    "zh": 0,
    "id": 1239,
    "en": 1239,
-   "def": 1006
+   "def": 1011
   }
  },
  {
