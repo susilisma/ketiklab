@@ -39,12 +39,20 @@ const HINTS: Record<ZhStep, [string, string, string]> = {
 // per word and remounts on each pass, and a ref inside it forgot the click that focused the
 // 认读 pill, so only the first SPACE after a pill click advanced
 const pointerFocus = { current: false };
+// a finger is the pointer (a phone, a tablet): the screen names no keys there, and its keyboard may compose Latin words
+export const COARSE = (() => { try { return matchMedia("(hover: none) and (pointer: coarse)").matches; } catch { return false; } })();
+// a list box the learner has just picked from (the header's language, 跳到某一章) keeps the focus of the pick, and
+// the next printable key is meant for the card, whose status line asks for it. One only reached with TAB keeps
+// its keys: SPACE opens the list, a letter finds a line in it. Set by a pick, ended when the focus leaves
+export const pickedSelect: { current: Element | null } = { current: null };
 // tracked from the module's load, not from a ZhSteps effect: at the 输入法 rung (and on a word
 // with no pinyin) no ZhSteps is mounted, so the click on the 认读 pill went unseen and the pill
 // kept SPACE and ENTER until the next click elsewhere
 if (typeof window !== "undefined") {
   window.addEventListener("pointerdown", () => { pointerFocus.current = true; }, true);
   window.addEventListener("keydown", (e: KeyboardEvent) => { if (e.key === "Tab") pointerFocus.current = false; }, true);
+  window.addEventListener("change", e => { const t = e.target; if (t instanceof HTMLSelectElement && t.matches("label.language select, .chapter-select")) pickedSelect.current = t; }, true);
+  window.addEventListener("focusout", e => { if (e.target === pickedSelect.current) pickedSelect.current = null; }, true);
 }
 
 export function zhStepHint(step: ZhStep, ui: UiLang) {
@@ -188,11 +196,11 @@ export function dropPinyinCarry() { pinyinCarry.current = ""; kept.key = ""; spa
 // box, so neither needs the pause; Safari never moves focus to a button and never blurs here at all
 export const FOCUS_CONTROLS = "header, .zh-ladder, .review-banner";
 export const leftForControl = (e: { relatedTarget: EventTarget | null }) => e.relatedTarget instanceof Element && !!e.relatedTarget.closest(FOCUS_CONTROLS);
-// the header's language select keeps the focus a pick left on it, and a printable key there is meant for the
-// card, as on the page body (langPick in the App's onAnyKey, which puts the focus in the card's box). 认读 and
-// 选汉字 have no box: after a pick of 中文 the SPACE and the 1–4 their status line asks for did nothing until
-// the learner clicked the card. Arrows still pick a language
-const onLangSelect = (el: Element | null) => !!el && el.tagName === "SELECT" && !!el.closest("label.language");
+// a pick leaves the focus on its list box, and a printable key there is meant for the card, as on the page
+// body (pickedSelect; the App's onAnyKey puts the focus in the card's box). 认读 and 选汉字 have no box: after a
+// pick the SPACE and the 1–4 their status line asks for did nothing until the learner clicked the card.
+// Arrows still pick
+const onPicked = (el: Element | null) => !!el && el === pickedSelect.current;
 export function keptPinyinLetters(): string { return kept.key.startsWith("pinyin\u0000") ? kept.typed : ""; }
 const foldPinyin = (s: string) => s.normalize("NFD").toLowerCase().split(UMLAUT_U).join("v").replace(/[^a-z]/g, "");
 
@@ -359,8 +367,8 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
       const t = e.target instanceof HTMLElement ? e.target : null;
       // fields, dialogs and a control the learner tabbed to keep their own keys;
       // a button that was merely clicked still lets SPACE advance
-      // ...except SPACE on the header's language select (onLangSelect)
-      if (t && t.closest("[role=dialog], input, textarea, select, [contenteditable=true]") && !(e.key === " " && onLangSelect(t))) return;
+      // ...except SPACE on a list box just picked from (onPicked)
+      if (t && t.closest("[role=dialog], input, textarea, select, [contenteditable=true]") && !(e.key === " " && onPicked(t))) return;
       if (t && t !== document.body && !t.classList.contains("zh-go") && t.closest("button, a, [role=button]") && !byPointer.current) return;
       e.preventDefault();
       // a paused card is continued, not passed (按空格继续)
@@ -446,7 +454,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
       if (e.key === " " && (e.ctrlKey || e.metaKey) && !e.repeat) { e.preventDefault(); onSpeak(); return; }
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.key < "1" || e.key > "4") return;
       const el = document.activeElement as HTMLElement | null;
-      if (el && !onLangSelect(el) && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable || el.closest("[role=dialog]"))) return;
+      if (el && !onPicked(el) && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable || el.closest("[role=dialog]"))) return;
       const o = options[Number(e.key) - 1];
       if (!o) return;
       e.preventDefault();
@@ -545,6 +553,9 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
         // handler sees it prevented and leaves it)
         if (e.key === " " && (e.ctrlKey || e.metaKey)) { e.preventDefault(); onSpeak(); return; }
         if (e.code === "KeyJ" && (e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && !e.nativeEvent.defaultPrevented) { e.preventDefault(); if (!e.repeat) onSpeak(); return; }
+        // the last letter held a little too long repeats into the next word, which was not up when the key went
+        // down: a miss with a lapse on a word nobody had tried
+        if (e.repeat && e.key.length === 1) { e.preventDefault(); return; }
         // Shift+TAB and Escape leave the box, so the page stays reachable by keyboard
         // TAB only shows the answer, as it does in the App's box at 输入法 and on Latin words: a peek is
         // never scored. It used to count as a miss here — an SRS lapse, a 错词本 entry and the word
@@ -566,6 +577,9 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
           e.preventDefault();
           if (e.repeat) return;
           if (!(isRunning?.() ?? true)) { resumeFocus.at = Date.now(); onResume(); return; }
+          // a phone's screen does not say that its Enter skips: pressed out of habit after a finished word it skipped
+          // the next one unseen, with a lapse and a 错词本 entry. There it skips only a word that was begun
+          if (COARSE && !typed) return;
           if (Date.now() - resumeFocus.at >= 320) end(onSkip);
         }
       }}

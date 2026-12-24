@@ -10,7 +10,7 @@ const Account = lazy(() => import("./Account").then((m) => ({ default: m.Account
   default: ({ uiLang }: { uiLang: Lang }) => <div className="acct"><div className="acct-card account-load-failed" role="alert"><p className="acct-err">{TX("账号页面没有载入：可能是网站刚更新，或者网络断了。", "Halaman akun tidak termuat: situs mungkin baru diperbarui, atau koneksi terputus.", "The account page did not load: the site may have just been updated, or the connection dropped.", uiLang)}</p><button className="acct-btn primary" onClick={() => location.reload()}>{TX("重新载入", "Muat ulang", "Reload", uiLang)}</button></div></div>,
 })));
 import { EPOCH_KEY, FAV_OFF_KEY, favOffs, keepMovedStars, renameFavOffs, mergeProgress, noteStarred, noteUnstarred, onAccountWanted, resetCloudProgress, RESET_FOLLOWED, syncedAccount, sessionEnded, onSessionEnded, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
-import { ZhSteps, ZH_STEPS, dropPinyinCarry, keepOffline, keptPinyinLetters, leftForControl, pinyinCarry, pinyinNext, resumeFocus, uncontrolled, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
+import { COARSE, ZhSteps, ZH_STEPS, dropPinyinCarry, keepOffline, keptPinyinLetters, leftForControl, pickedSelect, pinyinCarry, pinyinNext, resumeFocus, uncontrolled, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
 // first Chinese senses that were re-glossed since topic words were keyed by the hanzi typed
 // (old sense → English headword): a hanzi-era row like zh:直走 names no current word, and
 // without this map it was retired as an orphan by 开始复习. Grows with each re-gloss.
@@ -36,6 +36,11 @@ const dictRename = (lang: Lang, name: string) => DICT_RENAMES[lang]?.get(name);
 // list, so a rename added later sends a flagged device through the pass once more
 // (renameRecords merges, so a second pass over moved keys changes nothing)
 const KEYS_FLAG = ["v4", ...[zhRenamesJson, enRenamesJson, idRenamesJson, enDictRenamesJson].map(t => Object.keys(t).length)].join(".");
+
+// the learner is in another tab or window: no clock counts then. 认读, 选汉字 and the reader have no box whose blur
+// would pause them. On a touch screen another app hides the page, and hasFocus() is not asked: a browser that
+// answers no there would stop every clock for good
+const away = () => document.hidden || (!COARSE && !document.hasFocus());
 
 type View = "learn" | "library" | "mistakes" | "articles" | "plan" | "stats" | "account" | "settings";
 type ReadingLang = "all" | "en" | "id" | "zh";
@@ -321,7 +326,6 @@ const ENTRY: { ui: Lang | null; learn: Lang | null; chosen: boolean; lib: string
 // the page's background (--bg) in the dark one, where a purple band used to sit over the near-black page
 const THEME_COLOR = { light: "#7165eb", dark: "#111218" } as const;
 // a phone has no "any key"; the veil and the status line say what the gesture really is
-const COARSE = (() => { try { return matchMedia("(hover: none) and (pointer: coarse)").matches; } catch { return false; } })();
 // Already installed? Then never ask. Chrome reports it through the display mode, iOS through
 // its own flag, and an installed window opens with neither a tab nor an address bar.
 const STANDALONE = (() => {
@@ -823,7 +827,8 @@ export default function Home() {
   const autoSpokenWord = useRef<string | null>(null);
   const speechRequest = useRef(0);
   const autoAdvance = useRef(0);
-  const readingAuto = useRef(0);
+  // the pause between a finished line of the reader and the next one
+  const readingNext = useRef(0);
   const hadWrong = useRef(false);
   // TAB showed the hidden answer on this word (dictation, or the 打拼音 rung's peek): the owner's rule is
   // that a peek never scores, so the word that follows is neither a right answer nor a wrong one
@@ -875,9 +880,17 @@ export default function Home() {
   // staleLen is how much of the box to ignore when the commit is graded.
   const compStartLen = useRef(0);
   const staleLen = useRef(0);
+  // a phone keyboard that composes a Latin word letter by letter (handleType): what the word held before the letters
+  // lit from the open composition (null: none are), the length of the box when they completed the word, and whether
+  // the composition now open began on the word before this one
+  const lit = useRef<string | null>(null);
+  const passedAt = useRef(0);
+  const crossed = useRef(false);
   // set the moment a word is graded, cleared when its advance timer fires: keys
   // that land in that window must not grade the same word again or skip it
   const finishing = useRef(false);
+  // when the finish card came up (finishKey)
+  const finishedAt = useRef(0);
   // when the last skip happened: a second ENTER inside the same 320 ms window is the same gesture.
   // Not 0: that is a real moment on the page's clock, and an ENTER in the first 320 ms after
   // navigation (a cached load renders in ~200 ms) was swallowed as a double tap of a skip never made
@@ -934,7 +947,7 @@ export default function Home() {
   // does the same but only fires when the index actually changes
   // ...and an input-method notice is about the word it came up on: left up, the 输入法 one told the English
   // word an ENTER skip brought in to switch to a Chinese input method
-  const resetWordRun = () => { autoAdvance.current++; finishing.current = false; carry.current = ""; dropPinyinCarry(); hadWrong.current = false; lapseRecorded.current = false; cancelFlash(); setLoopIx(0); setReveal(false); setMeaningPeek(false); setWrongCountWord(0); window.clearTimeout(imeHintTimer.current); setImeHint(false); if (nextPos.current !== null) { nextPos.current = null; setJudged(n => n + 1); } };
+  const resetWordRun = () => { if (lit.current !== null && isComposing.current && input.current) { staleLen.current = input.current.value.length; crossed.current = true; } lit.current = null; passedAt.current = 0; autoAdvance.current++; finishing.current = false; carry.current = ""; dropPinyinCarry(); hadWrong.current = false; lapseRecorded.current = false; cancelFlash(); setLoopIx(0); setReveal(false); setMeaningPeek(false); setWrongCountWord(0); window.clearTimeout(imeHintTimer.current); setImeHint(false); if (nextPos.current !== null) { nextPos.current = null; setJudged(n => n + 1); } };
   // every path that starts a list from its first word: the chapter's tally, its finish
   // card and its clock start over too — choosing the list that is already open used to
   // reset the index alone, so the old finish card stayed up or the tally ran to 25 / 20
@@ -1006,12 +1019,15 @@ export default function Home() {
       // with the language dialog or 本章词表 open its buttons hold focus; a key must not reach the word
       // behind it (start, continue or skip it)
       if (view !== "learn" || showLangSetup || chapterListOpen) return;
+      // ESC is the pause (键盘快捷键): the typing boxes take it themselves, 认读 and 选汉字 have none
+      if (e.key === "Escape" && !e.defaultPrevented && runningRef.current && !input.current && !document.querySelector(".zh-typebox") && document.querySelector(".zh-step")) { leftByKey.current = true; setRunning(false); return; }
       const el = document.activeElement as HTMLElement | null;
       // the header's language select keeps the focus a pick left on it, and since the pick no longer
       // refocuses an idle card (it starts no clock), a letter went to the select's type-ahead and
       // switched the language again ("e" → English) where the veil promised "press any key to start".
       // A printable key there goes on to the card as on the page body; arrows still pick a language
-      const langPick = !!el && el.tagName === "SELECT" && !!el.closest("label.language") && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
+      // (pickedSelect: the box 跳到某一章 too, and only after a pick — one just reached with TAB opens on SPACE)
+      const langPick = !!el && el === pickedSelect.current && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
       // CTRL+J (⌃J; ⌘J too) replays the word, beside Ctrl/Cmd+Space, which the input method takes on our learners'
       // machines (the Chinese IME's on/off key on Windows, ⌃Space and ⌘Space on a Mac) and the page then never
       // sees. Chrome, Edge and Firefox open Downloads on Ctrl+J, so in the learn view it is always taken: the App box
@@ -1037,7 +1053,7 @@ export default function Home() {
         const box = input.current ?? document.querySelector<HTMLInputElement>(".zh-typebox");
         // ...and on the finish card, where no box is left, ENTER is the card's main button (its printed keycap and
         // 键盘快捷键 say so): a click on the card's blank space took the focus to <body> and ENTER then did nothing
-        if (!box) { const go = !el || el === document.body ? document.querySelector<HTMLButtonElement>(".chapter-complete .chapter-actions .go") : null; if (go) { e.preventDefault(); go.click(); } return; }
+        if (!box) { const go = !el || el === document.body ? document.querySelector<HTMLButtonElement>(".chapter-complete .chapter-actions .go") : null; if (go) { e.preventDefault(); if (!e.repeat && Date.now() - finishedAt.current >= 400) go.click(); } return; }
         if (el && el !== document.body && el.closest("button, a, [role=button], summary")) return;
         e.preventDefault();
         // on an untouched card the veil says "press any key to start / continue": ENTER is that
@@ -1141,7 +1157,9 @@ export default function Home() {
     if (n === want.length && letters.length > n) carry.current = letters.slice(n);
   });
   // a word left behind while a composition is open: remember what the box still holds
-  const markStale = () => { if (isComposing.current) staleLen.current = compStartLen.current; };
+  const markStale = () => { if (isComposing.current) { staleLen.current = passedAt.current || compStartLen.current; crossed.current = passedAt.current > 0; } lit.current = null; passedAt.current = 0; };
+  // letters a phone keyboard composed on past the word it had just finished are the start of this one
+  useLayoutEffect(() => { const el = input.current; if (COARSE && el && crossed.current && isComposing.current && !finishing.current && !typed && practiceLang !== "zh" && el.value.length > staleLen.current) handleType(el.value); });
   const t = UI[uiLang];
 
   // a dictionary is what this learner practises or was sent to: the list in hand, a ?lib= link, or the
@@ -1526,11 +1544,11 @@ export default function Home() {
   // the clock belongs to the practice card: it pauses while another view is open
   // and while the veil covers the card (Escape, a blur, a view switch): the learner is not typing,
   // and counting those seconds made the time and the WPM of the completion card wrong
-  useEffect(() => { if (!running || view !== "learn") return; const timer = setInterval(() => { if (!veiledRef.current && recognizeRef.current) readSecs.current++; setSeconds(s => veiledRef.current ? s : s + 1); }, 1000); return () => clearInterval(timer); }, [running, view]);
+  useEffect(() => { if (!running || view !== "learn") return; const timer = setInterval(() => { if (away()) return; if (!veiledRef.current && recognizeRef.current) readSecs.current++; setSeconds(s => veiledRef.current ? s : s + 1); }, 1000); return () => clearInterval(timer); }, [running, view]);
   useEffect(() => { secondsRef.current = seconds; }, [seconds]);
   useEffect(() => { typedRef.current = typed; }, [typed]);
   // the reading state outlives the reading panel, so the clock must stop when the learner leaves it
-  useEffect(() => { if (!readingActive || readingDone || view !== "articles") return; const timer = setInterval(() => setReadingSeconds(s => s + 1), 1000); return () => clearInterval(timer); }, [readingActive, readingDone, view]);
+  useEffect(() => { if (!readingActive || readingDone || view !== "articles") return; const timer = setInterval(() => { if (!away()) setReadingSeconds(s => s + 1); }, 1000); return () => clearInterval(timer); }, [readingActive, readingDone, view]);
 
   // the rows of the category with each practised value once, like the ladder built from them:
   // the library grid listed contamination's 污染 beside pollution's, and the pager compared the
@@ -1544,7 +1562,9 @@ export default function Home() {
   // the rung admits fewer words than the category holds, and the library still
   // lists all of them — say so instead of printing the narrowed number alone
   const ladderNarrowed = source === "trio" && !ladder.broad && ladderWords.length < activeWords.length;
-  const filtered = useMemo(() => activeWords.filter(w => `${w.en} ${w.id} ${w.zh}`.toLowerCase().includes(search.toLowerCase())), [activeWords, search]);
+  // a phone's suggestion puts a space behind the word: "makan " lost half of makan's matches
+  const query = search.trim().toLowerCase();
+  const filtered = useMemo(() => activeWords.filter(w => `${w.en} ${w.id} ${w.zh}`.toLowerCase().includes(query)), [activeWords, query]);
   const wordByEn = useMemo(() => new Map(words.map(w => [w.en, w])), [words]);
   // a topic word's reading when zh-pinyin.json has no entry for it (about 1,200 first senses): the card's
   // own reading line falls back to the row's pinyin, and the 选汉字 homophone exclusion must read
@@ -2153,6 +2173,7 @@ export default function Home() {
   // the card appears and the focus is loose on <body> (a pointer's focus moves with its next click)
   useEffect(() => {
     if (!chapterFinished || view !== "learn") return;
+    finishedAt.current = Date.now();
     const el = document.querySelector<HTMLButtonElement>(".chapter-actions .go");
     if (el && (!document.activeElement || document.activeElement === document.body)) { el.focus(); el.scrollIntoView({ block: "nearest" }); }
   }, [chapterFinished, view]);
@@ -2410,7 +2431,7 @@ export default function Home() {
   // its counter used to show the topic category's words (300 / 614) under the favourites' header
   const favList = source === "fav" && favorites.length > 0;
   const libMatches = dictInfo || favList
-    ? activeItems.filter(it => `${it.text} ${it.meaning}`.toLowerCase().includes(search.toLowerCase())).length
+    ? activeItems.filter(it => `${it.text} ${it.meaning}`.toLowerCase().includes(query)).length
     : filtered.length;
   // ...and not the previous language's list either: an id learner who picked 中文 in the header
   // kept 1626 words / 82 chapters in the ref while the level map was on its way, so the restore
@@ -2620,9 +2641,12 @@ export default function Home() {
   // English is the one interface language that inflects: "1 days" / "1 words" read as errors
   const enOne = (n: number, one: string, many: string) => uiLang === "en" && n === 1 ? one : many;
   function seededVisible(i: number): boolean {
-    let h = (i + 7) * 2654435761 >>> 0;
-    for (let k = 0; k < targetWord.length; k++) h = ((h * 31) + targetWord.charCodeAt(k)) >>> 0;
-    return h % 10 > 3;
+    const hash = (n: number) => { let h = (n + 7) * 2654435761 >>> 0; for (let k = 0; k < targetWord.length; k++) h = ((h * 31) + targetWord.charCodeAt(k)) >>> 0; return h; };
+    if (hash(i) % 10 <= 3) return false;
+    // a letter stays with a chance of six in ten, so a short word often drew no hidden letter at all (dari, very, 231 of
+    // 2,559 words of Core English, a third of 核心词): one of its letters is hidden then, the same one each time
+    const letters = targetWord.split("").flatMap((c, k) => /\p{L}/u.test(c) ? [k] : []);
+    return letters.some(k => hash(k) % 10 <= 3) || i !== letters[hash(0) % letters.length];
   }
   function letterVisible(i: number): boolean {
     // the ladder steps have no letter-by-letter input and no TAB to reveal: 认读 exists to
@@ -2691,12 +2715,14 @@ export default function Home() {
     ? (["zh", "id", "en"] as const).map(lg => ({ id: `lang:${lg}`, label: readingLangName[lg], items: filteredReadings.filter(pc => pc.lang === lg) })).filter(g => g.items.length)
     : (() => { const m = new Map<string, ReadingPiece[]>(); filteredReadings.forEach(pc => { if (!m.has(pc.genre)) m.set(pc.genre, []); m.get(pc.genre)!.push(pc); }); return [...m.entries()].map(([label, items]) => ({ id: `genre:${label}`, label, items })); })();
   const readingTarget = reading.lines[readingLine] || "";
+  // where the line in hand ends in what was typed: the length of it, or -1 while it is not finished
+  const readingEnd = (v: string) => { const want = foldReading(readingTarget); if (!want || !foldReading(v).startsWith(want)) return -1; let k = 1; while (foldReading(v.slice(0, k)).length < want.length) k++; return k; };
   // the texts keep their typographic marks (summer’s day, Dickinson's dashes); a keyboard
   // types ' " -, so the line is graded with both sides folded — 24 of the 47 English pieces
   // could not be finished by typing, and one had no key for — at all
   const readingGraded = readingComposing ? readingTyped.slice(0, readingCompBase.current) : readingTyped;
   const readingTargetF = foldReading(readingTarget), readingTypedF = foldReading(readingGraded);
-  const readingLineDone = !readingComposing && readingTypedF === readingTargetF;
+  const readingLineDone = !readingComposing && readingEnd(readingTyped) >= 0;
   const readingAccuracy = readingGraded.length
     ? Math.round(readingTypedF.split("").filter((character, i) => character === readingTargetF[i]).length / readingGraded.length * 100)
     : 100;
@@ -2769,7 +2795,7 @@ export default function Home() {
     const word = (i: KeyInfo) => i.id.startsWith(`${i.lang}:${TRIO}`) ? `${i.lang}:${TRIO}${i.text}` : i.id;
     return all.filter(x => !(x.info.legacy && own.has(x.info.id)) && !seen.has(word(x.info)) && !!seen.add(word(x.info)));
   })();
-  const gq = search.trim().toLowerCase();
+  const gq = query;
   const rankMatch = (text: string, meaning: string, q: string): number => {
     const tt = text.toLowerCase();
     if (tt === q) return 0;                                   // exact
@@ -3203,7 +3229,10 @@ export default function Home() {
     advanceOrFinishChapter(true, false, true);
     return true;
   }
-  function setChapterTo(n: number) {
+  // byList: chosen in the list box, by mouse or with the arrows. Its focus stays there, so that the next arrow goes on
+  // to the next chapter; it went to the typing box, with the clock running, after the first. Only a running card
+  // gets its box back, as after a pick of a language
+  function setChapterTo(n: number, byList = false) {
     const target = Math.max(0, Math.min(n, chapterCount - 1));
     // another chapter is other words, and the dictation 默写本章 put on this one ends; the same chapter again
     // (重练本章, the select re-picked, a 下一章 that wraps round a one-chapter list) is the same words and keeps it
@@ -3223,7 +3252,7 @@ export default function Home() {
     // word (lapse already written) must not grade the run's perfect answer as missed — when
     // the index is already 0 the [index] reset that clears it does not fire
     setIndex(0); setTyped(""); resetWordRun(); slipOn.current = ""; peeked.current = ""; autoSpokenWord.current = null;
-    setTimeout(() => input.current?.focus(), 30);
+    if (byList) refocusBox(); else setTimeout(() => input.current?.focus(), 30);
   }
   function retryChapter() { setChapterTo(chapterSafe); }
   // 默写本章: the chapter just typed with its words in view, typed again from memory — every word hidden
@@ -3234,6 +3263,13 @@ export default function Home() {
   // carried into 下一章 it turned twenty words never seen into a blind test, whose slips wrote SRS lapses and
   // pushed real misses out of the 30-entry 错词本. A dictation button pressed in the mode row stays as before
   function dictateChapter() { dictationScope.current = { key: sourceKey, chapter: chapterSafe, lang }; setDictation("all"); retryChapter(); }
+  // the finish card's main button has the focus as the card comes up, and the keys still under way belong to the last
+  // word: the SPACE typed behind it, the second or the held ENTER of a skip. They pressed the button, and the card
+  // with the accuracy and the missed words was gone before it could be read
+  function finishKey(e: React.KeyboardEvent) {
+    const since = Date.now() - finishedAt.current;
+    if (e.key === "Enter" ? e.repeat || since < 400 : e.key === " " && since < 1500) e.preventDefault();
+  }
   function nextChapter() { setChapterTo(chapterSafe + 1 >= chapterCount ? 0 : chapterSafe + 1); }
   // the chapter's finish card, when a review is started over it, for exitReview to put back
   // ...and a review started over a review (练习错词 on the review's own card) keeps what the first
@@ -3273,20 +3309,36 @@ export default function Home() {
       const n = targetWord.length;
       // a carried word passed under an open composition: the box still shows the word before it,
       // so the commit that ends the composition is read behind that stale prefix here too
-      if (!isComposing.current && staleLen.current > 0) { raw = typed + raw.slice(staleLen.current); staleLen.current = 0; }
+      if (!isComposing.current && staleLen.current > 0) { raw = (lit.current ?? typed) + raw.slice(staleLen.current); staleLen.current = 0; }
       if (!isComposing.current && raw.length > n && fold(raw.slice(0, n)).toLowerCase() === fold(targetWord).toLowerCase()) {
         carry.current += raw.slice(n);
         if (input.current) input.current.value = raw.slice(0, n);
       }
       return;
     }
-    if (isComposing.current && !carried) return; // ignore mid-IME-composition (Chinese pinyin etc.)
+    // ignore mid-IME-composition (Chinese pinyin etc.) — but some phone keyboards compose a Latin word too, letter by
+    // letter until a space or a suggestion commits it: no letter lit up, and a word typed right to its end stood there.
+    // While what they compose is a right beginning the letters light up, and the finished word passes. Anything else
+    // waits for the commit, as before, and nothing is written into the box, which would end the composition
+    if (isComposing.current && !carried) {
+      if (!COARSE || practiceLang === "zh" || flashRoll.current) return;
+      const base = lit.current ?? typed;
+      const text = fold(staleLen.current > 0 ? base + raw.slice(staleLen.current) : raw);
+      if (!fold(targetWord).toLowerCase().startsWith(text.toLowerCase())) return;
+      lit.current = base;
+      if (text.length > typed.length) keyClick();
+      if (autoSpeak && text && autoSpokenWord.current !== targetKey && !holdSpeech) { autoSpokenWord.current = targetKey; speak(targetWord, targetVoice); }
+      setTyped(text);
+      if (text.length === targetWord.length) { passedAt.current = raw.length; finishWord(); }
+      return;
+    }
     // what the word holds before this input: the graded text, or during a strict-mode red flash the
     // text the flash rolls back to. Keys typed (or an IME re-commit) during the 350 ms flash used to
     // be dropped outright, so `said` typed straight after a slip left the box empty and the word
     // unpassed. The rollback is taken now and the new keys graded on top of it; the slip that
     // started the flash is already noted and counted, so it is not counted again here
-    let prev = typed;
+    let prev = lit.current ?? typed;
+    if (!carried) lit.current = null;
     const roll = flashRoll.current;
     if (roll) {
       if (raw === roll.text) return;
@@ -3340,6 +3392,12 @@ export default function Home() {
     const norm = (x: string) => practiceLang === "zh" ? x : x.toLowerCase();
     const expected = norm(targetWord);
     const current = norm(clean);
+    // the commit of a composition that began on the word before (crossed): the keyboard may have put a word of its own
+    // over both, so it counts only where it is right and never as a miss
+    if (crossed.current && !carried) {
+      crossed.current = false;
+      if (!expected.startsWith(current)) { if (input.current) input.current.value = prev; setTyped(prev); return; }
+    }
     // an input method's commit is never a slip (no buzz, red letter, wrong-key count, lapse, 错词本 entry or
     // chapter miss): the letters in it stay only where they go on with the word (了sa on said), and anything
     // else puts the box back to the letters already graded. The clock runs on, the notice is up
@@ -3416,6 +3474,10 @@ export default function Home() {
     // held speech: the TAB that shows the pronunciation line also plays it, once per word
     if (holdSpeech && autoSpokenWord.current !== targetKey) { autoSpokenWord.current = targetKey; speak(targetWord, targetVoice); }
   }
+  // a click or a tap into the box, or the TAB that comes back to it (it selects the text), left the caret before or inside
+  // the letters already typed: the next letter was graded there, and 网络 typed right as 网, a tap, 络 was filed as a miss.
+  // The caret goes back to the end unless something was selected on purpose, as in the 打拼音 box
+  function caretEnd(el: HTMLInputElement, always: boolean) { const n = el.value.length; if (always || (el.selectionStart === el.selectionEnd && el.selectionStart !== n)) el.setSelectionRange(n, n); }
   function handleGhostKeys(event: React.KeyboardEvent<HTMLInputElement>) {
     if (isComposing.current || (event.nativeEvent as any).isComposing || event.key === "Process" || (event as any).keyCode === 229) return;
     // Shift+TAB and Escape leave the input, so the page stays reachable by keyboard
@@ -3428,7 +3490,14 @@ export default function Home() {
     // a held key auto-repeats ~30/s and each repeat was a skip with a recorded lapse; and the
     // second of two quick ENTERs after a pause landed here, in the box the first had just
     // refocused, and skipped the half-typed word the first was meant to continue
-    if (event.key === "Enter") { event.preventDefault(); if (!event.repeat && Date.now() - resumeFocus.at >= 320) skipWord(); return; }
+    // on a phone the screen does not say that Enter skips, and pressed out of habit after a finished word it skipped the
+    // next one unseen, with a lapse and a 错词本 entry: there it skips only a word that was begun
+    if (event.key === "Enter") { event.preventDefault(); if (!event.repeat && Date.now() - resumeFocus.at >= 320 && !(COARSE && !typed)) skipWord(); return; }
+    // the last letter held a little too long repeats into the next word, which was not up when the key went down: a miss
+    // with a lapse on a word nobody had tried. No word needs a held key
+    if (event.repeat && event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) { event.preventDefault(); return; }
+    // the caret of the Latin box, which nobody sees, stays behind the last letter (caretEnd below)
+    if ((event.key === "Home" || event.key === "ArrowLeft" || event.key === "ArrowUp") && practiceLang !== "zh") { event.preventDefault(); return; }
     if (event.key === " " && (event.ctrlKey || event.metaKey)) {
       event.preventDefault(); speak(targetWord, targetVoice); return;
     }
@@ -3964,23 +4033,38 @@ export default function Home() {
   }
   function chooseReading(id: string) {
     readingDefaulted.current = false;
+    // a line finished within the last 220 ms belongs to the piece just left: the new one opened on its second line
+    window.clearTimeout(readingNext.current);
     setReadingId(id); setReadingLine(0); setReadingTyped(""); setReadingSeconds(0); setReadingActive(false); setReadingDone(false);
     setTimeout(() => readingInput.current?.focus(), 30);
   }
   // every change of the reading textarea; the line is graded, and finished, only from committed text
   function readingTypedNow(raw: string, composing: boolean) {
-    const v = raw.replace(/\n/g, "").replace(/--/g, "\u2014");
-    setReadingTyped(v);
-    if (!composing && foldReading(v) === readingTargetF) { const tk = ++readingAuto.current; window.setTimeout(() => { if (readingAuto.current === tk) submitReading(v); }, 220); }
+    let v = raw.replace(/\n/g, "").replace(/--/g, "\u2014");
+    if (composing) { setReadingTyped(v); return; }
+    // a space between two lines belongs to neither: kept at the head of the next one, it set every letter one place off
+    v = v.replace(/^\s+/, "");
+    window.clearTimeout(readingNext.current);
+    const end = readingEnd(v), rest = end < 0 ? "" : v.slice(end).trimStart();
+    // letters typed on past the end of the line open the next one at once: those of the 220 ms before it came up were
+    // thrown away, and the line was red from its first letter. A space behind the last word (a phone's suggestion puts
+    // one in) finishes the line all the same
+    setReadingTyped(end < 0 ? v : v.slice(0, end));
+    if (rest) nextReadingLine(rest);
+    else if (end >= 0) readingNext.current = window.setTimeout(() => nextReadingLine(""), 220);
   }
-  function submitReading(typedNow?: string) {
-    readingAuto.current++;
-    if (foldReading(typedNow ?? readingTyped) !== readingTargetF) return;
+  function nextReadingLine(typedAhead: string) {
+    window.clearTimeout(readingNext.current);
     if (readingLine === reading.lines.length - 1) { setReadingDone(true); setReadingActive(false); return; }
-    setReadingLine(line => line + 1); setReadingTyped("");
+    setReadingLine(readingLine + 1); setReadingTyped(typedAhead);
     setTimeout(() => readingInput.current?.focus(), 30);
   }
+  function submitReading() {
+    const end = readingEnd(readingTyped);
+    if (end >= 0) nextReadingLine(readingTyped.slice(end).trimStart());
+  }
   function restartReading() {
+    window.clearTimeout(readingNext.current);
     setReadingLine(0); setReadingTyped(""); setReadingSeconds(0); setReadingDone(false); setReadingActive(false);
     setTimeout(() => readingInput.current?.focus(), 30);
   }
@@ -4065,7 +4149,7 @@ export default function Home() {
           ? TX(`上次练习的词库已下架：${linkedMissing.id}`, `Daftar kata yang terakhir dilatih sudah tidak tersedia: ${linkedMissing.id}`, `The word list you last practiced is no longer available: ${linkedMissing.id}`, uiLang)
           : TX(`链接的词库不存在：${linkedMissing.id}`, `Daftar kata di tautan tidak ada: ${linkedMissing.id}`, `The linked word list does not exist: ${linkedMissing.id}`, uiLang)}</span><button onClick={() => { setLinkedMissing(null); setView("library"); }}>{t.library}</button></div>}
         {reviewKeys && <div className="review-banner"><span><span aria-hidden="true" lang="en">◎ </span>{reviewItems && reviewItems.length ? `${t.reviewing} · ${reviewItems.length}${Math.max(reviewKeys.length, reviewDueTotal) > reviewItems.length ? ` / ${Math.max(reviewKeys.length, reviewDueTotal)}` : ""}` : TX("本列表没有到期的复习词", "Tidak ada kata yang perlu diulang di daftar ini", "Nothing due in this list", uiLang)}</span><button onClick={exitReview}>{t.exitReview}</button></div>}
-        <div className="session-meta"><span><i className="live" />{chapterFinished ? (reviewKeys ? TX("复习完成", "Pengulangan selesai", "Review complete", uiLang) : TX("本章完成", "Bab selesai", "Chapter complete", uiLang)) : running ? TX("专注模式", "MODE FOKUS", "FOCUS MODE", uiLang) : startHint(seconds > 0 || typed.length > 0 || keptPinyinLetters().length > 0 || wrongCountWord > 0)}</span>{!reviewKeys && <span className="chapter-nav"><button onClick={() => setChapterTo(chapterSafe - 1)} disabled={chapterSafe === 0} aria-label={TX("上一章", "Bab sebelumnya", "Previous chapter", uiLang)}>‹</button><select className="chapter-select" value={chapterSafe} onChange={e => setChapterTo(Number(e.target.value))} aria-label={TX("跳到某一章", "Lompat ke bab", "Jump to chapter", uiLang)}>{Array.from({ length: chapterCount }, (_, ci) => <option key={ci} value={ci}>{narrowRow ? `${ci + 1}/${chapterCount}` : uiLang === "zh" ? `第 ${ci + 1} / ${chapterCount} 章` : uiLang === "id" ? `Bab ${ci + 1} / ${chapterCount}` : `Chapter ${ci + 1} / ${chapterCount}`}</option>)}</select><button onClick={() => setChapterTo(chapterSafe + 1)} disabled={chapterSafe >= chapterCount - 1} aria-label={TX("下一章", "Bab berikutnya", "Next chapter", uiLang)}>›</button><button type="button" ref={chapterListOpener} className="chapter-list-open" aria-haspopup="dialog" aria-disabled={!neighboursShown || undefined} title={neighboursShown ? chapterListName : practiceLang === "zh" && rung === "choose" ? TX("选汉字时不显示词表", "Daftar kata disembunyikan saat memilih hanzi", "Hidden while picking hanzi", uiLang) : TX("默写时不显示词表", "Daftar kata disembunyikan saat dikte", "Hidden while dictating", uiLang)} aria-label={chapterListName} onClick={() => { if (neighboursShown) setChapterListOpen(true); }}><span aria-hidden="true">☰</span><b>{chapterListName}</b></button></span>}<b className={seconds === 0 || chapterFinished ? "clock-idle" : undefined}>{String(Math.floor(seconds/60)).padStart(2,"0")}:{String(seconds%60).padStart(2,"0")}</b></div>
+        <div className="session-meta"><span><i className="live" />{chapterFinished ? (reviewKeys ? TX("复习完成", "Pengulangan selesai", "Review complete", uiLang) : TX("本章完成", "Bab selesai", "Chapter complete", uiLang)) : running ? TX("专注模式", "MODE FOKUS", "FOCUS MODE", uiLang) : startHint(seconds > 0 || typed.length > 0 || keptPinyinLetters().length > 0 || wrongCountWord > 0)}</span>{!reviewKeys && <span className="chapter-nav"><button onClick={() => setChapterTo(chapterSafe - 1)} disabled={chapterSafe === 0} aria-label={TX("上一章", "Bab sebelumnya", "Previous chapter", uiLang)}>‹</button><select className="chapter-select" value={chapterSafe} onChange={e => setChapterTo(Number(e.target.value), true)} aria-label={TX("跳到某一章", "Lompat ke bab", "Jump to chapter", uiLang)}>{Array.from({ length: chapterCount }, (_, ci) => <option key={ci} value={ci}>{narrowRow ? `${ci + 1}/${chapterCount}` : uiLang === "zh" ? `第 ${ci + 1} / ${chapterCount} 章` : uiLang === "id" ? `Bab ${ci + 1} / ${chapterCount}` : `Chapter ${ci + 1} / ${chapterCount}`}</option>)}</select><button onClick={() => setChapterTo(chapterSafe + 1)} disabled={chapterSafe >= chapterCount - 1} aria-label={TX("下一章", "Bab berikutnya", "Next chapter", uiLang)}>›</button><button type="button" ref={chapterListOpener} className="chapter-list-open" aria-haspopup="dialog" aria-disabled={!neighboursShown || undefined} title={neighboursShown ? chapterListName : practiceLang === "zh" && rung === "choose" ? TX("选汉字时不显示词表", "Daftar kata disembunyikan saat memilih hanzi", "Hidden while picking hanzi", uiLang) : TX("默写时不显示词表", "Daftar kata disembunyikan saat dikte", "Hidden while dictating", uiLang)} aria-label={chapterListName} onClick={() => { if (neighboursShown) setChapterListOpen(true); }}><span aria-hidden="true">☰</span><b>{chapterListName}</b></button></span>}<b className={seconds === 0 || chapterFinished ? "clock-idle" : undefined}>{String(Math.floor(seconds/60)).padStart(2,"0")}:{String(seconds%60).padStart(2,"0")}</b></div>
         {/* neither group applies on a ladder rung: 认读 and 选汉字 type nothing, and 打拼音 rolls a wrong letter
             back whatever the correction setting — the toggle was shown there and did nothing. A dictation pill
             pressed here is the learner's own choice: it ends the chapter scope 默写本章 set (dictationScope) */}
@@ -4169,7 +4253,7 @@ export default function Home() {
             // up before anything is committed. Not on a touch screen, whose keyboards compose plain Latin words
             // for their suggestions, nor for one character (a dead key, the macOS accent menu)
             if (practiceLang !== "zh" && !COARSE && e.data.length >= 2) { window.clearTimeout(imeHintTimer.current); setImeHint("latin"); }
-          }} onCompositionEnd={e=>{ isComposing.current = false; handleType(e.currentTarget.value); }} onKeyDown={handleGhostKeys} onKeyUp={e => { if (e.key === "Tab") setReveal(false); }} onFocus={()=>{ isComposing.current = false; pausedByButton.current = false; leftByKey.current = false; setTypingFocus(true); resumeFocus.at = Date.now(); setRunning(true); }} onBlur={e=>{ setTypingFocus(false); setReveal(false); if (!finishing.current && !leftForControl(e)) { leftByKey.current = true; setRunning(false); } }} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label={PROMPTS[uiLang][practiceLang]} />
+          }} onCompositionEnd={e=>{ isComposing.current = false; handleType(e.currentTarget.value); }} onKeyDown={handleGhostKeys} onKeyUp={e => { if (e.key === "Tab") { setReveal(false); caretEnd(e.currentTarget, true); } }} onMouseUp={e => caretEnd(e.currentTarget, false)} onFocus={()=>{ isComposing.current = false; pausedByButton.current = false; leftByKey.current = false; setTypingFocus(true); resumeFocus.at = Date.now(); setRunning(true); }} onBlur={e=>{ setTypingFocus(false); setReveal(false); if (!finishing.current && !leftForControl(e)) { leftByKey.current = true; setRunning(false); } }} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label={PROMPTS[uiLang][practiceLang]} />
           {/* the notice the value names, not the word's language: in a mixed list it never gives the other one's advice */}
           {/* the three are one paragraph to React, which keeps its node: role=status sits on all of them, so the live
               region is in the page before a notice's text arrives in it. Put on the Latin notice alone, the role came
@@ -4239,8 +4323,8 @@ export default function Home() {
             {/* the primary button has the focus when the card comes up, so ENTER presses it: its keycap says so
                 where there is a keyboard (globals.css). The key's name is the one the hints print in all three
                 languages (ENTER 跳过 / ENTER untuk melewati / ENTER to skip); the button's name stays its label */}
-            {reviewKeys ? <button className="go" onClick={exitReview}>{t.exitReview}{"\u00a0"}→<kbd className="keycap" aria-hidden="true">Enter</kbd></button>
-              : <button className="go" onClick={nextChapter}>{uiLang === "zh" ? "下一章" : uiLang === "id" ? "Bab berikutnya" : "Next chapter"}{/* a no-break space: at 320px "Bab berikutnya" took the button's two lines and left the arrow alone on a third */"\u00a0"}→<kbd className="keycap" aria-hidden="true">Enter</kbd></button>}
+            {reviewKeys ? <button className="go" onKeyDown={finishKey} onKeyUp={finishKey} onClick={exitReview}>{t.exitReview}{"\u00a0"}→<kbd className="keycap" aria-hidden="true">Enter</kbd></button>
+              : <button className="go" onKeyDown={finishKey} onKeyUp={finishKey} onClick={nextChapter}>{uiLang === "zh" ? "下一章" : uiLang === "id" ? "Bab berikutnya" : "Next chapter"}{/* a no-break space: at 320px "Bab berikutnya" took the button's two lines and left the arrow alone on a third */"\u00a0"}→<kbd className="keycap" aria-hidden="true">Enter</kbd></button>}
           </div>
         </div>}
         <div className="metrics">
@@ -4282,9 +4366,9 @@ export default function Home() {
                       : <div className="empty"><b aria-hidden="true">🔍</b><h2>{uiLang === "zh" ? "没有找到" : uiLang === "id" ? "Tidak ditemukan" : "No matches"}</h2></div>)))
           : dictInfo || favList
           // a search with no match says so, as the global search does, instead of an empty grid under "0 词"
-          ? (search && !activeItems.some(it => `${it.text} ${it.meaning}`.toLowerCase().includes(search.toLowerCase()))
+          ? (search && !activeItems.some(it => `${it.text} ${it.meaning}`.toLowerCase().includes(query))
               ? <div className="empty"><b aria-hidden="true">🔍</b><h2>{uiLang === "zh" ? "没有找到" : uiLang === "id" ? "Tidak ditemukan" : "No matches"}</h2></div>
-              : <><div className="word-grid">{activeItems.map((it, ix) => ({ it, ix })).filter(({ it }) => `${it.text} ${it.meaning}`.toLowerCase().includes(search.toLowerCase())).slice(0, libLimit).map(({ it, ix }) => <button className={`vocab-card ${it.lang}`} key={`${it.lang}-${it.key}-${ix}`} onClick={() => jumpToItem(ix)}><span>{String(ix + 1).padStart(3, "0")}</span><h2 lang={htmlLang(it.lang)}>{it.text}</h2><p lang={pronLang(it.lang)}>{dropLangName(stripHear(it.sub || ""))}</p><em>{dictInfo ? dictName(dictInfo) : it.dict || TX("主题词汇", "Kosakata Tematik", "Words by Topic", uiLang)}</em><div>{meaningCell(listMeaning(it))}</div></button>)}</div>{libMore(libMatches)}</>)
+              : <><div className="word-grid">{activeItems.map((it, ix) => ({ it, ix })).filter(({ it }) => `${it.text} ${it.meaning}`.toLowerCase().includes(query)).slice(0, libLimit).map(({ it, ix }) => <button className={`vocab-card ${it.lang}`} key={`${it.lang}-${it.key}-${ix}`} onClick={() => jumpToItem(ix)}><span>{String(ix + 1).padStart(3, "0")}</span><h2 lang={htmlLang(it.lang)}>{it.text}</h2><p lang={pronLang(it.lang)}>{dropLangName(stripHear(it.sub || ""))}</p><em>{dictInfo ? dictName(dictInfo) : it.dict || TX("主题词汇", "Kosakata Tematik", "Words by Topic", uiLang)}</em><div>{meaningCell(listMeaning(it))}</div></button>)}</div>{libMore(libMatches)}</>)
           : search && !filtered.length
           ? <div className="empty"><b aria-hidden="true">🔍</b><h2>{uiLang === "zh" ? "没有找到" : uiLang === "id" ? "Tidak ditemukan" : "No matches"}</h2></div>
           : <><div className="word-grid">{filtered.slice(0, libLimit).map((w,i)=><button className={`vocab-card ${lang}`} key={w.en} onClick={()=>practiceWord(w)}><span>{String(i+1).padStart(3,"0")}</span><h2 lang={htmlLang(lang)}>{wordValue(w, lang)}</h2><p lang={pronLang(lang)}>{gridSub(w, lang)}</p><em>{w.level} · {CATEGORY_META[w.category][uiLang]}</em><div>{meaningCell(listMeaning({ lang, glosses: trioGlosses(w, lang), meaning: "" }))}</div></button>)}</div>{libMore(filtered.length)}</>}
@@ -4358,7 +4442,7 @@ export default function Home() {
                 </div>
                 {readingTrans && readingTransLang && <p className="target-trans" lang={htmlLang(readingTransLang)}>{readingTrans}</p>}
                 <div className="reading-input-wrap">
-                  <textarea ref={readingInput} value={readingTyped} onFocus={() => setReadingActive(true)} onChange={e => readingTypedNow(e.target.value, readingComposingRef.current)} onCompositionStart={e => { readingComposingRef.current = true; readingCompBase.current = e.currentTarget.selectionStart ?? e.currentTarget.value.length; setReadingComposing(true); }} onCompositionEnd={e => { readingComposingRef.current = false; setReadingComposing(false); readingTypedNow(e.currentTarget.value, false); }} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); submitReading(); }}} placeholder={TX("照着上方文字输入…", "Ketik baris di atas…", "Type the line above…", uiLang)} aria-label={TX("照着上方文字输入", "Ketik baris di atas", "Type the line above", uiLang)} spellCheck={false} />
+                  <textarea ref={readingInput} value={readingTyped} onFocus={() => setReadingActive(true)} onChange={e => readingTypedNow(e.target.value, readingComposingRef.current)} onCompositionStart={e => { readingComposingRef.current = true; readingCompBase.current = e.currentTarget.selectionStart ?? e.currentTarget.value.length; setReadingComposing(true); }} onCompositionEnd={e => { readingComposingRef.current = false; setReadingComposing(false); readingTypedNow(e.currentTarget.value, false); }} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); submitReading(); }}} placeholder={TX("照着上方文字输入…", "Ketik baris di atas…", "Type the line above…", uiLang)} aria-label={TX("照着上方文字输入", "Ketik baris di atas", "Type the line above", uiLang)} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
                   <button className={readingLineDone ? "ready" : ""} onClick={() => submitReading()} disabled={!readingLineDone}>{t.nextLine} <span>↵</span></button>
                 </div>
                 {!readingComposing && !readingLineDone && (readingHasWrong || readingGraded.length >= readingTarget.length) && <p className="typing-help">{t.typingHelp}</p>}
