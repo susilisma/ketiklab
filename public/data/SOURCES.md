@@ -139,10 +139,10 @@ rewritten where they gave another sense or were hard to read.
 
 `zh-core.json` · `zh-plus.json` · `zh-upper.json`
 
-生成部分由 `scripts/build-zh-dicts.py` 产出，可完整复现：按 wordfreq 的中文词频选词，释义经 ILI 在三个开放词网之间对齐；下述 1,084 个人工词条不出自词网，重建时由脚本保留，只有读音按 pypinyin 和 `scripts/pinyin-fixes.json` 重新生成。
+生成部分由 `scripts/build-zh-dicts.py` 产出，可完整复现：按 wordfreq 的中文词频选词，释义经 ILI 在三个开放词网之间对齐；下述 1,484 个人工词条不出自词网，重建时由脚本保留，只有读音按 pypinyin 和 `scripts/pinyin-fixes.json` 重新生成。
 The generated rows come from `scripts/build-zh-dicts.py` and are fully reproducible: headwords are
 selected by Chinese corpus frequency and the glosses are aligned across three open wordnets
-through ILI. The 1,084 hand-sourced rows described below have no wordnet source; a rebuild carries
+through ILI. The 1,484 hand-sourced rows described below have no wordnet source; a rebuild carries
 them over, regenerating only their readings from pypinyin and `scripts/pinyin-fixes.json`.
 
 只发布词网中以该词为首的义项（omw-cmn 把同一义项的词按码位排序，约两万个多词义项里只有 24 个例外，为首与否几乎只是字形的先后）。
@@ -177,6 +177,13 @@ the generator never reached, each written twice independently (English, Indonesi
 definition) and settled in a third pass, 340 were kept; two more passes then read every card with a teacher's eye, two
 guessed the words from the meanings alone, and a last one settled what they flagged. 72 glosses of older
 rows were narrowed at the same time so that no two cards lead with the same meaning. Those glosses are our own.
+
+同日又加 400 个高频词（爸爸、方便、运行、年轻人 等），做法相同：476 个里留 400 个，另有 24 张旧卡的释义或定义随之改动。读卡的两轮各拿到一份混入 14 处错的卡片，
+两轮都把 14 处全找了出来；另有两轮在只含释义行的文件里猜词，看英文释义第一次就猜中 395 个，看印尼语释义猜中 388 个，四次以内只漏一个，那张卡已改写。释义自行编写。
+400 more followed the same day in the same way (爸爸, 方便, 运行, 年轻人 …): of 476 candidates 400 were kept, and the glosses or the
+definition of 24 older rows changed with them. The two passes that read the cards were each given a copy with 14 planted mistakes and both found
+all 14; two more saw a file with the meaning lines alone and named the word at the first guess for 395 of the English lines and 388
+of the Indonesian ones. One card was missed within four guesses and has been reworded. Those glosses are our own.
 
 2026-12-24 又复核了 987 张由词网生成的卡片（英文或印尼语生僻、词性不符、缺释义的）：每张经两轮独立重写，第三轮裁定；
 撤下 3 个词头，补齐全部英文定义，964 张的释义或定义换成自行编写的说法。
