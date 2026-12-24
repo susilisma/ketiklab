@@ -70,6 +70,13 @@ name, a place, a brand, a clipped form or a vulgar word left the lists (anna, ji
 such as dal and sawyer, stay), 17 took the form Americans write (august → August, atm → ATM, in `src/en-dict-renames.json`), and about 200 cards
 on which both asked for the same change now lead with the everyday sense (tip, tissue, volume).
 
+2026-12-24 起，这四个词频表里还没有逐张看过的卡片也在通读：每张经两轮独立阅读、第三轮裁定。先读完 en-core 与 en-plus 的 2,438 张，改了其中 2,256 张：
+先给最常用的意思，中文、印尼语和英文释义讲同样的几个义项，屈折形式在括号里注明（见 see 过去式），词网里难懂的定义换成自行编写的浅近说法。
+The cards of these four lists that had not been gone over one by one are being read too, each in two independent passes with a
+third to settle. 2,438 cards of en-core and en-plus came first and 2,256 of them changed: the most common sense stands first, the
+Chinese, the Indonesian and the English definition teach the same senses, an inflected form says so in a bracket, and definitions
+of the wordnet that were hard to read gave way to plain ones written in-house.
+
 | 用途 | 来源 | 授权 |
 |---|---|---|
 | 英文释义 English definitions | [Open English WordNet 2024](https://en-word.net/) | CC BY 4.0 |

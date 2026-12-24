@@ -120,7 +120,7 @@ aba admiralty ala amazon ana anal anchorage ani anna ass bailey barker billy bon
 coca coke concord conn corvette cos costa cox crappy das davenport dildo dirk dong douche dun emery erection fanny fay felicity fife gabby gage grange
 granger hale harry hogan hogg horny inter jackass japan jean jenny jimmy judas khan kraft kris lac lam langley lea leone lev ling lux mac madras magnum
 mike mil min mol morocco oculus orgy para pct pee peeing pol politico pollard poop rad rand rem retard rue rutherford sally sen sept shitting shiva
-slater sol som soma springer sprite stripper tesla ting tit tom tori troy turd twain vale var wan wen wheeler wont""".split())
+slater sol som soma springer sprite stripper tesla ting tit tom tori troy turd twain vale var wan wen wheeler wont java""".split())
 # American spelling only (the owner's rule, 2026-12-21). src/en-dict-renames.json names every
 # British headword these lists have held and its American form; the app reads the same file to
 # move a learner's progress from one key to the other, so a pair is never deleted from it.
