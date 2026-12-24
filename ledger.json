@@ -2848,10 +2848,10 @@
    "fingerprint": "manifest-down-banner-for-everyone",
    "title": "manifest.json 失败时学习页横幅对所有学习者显示（含只练主题词的），9c6efc6 的可见变化（校验者 A 设计提醒）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "bc96ef6",
+   "reason": "12-24 每小时 11 时：练习页的「考试与高频词库加载失败」横幅只给手上、链接或本机保存的是考试/高频词库的学习者；词库页照旧对所有人显示。manifest 500 时在 320×568、1280×800 实测。",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "pinyin-heteronym-wrong-readings-0929",
@@ -3784,10 +3784,10 @@
    "fingerprint": "password-min-hardcoded-6",
    "title": "注册/改密「至少 6 位」与 minLength=6 写死，而服务端最小长度是动态读取的",
    "priority": "P3",
-   "status": "deferred",
+   "status": "refuted",
    "commit": "",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
-   "date": "2026-12-14"
+   "reason": "12-24 每小时 11 时复核后自定不改：「至少 6 位」与 minLength=6 是 Supabase 的默认值，当前项目即 6；若主人在后台调高，服务端拒绝信息带真实位数，Account.tsx 的 authMessage 会照实说「密码至少 N 位」，学习者不会被误导。动态读取需要额外请求，收益不抵。",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "idtrans-malay-disagreed-replacements",
@@ -9286,10 +9286,10 @@
    "fingerprint": "slip-not-in-tally-after-reload",
    "title": "打错（noteSlip 已写 lapse 与错词本）后在词完成前刷新：重打全对时 chWrongKeys 不含该词，完成卡 0 错 / 100% 而错词本与 SRS 持有它（修复前即如此）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": null,
-   "reason": "12-19 复核仍复现；修复 79c0413 依赖 84a48f6，随之未合入",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "2a881ea",
+   "reason": "12-24 每小时 11 时复核：英语练习打错 hello 首字母后刷新，ketiklab-position 存 slip:\"en:trio:hello\"；重打全对后 wrong 含 en:trio:hello，完成卡会计 1 错。2a881ea（12-22，savedSlip）已修，关闭。",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "click-resume-no-bounce-guard",
@@ -10141,9 +10141,9 @@
    "fingerprint": "zh-ladder-controls-below-fold-landscape-phone",
    "title": "640×360 横屏：认读 按钮底 398、选汉字 选项 322–390 / 400–468、输入法 词头 280–311 下底栏 15 px + 框 451–502 折叠线下；拉丁练习 en / id 词头 274–309 下底栏 13 px、释义 352–391 全在底栏下（12-11 新量）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-24 复核：横屏手机高度不够，内容可以滚动；挡住词的那一处已由 7a3d3af 修好",
+   "status": "fixed",
+   "commit": "2749ae8",
+   "reason": "12-24 每小时 11 时复核（main 2749ae8 构建）：640×360 输入法 档与英语练习，开始后词头、释义和输入框都在视口内（输入法 框 296–347 / 视高 360，底栏收起）；未开始时内容在底栏下、可滚动，任意键开始。主人会话 2749ae8 已修，关闭。",
    "date": "2026-12-24"
   },
   {
@@ -10582,9 +10582,9 @@
    "fingerprint": "zh-hanzi-ime-input-under-bottom-bar-320",
    "title": "320×568：输入法 档 .ime-input 静止时部分落在固定底栏之下（7b2cb5b 后 471–523 vs 504：下 19 px，上 33 px 可见可点；原 505–557 全部不可见）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-24 复核：只在 320 宽且未开始时，聚焦后浏览器会滚到输入框",
+   "status": "fixed",
+   "commit": "2749ae8",
+   "reason": "12-24 每小时 11 时复核（main 2749ae8 构建）：320×568 未开始时 .ime-input 455–506，固定底栏顶 504，只压 2 px 边框（原 19 px）；聚焦后 366–418、底栏收起。关闭。",
    "date": "2026-12-24"
   },
   {
