@@ -5152,9 +5152,9 @@
    "fingerprint": "renamed-topic-headwords-lose-progress",
    "title": "09-23 改名的主题词（marmot→guinea pig、typhus→typhoid、as far as→so far、demographic bonus→demographic dividend）旧 id: 键与 SRS 行被退休",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "status": "fixed",
+   "commit": "2d67ceb",
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。 12-25 03 时：src/en-renames.json 加 marmot→guinea pig、typhus→typhoid、as far as→so far、demographic bonus→demographic dividend，种子数据实测四种学习语言的 SRS 行与错词本都移到新键。",
    "date": "2026-12-14"
   },
   {
@@ -5162,8 +5162,8 @@
    "title": "toll road 首义两方同意改 收费公路；高速公路，但 zh-renames 把 收费公路 映射到 toll",
    "priority": "P3",
    "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "commit": "ab8e200",
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。 12-25 03 时：toll road zh 高速公路→收费公路（两位读者同值），高速公路 加进 zh-renames；toll 的 zh 通行费；收费公路 三位读者都认为 收费公路 不对，但替换不一致（通行费；伤亡人数；钟声 / …；代价 / 通行费），未改，留给 FULL 定。",
    "date": "2026-12-14"
   },
   {
