@@ -952,7 +952,7 @@ export function Account({ uiLang, name, onName }: {
         {msg && oldServerNote && <p className="acct-note" style={{ marginTop: 6 }}>
           {T("2026 年 12 月 14 日之前注册的账号在旧服务器上，已经没有了。用同一个邮箱重新注册即可，这台设备上的记录会存进新账号。",
              "Akun yang dibuat sebelum 14 Desember 2026 ada di server lama dan sudah hilang. Daftar lagi dengan email yang sama; data di perangkat ini akan masuk ke akun baru.",
-             "Accounts made before 14 December 2026 were on the old server and are gone. Sign up again with the same address; this device's progress goes into the new account.", uiLang)}
+             "Accounts made before December 14, 2026 were on the old server and are gone. Sign up again with the same address; this device's progress goes into the new account.", uiLang)}
         </p>}
         {urlErr && <p className="acct-err">{linkError(urlErr, uiLang)}</p>}
         {err && <p className="acct-err">{err}</p>}

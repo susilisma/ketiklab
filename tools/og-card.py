@@ -31,12 +31,11 @@ mx = (cx0 + cx1) // 2
 d.text((cx0 + 28, cy0 + 34), "01 / 20", font=F(18, True), fill=PURPLE, anchor="lm")
 d.text((mx, cy0 + 94), "shí xiàn", font=F(30, True), fill=PURPLE, anchor="mm")
 d.text((mx, cy0 + 176), "实现", font=F(100, True), fill=TEXT, anchor="mm")
-# one meaning line in one language, drawn like the app's .meanings span: accent bar, small label, gloss
-fl, fm = F(15), F(27, True); bw = max(d.textlength("Bahasa Indonesia", font=fl), d.textlength("mencapai", font=fm)) + 16
+# one meaning line in one language, drawn like the app's .meanings span: accent bar and gloss, no language name
+fm = F(27, True); bw = d.textlength("mencapai", font=fm) + 16
 bx = mx - bw / 2
-d.rectangle((bx - 8, cy0 + 252, bx - 6, cy0 + 308), fill=PURPLE)
-d.text((bx + 6, cy0 + 264), "Bahasa Indonesia", font=fl, fill=MUTED, anchor="lm")
-d.text((bx + 6, cy0 + 293), "mencapai", font=fm, fill=TEXT, anchor="lm")
+d.rectangle((bx - 8, cy0 + 262, bx - 6, cy0 + 300), fill=PURPLE)
+d.text((bx + 6, cy0 + 281), "mencapai", font=fm, fill=TEXT, anchor="lm")
 d.rounded_rectangle((cx0 + 40, cy0 + 340, cx1 - 40, cy0 + 388), 14, fill=BG, outline=PURPLE, width=2)
 f = F(24, True); tw = d.textlength("shi xia", font=f)
 d.text((mx - 6, cy0 + 364), "shi xia", font=f, fill=TEXT, anchor="mm")

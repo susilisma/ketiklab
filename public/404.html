@@ -11,7 +11,7 @@
      depth, so every URL here is absolute. It is in no precache list: online, sw.js passes a 404 through
      untouched and never stores it. Same palette and dark switch as the app and the generated pages;
      links use the darker purple, since #7165eb on the page background is 4.1:1. -->
-<script>try{if(localStorage.getItem("ketiklab-dark")==="1")document.documentElement.classList.add("dark")}catch(e){}</script>
+<script>(function(){var d=null;try{d=localStorage.getItem("ketiklab-dark")}catch(e){}try{if(d==="1"||d!=="0"&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}})()</script>
 <style>
 :root{--bg:#f6f7fb;--surface:#fff;--text:#171822;--muted:#62657a;--line:#e7e8ee;--purple:#7165eb;--link:#5b52c9}
 html.dark{--bg:#111218;--surface:#1b1c24;--text:#f2f2f6;--muted:#9697a4;--line:#2a2c37;--purple:#8a7dff;--link:#8a7dff;color-scheme:dark}
