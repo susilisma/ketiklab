@@ -12677,7 +12677,8 @@
    "shackles",
    "fetters",
    "yoke"
-  ]
+  ],
+  "def": "a device locked around a prisoner's neck, wrists or ankles to restrain them; figuratively, anything that takes away freedom"
  },
  "流淌": {
   "trans": [
@@ -19121,7 +19122,9 @@
  },
  "满口": {
   "idtrans": [
-   "sepenuh mulut"
+   "melulu",
+   "penuh dengan",
+   "tanpa ragu"
   ],
   "def": "(of speech) full of; readily and unreservedly",
   "trans": [
@@ -19365,7 +19368,8 @@
    "pantang menyerah",
    "gigih",
    "tak kenal menyerah"
-  ]
+  ],
+  "def": "refusing to give in or bow down in the face of difficulty, pressure or opposition"
  },
  "刹那": {
   "idtrans": [
@@ -27217,7 +27221,8 @@
  "城市化": {
   "trans": [
    "urbanization"
-  ]
+  ],
+  "def": "the process by which towns and cities grow and a growing share of people come to live in them instead of in the countryside"
  },
  "威士忌": {
   "trans": [
