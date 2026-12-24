@@ -1279,7 +1279,7 @@
    "idtrans": [
     "misi"
    ],
-   "def": "an important job"
+   "def": "an important job that someone is sent to do; a group of people sent to another country"
   },
   "order": {
    "trans": [
@@ -1712,7 +1712,8 @@
     "当地",
     "本地",
     "地方"
-   ]
+   ],
+   "def": "relating to or found in one particular area, especially the one where you live"
   },
   "control": {
    "idtrans": [
@@ -1851,14 +1852,16 @@
   },
   "firm": {
    "idtrans": [
-    "firma",
-    "perusahaan"
+    "perusahaan",
+    "kokoh",
+    "teguh"
    ],
    "trans": [
     "公司",
     "企业",
     "事务所"
-   ]
+   ],
+   "def": "a company or business; not soft or easily moved; strong and not likely to change"
   },
   "bigger": {
    "idtrans": [
@@ -1997,8 +2000,7 @@
   },
   "peak": {
    "idtrans": [
-    "puncak",
-    "mercu"
+    "puncak"
    ],
    "trans": [
     "顶峰",
@@ -2011,7 +2013,8 @@
    "idtrans": [
     "persentase",
     "persen"
-   ]
+   ],
+   "def": "a part of a whole, shown as a number out of every 100"
   },
   "harm": {
    "idtrans": [
@@ -2055,7 +2058,8 @@
   "currency": {
    "idtrans": [
     "mata uang"
-   ]
+   ],
+   "def": "the money that a country uses; the state of being accepted or used by many people"
   },
   "privacy": {
    "idtrans": [
@@ -2075,7 +2079,8 @@
     "奢侈",
     "奢华",
     "奢侈品"
-   ]
+   ],
+   "def": "great comfort with expensive, beautiful things; something expensive that you do not really need"
   },
   "cure": {
    "idtrans": [
@@ -2215,6 +2220,7 @@
    ],
    "idtrans": [
     "saluran",
+    "selat",
     "kanal"
    ],
    "def": "a television or radio station, or a way of communicating or sending something"
@@ -2342,7 +2348,12 @@
     "利益",
     "好处"
    ],
-   "def": "an advantage or good effect that something gives"
+   "def": "an advantage or good effect that something gives",
+   "idtrans": [
+    "manfaat",
+    "keuntungan",
+    "faedah"
+   ]
   },
   "click": {
    "trans": [
@@ -2958,7 +2969,7 @@
    "idtrans": [
     "survei"
    ],
-   "def": "a set of questions asked to many people to find out their opinions or habits"
+   "def": "a study that asks many people about their opinions or habits; the careful measuring of an area of land"
   },
   "ancient": {
    "trans": [
@@ -3487,7 +3498,8 @@
    "trans": [
     "普遍的",
     "通用的"
-   ]
+   ],
+   "def": "involving or shared by everyone in the world; true or right in every situation"
   },
   "attractive": {
    "idtrans": [
@@ -3650,6 +3662,12 @@
   "fee": {
    "trans": [
     "费用"
+   ],
+   "def": "an amount of money you pay for a service or to be allowed to do something",
+   "idtrans": [
+    "biaya",
+    "ongkos",
+    "bayaran"
    ]
   },
   "suspect": {
@@ -3710,7 +3728,8 @@
    ],
    "idtrans": [
     "filsafat"
-   ]
+   ],
+   "def": "the study of ideas about life, knowledge, and what is right and wrong; a person's set of beliefs"
   },
   "settlement": {
    "trans": [
@@ -3781,7 +3800,8 @@
   "format": {
    "trans": [
     "格式"
-   ]
+   ],
+   "def": "the way something is arranged or presented, such as a book, a test, or a computer file"
   },
   "gate": {
    "trans": [
@@ -3878,8 +3898,7 @@
    "def": "to choose someone or something from a group",
    "idtrans": [
     "memilih",
-    "pilihan",
-    "terpilih"
+    "menyeleksi"
    ]
   },
   "arrival": {
@@ -4369,7 +4388,8 @@
   "indicate": {
    "idtrans": [
     "menunjukkan"
-   ]
+   ],
+   "def": "to show that something is true or likely; to point to something"
   },
   "input": {
    "trans": [
@@ -4406,7 +4426,8 @@
    "trans": [
     "贡献",
     "捐助"
-   ]
+   ],
+   "def": "to give money, help, or ideas together with others; to be one of the causes of something"
   },
   "contribution": {
    "trans": [
@@ -4632,7 +4653,8 @@
     "cip",
     "keripik",
     "serpihan"
-   ]
+   ],
+   "def": "a tiny electronic part used in computers; a small piece broken off something; a thin fried piece of potato"
   },
   "documentary": {
    "trans": [
@@ -4962,7 +4984,8 @@
    "idtrans": [
     "administrasi",
     "pengelolaan"
-   ]
+   ],
+   "def": "the work of running a business, school, or other organization; the part of government led by a president"
   },
   "news": {
    "trans": [
@@ -5136,7 +5159,8 @@
    "idtrans": [
     "perkotaan",
     "kota"
-   ]
+   ],
+   "def": "relating to a city or town, not the countryside"
   },
   "talks": {
    "idtrans": [
@@ -5591,7 +5615,8 @@
   "panel": {
    "trans": [
     "面板"
-   ]
+   ],
+   "def": "a flat piece of wood, glass, or metal that forms part of a door or wall; a group of experts"
   },
   "marketing": {
    "trans": [
@@ -5802,7 +5827,8 @@
     "mempertahankan",
     "memelihara",
     "menjaga"
-   ]
+   ],
+   "def": "to keep something at the same level or in good condition; to say firmly that something is true"
   },
   "adventure": {
    "trans": [
@@ -6297,7 +6323,8 @@
   "factor": {
    "idtrans": [
     "faktor"
-   ]
+   ],
+   "def": "one of the things that cause or affect a result"
   },
   "candidate": {
    "idtrans": [
@@ -6415,7 +6442,8 @@
   "blame": {
    "idtrans": [
     "menyalahkan"
-   ]
+   ],
+   "def": "to say that someone or something is responsible for something bad"
   },
   "experienced": {
    "idtrans": [
@@ -6446,7 +6474,8 @@
    "idtrans": [
     "kursus",
     "pelajaran"
-   ]
+   ],
+   "def": "a series of classes on one subject; the direction in which a river, ship, or plane moves"
   },
   "breakfast": {
    "idtrans": [
@@ -6503,7 +6532,8 @@
   "typical": {
    "idtrans": [
     "khas"
-   ]
+   ],
+   "def": "having the usual features of a particular kind of person, thing, or group; usual or expected"
   },
   "random": {
    "idtrans": [
@@ -6536,7 +6566,8 @@
   "permanent": {
    "idtrans": [
     "permanen"
-   ]
+   ],
+   "def": "lasting forever or for a very long time"
   },
   "basketball": {
    "idtrans": [
@@ -6565,7 +6596,8 @@
    "idtrans": [
     "eksklusif",
     "khusus"
-   ]
+   ],
+   "def": "only for one person or group; very expensive and not open to everyone"
   },
   "court": {
    "idtrans": [
@@ -6583,7 +6615,8 @@
    "idtrans": [
     "mengantar",
     "menyampaikan"
-   ]
+   ],
+   "def": "to take something to a person or place; to give a speech; to give birth to a baby"
   },
   "dirty": {
    "idtrans": [
@@ -6711,7 +6744,8 @@
    "idtrans": [
     "tingkat",
     "jangkauan"
-   ]
+   ],
+   "def": "how large, long, or serious something is; the area that something covers"
   },
   "immigration": {
    "idtrans": [
@@ -6876,7 +6910,8 @@
     "揭示",
     "揭露",
     "透露"
-   ]
+   ],
+   "def": "to show or make known something that was hidden or secret"
   },
   "welfare": {
    "idtrans": [
@@ -6885,7 +6920,8 @@
    "trans": [
     "福利",
     "幸福"
-   ]
+   ],
+   "def": "the health, happiness, and safety of a person or group; government help for poor people"
   },
   "belt": {
    "idtrans": [
@@ -6961,7 +6997,8 @@
   "aspect": {
    "idtrans": [
     "aspek"
-   ]
+   ],
+   "def": "one part or side of a situation, subject, or problem"
   },
   "comfort": {
    "idtrans": [
@@ -6988,13 +7025,15 @@
    "idtrans": [
     "memastikan",
     "membenarkan"
-   ]
+   ],
+   "def": "to show or say that something is definitely true"
   },
   "obtain": {
    "idtrans": [
     "memperoleh",
     "meraih"
-   ]
+   ],
+   "def": "to get something, especially by effort or planning"
   },
   "ownership": {
    "idtrans": [
@@ -7061,7 +7100,8 @@
    "idtrans": [
     "tampak",
     "kelihatan"
-   ]
+   ],
+   "def": "able to be seen; easy to notice"
   },
   "bishop": {
    "idtrans": [
@@ -7132,7 +7172,8 @@
    "trans": [
     "成就",
     "成绩"
-   ]
+   ],
+   "def": "something good that you succeed in doing by working hard; the act of reaching a goal"
   },
   "divorce": {
    "idtrans": [
@@ -7262,7 +7303,8 @@
    "trans": [
     "创新",
     "革新"
-   ]
+   ],
+   "def": "a new idea, method, or product; the act of bringing in new ways of doing things"
   },
   "painful": {
    "idtrans": [
@@ -7282,7 +7324,8 @@
   "dynamic": {
    "idtrans": [
     "dinamis"
-   ]
+   ],
+   "def": "always changing or moving; full of energy and new ideas"
   },
   "slave": {
    "idtrans": [
@@ -7386,7 +7429,8 @@
     "项目",
     "工程",
     "计划"
-   ]
+   ],
+   "def": "a planned piece of work with a particular aim; to show a picture on a screen"
   },
   "strong": {
    "idtrans": [
@@ -7682,12 +7726,14 @@
   "opportunity": {
    "idtrans": [
     "kesempatan"
-   ]
+   ],
+   "def": "a chance to do something, or a good time to do it"
   },
   "product": {
    "idtrans": [
     "produk"
-   ]
+   ],
+   "def": "something that is made or grown to be sold; the number you get by multiplying"
   },
   "sister": {
    "idtrans": [
@@ -7703,7 +7749,8 @@
    "idtrans": [
     "kontrak",
     "perjanjian"
-   ]
+   ],
+   "def": "a legal agreement between two or more people or companies; to become smaller or shorter"
   },
   "degree": {
    "idtrans": [
@@ -7855,7 +7902,8 @@
     "地位",
     "状态",
     "身份"
-   ]
+   ],
+   "def": "a person's position in society or at work compared with others; the condition of something at a certain time"
   },
   "change": {
    "idtrans": [
@@ -7907,7 +7955,8 @@
   "count": {
    "idtrans": [
     "menghitung",
-    "jumlah"
+    "jumlah",
+    "menganggap"
    ],
    "trans": [
     "数",
@@ -7938,7 +7987,7 @@
    ]
   },
   "location": {
-   "def": "a point or extent in space",
+   "def": "the place or position where something is or happens",
    "idtrans": [
     "lokasi",
     "tempat",
@@ -8837,9 +8886,9 @@
   },
   "event": {
    "idtrans": [
-    "acara",
     "peristiwa",
-    "kejadian"
+    "kejadian",
+    "acara"
    ],
    "trans": [
     "事件",
@@ -9163,7 +9212,8 @@
     "财产",
     "地产",
     "所有物"
-   ]
+   ],
+   "def": "something that a person owns, such as land or a house; a quality that a substance has"
   },
   "amazing": {
    "idtrans": [
@@ -9607,7 +9657,8 @@
    "idtrans": [
     "menciptakan",
     "membuat"
-   ]
+   ],
+   "def": "to make something new or cause it to exist"
   },
   "effect": {
    "idtrans": [
@@ -9738,7 +9789,8 @@
     "潜在",
     "潜力",
     "可能"
-   ]
+   ],
+   "def": "possible but not yet real; the ability to develop, succeed, or be useful in the future"
   },
   "treatment": {
    "idtrans": [
@@ -9782,7 +9834,8 @@
     "bagian",
     "seksi",
     "segmen"
-   ]
+   ],
+   "def": "one of the parts that something is divided into, such as a part of a book, town, or company"
   },
   "sort": {
    "idtrans": [
@@ -9863,7 +9916,8 @@
     "销售",
     "出售",
     "减价"
-   ]
+   ],
+   "def": "the act of giving something to someone for money; a time when a store lowers its prices"
   },
   "welcome": {
    "idtrans": [
@@ -9978,7 +10032,7 @@
     "声明",
     "陈述"
    ],
-   "def": "something said or written that states a fact or opinion"
+   "def": "something you say or write that gives a fact, an opinion, or official information"
   },
   "calling": {
    "idtrans": [
@@ -10111,7 +10165,8 @@
     "sinyal",
     "isyarat",
     "petunjuk"
-   ]
+   ],
+   "def": "a movement, sound, or light that sends a message; a radio or electrical wave that carries information"
   },
   "exciting": {
    "idtrans": [
@@ -10774,7 +10829,8 @@
     "tempat",
     "bintik",
     "noda"
-   ]
+   ],
+   "def": "a particular place; a small mark of a different color; a dirty mark"
   },
   "award": {
    "idtrans": [
@@ -10841,7 +10897,8 @@
     "主要",
     "首要",
     "初级"
-   ]
+   ],
+   "def": "most important; first in order or time"
   },
   "purpose": {
    "idtrans": [
@@ -10858,7 +10915,8 @@
   "responsible": {
    "idtrans": [
     "bertanggung jawab"
-   ]
+   ],
+   "def": "having a duty to do or take care of something; able to be trusted"
   },
   "sick": {
    "idtrans": [
@@ -10880,7 +10938,8 @@
     "避免",
     "回避",
     "躲开"
-   ]
+   ],
+   "def": "to keep away from someone or something; to stop something bad from happening"
   },
   "hall": {
    "idtrans": [
@@ -11037,9 +11096,9 @@
   },
   "lie": {
    "idtrans": [
-    "kebohongan",
-    "bohong",
-    "berbaring"
+    "berbaring",
+    "terletak",
+    "berbohong"
    ]
   },
   "square": {
@@ -11288,7 +11347,8 @@
     "影响",
     "影响力",
     "势力"
-   ]
+   ],
+   "def": "the power to affect how people think or act, or what happens; to affect someone or something"
   },
   "produce": {
    "idtrans": [
@@ -11415,7 +11475,8 @@
     "独特",
     "唯一",
     "独一无二"
-   ]
+   ],
+   "def": "being the only one of its kind; very special or unusual"
   },
   "breaking": {
    "idtrans": [
@@ -11445,7 +11506,8 @@
     "tepi",
     "pinggir",
     "ujung"
-   ]
+   ],
+   "def": "the line or part where an object or area ends; a small advantage over others"
   },
   "prepared": {
    "idtrans": [
@@ -11478,7 +11540,6 @@
   "core": {
    "idtrans": [
     "inti",
-    "teras",
     "pusat"
    ]
   },
@@ -11898,7 +11959,8 @@
    "trans": [
     "路线",
     "路径"
-   ]
+   ],
+   "def": "the way you take to get from one place to another; a way of achieving something"
   },
   "squad": {
    "idtrans": [
@@ -12255,7 +12317,8 @@
     "tema",
     "pokok bahasan",
     "motif"
-   ]
+   ],
+   "def": "the main subject or idea of a book, movie, talk, or piece of music"
   },
   "combination": {
    "idtrans": [
@@ -12266,7 +12329,8 @@
    "trans": [
     "组合",
     "结合"
-   ]
+   ],
+   "def": "two or more things joined, mixed, or used together"
   },
   "conservative": {
    "idtrans": [
@@ -12564,7 +12628,8 @@
     "wakil",
     "perwakilan",
     "representatif"
-   ]
+   ],
+   "def": "a person chosen to speak or act for others; typical of a larger group"
   },
   "scheme": {
    "idtrans": [
@@ -12588,7 +12653,8 @@
     "cenderung",
     "merawat",
     "menjaga"
-   ]
+   ],
+   "def": "to be likely to act or happen in a certain way; to take care of someone or something"
   },
   "transportation": {
    "idtrans": [
@@ -12647,7 +12713,8 @@
     "mempromosikan",
     "memajukan",
     "menaikkan pangkat"
-   ]
+   ],
+   "def": "to help something grow or succeed; to advertise a product; to move someone to a higher job"
   },
   "revolution": {
    "idtrans": [
@@ -12672,7 +12739,8 @@
     "keberadaan",
     "eksistensi",
     "adanya"
-   ]
+   ],
+   "def": "the state of being real, alive, or present; a way of living, especially a hard one"
   },
   "interior": {
    "idtrans": [
@@ -12777,7 +12845,8 @@
     "kekaisaran",
     "imperium",
     "kerajaan"
-   ]
+   ],
+   "def": "a group of countries ruled by one person or government; a very large group of companies"
   },
   "heavily": {
    "idtrans": [
@@ -12877,9 +12946,9 @@
   "external": {
    "idtrans": [
     "eksternal",
-    "luar",
-    "bagian luar"
-   ]
+    "luar"
+   ],
+   "def": "on the outside of something; coming from outside a place or group"
   },
   "fantasy": {
    "idtrans": [
@@ -12925,9 +12994,8 @@
   },
   "cap": {
    "idtrans": [
-    "topi",
     "tutup",
-    "peci"
+    "topi"
    ],
    "trans": [
     "帽子",
@@ -13143,7 +13211,7 @@
     "mengabaikan",
     "tidak menghiraukan"
    ],
-   "def": "to pay no attention to on purpose"
+   "def": "to pay no attention to someone or something on purpose"
   },
   "rescue": {
    "idtrans": [
@@ -13259,9 +13327,9 @@
   "belief": {
    "idtrans": [
     "kepercayaan",
-    "keyakinan",
-    "akidah"
-   ]
+    "keyakinan"
+   ],
+   "def": "the feeling that something is true or real; an idea that a person or group accepts as true"
   },
   "bound": {
    "idtrans": [
@@ -13404,7 +13472,8 @@
     "misteri",
     "teka-teki",
     "rahasia"
-   ]
+   ],
+   "def": "something that people cannot explain or understand"
   },
   "protest": {
    "idtrans": [
@@ -13504,7 +13573,8 @@
     "等级",
     "级别",
     "军衔"
-   ]
+   ],
+   "def": "a position or level in a group or organization; to put things in order by quality or importance"
   },
   "commitment": {
    "idtrans": [
@@ -13546,9 +13616,9 @@
   },
   "rear": {
    "idtrans": [
-    "belakang",
-    "bagian belakang",
-    "membesarkan"
+    "membesarkan",
+    "memelihara",
+    "bagian belakang"
    ]
   },
   "romantic": {
@@ -13771,7 +13841,8 @@
     "aliansi",
     "persekutuan",
     "koalisi"
-   ]
+   ],
+   "def": "an agreement between countries or groups to work together; a group formed in this way"
   },
   "crystal": {
    "idtrans": [
@@ -13979,9 +14050,9 @@
   },
   "pace": {
    "idtrans": [
-    "langkah",
     "kecepatan",
-    "tempo"
+    "tempo",
+    "langkah"
    ]
   },
   "pen": {
@@ -14062,9 +14133,9 @@
   },
   "reverse": {
    "idtrans": [
-    "kebalikan",
     "membalikkan",
-    "terbalik"
+    "terbalik",
+    "kebalikan"
    ]
   },
   "survival": {
@@ -14072,7 +14143,8 @@
     "kelangsungan hidup",
     "keberlangsungan",
     "bertahan hidup"
-   ]
+   ],
+   "def": "the fact of continuing to live or exist, especially in difficult conditions"
   },
   "sword": {
    "idtrans": [
@@ -14081,7 +14153,8 @@
    "trans": [
     "剑",
     "刀"
-   ]
+   ],
+   "def": "a weapon with a long, sharp metal blade and a handle"
   },
   "begun": {
    "idtrans": [
@@ -14252,10 +14325,10 @@
   },
   "bull": {
    "idtrans": [
-    "banteng",
     "sapi jantan",
     "lembu jantan"
-   ]
+   ],
+   "def": "an adult male of the cow family; the male of some other large animals, such as elephants"
   },
   "commonwealth": {
    "idtrans": [
@@ -14330,7 +14403,8 @@
     "mendatang",
     "yang akan datang",
     "akan datang"
-   ]
+   ],
+   "def": "going to happen soon"
   },
   "alert": {
    "idtrans": [
@@ -14401,7 +14475,8 @@
     "perangkap",
     "jebakan",
     "jerat"
-   ]
+   ],
+   "def": "a device or trick used to catch an animal or person; to hold something so that it cannot escape"
   },
   "wildlife": {
    "idtrans": [
@@ -14566,7 +14641,8 @@
     "stabilitas",
     "kestabilan",
     "kemantapan"
-   ]
+   ],
+   "def": "the state of being steady and not likely to change, move, or fail"
   },
   "triple": {
    "idtrans": [
@@ -14862,15 +14938,16 @@
   },
   "slide": {
    "idtrans": [
-    "perosotan",
     "meluncur",
-    "salindia"
+    "salindia",
+    "perosotan"
    ],
    "trans": [
     "滑动",
     "滑梯",
     "幻灯片"
-   ]
+   ],
+   "def": "to move smoothly over a surface; to fall to a lower level; a picture shown on a screen"
   },
   "used": {
    "idtrans": [
@@ -15394,7 +15471,8 @@
     "lonjakan",
     "ledakan",
     "kemakmuran"
-   ]
+   ],
+   "def": "a time when business grows fast; a sudden large increase; a loud, deep sound"
   },
   "foster": {
    "idtrans": [
@@ -15467,7 +15545,8 @@
     "kompleks",
     "rumit",
     "ruwet"
-   ]
+   ],
+   "def": "made of many connected parts and often hard to understand; a group of buildings used for one purpose"
   },
   "learned": {
    "idtrans": [
@@ -15526,28 +15605,28 @@
     "administratif",
     "administrasi",
     "ketatausahaan"
-   ]
+   ],
+   "def": "relating to the work of managing a company, school, or government"
   },
   "crack": {
    "idtrans": [
-    "retakan",
-    "celah",
     "retak",
-    "rekahan"
+    "retakan",
+    "celah"
    ]
   },
   "steady": {
    "idtrans": [
-    "mantap",
     "stabil",
     "tetap",
-    "kukuh"
+    "mantap"
    ],
    "trans": [
     "稳定",
     "平稳",
     "坚定"
-   ]
+   ],
+   "def": "not changing, moving, or shaking; continuing in the same way or at the same speed"
   },
   "reserve": {
    "idtrans": [
@@ -15592,8 +15671,9 @@
    "idtrans": [
     "panci",
     "periuk",
-    "belanga"
-   ]
+    "pot"
+   ],
+   "def": "a deep, round container used for cooking, or for holding plants, tea, or other things"
   },
   "destruction": {
    "idtrans": [
@@ -15837,7 +15917,8 @@
    "idtrans": [
     "debat",
     "perdebatan"
-   ]
+   ],
+   "def": "a discussion in which people express opposite opinions; to discuss a question in this way"
   },
   "false": {
    "idtrans": [
@@ -15922,7 +16003,8 @@
    "idtrans": [
     "perawatan",
     "pemeliharaan"
-   ]
+   ],
+   "def": "the work of keeping something in good condition; the act of keeping something at the same level"
   },
   "reporting": {
    "idtrans": [
@@ -15989,7 +16071,8 @@
    "idtrans": [
     "kasar",
     "kesat"
-   ]
+   ],
+   "def": "not smooth or even; not gentle or polite; (of a plan or number) not exact"
   },
   "complicated": {
    "idtrans": [
@@ -16013,15 +16096,16 @@
   },
   "violent": {
    "idtrans": [
+    "penuh kekerasan",
     "brutal",
-    "kejam",
-    "keras"
+    "dahsyat"
    ],
    "trans": [
     "暴力",
     "猛烈",
     "凶暴"
-   ]
+   ],
+   "def": "using physical force to hurt or kill; sudden and very strong"
   },
   "anxiety": {
    "idtrans": [
@@ -16619,7 +16703,12 @@
     "原始",
     "有独创性"
    ],
-   "def": "existing from the beginning; not a copy"
+   "def": "existing from the beginning; not a copy",
+   "idtrans": [
+    "asli",
+    "orisinal",
+    "semula"
+   ]
   },
   "performance": {
    "trans": [
@@ -16972,7 +17061,8 @@
     "penyelidikan",
     "investigasi",
     "penyidikan"
-   ]
+   ],
+   "def": "a careful search for the facts about something, such as a crime or a problem"
   },
   "lovely": {
    "def": "very beautiful or pleasant"
@@ -17005,7 +17095,7 @@
     "原子核",
     "核能"
    ],
-   "def": "relating to the energy of atomic nuclei"
+   "def": "relating to the center of an atom, or to the energy released by splitting or joining atoms"
   },
   "reaction": {
    "trans": [
@@ -17360,7 +17450,7 @@
    ]
   },
   "division": {
-   "def": "the act of dividing; a part of an organization",
+   "def": "the act of separating something into parts or groups; a section of a company or organization",
    "idtrans": [
     "divisi",
     "pembagian",
@@ -17603,7 +17693,8 @@
    "trans": [
     "专业",
     "职业"
-   ]
+   ],
+   "def": "relating to a job that needs special training; doing something for pay, not as a hobby"
   },
   "cold": {
    "trans": [
@@ -17690,7 +17781,8 @@
     "出生",
     "诞生",
     "分娩"
-   ]
+   ],
+   "def": "the time when a baby comes out of its mother's body; the beginning of something"
   },
   "attorney": {
    "idtrans": [
@@ -17789,7 +17881,8 @@
    "trans": [
     "内部",
     "内在"
-   ]
+   ],
+   "def": "on the inside of something, such as the body; happening within a country or organization"
   },
   "sub": {
    "trans": [
@@ -17824,7 +17917,8 @@
    ],
    "idtrans": [
     "kesalahan",
-    "salah"
+    "kerusakan",
+    "patahan"
    ],
    "def": "responsibility for a mistake or for something bad"
   },
@@ -17892,6 +17986,12 @@
     "登记",
     "注册",
     "登记簿"
+   ],
+   "def": "to put a name or information on an official list; an official list or record; to show a feeling",
+   "idtrans": [
+    "mendaftar",
+    "mencatat",
+    "daftar"
    ]
   },
   "favor": {
@@ -18066,7 +18166,11 @@
     "基础设施",
     "基础结构"
    ],
-   "def": "the basic systems and services, such as roads and power supplies, that a country or organization needs"
+   "def": "the basic systems and services, such as roads and power supplies, that a country or organization needs",
+   "idtrans": [
+    "infrastruktur",
+    "prasarana"
+   ]
   },
   "moral": {
    "trans": [
@@ -18257,7 +18361,7 @@
     "有侵略性",
     "积极进取"
    ],
-   "def": "ready to attack or confront others; behaving in a forceful, hostile way"
+   "def": "ready to attack or fight others; very determined to succeed or get what you want"
   },
   "punch": {
    "trans": [
@@ -18307,7 +18411,8 @@
     "era",
     "zaman",
     "masa"
-   ]
+   ],
+   "def": "a long period of history known for particular events, people, or conditions"
   },
   "shirt": {
    "idtrans": [
@@ -18370,7 +18475,7 @@
     "反对派",
     "对立"
    ],
-   "def": "disagreement or resistance; also the party opposing the government"
+   "def": "strong disagreement with a plan or idea; the people or party you compete against"
   },
   "object": {
    "trans": [
@@ -18474,13 +18579,15 @@
   "muscle": {
    "trans": [
     "肌肉"
-   ]
+   ],
+   "def": "one of the parts inside the body that tighten to make you move; physical strength"
   },
   "thread": {
    "trans": [
     "线",
     "丝线"
-   ]
+   ],
+   "def": "a long, thin string of cotton or silk used for sewing; an idea that connects the parts of a story"
   },
   "output": {
    "trans": [
@@ -18533,7 +18640,8 @@
     "rasio",
     "perbandingan",
     "nisbah"
-   ]
+   ],
+   "def": "the relationship between two amounts, showing how much bigger one is than the other"
   },
   "sin": {
    "trans": [
@@ -18646,7 +18754,8 @@
     "智力",
     "知识分子",
     "理智"
-   ]
+   ],
+   "def": "relating to the ability to think and understand; a well-educated person interested in ideas"
   },
   "stem": {
    "trans": [
@@ -18710,7 +18819,8 @@
    "trans": [
     "自由",
     "开明"
-   ]
+   ],
+   "def": "open to new ideas and to different opinions or ways of living; generous"
   },
   "speaker": {
    "trans": [
@@ -18853,7 +18963,8 @@
     "konflik",
     "pertikaian",
     "perselisihan"
-   ]
+   ],
+   "def": "a serious disagreement, fight, or war between people or groups; a difference between ideas"
   },
   "scientific": {
    "idtrans": [
@@ -18910,7 +19021,7 @@
     "gas",
     "bensin"
    ],
-   "def": "a substance like air that is neither solid nor liquid; also the fuel that most cars burn, short for gasoline"
+   "def": "a substance like air that is neither solid nor liquid; the fuel used in cars"
   },
   "bathroom": {
    "trans": [
@@ -19210,6 +19321,124 @@
     "kekurangan"
    ],
    "def": "not succeeding or not passing; a fault or weak point in someone or something"
+  },
+  "temperature": {
+   "def": "how hot or cold something is"
+  },
+  "sequence": {
+   "def": "the order in which things happen or are arranged; a set of things that follow each other"
+  },
+  "mechanical": {
+   "def": "relating to machines, or operated by a machine"
+  },
+  "challenge": {
+   "def": "something new and difficult that tests your ability; to question whether something is right"
+  },
+  "bear": {
+   "def": "a large wild animal with thick fur; to accept something hard or unpleasant; to hold or carry"
+  },
+  "comparison": {
+   "def": "the act of looking at two or more things to see how they are similar or different"
+  },
+  "document": {
+   "idtrans": [
+    "dokumen",
+    "berkas"
+   ]
+  },
+  "psychology": {
+   "def": "the study of the mind and of how people think and behave"
+  },
+  "virus": {
+   "def": "a tiny thing that enters living cells and causes disease; a harmful computer program"
+  },
+  "relevant": {
+   "def": "closely connected with the subject being discussed; important to it",
+   "idtrans": [
+    "relevan",
+    "berkaitan",
+    "berhubungan"
+   ]
+  },
+  "extraordinary": {
+   "def": "very unusual, surprising, or special; much greater than usual",
+   "idtrans": [
+    "luar biasa",
+    "istimewa",
+    "menakjubkan"
+   ]
+  },
+  "monitor": {
+   "def": "a screen that shows information from a computer; to watch and check something over time"
+  },
+  "campaign": {
+   "def": "a series of planned actions to reach a goal, as in an election, a war, or business",
+   "idtrans": [
+    "kampanye",
+    "gerakan",
+    "perjuangan"
+   ]
+  },
+  "charge": {
+   "def": "the money you must pay for a service; the electricity stored in something; care or control of something",
+   "idtrans": [
+    "biaya",
+    "muatan listrik",
+    "tanggung jawab"
+   ]
+  },
+  "economy": {
+   "def": "the system by which a country or area makes, sells, and uses goods and services"
+  },
+  "marine": {
+   "idtrans": [
+    "laut",
+    "kelautan"
+   ]
+  },
+  "pressure": {
+   "def": "the force that something puts on a surface it touches; strong demands that push someone to do something"
+  },
+  "contrast": {
+   "def": "a clear difference between things that are compared; to compare things to show how they differ",
+   "idtrans": [
+    "kontras",
+    "perbedaan mencolok"
+   ]
+  },
+  "raw": {
+   "def": "not cooked; in its natural state, before being treated or made into something"
+  },
+  "secondary": {
+   "def": "coming after the first or main one; less important; (of schools) for students aged about 12 to 18"
+  },
+  "audience": {
+   "def": "the people who watch, listen to, or read something, such as a play, speech, or book"
+  },
+  "aid": {
+   "def": "help or support, often money, food, or equipment; to help someone do something",
+   "idtrans": [
+    "bantuan",
+    "pertolongan"
+   ]
+  },
+  "narrative": {
+   "def": "a story or description of a series of events; telling a story or describing events"
+  },
+  "cent": {
+   "def": "a coin or unit of money worth 1/100 of a dollar or euro"
+  },
+  "leather": {
+   "def": "animal skin that has been treated to make it soft and strong, used for shoes and bags"
+  },
+  "progressive": {
+   "def": "supporting new ideas and social change; happening or developing little by little"
+  },
+  "novel": {
+   "def": "a long written story about imaginary people and events; new and different from what came before"
+  },
+  "protein": {
+   "def": "a substance in living cells and in foods such as meat and eggs that the body needs to grow"
   }
  },
  "en-plus": {
@@ -20321,7 +20550,7 @@
    ],
    "idtrans": [
     "korup",
-    "korupsi"
+    "bejat"
    ],
    "def": "dishonestly using power for personal gain"
   },
@@ -21915,8 +22144,9 @@
     "学者"
    ],
    "idtrans": [
-    "sarjana",
-    "cendekiawan"
+    "cendekiawan",
+    "akademisi",
+    "sarjana"
    ],
    "def": "a person who studies a subject deeply"
   },
@@ -22744,7 +22974,8 @@
     "rahib",
     "biksu",
     "biarawan"
-   ]
+   ],
+   "def": "a man who lives in a religious community and gives his life to prayer"
   },
   "commodity": {
    "idtrans": [
@@ -22831,10 +23062,11 @@
     "水龙头"
    ],
    "idtrans": [
-    "mengetuk pelan",
+    "mengetuk",
+    "memanfaatkan",
     "keran"
    ],
-   "def": "to hit or touch lightly; also a device that controls the flow of water or beer"
+   "def": "to hit something lightly; to make use of a supply of something; a device that controls water from a pipe"
   },
   "offense": {
    "trans": [
@@ -23001,7 +23233,8 @@
    "idtrans": [
     "menolak",
     "melawan"
-   ]
+   ],
+   "def": "to fight against something or refuse to accept it; to stop yourself from doing something you want to do"
   },
   "tourist": {
    "idtrans": [
@@ -23184,7 +23417,8 @@
   "acquire": {
    "idtrans": [
     "memperoleh"
-   ]
+   ],
+   "def": "to get or buy something; to gain knowledge, a skill, or a habit over time"
   },
   "controller": {
    "trans": [
@@ -23221,7 +23455,11 @@
    "trans": [
     "殖民地"
    ],
-   "def": "a country or area controlled by another country"
+   "def": "a country or area controlled by another country",
+   "idtrans": [
+    "koloni",
+    "jajahan"
+   ]
   },
   "divide": {
    "trans": [
@@ -23290,7 +23528,8 @@
    "idtrans": [
     "pemantik",
     "korek api"
-   ]
+   ],
+   "def": "a small device that makes a flame, used for candles, cigarettes, or stoves"
   },
   "olive": {
    "trans": [
@@ -23348,7 +23587,8 @@
     "mengamati",
     "memperhatikan",
     "mematuhi"
-   ]
+   ],
+   "def": "to watch something carefully to learn about it; to obey a law, rule, or custom"
   },
   "medieval": {
    "idtrans": [
@@ -23546,7 +23786,8 @@
    "trans": [
     "总计",
     "聚合"
-   ]
+   ],
+   "def": "a whole made by putting several things or amounts together; (of a number) total"
   },
   "fare": {
    "idtrans": [
@@ -23610,7 +23851,8 @@
   "verify": {
    "idtrans": [
     "memverifikasi",
-    "terverifikasi"
+    "memastikan",
+    "membuktikan"
    ],
    "def": "check that something is true or correct",
    "trans": [
@@ -24027,7 +24269,8 @@
    "idtrans": [
     "pariwisata",
     "wisata"
-   ]
+   ],
+   "def": "the business of providing hotels, trips, and other services to people on vacation"
   },
   "administrator": {
    "idtrans": [
@@ -24224,7 +24467,8 @@
   "volunteer": {
    "trans": [
     "志愿者"
-   ]
+   ],
+   "def": "a person who does work without being paid; to offer to do something without being asked"
   },
   "acceptable": {
    "idtrans": [
@@ -24300,10 +24544,11 @@
     "差额"
    ],
    "idtrans": [
-    "margin",
     "pinggir",
-    "batas"
-   ]
+    "tepi",
+    "margin"
+   ],
+   "def": "the edge of something; the empty space at the side of a page; the difference between two amounts"
   },
   "moderate": {
    "trans": [
@@ -24361,7 +24606,8 @@
    "idtrans": [
     "berani",
     "nekat"
-   ]
+   ],
+   "def": "brave and not afraid to take risks; very clear and easy to see"
   },
   "conspiracy": {
    "idtrans": [
@@ -24373,7 +24619,8 @@
   "convince": {
    "idtrans": [
     "meyakinkan"
-   ]
+   ],
+   "def": "to make someone believe that something is true, or agree to do something"
   },
   "encounter": {
    "idtrans": [
@@ -24384,7 +24631,8 @@
     "相遇",
     "遭遇",
     "碰到"
-   ]
+   ],
+   "def": "to meet or experience something unexpected or difficult; a meeting that was not planned"
   },
   "oral": {
    "trans": [
@@ -24449,7 +24697,8 @@
    "trans": [
     "传统",
     "常规"
-   ]
+   ],
+   "def": "usual or traditional; following what most people do or accept"
   },
   "gathering": {
    "idtrans": [
@@ -24600,7 +24849,8 @@
   "controversial": {
    "trans": [
     "有争议"
-   ]
+   ],
+   "def": "causing a lot of public disagreement and argument"
   },
   "essay": {
    "idtrans": [
@@ -24686,7 +24936,8 @@
     "zat",
     "bahan",
     "inti"
-   ]
+   ],
+   "def": "a particular kind of solid, liquid, or gas; the most important part or meaning of something"
   },
   "bin": {
    "trans": [
@@ -24735,7 +24986,8 @@
    "idtrans": [
     "cairan",
     "fluida"
-   ]
+   ],
+   "def": "a substance that can flow, such as a liquid or a gas; moving smoothly and easily"
   },
   "generate": {
    "idtrans": [
@@ -25149,7 +25401,8 @@
    "idtrans": [
     "memenuhi syarat",
     "lolos"
-   ]
+   ],
+   "def": "to reach the level or have the skills needed for something; to limit a statement"
   },
   "restricted": {
    "idtrans": [
@@ -25312,8 +25565,9 @@
    ],
    "idtrans": [
     "persepsi",
-    "tanggapan"
-   ]
+    "pandangan"
+   ],
+   "def": "the ability to notice things with your senses; the way you think about or understand something"
   },
   "spray": {
    "idtrans": [
@@ -25495,7 +25749,8 @@
     "本土",
     "土著",
     "原生"
-   ]
+   ],
+   "def": "living or growing naturally in a place from the beginning, not brought from elsewhere"
   },
   "retain": {
    "idtrans": [
@@ -25607,7 +25862,8 @@
   "abstract": {
    "idtrans": [
     "abstrak"
-   ]
+   ],
+   "def": "existing as an idea, not as a real object; a short summary of a research paper"
   },
   "beam": {
    "trans": [
@@ -25845,7 +26101,8 @@
     "灵活",
     "柔韧",
     "有弹性"
-   ]
+   ],
+   "def": "able to change easily to suit new conditions; able to bend without breaking"
   },
   "goodness": {
    "idtrans": [
@@ -25855,7 +26112,8 @@
    "trans": [
     "善良",
     "美德"
-   ]
+   ],
+   "def": "the quality of being kind, honest, and morally right"
   },
   "guilt": {
    "idtrans": [
@@ -26072,7 +26330,8 @@
    "trans": [
     "外交",
     "圆滑"
-   ]
+   ],
+   "def": "connected with the way countries deal with each other; careful not to upset or offend people"
   },
   "drum": {
    "trans": [
@@ -26488,7 +26747,8 @@
    "idtrans": [
     "provinsi",
     "daerah"
-   ]
+   ],
+   "def": "relating to one of the large areas a country is divided into; old-fashioned and not open to new ideas"
   },
   "rotation": {
    "idtrans": [
@@ -26846,9 +27106,10 @@
   },
   "beg": {
    "idtrans": [
-    "memohon",
-    "mengemis"
-   ]
+    "mengemis",
+    "memohon"
+   ],
+   "def": "to ask people for money or food because you are poor; to ask for something with strong feeling"
   },
   "brass": {
    "idtrans": [
@@ -26931,7 +27192,7 @@
     "median",
     "nilai tengah"
    ],
-   "def": "the middle value in a set of numbers"
+   "def": "being the middle value in a set of numbers arranged in order of size"
   },
   "retire": {
    "idtrans": [
@@ -27053,7 +27314,8 @@
    "idtrans": [
     "penemuan",
     "ciptaan"
-   ]
+   ],
+   "def": "a useful machine, tool, or method that no one has made before; the act of creating something new"
   },
   "mathematical": {
    "trans": [
@@ -27071,7 +27333,8 @@
    "trans": [
     "娱乐",
     "消遣"
-   ]
+   ],
+   "def": "things that people do for fun when they are not working"
   },
   "renewed": {
    "idtrans": [
@@ -27242,7 +27505,8 @@
    "trans": [
     "拒绝",
     "回绝"
-   ]
+   ],
+   "def": "to refuse to accept, use, or believe someone or something"
   },
   "sentiment": {
    "idtrans": [
@@ -27308,7 +27572,8 @@
    "idtrans": [
     "meninggalkan",
     "menelantarkan"
-   ]
+   ],
+   "def": "to leave someone or something and not come back; to stop doing something before it is finished"
   },
   "aesthetic": {
    "trans": [
@@ -27394,7 +27659,8 @@
    "idtrans": [
     "memiliki",
     "mempunyai"
-   ]
+   ],
+   "def": "to have or own something; to have a quality, skill, or ability"
   },
   "probability": {
    "idtrans": [
@@ -27462,7 +27728,8 @@
     "halus",
     "rapuh",
     "peka"
-   ]
+   ],
+   "def": "needing to be treated with care; finely made and beautiful; easily broken or damaged"
   },
   "disk": {
    "trans": [
@@ -27567,7 +27834,8 @@
    "idtrans": [
     "mengatur",
     "menyusun"
-   ]
+   ],
+   "def": "to plan or prepare for something to happen; to put things in a certain order"
   },
   "borrow": {
    "idtrans": [
@@ -27587,8 +27855,8 @@
   },
   "crude": {
    "idtrans": [
-    "mentah",
-    "kasar"
+    "kasar",
+    "mentah"
    ]
   },
   "distinctive": {
@@ -27810,13 +28078,15 @@
    "idtrans": [
     "beradaptasi",
     "menyesuaikan diri"
-   ]
+   ],
+   "def": "to change so that you fit a new situation; to turn a book into a movie or play"
   },
   "atomic": {
    "trans": [
     "原子",
     "原子能"
-   ]
+   ],
+   "def": "relating to the tiny units that make up all matter, or to the energy released by splitting them"
   },
   "bean": {
    "trans": [
@@ -28118,7 +28388,8 @@
    "idtrans": [
     "pecahan",
     "sebagian kecil"
-   ]
+   ],
+   "def": "a number such as 1/2 or 3/4 that shows part of a whole; a small part or amount of something"
   },
   "kidnapped": {
    "trans": [
@@ -28161,7 +28432,8 @@
    "trans": [
     "极地",
     "两极"
-   ]
+   ],
+   "def": "relating to the very cold areas at the far north and far south of the earth"
   },
   "stir": {
    "idtrans": [
@@ -28232,7 +28504,8 @@
    "idtrans": [
     "kritikus",
     "pengkritik"
-   ]
+   ],
+   "def": "a person whose job is to judge books, movies, or art; someone who says what is wrong with something"
   },
   "documentation": {
    "idtrans": [
@@ -28336,7 +28609,8 @@
    "idtrans": [
     "hutan belantara",
     "alam liar"
-   ]
+   ],
+   "def": "a large natural area where no people live and the land is not farmed"
   },
   "adviser": {
    "trans": [
@@ -28396,7 +28670,12 @@
     "跳跃",
     "飞跃"
    ],
-   "def": "a big jump"
+   "def": "a big jump",
+   "idtrans": [
+    "lompatan",
+    "loncatan",
+    "melompat"
+   ]
   },
   "motive": {
    "idtrans": [
@@ -28431,7 +28710,8 @@
   "rebellion": {
    "idtrans": [
     "pemberontakan"
-   ]
+   ],
+   "def": "an organized attempt to fight against a government or people in power; a refusal to obey rules"
   },
   "scam": {
    "trans": [
@@ -28447,7 +28727,8 @@
    "idtrans": [
     "rempah-rempah",
     "bumbu"
-   ]
+   ],
+   "def": "a dried part of a plant, such as pepper or cinnamon, used to give flavor to food"
   },
   "unconscious": {
    "trans": [
@@ -28464,7 +28745,8 @@
    "idtrans": [
     "muncul",
     "timbul"
-   ]
+   ],
+   "def": "to begin to exist or appear; to happen as a result of something"
   },
   "begging": {
    "idtrans": [
@@ -28611,7 +28893,8 @@
    "trans": [
     "教育",
     "培养"
-   ]
+   ],
+   "def": "to teach someone, especially in a school or college"
   },
   "enrolled": {
    "trans": [
@@ -28871,7 +29154,8 @@
    "idtrans": [
     "lisan",
     "verbal"
-   ]
+   ],
+   "def": "relating to words or using words; spoken, not written"
   },
   "advocacy": {
    "idtrans": [
@@ -28887,7 +29171,8 @@
    "idtrans": [
     "agresi",
     "agresivitas"
-   ]
+   ],
+   "def": "angry or violent behavior toward others; an attack by one country on another"
   },
   "balloon": {
    "idtrans": [
@@ -29314,7 +29599,8 @@
    "idtrans": [
     "mendominasi",
     "menguasai"
-   ]
+   ],
+   "def": "to have power or control over someone or something; to be the most important or common part"
   },
   "forehead": {
    "trans": [
@@ -29351,8 +29637,9 @@
   "marsh": {
    "idtrans": [
     "rawa",
-    "paya"
-   ]
+    "lahan basah"
+   ],
+   "def": "an area of low, soft land that is always wet and has grasses growing on it"
   },
   "optimistic": {
    "trans": [
@@ -29379,7 +29666,8 @@
     "调节",
     "使有规则",
     "使有规律"
-   ]
+   ],
+   "def": "to keep something at the right level or speed; to control an activity with rules"
   },
   "repeal": {
    "idtrans": [
@@ -29460,9 +29748,9 @@
    ],
    "idtrans": [
     "pinggiran",
-    "rumbai"
+    "tepi"
    ],
-   "def": "the outer edge of an area or group; also a border of hanging threads on cloth"
+   "def": "the outer edge of an area, group, or activity; not central or important"
   },
   "fulfill": {
    "idtrans": [
@@ -29573,7 +29861,8 @@
    "idtrans": [
     "memperjelas",
     "mengklarifikasi"
-   ]
+   ],
+   "def": "to make something easier to understand by explaining it in more detail"
   },
   "constitute": {
    "idtrans": [
@@ -29583,7 +29872,8 @@
    "trans": [
     "构成",
     "组成"
-   ]
+   ],
+   "def": "to be the parts that together form something; to set up a group or organization officially"
   },
   "dismiss": {
    "idtrans": [
@@ -29967,7 +30257,8 @@
    "trans": [
     "橡树",
     "橡木"
-   ]
+   ],
+   "def": "a large tree that has nuts called acorns and hard wood used to make furniture"
   },
   "reserved": {
    "idtrans": [
@@ -30077,7 +30368,7 @@
    "idtrans": [
     "produktivitas"
    ],
-   "def": "how much work or output is produced in a given time"
+   "def": "the rate at which a worker, company, or country makes goods or does work"
   },
   "scholarship": {
    "idtrans": [
@@ -30109,7 +30400,8 @@
    "idtrans": [
     "kebal",
     "imun"
-   ]
+   ],
+   "def": "protected against a disease, so that you cannot catch it; not affected by something"
   },
   "patrol": {
    "idtrans": [
@@ -30188,7 +30480,8 @@
     "自私",
     "自私自利",
     "利己"
-   ]
+   ],
+   "def": "caring only about what you want, and not about other people"
   },
   "silk": {
    "idtrans": [
@@ -30233,13 +30526,15 @@
   },
   "import": {
    "idtrans": [
+    "mengimpor",
     "impor",
     "barang impor"
    ],
    "trans": [
     "进口",
     "进口货"
-   ]
+   ],
+   "def": "to bring goods into a country from another country; goods brought in this way"
   },
   "rental": {
    "idtrans": [
@@ -30811,7 +31106,8 @@
    "trans": [
     "可再生",
     "可续期"
-   ]
+   ],
+   "def": "replaced by nature as fast as it is used, like wind or solar power; able to be continued for longer"
   },
   "accountable": {
    "idtrans": [
@@ -30868,7 +31164,8 @@
    "idtrans": [
     "gerobak",
     "kereta barang"
-   ]
+   ],
+   "def": "a strong vehicle with four wheels, usually pulled by horses and used to carry heavy loads"
   },
   "doubled": {
    "idtrans": [
@@ -31096,7 +31393,7 @@
     "壁橱",
     "衣橱"
    ],
-   "def": "a small room or space with a door, for keeping clothes and other things"
+   "def": "a small room or space in a wall where you keep clothes and other things"
   },
   "gasoline": {
    "idtrans": [
@@ -31116,14 +31413,15 @@
   "estimate": {
    "idtrans": [
     "perkiraan",
-    "taksiran",
-    "anggaran"
+    "estimasi",
+    "taksiran"
    ],
    "trans": [
     "估计",
     "估算",
     "估价"
-   ]
+   ],
+   "def": "a guess about the size, cost, or amount of something, based on facts; to make such a guess"
   },
   "reliable": {
    "idtrans": [
@@ -31141,7 +31439,8 @@
    "idtrans": [
     "menyembah",
     "beribadah"
-   ]
+   ],
+   "def": "to show love and respect for a god, as by praying; to love or admire someone very much"
   },
   "hilarious": {
    "idtrans": [
@@ -31612,7 +31911,8 @@
    "idtrans": [
     "variasi",
     "perbedaan"
-   ]
+   ],
+   "def": "a change or difference in the amount, level, or form of something"
   },
   "drain": {
    "idtrans": [
@@ -31680,7 +31980,8 @@
    "idtrans": [
     "inklusi",
     "pencakupan"
-   ]
+   ],
+   "def": "the act of making someone or something part of a group; something held inside another material"
   },
   "mansion": {
    "idtrans": [
@@ -31851,7 +32152,8 @@
    "idtrans": [
     "menemukan",
     "menentukan letak"
-   ]
+   ],
+   "def": "to find the exact place where something is; to put or build something in a particular place"
   },
   "virtue": {
    "idtrans": [
@@ -31868,7 +32170,8 @@
    "idtrans": [
     "piringan jam",
     "tombol putar"
-   ]
+   ],
+   "def": "the round face of a clock or an instrument, with numbers on it; to call a phone number"
   },
   "litigation": {
    "idtrans": [
@@ -31890,6 +32193,12 @@
     "收据",
     "收条",
     "发票"
+   ],
+   "def": "a piece of paper showing that you have paid for something",
+   "idtrans": [
+    "kuitansi",
+    "struk",
+    "tanda terima"
    ]
   },
   "enjoyable": {
@@ -32346,6 +32655,11 @@
    "trans": [
     "规范",
     "常态"
+   ],
+   "idtrans": [
+    "norma",
+    "standar",
+    "kebiasaan"
    ]
   },
   "convenient": {
@@ -32504,7 +32818,8 @@
   "mint": {
    "idtrans": [
     "daun mint"
-   ]
+   ],
+   "def": "a plant with fresh-smelling leaves used in food and tea; a place where coins are made"
   },
   "derby": {
    "idtrans": [
@@ -32576,6 +32891,12 @@
     "繁殖",
     "使繁殖",
     "培育"
+   ],
+   "def": "(of animals) to have babies; to raise animals to produce young; a type of dog, horse, or other animal",
+   "idtrans": [
+    "berkembang biak",
+    "membiakkan",
+    "ras"
    ]
   },
   "shine": {
@@ -32684,7 +33005,8 @@
     "segmen",
     "bagian",
     "ruas"
-   ]
+   ],
+   "def": "one of the parts that something is divided into or made up of"
   },
   "spectrum": {
    "idtrans": [
@@ -32699,9 +33021,11 @@
   },
   "venture": {
    "idtrans": [
-    "usaha",
-    "usaha bisnis"
-   ]
+    "usaha berisiko",
+    "usaha bisnis",
+    "memberanikan diri"
+   ],
+   "def": "a new business or activity that involves risk; to go somewhere or do something that may be dangerous"
   },
   "alpha": {
    "trans": [
@@ -32713,7 +33037,8 @@
     "转换",
     "转变",
     "改变"
-   ]
+   ],
+   "def": "the process of changing something from one form, use, or system to another"
   },
   "functional": {
    "trans": [
@@ -32757,7 +33082,8 @@
    "idtrans": [
     "produktif",
     "menghasilkan banyak"
-   ]
+   ],
+   "def": "making or growing a lot of something; getting good results from work or effort"
   },
   "tension": {
    "trans": [
@@ -32827,6 +33153,11 @@
    "trans": [
     "特权",
     "荣幸"
+   ],
+   "def": "a special right or advantage that only some people have",
+   "idtrans": [
+    "hak istimewa",
+    "keistimewaan"
    ]
   },
   "coin": {
@@ -33029,7 +33360,8 @@
     "车间",
     "作坊",
     "研讨会"
-   ]
+   ],
+   "def": "a room or building where things are made or repaired; a class where people learn by doing"
   },
   "courtesy": {
    "idtrans": [
@@ -33336,7 +33668,8 @@
     "方向",
     "取向",
     "入门培训"
-   ]
+   ],
+   "def": "the direction in which something points or faces; a person's basic interests or beliefs"
   },
   "proceeds": {
    "trans": [
@@ -33417,7 +33750,8 @@
    "idtrans": [
     "lengkungan",
     "gerbang"
-   ]
+   ],
+   "def": "a curved structure that holds up a bridge or forms the top of a door; to form a curve"
   },
   "dimension": {
    "idtrans": [
@@ -33531,7 +33865,11 @@
     "探险",
     "考察"
    ],
-   "def": "an organized journey for a particular purpose"
+   "def": "an organized journey for a particular purpose",
+   "idtrans": [
+    "ekspedisi",
+    "penjelajahan"
+   ]
   },
   "fossil": {
    "def": "the remains of an ancient plant or animal preserved in rock"
@@ -33540,6 +33878,9 @@
    "trans": [
     "婴儿",
     "婴幼儿"
+   ],
+   "idtrans": [
+    "bayi"
    ]
   },
   "steep": {
@@ -33622,6 +33963,12 @@
     "海事",
     "海上",
     "航海"
+   ],
+   "def": "relating to the sea, ships, or sailing",
+   "idtrans": [
+    "maritim",
+    "laut",
+    "bahari"
    ]
   },
   "puzzle": {
@@ -33644,6 +33991,10 @@
    "trans": [
     "胜利",
     "成功"
+   ],
+   "idtrans": [
+    "kemenangan",
+    "keberhasilan besar"
    ]
   },
   "ballet": {
@@ -33715,6 +34066,11 @@
     "深刻",
     "深远",
     "深奥"
+   ],
+   "def": "showing deep thought or understanding; very strong or having an important effect",
+   "idtrans": [
+    "mendalam",
+    "dalam"
    ]
   },
   "risky": {
@@ -33800,7 +34156,8 @@
    "trans": [
     "乡村",
     "农村"
-   ]
+   ],
+   "def": "land outside towns and cities, with farms, fields, and small villages"
   },
   "cracking": {
    "trans": [
@@ -33835,7 +34192,8 @@
    "trans": [
     "雕塑",
     "雕像"
-   ]
+   ],
+   "def": "a work of art made by shaping stone, wood, metal, or clay; the art of making such works"
   },
   "showcase": {
    "trans": [
@@ -34338,6 +34696,11 @@
    "trans": [
     "地平线",
     "天边"
+   ],
+   "idtrans": [
+    "cakrawala",
+    "horizon",
+    "ufuk"
    ]
   },
   "rope": {
@@ -34606,7 +34969,11 @@
    ]
   },
   "pit": {
-   "def": "a sizable hole (usually in the ground)"
+   "def": "a sizable hole (usually in the ground)",
+   "idtrans": [
+    "lubang",
+    "tambang"
+   ]
   },
   "miracle": {
    "def": "a marvelous event manifesting a supernatural act of a divine agent"
@@ -35019,6 +35386,98 @@
     "ember"
    ],
    "def": "a large container that you sit in to take a bath; a round container for things such as butter or laundry"
+  },
+  "jaw": {
+   "def": "either of the two bones in the face that hold the teeth, especially the lower one"
+  },
+  "canal": {
+   "idtrans": [
+    "kanal",
+    "terusan",
+    "parit"
+   ]
+  },
+  "particle": {
+   "def": "a very small piece of matter, such as a bit of dust or a part of an atom",
+   "idtrans": [
+    "partikel",
+    "butiran"
+   ]
+  },
+  "cylinder": {
+   "def": "a shape or object with round ends and long, straight sides, like a tube or a can"
+  },
+  "dependent": {
+   "idtrans": [
+    "bergantung",
+    "tergantung",
+    "dependen"
+   ]
+  },
+  "systematic": {
+   "def": "done in a careful, organized way, following a fixed plan",
+   "idtrans": [
+    "sistematis",
+    "teratur"
+   ]
+  },
+  "skull": {
+   "def": "the bones of the head, which protect the brain"
+  },
+  "marker": {
+   "def": "an object or sign that shows where something is or what it is; a pen with a thick tip"
+  },
+  "mutual": {
+   "def": "felt or done by two or more people toward each other; shared by two or more people"
+  },
+  "archive": {
+   "def": "a collection of old records and documents, or the place where they are kept"
+  },
+  "patent": {
+   "def": "the official right to be the only one who can make or sell something new that you invented"
+  },
+  "habitat": {
+   "def": "the natural place or environment where a plant or animal usually lives"
+  },
+  "variable": {
+   "def": "likely to change; a number, amount, or condition that can be different in different cases"
+  },
+  "tide": {
+   "def": "the regular rise and fall of the sea, caused by the pull of the moon and sun"
+  },
+  "realm": {
+   "def": "an area of activity, interest, or knowledge; a country ruled by a king or queen",
+   "idtrans": [
+    "bidang",
+    "dunia",
+    "kerajaan"
+   ]
+  },
+  "comparable": {
+   "def": "similar in size, amount, or quality to something else",
+   "idtrans": [
+    "sebanding",
+    "setara"
+   ]
+  },
+  "trigger": {
+   "def": "the part of a gun that you pull to fire it; to cause something to start or happen suddenly"
+  },
+  "anatomy": {
+   "def": "the scientific study of the parts of the body; the structure of a person, animal, or plant"
+  },
+  "instinct": {
+   "def": "a natural way of behaving or reacting that a person or animal is born with"
+  },
+  "adequate": {
+   "def": "enough in amount or good enough for a particular purpose",
+   "idtrans": [
+    "cukup",
+    "memadai"
+   ]
+  },
+  "photographer": {
+   "def": "a person who takes pictures with a camera, especially as a job"
   }
  },
  "en-academic": {
@@ -36859,7 +37318,7 @@
     "seremonial",
     "upacara"
    ],
-   "def": "relating to or used in a formal ceremony"
+   "def": "relating to or used in formal public or religious events"
   },
   "clarified": {
    "idtrans": [
@@ -37008,7 +37467,8 @@
     "mengumpulkan",
     "menumpuk",
     "terakumulasi"
-   ]
+   ],
+   "def": "to collect more and more of something over time; to increase little by little"
   },
   "caramel": {
    "trans": [
@@ -37855,10 +38315,11 @@
     "坚固的"
    ],
    "idtrans": [
-    "kokoh",
     "kuat",
+    "kukuh",
     "tegap"
-   ]
+   ],
+   "def": "strong and not easily broken or damaged; physically strong"
   },
   "trolley": {
    "trans": [
@@ -38595,7 +39056,8 @@
     "menghalangi",
     "menghambat",
     "merintangi"
-   ]
+   ],
+   "def": "to make it difficult for someone to do something or for something to happen"
   },
   "iteration": {
    "trans": [
@@ -38656,7 +39118,8 @@
     "menghilang",
     "lenyap",
     "hilang"
-   ]
+   ],
+   "def": "to disappear suddenly or completely; to stop existing"
   },
   "affidavit": {
    "idtrans": [
@@ -39003,7 +39466,7 @@
    "idtrans": [
     "mikroskopis"
    ],
-   "def": "so small that it can only be seen with a microscope"
+   "def": "extremely small; too small to see with the eyes alone"
   },
   "moan": {
    "idtrans": [
@@ -39718,7 +40181,8 @@
    "trans": [
     "抑制",
     "压抑"
-   ]
+   ],
+   "def": "to slow or stop the growth or action of something; to make someone too nervous to act freely"
   },
   "latch": {
    "trans": [
@@ -39747,7 +40211,8 @@
   "loom": {
    "idtrans": [
     "alat tenun"
-   ]
+   ],
+   "def": "a machine for making cloth from thread; (of something bad) to seem close and likely to happen"
   },
   "ludicrous": {
    "idtrans": [
@@ -39859,7 +40324,8 @@
    "idtrans": [
     "perubahan",
     "pengubahan"
-   ]
+   ],
+   "def": "a change made to something, often a small one"
   },
   "archipelago": {
    "trans": [
@@ -39970,7 +40436,8 @@
    "idtrans": [
     "mendiami",
     "menghuni"
-   ]
+   ],
+   "def": "to live in a particular place or area"
   },
   "invoke": {
    "trans": [
@@ -40467,7 +40934,8 @@
    "idtrans": [
     "kebangkitan kembali",
     "kemunculan kembali"
-   ]
+   ],
+   "def": "the return of something to strength, activity, or popularity after a time of weakness"
   },
   "slug": {
    "trans": [
@@ -40504,7 +40972,8 @@
   "beak": {
    "idtrans": [
     "paruh"
-   ]
+   ],
+   "def": "the hard, pointed mouth of a bird"
   },
   "broaden": {
    "idtrans": [
@@ -40519,9 +40988,9 @@
   },
   "disperse": {
    "idtrans": [
-    "membubarkan",
     "menyebarkan",
-    "berpencar"
+    "berpencar",
+    "membubarkan"
    ]
   },
   "gall": {
@@ -40557,7 +41026,8 @@
     "menerangi",
     "menyinari",
     "menjelaskan"
-   ]
+   ],
+   "def": "to shine light on something; to make something easier to understand"
   },
   "omission": {
    "idtrans": [
@@ -40571,7 +41041,8 @@
     "menyusul",
     "mendahului",
     "melampaui"
-   ]
+   ],
+   "def": "to catch up with and go past someone or something; to become greater than something else"
   },
   "prelude": {
    "trans": [
@@ -40757,7 +41228,8 @@
    "idtrans": [
     "meniru",
     "menirukan"
-   ]
+   ],
+   "def": "to copy the way someone or something looks, sounds, or behaves"
   },
   "improbable": {
    "idtrans": [
@@ -41609,7 +42081,8 @@
    "idtrans": [
     "menghirup",
     "menarik napas"
-   ]
+   ],
+   "def": "to breathe in air, smoke, or gas"
   },
   "oversaw": {
    "trans": [
@@ -41656,7 +42129,8 @@
     "patuh",
     "penurut",
     "tunduk"
-   ]
+   ],
+   "def": "always ready to obey other people without arguing"
   },
   "timid": {
    "idtrans": [
@@ -41914,7 +42388,8 @@
    "idtrans": [
     "aristokratis",
     "bangsawan"
-   ]
+   ],
+   "def": "belonging to the highest social class, whose members often have special titles"
   },
   "arsenic": {
    "trans": [
@@ -41955,7 +42430,8 @@
     "bertemu",
     "memusat",
     "berkumpul"
-   ]
+   ],
+   "def": "to come together from different directions and meet at one point; to become more alike"
   },
   "deletion": {
    "trans": [
@@ -42431,7 +42907,8 @@
    "idtrans": [
     "serpihan",
     "kepingan"
-   ]
+   ],
+   "def": "a small, thin piece of something, especially one that has broken off; to come off in such pieces"
   },
   "fragrant": {
    "trans": [
@@ -42518,7 +42995,8 @@
    "idtrans": [
     "memperpanjang",
     "memperlama"
-   ]
+   ],
+   "def": "to make something last longer"
   },
   "rambling": {
    "trans": [
@@ -42649,7 +43127,8 @@
    "idtrans": [
     "memperbesar",
     "memperluas"
-   ]
+   ],
+   "def": "to make something bigger"
   },
   "equate": {
    "idtrans": [
@@ -43057,7 +43536,8 @@
     "berat",
     "sulit",
     "melelahkan"
-   ]
+   ],
+   "def": "very difficult and tiring, needing a lot of effort over a long time"
   },
   "bruise": {
    "idtrans": [
@@ -43482,7 +43962,8 @@
     "mengintensifkan",
     "memperkuat",
     "meningkat"
-   ]
+   ],
+   "def": "to become stronger or more serious; to make something stronger"
   },
   "knitted": {
    "idtrans": [
@@ -43754,10 +44235,9 @@
     "确保"
    ],
    "idtrans": [
-    "mengasuransikan",
-    "memastikan"
+    "mengasuransikan"
    ],
-   "def": "to buy insurance against loss or damage"
+   "def": "to pay a company regularly so that it will pay you if something is lost, damaged, or stolen"
   },
   "buns": {
    "trans": [
@@ -43944,7 +44424,8 @@
     "收回",
     "回收",
     "开垦"
-   ]
+   ],
+   "def": "to get back something that was lost or taken; to make wet or empty land fit for farming or building"
   },
   "wrought": {
    "trans": [
@@ -44033,7 +44514,8 @@
   "spherical": {
    "trans": [
     "球形的"
-   ]
+   ],
+   "def": "round in shape, like a ball"
   },
   "adversity": {
    "idtrans": [
@@ -44079,8 +44561,8 @@
     "相似的"
    ],
    "idtrans": [
-    "analog",
-    "serupa"
+    "serupa",
+    "analog"
    ],
    "def": "similar or comparable in some way"
   },
@@ -44705,7 +45187,8 @@
     "运动的",
     "动力学的",
     "动能的"
-   ]
+   ],
+   "def": "relating to or produced by movement"
   },
   "lavender": {
    "trans": [
@@ -44789,7 +45272,8 @@
    "idtrans": [
     "leluhur",
     "warisan leluhur"
-   ]
+   ],
+   "def": "relating to or coming from family members who lived long ago"
   },
   "hugged": {
    "trans": [
@@ -45868,7 +46352,8 @@
   "equatorial": {
    "trans": [
     "赤道的"
-   ]
+   ],
+   "def": "relating to or near the imaginary line around the middle of the earth"
   },
   "ionic": {
    "trans": [
@@ -46508,7 +46993,8 @@
   "mule": {
    "idtrans": [
     "bagal"
-   ]
+   ],
+   "def": "an animal whose parents are a male donkey and a female horse, used to carry loads"
   },
   "parted": {
    "idtrans": [
@@ -48503,8 +48989,9 @@
   "slab": {
    "idtrans": [
     "lempengan",
-    "kepingan"
-   ]
+    "pelat beton"
+   ],
+   "def": "a thick, flat piece of something hard, such as stone or concrete"
   },
   "abolish": {
    "idtrans": [
@@ -48888,7 +49375,8 @@
     "memburuk",
     "merosot",
     "mundur"
-   ]
+   ],
+   "def": "to become worse in quality, condition, or health"
   },
   "emergent": {
    "trans": [
@@ -49021,7 +49509,8 @@
     "menyebar",
     "menaburkan",
     "berserakan"
-   ]
+   ],
+   "def": "to throw or drop things so that they spread over an area; to move away in different directions"
   },
   "diminishing": {
    "idtrans": [
@@ -49063,7 +49552,8 @@
    "idtrans": [
     "tidak menentu",
     "tak terduga"
-   ]
+   ],
+   "def": "not regular or steady; changing suddenly, so that you cannot know what will happen next"
   },
   "additive": {
    "idtrans": [
@@ -49364,7 +49854,8 @@
    "idtrans": [
     "ultraviolet",
     "ultraungu"
-   ]
+   ],
+   "def": "relating to light from the sun that people cannot see but that can burn the skin"
   },
   "assorted": {
    "trans": [
@@ -49544,7 +50035,8 @@
    ],
    "idtrans": [
     "panggul"
-   ]
+   ],
+   "def": "relating to the wide group of bones at the bottom of the back that the legs are joined to"
   },
   "soften": {
    "trans": [
@@ -49905,7 +50397,8 @@
     "menulari",
     "menjangkiti",
     "menginfeksi"
-   ]
+   ],
+   "def": "to give a disease to a person, animal, or plant; to cause harmful germs to enter something"
   },
   "supplementary": {
    "idtrans": [
@@ -50180,7 +50673,8 @@
    "idtrans": [
     "melebih-lebihkan",
     "membesar-besarkan"
-   ]
+   ],
+   "def": "to make something seem bigger, better, or worse than it really is"
   },
   "swag": {
    "idtrans": [
@@ -50297,8 +50791,10 @@
   },
   "evergreen": {
    "idtrans": [
+    "tumbuhan selalu hijau",
     "tumbuhan malar hijau"
-   ]
+   ],
+   "def": "a tree or bush that keeps its leaves all year round"
   },
   "dal": {
    "trans": [
@@ -50607,7 +51103,8 @@
    "idtrans": [
     "mengarahkan",
     "mengorientasikan"
-   ]
+   ],
+   "def": "to place something so that it faces a certain direction; to find your position or direction"
   },
   "limp": {
    "idtrans": [
@@ -50748,7 +51245,8 @@
     "hiasan",
     "ornamen",
     "dekorasi"
-   ]
+   ],
+   "def": "an object used to make something look more attractive"
   },
   "ascending": {
    "idtrans": [
@@ -51257,6 +51755,69 @@
     "pemutusan"
    ],
    "def": "money an employer pays a worker who is let go; the act of ending or cutting a tie"
+  },
+  "compose": {
+   "def": "to be the parts that form something; to write music, a poem, or a letter",
+   "idtrans": [
+    "membentuk",
+    "menyusun",
+    "menggubah"
+   ]
+  },
+  "syllable": {
+   "def": "a word or part of a word that contains one vowel sound"
+  },
+  "surpass": {
+   "def": "to be better or greater than someone or something else",
+   "idtrans": [
+    "melampaui",
+    "mengungguli",
+    "mengalahkan"
+   ]
+  },
+  "shroud": {
+   "def": "a cloth or layer that covers or hides something; to cover or hide something"
+  },
+  "confederacy": {
+   "def": "a group of countries, states, or peoples that have joined together for a common purpose",
+   "idtrans": [
+    "konfederasi",
+    "persekutuan"
+   ]
+  },
+  "advertiser": {
+   "def": "a person or company that pays to tell the public about its products or services"
+  },
+  "gradient": {
+   "def": "how quickly something, such as temperature or height, changes from one place to another; a slope"
+  },
+  "carbonate": {
+   "def": "a type of chemical salt found in shells and in rocks such as limestone and chalk"
+  },
+  "mammoth": {
+   "def": "a large, hairy animal like an elephant that lived long ago and has died out; extremely large"
+  },
+  "widen": {
+   "def": "to make something larger from side to side; to become greater in size or range"
+  },
+  "anecdote": {
+   "def": "a short, often funny or interesting story about a real person or event"
+  },
+  "cohesive": {
+   "def": "fitting or working well together as one united whole"
+  },
+  "receptive": {
+   "def": "willing to listen to and accept new ideas or suggestions"
+  },
+  "sniff": {
+   "def": "to take air in through the nose in short, loud breaths, often to smell something",
+   "idtrans": [
+    "mengendus",
+    "mencium"
+   ]
+  },
+  "ammonia": {
+   "def": "a gas or liquid with a strong, sharp smell, made of nitrogen and hydrogen, used in cleaning products"
   }
  },
  "en-upper": {
@@ -52760,9 +53321,9 @@
     "哑的"
    ],
    "idtrans": [
-    "membisukan",
     "bisu",
-    "diam"
+    "diam",
+    "membisukan"
    ],
    "def": "to silence; not speaking"
   },
@@ -53264,7 +53825,7 @@
    ],
    "idtrans": [
     "kerangka",
-    "tengkorak"
+    "rangka"
    ],
    "def": "the bones of a body; a basic framework"
   },
@@ -53994,7 +54555,8 @@
    "idtrans": [
     "menyampaikan",
     "mengangkut"
-   ]
+   ],
+   "def": "to express an idea or feeling to someone; to carry something from one place to another"
   },
   "curved": {
    "idtrans": [
@@ -54543,7 +55105,8 @@
    "idtrans": [
     "pribumi",
     "asli"
-   ]
+   ],
+   "def": "living or existing in a place from the earliest times; relating to the first people of Australia"
   },
   "allergic": {
    "idtrans": [
@@ -54720,8 +55283,9 @@
    ],
    "idtrans": [
     "drainase",
-    "pengeringan"
-   ]
+    "pembuangan air"
+   ],
+   "def": "the process or system by which water or waste liquid flows away"
   },
   "fulfilled": {
    "trans": [
@@ -54778,7 +55342,8 @@
    "idtrans": [
     "pedagang",
     "trader"
-   ]
+   ],
+   "def": "a person whose job is to buy and sell goods or stocks"
   },
   "vegetation": {
    "idtrans": [
@@ -55034,7 +55599,8 @@
   "ceramic": {
    "idtrans": [
     "keramik"
-   ]
+   ],
+   "def": "made of clay that is baked until hard; a pot or other object made this way"
   },
   "folder": {
    "trans": [
@@ -55247,7 +55813,8 @@
    "idtrans": [
     "menyerupai",
     "mirip"
-   ]
+   ],
+   "def": "to look like or be similar to someone or something"
   },
   "saddle": {
    "trans": [
@@ -55344,9 +55911,9 @@
   },
   "perceive": {
    "idtrans": [
-    "merasakan",
     "menyadari",
-    "mempersepsi"
+    "merasakan",
+    "memahami"
    ]
   },
   "rang": {
@@ -55547,7 +56114,8 @@
   "gravel": {
    "idtrans": [
     "kerikil"
-   ]
+   ],
+   "def": "small stones, often used to make paths and roads"
   },
   "limb": {
    "idtrans": [
@@ -55649,7 +56217,8 @@
    "idtrans": [
     "menekankan",
     "menggarisbawahi"
-   ]
+   ],
+   "def": "to show or say that something is especially important"
   },
   "grim": {
    "trans": [
@@ -55769,7 +56338,8 @@
   "theatrical": {
    "idtrans": [
     "teatrikal"
-   ]
+   ],
+   "def": "relating to plays and acting; done in an exaggerated way to get attention"
   },
   "chaotic": {
    "trans": [
@@ -55796,7 +56366,8 @@
    "idtrans": [
     "berangkat",
     "pergi"
-   ]
+   ],
+   "def": "to leave, especially to start a trip; to be different from what is usual or expected"
   },
   "dolphin": {
    "idtrans": [
@@ -55824,7 +56395,8 @@
    "idtrans": [
     "tali kekang",
     "memanfaatkan"
-   ]
+   ],
+   "def": "a set of straps used to control a horse or tie it to a cart; to control and use a force such as wind or water"
   },
   "irresponsible": {
    "idtrans": [
@@ -55856,7 +56428,8 @@
    ],
    "idtrans": [
     "berotot"
-   ]
+   ],
+   "def": "relating to the parts of the body that tighten to make it move; having a big, strong body"
   },
   "slapped": {
    "idtrans": [
@@ -55878,7 +56451,8 @@
     "mengirimkan",
     "menularkan",
     "memancarkan"
-   ]
+   ],
+   "def": "to send signals or information from one place to another; to pass a disease to others"
   },
   "vibrant": {
    "idtrans": [
@@ -55906,7 +56480,8 @@
   "extinct": {
    "idtrans": [
     "punah"
-   ]
+   ],
+   "def": "no longer existing because every member of the species has died; (of a volcano) no longer active"
   },
   "manly": {
    "idtrans": [
@@ -56066,7 +56641,8 @@
    "idtrans": [
     "erosi",
     "pengikisan"
-   ]
+   ],
+   "def": "the process in which water, wind, or ice slowly removes soil or rock; the slow loss of something"
   },
   "flare": {
    "trans": [
@@ -56088,7 +56664,8 @@
    "idtrans": [
     "pilar",
     "tiang"
-   ]
+   ],
+   "def": "a tall, strong post that holds up part of a building; a very important member or part of something"
   },
   "precipitation": {
    "trans": [
@@ -56174,7 +56751,8 @@
    "idtrans": [
     "mereproduksi",
     "berkembang biak"
-   ]
+   ],
+   "def": "to make a copy of something or make it happen again; (of animals and plants) to have young"
   },
   "temporal": {
    "trans": [
@@ -56238,7 +56816,8 @@
    "idtrans": [
     "sesuai",
     "berkorespondensi"
-   ]
+   ],
+   "def": "to match or agree with something; to exchange letters or messages with someone"
   },
   "vile": {
    "idtrans": [
@@ -56809,7 +57388,8 @@
    "idtrans": [
     "jamur",
     "fungi"
-   ]
+   ],
+   "def": "a living thing, such as a mushroom or mold, that is not a plant and feeds on dead or living matter"
   },
   "insignificant": {
    "idtrans": [
@@ -56821,7 +57401,8 @@
    "idtrans": [
     "plester",
     "gips"
-   ]
+   ],
+   "def": "a soft, wet mixture that is spread on walls and ceilings and becomes hard and smooth when dry"
   },
   "reap": {
    "idtrans": [
@@ -57056,7 +57637,8 @@
    "idtrans": [
     "siput",
     "keong"
-   ]
+   ],
+   "def": "a small, slow animal with a soft body and a round shell on its back"
   },
   "vivid": {
    "trans": [
@@ -57214,7 +57796,8 @@
     "biasa-biasa saja",
     "medioker",
     "kelas dua"
-   ]
+   ],
+   "def": "of only average quality; not very good"
   },
   "boast": {
    "idtrans": [
@@ -57318,7 +57901,8 @@
    ],
    "idtrans": [
     "optik"
-   ]
+   ],
+   "def": "relating to the eyes or to sight"
   },
   "tempting": {
    "trans": [
@@ -57758,7 +58342,8 @@
     "mengoordinasikan",
     "menyelaraskan",
     "koordinat"
-   ]
+   ],
+   "def": "to organize people or things so that they work well together; one of the numbers that show a point on a map"
   },
   "dragging": {
    "idtrans": [
@@ -57902,10 +58487,9 @@
   },
   "reliance": {
    "idtrans": [
-    "ketergantungan",
-    "kebergantungan",
-    "kepercayaan"
-   ]
+    "ketergantungan"
+   ],
+   "def": "the state of needing someone or something in order to live, work, or succeed"
   },
   "respiratory": {
    "idtrans": [
@@ -57953,7 +58537,8 @@
    "trans": [
     "装饰性的",
     "装饰的"
-   ]
+   ],
+   "def": "made to look attractive rather than to be useful"
   },
   "definitive": {
    "idtrans": [
@@ -57977,16 +58562,18 @@
   },
   "ounce": {
    "idtrans": [
-    "ons (sekitar 28 gram)"
+    "ons (28 gram)",
+    "sedikit sekali"
    ],
-   "def": "a small unit of weight, about 28 grams; there are 16 ounces in a pound"
+   "def": "a unit of weight equal to about 28 grams; a very small amount of something"
   },
   "primitive": {
    "idtrans": [
     "primitif",
     "kuno",
     "purba"
-   ]
+   ],
+   "def": "belonging to an early stage of human or animal development; very simple or rough"
   },
   "providence": {
    "idtrans": [
@@ -58060,7 +58647,8 @@
    "trans": [
     "赌博",
     "冒险"
-   ]
+   ],
+   "def": "to bet money on a game or race; to take a risk in the hope of a good result"
   },
   "hesitate": {
    "idtrans": [
@@ -58317,9 +58905,9 @@
    "idtrans": [
     "herba",
     "rempah daun",
-    "tanaman herba"
+    "tanaman obat"
    ],
-   "def": "a plant whose leaves are used to give flavor to food or as medicine",
+   "def": "a plant whose leaves are used to give flavor to food or to make medicine",
    "trans": [
     "香草",
     "药草"
@@ -59071,7 +59659,8 @@
   "infrared": {
    "idtrans": [
     "inframerah"
-   ]
+   ],
+   "def": "(of light) having waves too long for the human eye to see, often felt as heat"
   },
   "instability": {
    "idtrans": [
@@ -59219,14 +59808,14 @@
   "irregular": {
    "idtrans": [
     "tidak teratur",
-    "tidak beraturan",
-    "menyimpang"
+    "tidak beraturan"
    ],
    "trans": [
     "不规则的",
     "不规律的",
     "不合规范的"
-   ]
+   ],
+   "def": "not even in shape or pattern; not happening at fixed times; not following the usual rules"
   },
   "meaningless": {
    "idtrans": [
@@ -59351,7 +59940,8 @@
    "idtrans": [
     "belahan bumi",
     "hemisfer"
-   ]
+   ],
+   "def": "one half of the earth, especially the northern or southern half; half of the brain"
   },
   "insured": {
    "idtrans": [
@@ -59764,7 +60354,8 @@
     "rentan",
     "mudah terpengaruh",
     "peka"
-   ]
+   ],
+   "def": "easily affected, influenced, or harmed by something, such as a disease"
   },
   "tipped": {
    "idtrans": [
@@ -60037,7 +60628,8 @@
     "mendistribusikan",
     "membagikan",
     "menyalurkan"
-   ]
+   ],
+   "def": "to give or send something to many people or places; to spread something over an area"
   },
   "neglect": {
    "trans": [
@@ -60589,7 +61181,8 @@
    "idtrans": [
     "memerintah",
     "mengatur"
-   ]
+   ],
+   "def": "to officially rule a country or its people; to control how something happens or works"
   },
   "locality": {
    "trans": [
@@ -60605,7 +61198,8 @@
   "mist": {
    "idtrans": [
     "kabut"
-   ]
+   ],
+   "def": "a light fog made of tiny drops of water in the air"
   },
   "peculiar": {
    "trans": [
@@ -60690,7 +61284,8 @@
    "idtrans": [
     "ruang bawah tanah",
     "gudang bawah tanah"
-   ]
+   ],
+   "def": "a room under a building, often used for storing things such as wine"
   },
   "cinematic": {
    "idtrans": [
@@ -60777,7 +61372,8 @@
    "idtrans": [
     "getah",
     "cairan tumbuhan"
-   ]
+   ],
+   "def": "the liquid that carries food through a plant; to slowly take away strength or energy"
   },
   "segregation": {
    "trans": [
@@ -60823,7 +61419,8 @@
     "积累",
     "积聚",
     "堆积"
-   ]
+   ],
+   "def": "a gradual increase in the amount of something over time; a large amount that has built up"
   },
   "admiration": {
    "idtrans": [
@@ -61240,8 +61837,8 @@
   },
   "discourage": {
    "idtrans": [
-    "mencegah",
     "mematahkan semangat",
+    "mencegah",
     "menghalangi"
    ]
   },
@@ -61357,13 +61954,15 @@
   "sandstone": {
    "idtrans": [
     "batu pasir"
-   ]
+   ],
+   "def": "a rock made of tiny grains, like those on a beach, pressed together over a long time"
   },
   "satisfactory": {
    "idtrans": [
     "memuaskan",
     "memadai"
-   ]
+   ],
+   "def": "good enough for a particular need or purpose"
   },
   "secrecy": {
    "idtrans": [
@@ -61441,9 +62040,9 @@
   },
   "contend": {
    "idtrans": [
-    "bersaing",
     "berpendapat",
-    "berselisih"
+    "bersaing",
+    "menghadapi"
    ]
   },
   "culinary": {
@@ -61549,7 +62148,8 @@
     "驯服的",
     "温顺的",
     "平淡的"
-   ]
+   ],
+   "def": "(of an animal) not wild or afraid of people; not exciting; to train a wild animal to obey people"
   },
   "tanner": {
    "idtrans": [
@@ -62250,7 +62850,8 @@
   "usable": {
    "idtrans": [
     "dapat digunakan"
-   ]
+   ],
+   "def": "in good enough condition to serve its purpose; easy to work with"
   },
   "weave": {
    "idtrans": [
@@ -62369,7 +62970,8 @@
   "piracy": {
    "idtrans": [
     "pembajakan"
-   ]
+   ],
+   "def": "the crime of attacking and robbing ships at sea; the illegal copying of books, music, or software"
   },
   "rave": {
    "idtrans": [
@@ -62445,7 +63047,8 @@
    "idtrans": [
     "kesejahteraan",
     "kesehatan"
-   ]
+   ],
+   "def": "the state of feeling healthy, happy, and comfortable in life"
   },
   "acquainted": {
    "idtrans": [
@@ -62514,9 +63117,8 @@
   },
   "derive": {
    "idtrans": [
-    "memperoleh",
     "berasal dari",
-    "menurunkan"
+    "memperoleh"
    ]
   },
   "descending": {
@@ -62993,7 +63595,8 @@
   "hare": {
    "idtrans": [
     "terwelu"
-   ]
+   ],
+   "def": "a wild animal like a large rabbit, with long ears and long back legs, that runs very fast"
   },
   "healed": {
    "idtrans": [
@@ -63382,7 +63985,8 @@
    "idtrans": [
     "menegaskan",
     "menyatakan"
-   ]
+   ],
+   "def": "to say firmly that something is true; to make others respect your rights or power"
   },
   "barbecue": {
    "idtrans": [
@@ -63743,7 +64347,8 @@
    "idtrans": [
     "mengalikan",
     "memperbanyak"
-   ]
+   ],
+   "def": "to add a number to itself a certain number of times; to increase greatly in number"
   },
   "wink": {
    "idtrans": [
@@ -64026,8 +64631,9 @@
   "reflective": {
    "idtrans": [
     "reflektif",
-    "memantul"
-   ]
+    "memantulkan cahaya"
+   ],
+   "def": "sending back light, heat, or sound; thinking deeply about things"
   },
   "ambiguous": {
    "idtrans": [
@@ -64608,14 +65214,144 @@
     "rangka mobil"
    ],
    "def": "the frame on which the body of a car or truck is built"
+  },
+  "pottery": {
+   "def": "dishes, bowls, and other objects made of clay and baked until hard"
+  },
+  "occurrence": {
+   "def": "something that happens; the fact that something happens or exists",
+   "idtrans": [
+    "kejadian",
+    "peristiwa",
+    "kemunculan"
+   ]
+  },
+  "dietary": {
+   "def": "relating to the food that a person or animal usually eats",
+   "idtrans": [
+    "pola makan",
+    "diet"
+   ]
+  },
+  "compass": {
+   "def": "a tool with a needle that points north, used for finding direction; a tool for drawing circles",
+   "idtrans": [
+    "kompas",
+    "jangka"
+   ]
+  },
+  "specimen": {
+   "idtrans": [
+    "spesimen",
+    "sampel",
+    "contoh"
+   ]
+  },
+  "meadow": {
+   "def": "a field covered with grass and often wildflowers",
+   "idtrans": [
+    "padang rumput"
+   ]
+  },
+  "trumpet": {
+   "def": "a metal musical instrument that you blow into, with three buttons and a loud, clear sound",
+   "idtrans": [
+    "terompet"
+   ]
+  },
+  "exempt": {
+   "def": "to free someone from a duty or payment; not having to do or pay something that others must",
+   "idtrans": [
+    "membebaskan",
+    "mengecualikan"
+   ]
+  },
+  "dye": {
+   "def": "a substance used to change the color of cloth or hair; to color something with it",
+   "idtrans": [
+    "pewarna",
+    "mewarnai"
+   ]
+  },
+  "trait": {
+   "def": "a quality or feature that is typical of a person, animal, or plant",
+   "idtrans": [
+    "sifat",
+    "ciri",
+    "perangai"
+   ]
+  },
+  "hatch": {
+   "def": "to come out of an egg; to make a plan in secret; a small door in a ship or an aircraft",
+   "idtrans": [
+    "menetas",
+    "menetaskan",
+    "palka"
+   ]
+  },
+  "insect": {
+   "def": "a small animal with six legs and often wings, such as an ant, bee, or fly"
+  },
+  "dioxide": {
+   "def": "a chemical compound with two oxygen atoms joined to one atom of another element"
+  },
+  "freshwater": {
+   "def": "living in or containing water that is not salty"
+  },
+  "equilibrium": {
+   "idtrans": [
+    "keseimbangan",
+    "kesetimbangan"
+   ]
+  },
+  "enclosure": {
+   "def": "an area with a wall or fence around it, often for keeping animals"
+  },
+  "camel": {
+   "def": "a large desert animal with one or two humps on its back, used for riding and carrying goods"
+  },
+  "interval": {
+   "def": "the time or space between two events or points"
+  },
+  "prestige": {
+   "def": "the respect and admiration someone or something gets because of success, quality, or high position"
+  },
+  "charcoal": {
+   "def": "a black substance made by burning wood slowly with little air, used as fuel or for drawing"
+  },
+  "atom": {
+   "def": "the smallest part of a chemical element that can exist by itself"
+  },
+  "vein": {
+   "def": "a tube that carries blood back to the heart; a thin layer of metal in rock; a line in a leaf"
+  },
+  "hierarchy": {
+   "def": "a system in which people or things are arranged in levels of importance or power"
+  },
+  "enzyme": {
+   "def": "a substance made by living cells that speeds up chemical changes, such as breaking down food"
+  },
+  "mast": {
+   "def": "a tall pole on a ship or boat that holds up the sails"
+  },
+  "metabolism": {
+   "def": "the chemical processes in a living thing that turn food into energy and keep it alive"
+  },
+  "doorway": {
+   "def": "the opening in a wall where you go into or out of a room or building"
+  },
+  "backdrop": {
+   "def": "a painted cloth hung behind the actors on a stage; the general situation in which an event happens"
   }
  },
  "en-toefl": {
   "channel": {
    "idtrans": [
     "saluran",
+    "selat",
     "kanal"
-   ]
+   ],
+   "def": "a long, narrow passage of water; a television station; a way of sending information"
   },
   "wage": {
    "idtrans": [
@@ -64631,15 +65367,16 @@
   },
   "tap": {
    "idtrans": [
-    "mengetuk pelan",
-    "keran",
-    "memanfaatkan"
+    "mengetuk",
+    "memanfaatkan",
+    "keran"
    ],
    "trans": [
     "轻拍",
     "水龙头",
     "开发利用"
-   ]
+   ],
+   "def": "to hit something lightly; to make use of a supply of something; a device that controls water from a pipe"
   },
   "tolerate": {
    "idtrans": [
@@ -64656,13 +65393,15 @@
    "idtrans": [
     "menyampaikan",
     "mengangkut"
-   ]
+   ],
+   "def": "to express an idea or feeling to someone; to carry something from one place to another"
   },
   "decay": {
    "idtrans": [
     "pembusukan",
     "peluruhan"
-   ]
+   ],
+   "def": "the natural process by which dead matter slowly breaks down; a gradual loss of strength or quality"
   },
   "humidity": {
    "idtrans": [
@@ -64698,7 +65437,8 @@
    "idtrans": [
     "lonjakan",
     "gelombang"
-   ]
+   ],
+   "def": "to move forward quickly and with force, like a wave; a sudden large increase in something"
   },
   "accompany": {
    "idtrans": [
@@ -64739,7 +65479,8 @@
    "idtrans": [
     "pribumi",
     "asli"
-   ]
+   ],
+   "def": "living or existing in a place from the earliest times; relating to the first people of Australia"
   },
   "compensate": {
    "idtrans": [
@@ -64767,14 +65508,16 @@
   "drainage": {
    "idtrans": [
     "drainase",
-    "pengeringan"
-   ]
+    "pembuangan air"
+   ],
+   "def": "the process or system by which water or waste liquid flows away"
   },
   "trader": {
    "idtrans": [
     "pedagang",
     "trader"
-   ]
+   ],
+   "def": "a person whose job is to buy and sell goods or stocks"
   },
   "flora": {
    "idtrans": [
@@ -64808,7 +65551,8 @@
   "ceramic": {
    "idtrans": [
     "keramik"
-   ]
+   ],
+   "def": "made of clay that is baked until hard; a pot or other object made this way"
   },
   "ingredient": {
    "idtrans": [
@@ -64826,7 +65570,8 @@
     "走失离群者",
     "零散的",
     "走失的"
-   ]
+   ],
+   "def": "to move away from the right place or path by mistake; lost or without a home"
   },
   "retrieve": {
    "idtrans": [
@@ -64837,7 +65582,8 @@
    "idtrans": [
     "menyerupai",
     "mirip"
-   ]
+   ],
+   "def": "to look like or be similar to someone or something"
   },
   "thrive": {
    "idtrans": [
@@ -64852,9 +65598,9 @@
   },
   "perceive": {
    "idtrans": [
-    "memahami",
+    "menyadari",
     "merasakan",
-    "mempersepsi"
+    "memahami"
    ]
   },
   "friction": {
@@ -64866,7 +65612,8 @@
   "gravel": {
    "idtrans": [
     "kerikil"
-   ]
+   ],
+   "def": "small stones, often used to make paths and roads"
   },
   "stylish": {
    "idtrans": [
@@ -64886,30 +65633,35 @@
    "trans": [
     "强调",
     "突出"
-   ]
+   ],
+   "def": "to show or say that something is especially important"
   },
   "theatrical": {
    "idtrans": [
     "teatrikal"
-   ]
+   ],
+   "def": "relating to plays and acting; done in an exaggerated way to get attention"
   },
   "depart": {
    "idtrans": [
     "berangkat",
     "pergi"
-   ]
+   ],
+   "def": "to leave, especially to start a trip; to be different from what is usual or expected"
   },
   "muscular": {
    "idtrans": [
     "berotot"
-   ]
+   ],
+   "def": "relating to the parts of the body that tighten to make it move; having a big, strong body"
   },
   "transmit": {
    "idtrans": [
     "mengirimkan",
     "menularkan",
     "memancarkan"
-   ]
+   ],
+   "def": "to send signals or information from one place to another; to pass a disease to others"
   },
   "accelerate": {
    "idtrans": [
@@ -64924,7 +65676,8 @@
   "extinct": {
    "idtrans": [
     "punah"
-   ]
+   ],
+   "def": "no longer existing because every member of the species has died; (of a volcano) no longer active"
   },
   "undermine": {
    "idtrans": [
@@ -64955,7 +65708,8 @@
     "侵蚀",
     "腐蚀",
     "磨损"
-   ]
+   ],
+   "def": "the process in which water, wind, or ice slowly removes soil or rock; the slow loss of something"
   },
   "pillar": {
    "idtrans": [
@@ -64966,7 +65720,8 @@
     "柱子",
     "中坚",
     "核心"
-   ]
+   ],
+   "def": "a tall, strong post that holds up part of a building; a very important member or part of something"
   },
   "duration": {
    "idtrans": [
@@ -64990,21 +65745,24 @@
     "豪华",
     "奢侈品",
     "奢华的"
-   ]
+   ],
+   "def": "great comfort with expensive, beautiful things; something expensive that you do not really need"
   },
   "chip": {
    "idtrans": [
     "cip",
     "serpihan",
     "keripik"
-   ]
+   ],
+   "def": "a tiny electronic part used in computers; a small piece broken off something; a thin fried piece of potato"
   },
   "administration": {
    "idtrans": [
     "administrasi",
     "pengelolaan",
     "pemerintahan"
-   ]
+   ],
+   "def": "the work of running a business, school, or other organization; the part of government led by a president"
   },
   "catalog": {
    "idtrans": [
@@ -65073,7 +65831,8 @@
   "mint": {
    "idtrans": [
     "daun mint"
-   ]
+   ],
+   "def": "a plant with fresh-smelling leaves used in food and tea; a place where coins are made"
   },
   "buck": {
    "trans": [
@@ -65134,6 +65893,12 @@
     "遭遇",
     "偶遇",
     "邂逅"
+   ],
+   "def": "to meet or experience something unexpected or difficult; a meeting that was not planned",
+   "idtrans": [
+    "menghadapi",
+    "menjumpai",
+    "pertemuan"
    ]
   },
   "sometime": {
@@ -65188,13 +65953,20 @@
     "估计",
     "估算",
     "预测"
+   ],
+   "def": "a guess about the size, cost, or amount of something, based on facts; to make such a guess",
+   "idtrans": [
+    "perkiraan",
+    "estimasi",
+    "taksiran"
    ]
   },
   "productive": {
    "trans": [
     "多产的",
     "富有成效的"
-   ]
+   ],
+   "def": "making or growing a lot of something; getting good results from work or effort"
   },
   "fine": {
    "trans": [
@@ -65233,6 +66005,12 @@
     "膨胀",
     "凸起",
     "暴涨"
+   ],
+   "def": "to swell or stick out in a round shape; a rounded part that sticks out from a surface",
+   "idtrans": [
+    "menonjol",
+    "menggembung",
+    "tonjolan"
    ]
   },
   "underlie": {
@@ -65352,7 +66130,8 @@
    "trans": [
     "猛犸象",
     "庞大的"
-   ]
+   ],
+   "def": "a large, hairy animal like an elephant that lived long ago and has died out; extremely large"
   },
   "overlie": {
    "trans": [
@@ -65429,14 +66208,16 @@
     "主要的",
     "初级的",
     "初选"
-   ]
+   ],
+   "def": "most important; first in order or time"
   },
   "qualify": {
    "trans": [
     "取得资格",
     "合格",
     "限定"
-   ]
+   ],
+   "def": "to reach the level or have the skills needed for something; to limit a statement"
   },
   "discharge": {
    "trans": [
@@ -65451,6 +66232,12 @@
     "突出",
     "重点",
     "亮点"
+   ],
+   "def": "to make something stand out as important; the best or most interesting part of something",
+   "idtrans": [
+    "menyoroti",
+    "menonjolkan",
+    "sorotan"
    ]
   },
   "photosynthesis": {
@@ -65512,7 +66299,8 @@
     "投射",
     "伸出",
     "突出"
-   ]
+   ],
+   "def": "a planned piece of work with a particular aim; to show a picture on a screen"
   },
   "independent": {
    "trans": [
@@ -65607,6 +66395,10 @@
     "使腐败",
     "使堕落",
     "使腐烂"
+   ],
+   "idtrans": [
+    "korup",
+    "bejat"
    ]
   },
   "contemporary": {
@@ -65657,7 +66449,8 @@
     "动态的",
     "活力的",
     "精力充沛的"
-   ]
+   ],
+   "def": "always changing or moving; full of energy and new ideas"
   },
   "allegedly": {
    "trans": [
@@ -65682,6 +66475,12 @@
     "特点",
     "特征",
     "特有的"
+   ],
+   "def": "a quality that makes a person or thing easy to recognize; typical of someone or something",
+   "idtrans": [
+    "ciri khas",
+    "karakteristik",
+    "khas"
    ]
   },
   "notorious": {
@@ -65715,7 +66514,8 @@
     "边线",
     "优势",
     "给…加边"
-   ]
+   ],
+   "def": "the line or part where an object or area ends; a small advantage over others"
   },
   "archaeological": {
    "idtrans": [
@@ -65757,6 +66557,12 @@
     "把…归于",
     "品质",
     "特征"
+   ],
+   "def": "to say or believe that something was caused or made by someone or something; a quality or feature",
+   "idtrans": [
+    "mengaitkan",
+    "sifat",
+    "ciri"
    ]
   },
   "discount": {
@@ -65774,7 +66580,9 @@
   },
   "count": {
    "idtrans": [
-    "jumlah"
+    "menghitung",
+    "jumlah",
+    "menganggap"
    ],
    "trans": [
     "计算数字",
@@ -65786,8 +66594,10 @@
   },
   "evergreen": {
    "idtrans": [
+    "tumbuhan selalu hijau",
     "tumbuhan malar hijau"
-   ]
+   ],
+   "def": "a tree or bush that keeps its leaves all year round"
   },
   "bow": {
    "trans": [
@@ -65826,7 +66636,8 @@
    "trans": [
     "创造",
     "发明"
-   ]
+   ],
+   "def": "to make something new or cause it to exist"
   },
   "resource": {
    "trans": [
@@ -65839,6 +66650,11 @@
    "trans": [
     "事件",
     "活动"
+   ],
+   "idtrans": [
+    "peristiwa",
+    "kejadian",
+    "acara"
    ]
   },
   "individual": {
@@ -65868,6 +66684,11 @@
     "原始的",
     "原件",
     "原文"
+   ],
+   "idtrans": [
+    "asli",
+    "orisinal",
+    "semula"
    ]
   },
   "emerge": {
@@ -65928,7 +66749,8 @@
     "辅助的",
     "中等的",
     "中学的"
-   ]
+   ],
+   "def": "coming after the first or main one; less important; (of schools) for students aged about 12 to 18"
   },
   "retain": {
    "trans": [
@@ -65959,7 +66781,8 @@
    "trans": [
     "香料",
     "调味品"
-   ]
+   ],
+   "def": "a dried part of a plant, such as pepper or cinnamon, used to give flavor to food"
   },
   "originate": {
    "trans": [
@@ -65987,7 +66810,8 @@
     "圈套",
     "困住",
     "诱骗"
-   ]
+   ],
+   "def": "a device or trick used to catch an animal or person; to hold something so that it cannot escape"
   },
   "stigma": {
    "trans": [
@@ -66005,7 +66829,8 @@
    "trans": [
     "大约",
     "近似地"
-   ]
+   ],
+   "def": "about; a little more or less than an exact number or amount"
   },
   "detect": {
    "trans": [
@@ -66020,7 +66845,8 @@
     "担心",
     "涉及",
     "影响"
-   ]
+   ],
+   "def": "a feeling of worry or interest about something important; to be about something; to affect someone"
   },
   "average": {
    "trans": [
@@ -66055,7 +66881,8 @@
     "获得",
     "取得",
     "学到"
-   ]
+   ],
+   "def": "to get or buy something; to gain knowledge, a skill, or a habit over time"
   },
   "massive": {
    "trans": [
@@ -66091,7 +66918,8 @@
     "出生",
     "分娩",
     "出身"
-   ]
+   ],
+   "def": "the time when a baby comes out of its mother's body; the beginning of something"
   },
   "tendency": {
    "trans": [
@@ -66156,7 +66984,8 @@
    "trans": [
     "唯一的",
     "独特的"
-   ]
+   ],
+   "def": "being the only one of its kind; very special or unusual"
   },
   "overall": {
    "trans": [
@@ -66236,7 +67065,8 @@
     "专业的",
     "职业的",
     "专业人士"
-   ]
+   ],
+   "def": "relating to a job that needs special training; doing something for pay, not as a hobby"
   },
   "partner": {
    "trans": [
@@ -66279,6 +67109,12 @@
     "颠倒的",
     "反向",
     "倒转"
+   ],
+   "def": "to turn something the opposite way or change it to its opposite; opposite in order or direction",
+   "idtrans": [
+    "membalikkan",
+    "terbalik",
+    "kebalikan"
    ]
   },
   "intersect": {
@@ -66286,7 +67122,8 @@
     "横断",
     "横穿",
     "交叉"
-   ]
+   ],
+   "def": "(of lines or roads) to cross each other; to divide an area by passing across it"
   },
   "recruit": {
    "trans": [
@@ -66302,6 +67139,12 @@
     "构成",
     "创作",
     "撰写"
+   ],
+   "def": "to be the parts that form something; to write music, a poem, or a letter",
+   "idtrans": [
+    "membentuk",
+    "menyusun",
+    "menggubah"
    ]
   },
   "horn": {
@@ -66352,7 +67195,8 @@
     "联系",
     "债券",
     "紧密结合"
-   ]
+   ],
+   "def": "a connection that holds people, groups, or atoms together; an official promise to pay back a loan"
   },
   "schedule": {
    "trans": [
@@ -66400,7 +67244,8 @@
     "成就",
     "完成",
     "达到"
-   ]
+   ],
+   "def": "something good that you succeed in doing by working hard; the act of reaching a goal"
   },
   "bore": {
    "trans": [
@@ -66439,7 +67284,8 @@
     "休闲",
     "娱乐",
     "重建"
-   ]
+   ],
+   "def": "things that people do for fun when they are not working"
   },
   "mundane": {
    "trans": [
@@ -66479,13 +67325,19 @@
     "深刻的",
     "强烈的",
     "意义深远的"
+   ],
+   "def": "showing deep thought or understanding; very strong or having an important effect",
+   "idtrans": [
+    "mendalam",
+    "dalam"
    ]
   },
   "well-being": {
    "trans": [
     "健康",
     "幸福"
-   ]
+   ],
+   "def": "the state of feeling healthy, happy, and comfortable in life"
   },
   "bare": {
    "trans": [
@@ -66520,7 +67372,8 @@
     "开垦",
     "改造",
     "感化"
-   ]
+   ],
+   "def": "to get back something that was lost or taken; to make wet or empty land fit for farming or building"
   },
   "aesthetic": {
    "trans": [
@@ -66559,7 +67412,8 @@
     "总计的",
     "总计",
     "汇集"
-   ]
+   ],
+   "def": "a whole made by putting several things or amounts together; (of a number) total"
   },
   "insulate": {
    "trans": [
@@ -66586,6 +67440,12 @@
     "超过",
     "优于",
     "胜过"
+   ],
+   "def": "to be better or greater than someone or something else",
+   "idtrans": [
+    "melampaui",
+    "mengungguli",
+    "mengalahkan"
    ]
   },
   "grand": {
@@ -66622,7 +67482,8 @@
     "典型的",
     "一贯的",
     "平常的"
-   ]
+   ],
+   "def": "having the usual features of a particular kind of person, thing, or group; usual or expected"
   },
   "machinery": {
    "trans": [
@@ -66717,7 +67578,8 @@
    "idtrans": [
     "pinggiran",
     "tepi"
-   ]
+   ],
+   "def": "the outer edge of an area, group, or activity; not central or important"
   },
   "fate": {
    "trans": [
@@ -66744,6 +67606,12 @@
     "轮廓",
     "概述",
     "画轮廓"
+   ],
+   "def": "a short description of the main points of something; the shape of the outer edge of something",
+   "idtrans": [
+    "garis besar",
+    "kerangka",
+    "garis luar"
    ]
   },
   "formulate": {
@@ -66778,7 +67646,8 @@
     "类似物",
     "典型的",
     "有代表性的"
-   ]
+   ],
+   "def": "a person chosen to speak or act for others; typical of a larger group"
   },
   "attach": {
    "trans": [
@@ -66790,7 +67659,8 @@
    ],
    "idtrans": [
     "melekatkan"
-   ]
+   ],
+   "def": "to join or fasten one thing to another"
   },
   "crack": {
    "trans": [
@@ -66800,6 +67670,12 @@
     "破解",
     "缝隙",
     "爆裂声"
+   ],
+   "def": "to break without coming apart; a thin line or opening where something is broken",
+   "idtrans": [
+    "retak",
+    "retakan",
+    "celah"
    ]
   },
   "commission": {
@@ -66809,14 +67685,16 @@
     "手续费",
     "任命",
     "委任"
-   ]
+   ],
+   "def": "a group of people chosen to study or control something; money paid to someone for each sale they make"
   },
   "diplomatic": {
    "trans": [
     "外交的",
     "有手腕的",
     "讲策略的"
-   ]
+   ],
+   "def": "connected with the way countries deal with each other; careful not to upset or offend people"
   },
   "van": {
    "trans": [
@@ -66843,6 +67721,12 @@
     "沉着的",
     "使稳定",
     "使坚定"
+   ],
+   "def": "not changing, moving, or shaking; continuing in the same way or at the same speed",
+   "idtrans": [
+    "stabil",
+    "tetap",
+    "mantap"
    ]
   },
   "precursor": {
@@ -66869,6 +67753,12 @@
     "注册",
     "表达",
     "流露（情绪）"
+   ],
+   "def": "to put a name or information on an official list; an official list or record; to show a feeling",
+   "idtrans": [
+    "mendaftar",
+    "mencatat",
+    "daftar"
    ]
   },
   "assembly": {
@@ -66883,7 +67773,8 @@
    "trans": [
     "眼睛的",
     "视觉的"
-   ]
+   ],
+   "def": "relating to the eyes or to sight"
   },
   "caravan": {
    "trans": [
@@ -66950,14 +67841,16 @@
     "全体的",
     "全球的",
     "宇宙的"
-   ]
+   ],
+   "def": "involving or shared by everyone in the world; true or right in every situation"
   },
   "novel": {
    "trans": [
     "长篇小说",
     "新奇的",
     "新颖的"
-   ]
+   ],
+   "def": "a long written story about imaginary people and events; new and different from what came before"
   },
   "minimum": {
    "trans": [
@@ -66971,6 +67864,11 @@
     "地平线",
     "眼界",
     "见识"
+   ],
+   "idtrans": [
+    "cakrawala",
+    "horizon",
+    "ufuk"
    ]
   },
   "bevel": {
@@ -67012,6 +67910,11 @@
     "盎司",
     "少量",
     "一点儿"
+   ],
+   "def": "a unit of weight equal to about 28 grams; a very small amount of something",
+   "idtrans": [
+    "ons (28 gram)",
+    "sedikit sekali"
    ]
   },
   "haze": {
@@ -67157,7 +68060,8 @@
    "trans": [
     "复兴",
     "复苏"
-   ]
+   ],
+   "def": "the return of something to strength, activity, or popularity after a time of weakness"
   },
   "apparatus": {
    "trans": [
@@ -67183,7 +68087,8 @@
     "表盘",
     "拨号盘",
     "打电话"
-   ]
+   ],
+   "def": "the round face of a clock or an instrument, with numbers on it; to call a phone number"
   },
   "cramp": {
    "trans": [
@@ -67304,7 +68209,8 @@
     "元气",
     "使衰竭",
     "伤元气"
-   ]
+   ],
+   "def": "the liquid that carries food through a plant; to slowly take away strength or energy"
   },
   "meticulous": {
    "trans": [
@@ -67320,7 +68226,8 @@
    "trans": [
     "古怪的",
     "反复无常的"
-   ]
+   ],
+   "def": "not regular or steady; changing suddenly, so that you cannot know what will happen next"
   },
   "ultimately": {
    "trans": [
@@ -67375,7 +68282,8 @@
    "trans": [
     "看得见的",
     "明显的"
-   ]
+   ],
+   "def": "able to be seen; easy to notice"
   },
   "toxic": {
    "trans": [
@@ -67402,7 +68310,8 @@
     "可能的",
     "潜力",
     "电势"
-   ]
+   ],
+   "def": "possible but not yet real; the ability to develop, succeed, or be useful in the future"
   },
   "subsequent": {
    "trans": [
@@ -67523,14 +68432,16 @@
     "明显的",
     "莽撞的",
     "粗黑体字"
-   ]
+   ],
+   "def": "brave and not afraid to take risks; very clear and easy to see"
   },
   "welfare": {
    "trans": [
     "福利",
     "幸福",
     "健康"
-   ]
+   ],
+   "def": "the health, happiness, and safety of a person or group; government help for poor people"
   },
   "realize": {
    "idtrans": [
@@ -71734,12 +72645,14 @@
   "volume": {
    "idtrans": [
     "volume"
-   ]
+   ],
+   "def": "the amount of space that something fills or contains; how loud a sound is"
   },
   "millennium": {
    "idtrans": [
     "milenium"
-   ]
+   ],
+   "def": "a period of 1,000 years"
   },
   "cereal": {
    "idtrans": [
@@ -71750,43 +72663,1742 @@
   },
   "mantle": {
    "idtrans": [
+    "mantel bumi",
     "mantel"
-   ]
+   ],
+   "def": "the thick layer of rock below the earth's outer shell; a layer that covers something"
   },
   "court": {
    "idtrans": [
     "pengadilan",
     "mahkamah"
-   ]
+   ],
+   "def": "a place where judges decide legal cases; the home of a king or queen; an area for playing tennis or basketball"
   },
   "cavity": {
    "idtrans": [
     "lubang",
     "rongga"
-   ]
+   ],
+   "def": "a hole or empty space inside something solid; a hole in a tooth caused by decay"
   },
   "lobe": {
    "idtrans": [
-    "lobus",
-    "cuping"
-   ]
+    "cuping telinga",
+    "lobus"
+   ],
+   "def": "the soft lower part of the ear; a rounded part of an organ such as the brain or lung"
   },
   "converse": {
    "idtrans": [
+    "bercakap-cakap",
+    "berbincang",
     "kebalikan"
-   ]
+   ],
+   "def": "to talk with someone; the opposite of a statement or fact"
   },
   "inevitable": {
    "idtrans": [
-    "pasti",
-    "semestinya"
-   ]
+    "tak terhindarkan",
+    "tak terelakkan",
+    "pasti"
+   ],
+   "def": "certain to happen and impossible to avoid"
   },
   "proliferation": {
    "idtrans": [
     "perkembangbiakan",
     "proliferasi",
     "penyebaran"
+   ]
+  },
+  "indicate": {
+   "def": "to show that something is true or likely; to point to something"
+  },
+  "temperature": {
+   "def": "how hot or cold something is"
+  },
+  "factor": {
+   "def": "one of the things that cause or affect a result"
+  },
+  "determine": {
+   "def": "to find out the facts about something; to decide or control what something will be like"
+  },
+  "pottery": {
+   "def": "dishes, bowls, and other objects made of clay and baked until hard"
+  },
+  "gas": {
+   "def": "a substance like air that is neither solid nor liquid; the fuel used in cars"
+  },
+  "beg": {
+   "def": "to ask people for money or food because you are poor; to ask for something with strong feeling",
+   "idtrans": [
+    "mengemis",
+    "memohon"
+   ]
+  },
+  "cover": {
+   "def": "to put something over another thing to hide or protect it; to deal with a topic",
+   "idtrans": [
+    "menutupi",
+    "mencakup"
+   ]
+  },
+  "tend": {
+   "def": "to be likely to act or happen in a certain way; to take care of someone or something"
+  },
+  "influence": {
+   "def": "the power to affect how people think or act, or what happens; to affect someone or something"
+  },
+  "product": {
+   "def": "something that is made or grown to be sold; the number you get by multiplying"
+  },
+  "route": {
+   "def": "the way you take to get from one place to another; a way of achieving something"
+  },
+  "jaw": {
+   "def": "either of the two bones in the face that hold the teeth, especially the lower one"
+  },
+  "urban": {
+   "def": "relating to a city or town, not the countryside"
+  },
+  "internal": {
+   "def": "on the inside of something, such as the body; happening within a country or organization"
+  },
+  "property": {
+   "def": "something that a person owns, such as land or a house; a quality that a substance has"
+  },
+  "cellar": {
+   "def": "a room under a building, often used for storing things such as wine"
+  },
+  "sequence": {
+   "def": "the order in which things happen or are arranged; a set of things that follow each other"
+  },
+  "canal": {
+   "idtrans": [
+    "kanal",
+    "terusan",
+    "parit"
+   ]
+  },
+  "particle": {
+   "def": "a very small piece of matter, such as a bit of dust or a part of an atom",
+   "idtrans": [
+    "partikel",
+    "butiran"
+   ]
+  },
+  "import": {
+   "def": "to bring goods into a country from another country; goods brought in this way",
+   "idtrans": [
+    "mengimpor",
+    "impor",
+    "barang impor"
+   ]
+  },
+  "adapt": {
+   "def": "to change so that you fit a new situation; to turn a book into a movie or play"
+  },
+  "mechanical": {
+   "def": "relating to machines, or operated by a machine"
+  },
+  "extensive": {
+   "def": "covering a large area; large in amount or including many things"
+  },
+  "hare": {
+   "def": "a wild animal like a large rabbit, with long ears and long back legs, that runs very fast",
+   "idtrans": [
+    "kelinci liar",
+    "terwelu"
+   ]
+  },
+  "challenge": {
+   "def": "something new and difficult that tests your ability; to question whether something is right"
+  },
+  "succession": {
+   "idtrans": [
+    "rangkaian",
+    "rentetan",
+    "suksesi"
+   ]
+  },
+  "external": {
+   "def": "on the outside of something; coming from outside a place or group",
+   "idtrans": [
+    "eksternal",
+    "luar"
+   ]
+  },
+  "opportunity": {
+   "def": "a chance to do something, or a good time to do it"
+  },
+  "avoid": {
+   "def": "to keep away from someone or something; to stop something bad from happening"
+  },
+  "innovation": {
+   "def": "a new idea, method, or product; the act of bringing in new ways of doing things"
+  },
+  "invention": {
+   "def": "a useful machine, tool, or method that no one has made before; the act of creating something new"
+  },
+  "arise": {
+   "def": "to begin to exist or appear; to happen as a result of something"
+  },
+  "aspect": {
+   "def": "one part or side of a situation, subject, or problem"
+  },
+  "scholar": {
+   "idtrans": [
+    "cendekiawan",
+    "akademisi",
+    "sarjana"
+   ]
+  },
+  "lie": {
+   "def": "to be flat on a surface, as in bed; to be in a certain place; to say something that is not true",
+   "idtrans": [
+    "berbaring",
+    "terletak",
+    "berbohong"
+   ]
+  },
+  "pot": {
+   "def": "a deep, round container used for cooking, or for holding plants, tea, or other things",
+   "idtrans": [
+    "panci",
+    "periuk",
+    "pot"
+   ]
+  },
+  "responsible": {
+   "def": "having a duty to do or take care of something; able to be trusted"
+  },
+  "variation": {
+   "def": "a change or difference in the amount, level, or form of something"
+  },
+  "favor": {
+   "def": "to support or prefer an idea or plan; to treat one person or group better than another",
+   "idtrans": [
+    "mendukung",
+    "memihak",
+    "lebih menyukai"
+   ]
+  },
+  "permanent": {
+   "def": "lasting forever or for a very long time"
+  },
+  "extent": {
+   "def": "how large, long, or serious something is; the area that something covers"
+  },
+  "arch": {
+   "def": "a curved structure that holds up a bridge or forms the top of a door; to form a curve"
+  },
+  "cylinder": {
+   "def": "a shape or object with round ends and long, straight sides, like a tube or a can"
+  },
+  "inhabit": {
+   "def": "to live in a particular place or area"
+  },
+  "course": {
+   "def": "a series of classes on one subject; the direction in which a river, ship, or plane moves"
+  },
+  "empire": {
+   "def": "a group of countries ruled by one person or government; a very large group of companies"
+  },
+  "existence": {
+   "def": "the state of being real, alive, or present; a way of living, especially a hard one"
+  },
+  "verbal": {
+   "def": "relating to words or using words; spoken, not written"
+  },
+  "sculpture": {
+   "def": "a work of art made by shaping stone, wood, metal, or clay; the art of making such works"
+  },
+  "reject": {
+   "def": "to refuse to accept, use, or believe someone or something"
+  },
+  "appeal": {
+   "def": "to ask a higher court to change a decision; to ask strongly for something; to be attractive to someone",
+   "idtrans": [
+    "mengajukan banding",
+    "memohon",
+    "daya tarik"
+   ]
+  },
+  "episode": {
+   "def": "an event or short period that is part of a longer time or story; one part of a TV series"
+  },
+  "productivity": {
+   "def": "the rate at which a worker, company, or country makes goods or does work"
+  },
+  "reflective": {
+   "def": "sending back light, heat, or sound; thinking deeply about things",
+   "idtrans": [
+    "reflektif",
+    "memantulkan cahaya"
+   ]
+  },
+  "polar": {
+   "def": "relating to the very cold areas at the far north and far south of the earth"
+  },
+  "dependent": {
+   "idtrans": [
+    "bergantung",
+    "tergantung",
+    "dependen"
+   ]
+  },
+  "muscle": {
+   "def": "one of the parts inside the body that tighten to make you move; physical strength"
+  },
+  "bear": {
+   "def": "a large wild animal with thick fur; to accept something hard or unpleasant; to hold or carry"
+  },
+  "comparison": {
+   "def": "the act of looking at two or more things to see how they are similar or different"
+  },
+  "derive": {
+   "def": "to come from something; to get something from a source",
+   "idtrans": [
+    "berasal dari",
+    "memperoleh"
+   ]
+  },
+  "orient": {
+   "def": "to place something so that it faces a certain direction; to find your position or direction"
+  },
+  "ratio": {
+   "def": "the relationship between two amounts, showing how much bigger one is than the other"
+  },
+  "document": {
+   "idtrans": [
+    "dokumen",
+    "berkas"
+   ]
+  },
+  "strait": {
+   "def": "a narrow strip of water that joins two larger areas of sea"
+  },
+  "yield": {
+   "def": "to produce something, such as a crop or a result; to give way; the amount produced",
+   "idtrans": [
+    "menghasilkan",
+    "mengalah",
+    "hasil"
+   ]
+  },
+  "debate": {
+   "def": "a discussion in which people express opposite opinions; to discuss a question in this way"
+  },
+  "convince": {
+   "def": "to make someone believe that something is true, or agree to do something"
+  },
+  "hinder": {
+   "def": "to make it difficult for someone to do something or for something to happen"
+  },
+  "territory": {
+   "def": "land that is controlled by a country, ruler, or animal; an area of knowledge or activity"
+  },
+  "regulate": {
+   "def": "to keep something at the right level or speed; to control an activity with rules"
+  },
+  "authority": {
+   "def": "the power to give orders or make decisions; a person or group with this power; an expert"
+  },
+  "distribute": {
+   "def": "to give or send something to many people or places; to spread something over an area"
+  },
+  "conventional": {
+   "def": "usual or traditional; following what most people do or accept"
+  },
+  "survival": {
+   "def": "the fact of continuing to live or exist, especially in difficult conditions"
+  },
+  "fluid": {
+   "def": "a substance that can flow, such as a liquid or a gas; moving smoothly and easily"
+  },
+  "psychology": {
+   "def": "the study of the mind and of how people think and behave"
+  },
+  "occurrence": {
+   "def": "something that happens; the fact that something happens or exists",
+   "idtrans": [
+    "kejadian",
+    "peristiwa",
+    "kemunculan"
+   ]
+  },
+  "enlarge": {
+   "def": "to make something bigger"
+  },
+  "norm": {
+   "idtrans": [
+    "norma",
+    "standar",
+    "kebiasaan"
+   ]
+  },
+  "investigation": {
+   "def": "a careful search for the facts about something, such as a crime or a problem"
+  },
+  "dietary": {
+   "def": "relating to the food that a person or animal usually eats",
+   "idtrans": [
+    "pola makan",
+    "diet"
+   ]
+  },
+  "blame": {
+   "def": "to say that someone or something is responsible for something bad"
+  },
+  "peak": {
+   "idtrans": [
+    "puncak"
+   ]
+  },
+  "aggression": {
+   "def": "angry or violent behavior toward others; an attack by one country on another"
+  },
+  "compass": {
+   "def": "a tool with a needle that points north, used for finding direction; a tool for drawing circles",
+   "idtrans": [
+    "kompas",
+    "jangka"
+   ]
+  },
+  "hemisphere": {
+   "def": "one half of the earth, especially the northern or southern half; half of the brain"
+  },
+  "confirm": {
+   "def": "to show or say that something is definitely true"
+  },
+  "crude": {
+   "def": "simple and not carefully made; rude; in its natural state before being processed",
+   "idtrans": [
+    "kasar",
+    "mentah"
+   ]
+  },
+  "cast": {
+   "def": "to shape hot metal by pouring it into a mold; to throw; the actors in a play or movie",
+   "idtrans": [
+    "mengecor",
+    "melempar",
+    "pemeran"
+   ]
+  },
+  "specimen": {
+   "def": "a sample of something, such as a plant or animal, that is collected for study",
+   "idtrans": [
+    "spesimen",
+    "sampel",
+    "contoh"
+   ]
+  },
+  "maritime": {
+   "def": "relating to the sea, ships, or sailing",
+   "idtrans": [
+    "maritim",
+    "laut",
+    "bahari"
+   ]
+  },
+  "proceed": {
+   "def": "to continue doing something or go on to the next step; to move forward"
+  },
+  "systematic": {
+   "def": "done in a careful, organized way, following a fixed plan",
+   "idtrans": [
+    "sistematis",
+    "teratur"
+   ]
+  },
+  "virus": {
+   "def": "a tiny thing that enters living cells and causes disease; a harmful computer program"
+  },
+  "intellectual": {
+   "def": "relating to the ability to think and understand; a well-educated person interested in ideas"
+  },
+  "aggressive": {
+   "def": "ready to attack or fight others; very determined to succeed or get what you want"
+  },
+  "syllable": {
+   "def": "a word or part of a word that contains one vowel sound"
+  },
+  "disperse": {
+   "idtrans": [
+    "menyebarkan",
+    "berpencar",
+    "membubarkan"
+   ]
+  },
+  "skull": {
+   "def": "the bones of the head, which protect the brain"
+  },
+  "orientation": {
+   "def": "the direction in which something points or faces; a person's basic interests or beliefs"
+  },
+  "score": {
+   "def": "the number of points a person or team gets in a game or test; music written for a movie"
+  },
+  "segment": {
+   "def": "one of the parts that something is divided into or made up of"
+  },
+  "meadow": {
+   "def": "a field covered with grass and often wildflowers",
+   "idtrans": [
+    "padang rumput"
+   ]
+  },
+  "sale": {
+   "def": "the act of giving something to someone for money; a time when a store lowers its prices"
+  },
+  "trumpet": {
+   "def": "a metal musical instrument that you blow into, with three buttons and a loud, clear sound",
+   "idtrans": [
+    "terompet"
+   ]
+  },
+  "mystery": {
+   "def": "something that people cannot explain or understand"
+  },
+  "usable": {
+   "def": "in good enough condition to serve its purpose; easy to work with"
+  },
+  "marker": {
+   "def": "an object or sign that shows where something is or what it is; a pen with a thick tip"
+  },
+  "herb": {
+   "def": "a plant whose leaves are used to give flavor to food or to make medicine",
+   "idtrans": [
+    "herba",
+    "rempah daun",
+    "tanaman obat"
+   ]
+  },
+  "flake": {
+   "def": "a small, thin piece of something, especially one that has broken off; to come off in such pieces"
+  },
+  "reliance": {
+   "def": "the state of needing someone or something in order to live, work, or succeed",
+   "idtrans": [
+    "ketergantungan"
+   ]
+  },
+  "renewable": {
+   "def": "replaced by nature as fast as it is used, like wind or solar power; able to be continued for longer"
+  },
+  "administrative": {
+   "def": "relating to the work of managing a company, school, or government"
+  },
+  "intensify": {
+   "def": "to become stronger or more serious; to make something stronger"
+  },
+  "pace": {
+   "idtrans": [
+    "kecepatan",
+    "tempo",
+    "langkah"
+   ]
+  },
+  "exclusive": {
+   "def": "only for one person or group; very expensive and not open to everyone"
+  },
+  "bloom": {
+   "def": "a flower; to produce flowers; to grow well and look healthy",
+   "idtrans": [
+    "bunga",
+    "berbunga",
+    "berkembang"
+   ]
+  },
+  "closet": {
+   "def": "a small room or space in a wall where you keep clothes and other things"
+  },
+  "wilderness": {
+   "def": "a large natural area where no people live and the land is not farmed"
+  },
+  "retrieval": {
+   "def": "the act of getting something back; the process of finding stored information"
+  },
+  "volunteer": {
+   "def": "a person who does work without being paid; to offer to do something without being asked"
+  },
+  "infrastructure": {
+   "idtrans": [
+    "infrastruktur",
+    "prasarana"
+   ]
+  },
+  "mutual": {
+   "def": "felt or done by two or more people toward each other; shared by two or more people",
+   "idtrans": [
+    "timbal balik",
+    "saling"
+   ]
+  },
+  "turbulence": {
+   "def": "a state of confusion and disorder; sudden, rough movement of air or water"
+  },
+  "aquatic": {
+   "def": "living or growing in water; relating to water"
+  },
+  "philosophy": {
+   "def": "the study of ideas about life, knowledge, and what is right and wrong; a person's set of beliefs"
+  },
+  "consort": {
+   "def": "the husband or wife of a ruler; to spend time with people that others think are bad",
+   "idtrans": [
+    "permaisuri",
+    "pasangan penguasa",
+    "bergaul"
+   ]
+  },
+  "strain": {
+   "def": "to hurt a muscle by stretching it too far; pressure or worry; a type of plant, animal, or germ",
+   "idtrans": [
+    "meregangkan",
+    "ketegangan",
+    "tekanan"
+   ]
+  },
+  "vicinity": {
+   "idtrans": [
+    "daerah sekitar",
+    "sekitar"
+   ]
+  },
+  "wagon": {
+   "def": "a strong vehicle with four wheels, usually pulled by horses and used to carry heavy loads"
+  },
+  "multiply": {
+   "def": "to add a number to itself a certain number of times; to increase greatly in number"
+  },
+  "workshop": {
+   "def": "a room or building where things are made or repaired; a class where people learn by doing"
+  },
+  "leak": {
+   "def": "to come out through a hole by accident, as water or gas does; to make a secret public"
+  },
+  "illuminate": {
+   "def": "to shine light on something; to make something easier to understand"
+  },
+  "mission": {
+   "def": "an important job that someone is sent to do; a group of people sent to another country"
+  },
+  "sturdy": {
+   "def": "strong and not easily broken or damaged; physically strong",
+   "idtrans": [
+    "kuat",
+    "kukuh",
+    "tegap"
+   ]
+  },
+  "panel": {
+   "def": "a flat piece of wood, glass, or metal that forms part of a door or wall; a group of experts"
+  },
+  "exempt": {
+   "def": "to free someone from a duty or payment; not having to do or pay something that others must",
+   "idtrans": [
+    "membebaskan",
+    "mengecualikan"
+   ]
+  },
+  "beak": {
+   "def": "the hard, pointed mouth of a bird"
+  },
+  "alliance": {
+   "def": "an agreement between countries or groups to work together; a group formed in this way"
+  },
+  "colony": {
+   "idtrans": [
+    "koloni",
+    "jajahan"
+   ]
+  },
+  "abstract": {
+   "def": "existing as an idea, not as a real object; a short summary of a research paper"
+  },
+  "aristocratic": {
+   "def": "belonging to the highest social class, whose members often have special titles"
+  },
+  "contend": {
+   "def": "to say strongly that something is true; to compete for something; to deal with a problem",
+   "idtrans": [
+    "berpendapat",
+    "bersaing",
+    "menghadapi"
+   ]
+  },
+  "indigenous": {
+   "def": "living or growing naturally in a place from the beginning, not brought from elsewhere"
+  },
+  "preference": {
+   "def": "the feeling of liking one thing more than another; the right to be chosen first"
+  },
+  "deliver": {
+   "def": "to take something to a person or place; to give a speech; to give birth to a baby"
+  },
+  "privilege": {
+   "def": "a special right or advantage that only some people have",
+   "idtrans": [
+    "hak istimewa",
+    "keistimewaan"
+   ]
+  },
+  "currency": {
+   "def": "the money that a country uses; the state of being accepted or used by many people"
+  },
+  "oak": {
+   "def": "a large tree that has nuts called acorns and hard wood used to make furniture"
+  },
+  "margin": {
+   "def": "the edge of something; the empty space at the side of a page; the difference between two amounts",
+   "idtrans": [
+    "pinggir",
+    "tepi",
+    "margin"
+   ]
+  },
+  "deteriorate": {
+   "def": "to become worse in quality, condition, or health"
+  },
+  "selfish": {
+   "def": "caring only about what you want, and not about other people"
+  },
+  "educate": {
+   "def": "to teach someone, especially in a school or college"
+  },
+  "relevant": {
+   "def": "closely connected with the subject being discussed; important to it",
+   "idtrans": [
+    "relevan",
+    "berkaitan",
+    "berhubungan"
+   ]
+  },
+  "slide": {
+   "def": "to move smoothly over a surface; to fall to a lower level; a picture shown on a screen",
+   "idtrans": [
+    "meluncur",
+    "salindia",
+    "perosotan"
+   ]
+  },
+  "dye": {
+   "def": "a substance used to change the color of cloth or hair; to color something with it",
+   "idtrans": [
+    "pewarna",
+    "mewarnai"
+   ]
+  },
+  "extraordinary": {
+   "def": "very unusual, surprising, or special; much greater than usual",
+   "idtrans": [
+    "luar biasa",
+    "istimewa",
+    "menakjubkan"
+   ]
+  },
+  "tourism": {
+   "def": "the business of providing hotels, trips, and other services to people on vacation"
+  },
+  "ignore": {
+   "def": "to pay no attention to someone or something on purpose"
+  },
+  "saline": {
+   "def": "containing salt",
+   "idtrans": [
+    "mengandung garam",
+    "asin"
+   ]
+  },
+  "receipt": {
+   "def": "a piece of paper showing that you have paid for something",
+   "idtrans": [
+    "kuitansi",
+    "struk",
+    "tanda terima"
+   ]
+  },
+  "archive": {
+   "def": "a collection of old records and documents, or the place where they are kept"
+  },
+  "shroud": {
+   "def": "a cloth or layer that covers or hides something; to cover or hide something",
+   "idtrans": [
+    "selubung",
+    "menyelubungi",
+    "menyembunyikan"
+   ]
+  },
+  "thread": {
+   "def": "a long, thin string of cotton or silk used for sewing; an idea that connects the parts of a story"
+  },
+  "flop": {
+   "def": "to fall or sit down suddenly and heavily; a complete failure",
+   "idtrans": [
+    "menjatuhkan diri",
+    "gagal total",
+    "kegagalan"
+   ]
+  },
+  "trait": {
+   "def": "a quality or feature that is typical of a person, animal, or plant",
+   "idtrans": [
+    "sifat",
+    "ciri",
+    "perangai"
+   ]
+  },
+  "squeeze": {
+   "def": "to press something hard, especially with your hands, often to get liquid out"
+  },
+  "upcoming": {
+   "def": "going to happen soon"
+  },
+  "triumph": {
+   "idtrans": [
+    "kemenangan",
+    "keberhasilan besar"
+   ]
+  },
+  "monitor": {
+   "def": "a screen that shows information from a computer; to watch and check something over time"
+  },
+  "lag": {
+   "def": "to move or develop more slowly than others; a delay between one event and the next",
+   "idtrans": [
+    "tertinggal",
+    "keterlambatan",
+    "jeda"
+   ]
+  },
+  "pristine": {
+   "def": "in its original state, not changed or damaged by people; perfectly clean, like new",
+   "idtrans": [
+    "masih asli",
+    "murni",
+    "bersih"
+   ]
+  },
+  "patent": {
+   "def": "the official right to be the only one who can make or sell something new that you invented"
+  },
+  "verify": {
+   "idtrans": [
+    "memverifikasi",
+    "memastikan",
+    "membuktikan"
+   ]
+  },
+  "ultraviolet": {
+   "def": "relating to light from the sun that people cannot see but that can burn the skin"
+  },
+  "monk": {
+   "def": "a man who lives in a religious community and gives his life to prayer"
+  },
+  "immune": {
+   "def": "protected against a disease, so that you cannot catch it; not affected by something"
+  },
+  "primitive": {
+   "def": "belonging to an early stage of human or animal development; very simple or rough"
+  },
+  "campaign": {
+   "def": "a series of planned actions to reach a goal, as in an election, a war, or business",
+   "idtrans": [
+    "kampanye",
+    "gerakan",
+    "perjuangan"
+   ]
+  },
+  "empirical": {
+   "def": "derived from experiment and observation rather than theory"
+  },
+  "confederacy": {
+   "def": "a group of countries, states, or peoples that have joined together for a common purpose",
+   "idtrans": [
+    "konfederasi",
+    "persekutuan"
+   ]
+  },
+  "worship": {
+   "def": "to show love and respect for a god, as by praying; to love or admire someone very much"
+  },
+  "hatch": {
+   "def": "to come out of an egg; to make a plan in secret; a small door in a ship or an aircraft",
+   "idtrans": [
+    "menetas",
+    "menetaskan",
+    "palka"
+   ]
+  },
+  "submissive": {
+   "def": "always ready to obey other people without arguing"
+  },
+  "theme": {
+   "def": "the main subject or idea of a book, movie, talk, or piece of music"
+  },
+  "essential": {
+   "def": "being the most basic and important part of something; completely necessary"
+  },
+  "select": {
+   "idtrans": [
+    "memilih",
+    "menyeleksi"
+   ]
+  },
+  "infant": {
+   "idtrans": [
+    "bayi"
+   ]
+  },
+  "deposit": {
+   "def": "a layer of sand, mud, or other matter left by a natural process; money put into a bank account",
+   "idtrans": [
+    "endapan",
+    "setoran",
+    "deposit"
+   ]
+  },
+  "signal": {
+   "def": "a movement, sound, or light that sends a message; a radio or electrical wave that carries information"
+  },
+  "charge": {
+   "def": "the money you must pay for a service; the electricity stored in something; care or control of something",
+   "idtrans": [
+    "biaya",
+    "muatan listrik",
+    "tanggung jawab"
+   ]
+  },
+  "economy": {
+   "def": "the system by which a country or area makes, sells, and uses goods and services"
+  },
+  "complex": {
+   "def": "made of many connected parts and often hard to understand; a group of buildings used for one purpose"
+  },
+  "statement": {
+   "def": "something you say or write that gives a fact, an opinion, or official information"
+  },
+  "location": {
+   "def": "the place or position where something is or happens"
+  },
+  "local": {
+   "def": "relating to or found in one particular area, especially the one where you live"
+  },
+  "observe": {
+   "def": "to watch something carefully to learn about it; to obey a law, rule, or custom"
+  },
+  "stability": {
+   "def": "the state of being steady and not likely to change, move, or fail"
+  },
+  "marine": {
+   "idtrans": [
+    "laut",
+    "kelautan"
+   ]
+  },
+  "benefit": {
+   "idtrans": [
+    "manfaat",
+    "keuntungan",
+    "faedah"
+   ]
+  },
+  "atmosphere": {
+   "def": "the layer of gases around the earth or another planet; the mood or feeling of a place",
+   "idtrans": [
+    "atmosfer",
+    "suasana"
+   ]
+  },
+  "maintain": {
+   "def": "to keep something at the same level or in good condition; to say firmly that something is true"
+  },
+  "mound": {
+   "def": "a small hill or a pile of earth, stones, or other material"
+  },
+  "contribute": {
+   "def": "to give money, help, or ideas together with others; to be one of the causes of something"
+  },
+  "pressure": {
+   "def": "the force that something puts on a surface it touches; strong demands that push someone to do something"
+  },
+  "contrast": {
+   "def": "a clear difference between things that are compared; to compare things to show how they differ",
+   "idtrans": [
+    "kontras",
+    "perbedaan mencolok"
+   ]
+  },
+  "reveal": {
+   "def": "to show or make known something that was hidden or secret"
+  },
+  "locate": {
+   "def": "to find the exact place where something is; to put or build something in a particular place"
+  },
+  "current": {
+   "def": "a steady flow of water, air, or electricity in one direction; happening or existing now",
+   "idtrans": [
+    "arus",
+    "saat ini",
+    "sekarang"
+   ]
+  },
+  "shift": {
+   "def": "to move or change from one place, position, or direction to another; a set period of work in a day",
+   "idtrans": [
+    "bergeser",
+    "beralih",
+    "giliran kerja"
+   ]
+  },
+  "obtain": {
+   "def": "to get something, especially by effort or planning"
+  },
+  "occupy": {
+   "def": "to take control of a place by force; to live in, fill, or use a place; to keep someone busy"
+  },
+  "habitat": {
+   "def": "the natural place or environment where a plant or animal usually lives"
+  },
+  "marsh": {
+   "def": "an area of low, soft land that is always wet and has grasses growing on it",
+   "idtrans": [
+    "rawa",
+    "lahan basah"
+   ]
+  },
+  "atomic": {
+   "def": "relating to the tiny units that make up all matter, or to the energy released by splitting them"
+  },
+  "insect": {
+   "def": "a small animal with six legs and often wings, such as an ant, bee, or fly"
+  },
+  "skeleton": {
+   "idtrans": [
+    "kerangka",
+    "rangka"
+   ]
+  },
+  "accumulate": {
+   "def": "to collect more and more of something over time; to increase little by little"
+  },
+  "substance": {
+   "def": "a particular kind of solid, liquid, or gas; the most important part or meaning of something"
+  },
+  "raw": {
+   "def": "not cooked; in its natural state, before being treated or made into something"
+  },
+  "fee": {
+   "def": "an amount of money you pay for a service or to be allowed to do something",
+   "idtrans": [
+    "biaya",
+    "ongkos",
+    "bayaran"
+   ]
+  },
+  "dioxide": {
+   "def": "a chemical compound with two oxygen atoms joined to one atom of another element"
+  },
+  "freshwater": {
+   "def": "living in or containing water that is not salty"
+  },
+  "breed": {
+   "def": "(of animals) to have babies; to raise animals to produce young; a type of dog, horse, or other animal",
+   "idtrans": [
+    "berkembang biak",
+    "membiakkan",
+    "ras"
+   ]
+  },
+  "scrape": {
+   "def": "to use a hard, sharp edge to remove something from a surface; to rub against something rough",
+   "idtrans": [
+    "mengikis",
+    "menggores",
+    "goresan"
+   ]
+  },
+  "dominate": {
+   "def": "to have power or control over someone or something; to be the most important or common part"
+  },
+  "fault": {
+   "def": "a weakness or problem in a person or machine; a long crack in the earth's rock; blame for a mistake",
+   "idtrans": [
+    "kesalahan",
+    "kerusakan",
+    "patahan"
+   ]
+  },
+  "perception": {
+   "def": "the ability to notice things with your senses; the way you think about or understand something",
+   "idtrans": [
+    "persepsi",
+    "pandangan"
+   ]
+  },
+  "spot": {
+   "def": "a particular place; a small mark of a different color; a dirty mark"
+  },
+  "era": {
+   "def": "a long period of history known for particular events, people, or conditions"
+  },
+  "core": {
+   "idtrans": [
+    "inti",
+    "pusat"
+   ]
+  },
+  "inclusion": {
+   "def": "the act of making someone or something part of a group; something held inside another material"
+  },
+  "seal": {
+   "def": "to close something tightly so that nothing can get in or out; an official stamp; a sea animal that eats fish",
+   "idtrans": [
+    "menutup rapat",
+    "segel",
+    "anjing laut"
+   ]
+  },
+  "sandstone": {
+   "def": "a rock made of tiny grains, like those on a beach, pressed together over a long time"
+  },
+  "belief": {
+   "def": "the feeling that something is true or real; an idea that a person or group accepts as true",
+   "idtrans": [
+    "kepercayaan",
+    "keyakinan"
+   ]
+  },
+  "abandon": {
+   "def": "to leave someone or something and not come back; to stop doing something before it is finished"
+  },
+  "audience": {
+   "def": "the people who watch, listen to, or read something, such as a play, speech, or book"
+  },
+  "countryside": {
+   "def": "land outside towns and cities, with farms, fields, and small villages"
+  },
+  "equilibrium": {
+   "idtrans": [
+    "keseimbangan",
+    "kesetimbangan"
+   ]
+  },
+  "alternative": {
+   "def": "available as another choice; something you can choose instead of something else"
+  },
+  "possess": {
+   "def": "to have or own something; to have a quality, skill, or ability"
+  },
+  "stimulate": {
+   "def": "to make something grow, develop, or become more active; to make someone interested or excited"
+  },
+  "enclosure": {
+   "def": "an area with a wall or fence around it, often for keeping animals",
+   "idtrans": [
+    "kandang",
+    "lahan berpagar"
+   ]
+  },
+  "accumulation": {
+   "def": "a gradual increase in the amount of something over time; a large amount that has built up"
+  },
+  "status": {
+   "def": "a person's position in society or at work compared with others; the condition of something at a certain time"
+  },
+  "decorative": {
+   "def": "made to look attractive rather than to be useful"
+  },
+  "aim": {
+   "def": "to point a weapon or camera at something; to try to achieve something; a goal or purpose",
+   "idtrans": [
+    "membidik",
+    "tujuan",
+    "sasaran"
+   ]
+  },
+  "reproduce": {
+   "def": "to make a copy of something or make it happen again; (of animals and plants) to have young"
+  },
+  "combination": {
+   "def": "two or more things joined, mixed, or used together"
+  },
+  "domestic": {
+   "def": "relating to the home or family; inside one country, not foreign; (of animals) kept by people, not wild",
+   "idtrans": [
+    "rumah tangga",
+    "dalam negeri",
+    "domestik"
+   ]
+  },
+  "fungus": {
+   "def": "a living thing, such as a mushroom or mold, that is not a plant and feeds on dead or living matter"
+  },
+  "expedition": {
+   "idtrans": [
+    "ekspedisi",
+    "penjelajahan"
+   ]
+  },
+  "advertiser": {
+   "def": "a person or company that pays to tell the public about its products or services"
+  },
+  "coordinate": {
+   "def": "to organize people or things so that they work well together; one of the numbers that show a point on a map"
+  },
+  "division": {
+   "def": "the act of separating something into parts or groups; a section of a company or organization"
+  },
+  "exaggerate": {
+   "def": "to make something seem bigger, better, or worse than it really is"
+  },
+  "resist": {
+   "def": "to fight against something or refuse to accept it; to stop yourself from doing something you want to do"
+  },
+  "format": {
+   "def": "the way something is arranged or presented, such as a book, a test, or a computer file"
+  },
+  "trace": {
+   "def": "to find where something came from or went; a mark or sign left by something; a very small amount",
+   "idtrans": [
+    "melacak",
+    "menelusuri",
+    "jejak"
+   ]
+  },
+  "bull": {
+   "def": "an adult male of the cow family; the male of some other large animals, such as elephants",
+   "idtrans": [
+    "sapi jantan",
+    "lembu jantan"
+   ]
+  },
+  "airway": {
+   "def": "a regular route that planes follow in the sky; the passage from the nose and mouth to the lungs"
+  },
+  "equatorial": {
+   "def": "relating to or near the imaginary line around the middle of the earth"
+  },
+  "irregular": {
+   "def": "not even in shape or pattern; not happening at fixed times; not following the usual rules",
+   "idtrans": [
+    "tidak teratur",
+    "tidak beraturan"
+   ]
+  },
+  "microscopic": {
+   "def": "extremely small; too small to see with the eyes alone"
+  },
+  "provincial": {
+   "def": "relating to one of the large areas a country is divided into; old-fashioned and not open to new ideas"
+  },
+  "voyage": {
+   "def": "a long journey by ship or through space"
+  },
+  "aid": {
+   "def": "help or support, often money, food, or equipment; to help someone do something",
+   "idtrans": [
+    "bantuan",
+    "pertolongan"
+   ]
+  },
+  "critic": {
+   "def": "a person whose job is to judge books, movies, or art; someone who says what is wrong with something"
+  },
+  "ancestral": {
+   "def": "relating to or coming from family members who lived long ago"
+  },
+  "snail": {
+   "def": "a small, slow animal with a soft body and a round shell on its back"
+  },
+  "bound": {
+   "def": "to move with long, high jumps; a limit; certain to do something or to happen; tied or held together",
+   "idtrans": [
+    "melompat",
+    "terikat",
+    "pasti"
+   ]
+  },
+  "gradient": {
+   "def": "how quickly something, such as temperature or height, changes from one place to another; a slope"
+  },
+  "scatter": {
+   "def": "to throw or drop things so that they spread over an area; to move away in different directions"
+  },
+  "ware": {
+   "def": "dishes, pots, and other objects made of one material, such as glass or clay; goods for sale",
+   "idtrans": [
+    "barang pecah belah",
+    "peralatan rumah tangga",
+    "barang dagangan"
+   ]
+  },
+  "variable": {
+   "def": "likely to change; a number, amount, or condition that can be different in different cases"
+  },
+  "govern": {
+   "def": "to officially rule a country or its people; to control how something happens or works"
+  },
+  "refine": {
+   "def": "to make a substance pure by removing other materials; to improve something by making small changes"
+  },
+  "imitate": {
+   "def": "to copy the way someone or something looks, sounds, or behaves"
+  },
+  "camel": {
+   "def": "a large desert animal with one or two humps on its back, used for riding and carrying goods"
+  },
+  "percentage": {
+   "def": "a part of a whole, shown as a number out of every 100"
+  },
+  "interval": {
+   "def": "the time or space between two events or points"
+  },
+  "carbonate": {
+   "def": "a type of chemical salt found in shells and in rocks such as limestone and chalk"
+  },
+  "correspond": {
+   "def": "to match or agree with something; to exchange letters or messages with someone"
+  },
+  "tame": {
+   "def": "(of an animal) not wild or afraid of people; not exciting; to train a wild animal to obey people"
+  },
+  "rough": {
+   "def": "not smooth or even; not gentle or polite; (of a plan or number) not exact"
+  },
+  "narrative": {
+   "def": "a story or description of a series of events; telling a story or describing events"
+  },
+  "promote": {
+   "def": "to help something grow or succeed; to advertise a product; to move someone to a higher job"
+  },
+  "tide": {
+   "def": "the regular rise and fall of the sea, caused by the pull of the moon and sun"
+  },
+  "discourage": {
+   "def": "to make someone feel less confident or hopeful; to try to stop someone from doing something",
+   "idtrans": [
+    "mematahkan semangat",
+    "mencegah",
+    "menghalangi"
+   ]
+  },
+  "hazel": {
+   "def": "a small tree that has nuts you can eat; a light brown or greenish-brown color, often of eyes",
+   "idtrans": [
+    "pohon hazel",
+    "cokelat muda",
+    "cokelat kekuningan"
+   ]
+  },
+  "lighter": {
+   "def": "a small device that makes a flame, used for candles, cigarettes, or stoves"
+  },
+  "constitute": {
+   "def": "to be the parts that together form something; to set up a group or organization officially"
+  },
+  "prestige": {
+   "def": "the respect and admiration someone or something gets because of success, quality, or high position"
+  },
+  "ceremonial": {
+   "def": "relating to or used in formal public or religious events"
+  },
+  "liberal": {
+   "def": "open to new ideas and to different opinions or ways of living; generous"
+  },
+  "charcoal": {
+   "def": "a black substance made by burning wood slowly with little air, used as fuel or for drawing"
+  },
+  "realm": {
+   "def": "an area of activity, interest, or knowledge; a country ruled by a king or queen",
+   "idtrans": [
+    "bidang",
+    "dunia",
+    "kerajaan"
+   ]
+  },
+  "atom": {
+   "def": "the smallest part of a chemical element that can exist by itself"
+  },
+  "section": {
+   "def": "one of the parts that something is divided into, such as a part of a book, town, or company"
+  },
+  "survey": {
+   "def": "a study that asks many people about their opinions or habits; the careful measuring of an area of land"
+  },
+  "application": {
+   "def": "the practical use of an idea, method, or discovery; a formal request, as for a job; a computer program"
+  },
+  "vein": {
+   "def": "a tube that carries blood back to the heart; a thin layer of metal in rock; a line in a leaf"
+  },
+  "cent": {
+   "def": "a coin or unit of money worth 1/100 of a dollar or euro"
+  },
+  "arrange": {
+   "def": "to plan or prepare for something to happen; to put things in a certain order"
+  },
+  "rank": {
+   "def": "a position or level in a group or organization; to put things in order by quality or importance"
+  },
+  "hierarchy": {
+   "def": "a system in which people or things are arranged in levels of importance or power"
+  },
+  "enzyme": {
+   "def": "a substance made by living cells that speeds up chemical changes, such as breaking down food"
+  },
+  "log": {
+   "def": "an official written record of events, such as on a ship; a thick piece of wood cut from a tree",
+   "idtrans": [
+    "catatan",
+    "kayu gelondongan",
+    "batang kayu"
+   ]
+  },
+  "band": {
+   "def": "a flat, narrow strip of material or color; a group of musicians who play together; a group of people",
+   "idtrans": [
+    "pita",
+    "garis",
+    "grup musik"
+   ]
+  },
+  "inhibit": {
+   "def": "to slow or stop the growth or action of something; to make someone too nervous to act freely"
+  },
+  "tablet": {
+   "def": "a flat piece of stone or clay with writing on it; a small, solid piece of medicine",
+   "idtrans": [
+    "prasasti",
+    "tablet",
+    "pil"
+   ]
+  },
+  "prolong": {
+   "def": "to make something last longer"
+  },
+  "comparable": {
+   "def": "similar in size, amount, or quality to something else",
+   "idtrans": [
+    "sebanding",
+    "setara"
+   ]
+  },
+  "trigger": {
+   "def": "the part of a gun that you pull to fire it; to cause something to start or happen suddenly"
+  },
+  "mast": {
+   "def": "a tall pole on a ship or boat that holds up the sails",
+   "idtrans": [
+    "tiang layar",
+    "tiang kapal"
+   ]
+  },
+  "susceptible": {
+   "def": "easily affected, influenced, or harmed by something, such as a disease"
+  },
+  "delicate": {
+   "def": "needing to be treated with care; finely made and beautiful; easily broken or damaged"
+  },
+  "miniature": {
+   "def": "much smaller than the usual size; a very small copy or model of something",
+   "idtrans": [
+    "mini",
+    "miniatur",
+    "model mini"
+   ]
+  },
+  "converge": {
+   "def": "to come together from different directions and meet at one point; to become more alike"
+  },
+  "inhale": {
+   "def": "to breathe in air, smoke, or gas"
+  },
+  "cap": {
+   "def": "a lid or cover for the end of a bottle, tube, or pen; a soft hat with a curved part at the front",
+   "idtrans": [
+    "tutup",
+    "topi"
+   ]
+  },
+  "monumental": {
+   "def": "very large or important; so great that people will remember it for a long time"
+  },
+  "harness": {
+   "def": "a set of straps used to control a horse or tie it to a cart; to control and use a force such as wind or water"
+  },
+  "anatomy": {
+   "def": "the scientific study of the parts of the body; the structure of a person, animal, or plant"
+  },
+  "leather": {
+   "def": "animal skin that has been treated to make it soft and strong, used for shoes and bags"
+  },
+  "disorder": {
+   "def": "a confused or messy situation; an illness that stops the body or mind from working normally"
+  },
+  "piracy": {
+   "def": "the crime of attacking and robbing ships at sea; the illegal copying of books, music, or software"
+  },
+  "opposition": {
+   "def": "strong disagreement with a plan or idea; the people or party you compete against"
+  },
+  "controversial": {
+   "def": "causing a lot of public disagreement and argument"
+  },
+  "widen": {
+   "def": "to make something larger from side to side; to become greater in size or range"
+  },
+  "recount": {
+   "def": "to tell a story or describe an event in detail; to add up votes or numbers again",
+   "idtrans": [
+    "menceritakan",
+    "mengisahkan",
+    "menghitung ulang"
+   ]
+  },
+  "contract": {
+   "def": "a legal agreement between two or more people or companies; to become smaller or shorter"
+  },
+  "spectrum": {
+   "def": "the band of colors that light can be split into; a full range of ideas, qualities, or things"
+  },
+  "clarify": {
+   "def": "to make something easier to understand by explaining it in more detail"
+  },
+  "maintenance": {
+   "def": "the work of keeping something in good condition; the act of keeping something at the same level"
+  },
+  "metabolism": {
+   "def": "the chemical processes in a living thing that turn food into energy and keep it alive"
+  },
+  "ornament": {
+   "def": "an object used to make something look more attractive"
+  },
+  "anecdote": {
+   "def": "a short, often funny or interesting story about a real person or event"
+  },
+  "spherical": {
+   "def": "round in shape, like a ball"
+  },
+  "cohesive": {
+   "def": "fitting or working well together as one united whole"
+  },
+  "mule": {
+   "def": "an animal whose parents are a male donkey and a female horse, used to carry loads"
+  },
+  "progressive": {
+   "def": "supporting new ideas and social change; happening or developing little by little"
+  },
+  "flexible": {
+   "def": "able to change easily to suit new conditions; able to bend without breaking"
+  },
+  "violent": {
+   "def": "using physical force to hurt or kill; sudden and very strong",
+   "idtrans": [
+    "penuh kekerasan",
+    "brutal",
+    "dahsyat"
+   ]
+  },
+  "vanish": {
+   "def": "to disappear suddenly or completely; to stop existing"
+  },
+  "instinct": {
+   "def": "a natural way of behaving or reacting that a person or animal is born with"
+  },
+  "mist": {
+   "def": "a light fog made of tiny drops of water in the air"
+  },
+  "conflict": {
+   "def": "a serious disagreement, fight, or war between people or groups; a difference between ideas"
+  },
+  "adequate": {
+   "def": "enough in amount or good enough for a particular purpose",
+   "idtrans": [
+    "cukup",
+    "memadai"
+   ]
+  },
+  "slab": {
+   "def": "a thick, flat piece of something hard, such as stone or concrete",
+   "idtrans": [
+    "lempengan",
+    "pelat beton"
+   ]
+  },
+  "alteration": {
+   "def": "a change made to something, often a small one"
+  },
+  "doorway": {
+   "def": "the opening in a wall where you go into or out of a room or building"
+  },
+  "sword": {
+   "def": "a weapon with a long, sharp metal blade and a handle"
+  },
+  "infrared": {
+   "def": "(of light) having waves too long for the human eye to see, often felt as heat"
+  },
+  "clumsy": {
+   "def": "moving without skill or care and often dropping things; difficult to use or understand"
+  },
+  "canine": {
+   "def": "relating to dogs; one of the four pointed teeth near the front of the mouth"
+  },
+  "hospice": {
+   "def": "a place that cares for people who are dying; in the past, a house where travelers or poor people could stay"
+  },
+  "insure": {
+   "def": "to pay a company regularly so that it will pay you if something is lost, damaged, or stolen",
+   "idtrans": [
+    "mengasuransikan"
+   ]
+  },
+  "nuclear": {
+   "def": "relating to the center of an atom, or to the energy released by splitting or joining atoms"
+  },
+  "receptive": {
+   "def": "willing to listen to and accept new ideas or suggestions"
+  },
+  "goodness": {
+   "def": "the quality of being kind, honest, and morally right"
+  },
+  "loom": {
+   "def": "a machine for making cloth from thread; (of something bad) to seem close and likely to happen"
+  },
+  "pelvic": {
+   "def": "relating to the wide group of bones at the bottom of the back that the legs are joined to"
+  },
+  "median": {
+   "def": "being the middle value in a set of numbers arranged in order of size"
+  },
+  "gamble": {
+   "def": "to bet money on a game or race; to take a risk in the hope of a good result"
+  },
+  "boom": {
+   "def": "a time when business grows fast; a sudden large increase; a loud, deep sound"
+  },
+  "plaster": {
+   "def": "a soft, wet mixture that is spread on walls and ceilings and becomes hard and smooth when dry"
+  },
+  "conversion": {
+   "def": "the process of changing something from one form, use, or system to another"
+  },
+  "protein": {
+   "def": "a substance in living cells and in foods such as meat and eggs that the body needs to grow"
+  },
+  "sniff": {
+   "def": "to take air in through the nose in short, loud breaths, often to smell something",
+   "idtrans": [
+    "mengendus",
+    "mencium"
+   ]
+  },
+  "fraction": {
+   "def": "a number such as 1/2 or 3/4 that shows part of a whole; a small part or amount of something"
+  },
+  "photographer": {
+   "def": "a person who takes pictures with a camera, especially as a job"
+  },
+  "backdrop": {
+   "def": "a painted cloth hung behind the actors on a stage; the general situation in which an event happens"
+  },
+  "pit": {
+   "def": "a deep hole dug in the ground, especially to get coal or minerals; a mine",
+   "idtrans": [
+    "lubang",
+    "tambang"
+   ]
+  },
+  "fishery": {
+   "def": "the business of catching and selling seafood; a part of the sea or a river where this is done"
+  },
+  "infect": {
+   "def": "to give a disease to a person, animal, or plant; to cause harmful germs to enter something"
+  },
+  "satisfactory": {
+   "def": "good enough for a particular need or purpose"
+  },
+  "detachment": {
+   "def": "a lack of strong feeling or personal interest; a small group of soldiers sent to do a special job",
+   "idtrans": [
+    "ketidakpedulian",
+    "sikap menjaga jarak",
+    "detasemen"
+   ]
+  },
+  "firm": {
+   "def": "a company or business; not soft or easily moved; strong and not likely to change",
+   "idtrans": [
+    "perusahaan",
+    "kokoh",
+    "teguh"
+   ]
+  },
+  "rebellion": {
+   "def": "an organized attempt to fight against a government or people in power; a refusal to obey rules"
+  },
+  "overtake": {
+   "def": "to catch up with and go past someone or something; to become greater than something else"
+  },
+  "fellowship": {
+   "def": "a friendly feeling among people who share interests; money given to someone for advanced study or research"
+  },
+  "assert": {
+   "def": "to say firmly that something is true; to make others respect your rights or power"
+  },
+  "mediocre": {
+   "def": "of only average quality; not very good"
+  },
+  "arduous": {
+   "def": "very difficult and tiring, needing a lot of effort over a long time"
+  },
+  "kinetic": {
+   "def": "relating to or produced by movement"
+  },
+  "ammonia": {
+   "def": "a gas or liquid with a strong, sharp smell, made of nitrogen and hydrogen, used in cleaning products"
+  },
+  "venture": {
+   "def": "a new business or activity that involves risk; to go somewhere or do something that may be dangerous",
+   "idtrans": [
+    "usaha berisiko",
+    "usaha bisnis",
+    "memberanikan diri"
+   ]
+  },
+  "rear": {
+   "def": "to take care of children or young animals until they are grown; the back part of something",
+   "idtrans": [
+    "membesarkan",
+    "memelihara",
+    "bagian belakang"
+   ]
+  },
+  "analogous": {
+   "idtrans": [
+    "serupa",
+    "analog"
+   ]
+  },
+  "traumatic": {
+   "def": "relating to a serious injury to the body; very shocking and upsetting"
+  },
+  "mute": {
+   "def": "silent, or not able to speak; to make a sound softer or turn it off",
+   "idtrans": [
+    "bisu",
+    "diam",
+    "membisukan"
+   ]
+  },
+  "leap": {
+   "idtrans": [
+    "lompatan",
+    "loncatan",
+    "melompat"
    ]
   }
  },

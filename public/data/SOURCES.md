@@ -68,8 +68,8 @@ on which both asked for the same change now lead with the everyday sense (tip, t
 | 词频分档 Frequency banding | [wordfreq 3.x](https://github.com/rspeer/wordfreq) | Apache-2.0 |
 | 美式音标 US pronunciation | [CMUdict](https://github.com/cmusphinx/cmudict) | BSD-2-Clause |
 
-2026-12-24 起约 500 条英文释义不再出自词网：两人核对托福词条时认为太难、绕圈、被截断或给了少见义项的，换成自行编写的浅近释义（`scripts/en-gloss-fixes.json` 里有 `def` 的词条）。
-Since 2026-12-24 about 500 English definitions no longer come from the wordnet: where two readers of the
+2026-12-24 起约 1000 条英文释义不再出自词网：两人核对托福词条时认为太难、绕圈、被截断或给了少见义项的，换成自行编写的浅近释义（`scripts/en-gloss-fixes.json` 里有 `def` 的词条）。
+Since 2026-12-24 about 1000 English definitions no longer come from the wordnet: where two readers of the
 TOEFL entries found one hard, circular, cut off or about a rare sense, a plain one written in-house took its
 place (the entries with a `def` in `scripts/en-gloss-fixes.json`).
 
@@ -110,11 +110,10 @@ examination trademark.
 
 提取时已排除该来源的助记内容（【词根】【拓展】【词源】【辨析】【形近】）及其音标转写；
 音标与印尼语释义改由开放数据补齐：音标与本站 en-* 词库出自同一脚本（`scripts/ipa.py`，CMUdict），2100 词全部覆盖。
-2026-12-24 起每个词条都有印尼语释义，1372 条有英文释义（其余 728 条核对后补上）：来源里没有的由两人各自独立撰写、第三人裁定；从本站词库借来的英文释义由两人逐条对照本条的中文释义核对，不合义项或太难读的改写。
+2026-12-24 起每个词条都有印尼语释义和英文释义：来源里没有的由两人各自独立撰写、第三人裁定；从本站词库借来的英文释义由两人逐条对照本条的中文释义核对，不合义项或太难读的改写。
 The source's mnemonics and its own phonetic transcriptions are excluded. Pronunciations come
 from the same script as those of this site's en-* libraries (`scripts/ipa.py`, CMUdict) and cover all
-2100 entries. Since 2026-12-24 every entry has an Indonesian gloss and 1372 have an
-English definition (the other 728 follow once they are checked): what the
+2100 entries. Since 2026-12-24 every entry has an Indonesian gloss and an English definition: what the
 sources lacked was written twice independently and settled by a third person, and the definitions borrowed
 from this site's en-* libraries were each checked by two readers against the Chinese gloss of the entry and
 rewritten where they gave another sense or were hard to read.
