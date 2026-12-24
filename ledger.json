@@ -1660,9 +1660,9 @@
    "fingerprint": "zh-pinyin-dead-nonpinyin-keys",
    "title": "zh-pinyin.json 13 个非纯汉字键（P值、X光、保护（自然）…），无 words.json 首义引用，属死键",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "status": "fixed",
+   "commit": "0b1bc14",
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。 12-24 19 时：13 键已无任何引用、也不可能再被查，删掉；重建只增不删，不会带回。",
    "date": "2026-12-14"
   },
   {
@@ -2137,9 +2137,9 @@
    "fingerprint": "append-batch-accepts-lookup-failure-gloss",
    "title": "append-batch.mjs / 生成器不拒绝「无法找到 / 未找到 / 找不到」类释义，查找失败句可再上线",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "status": "fixed",
+   "commit": "7d70fa3",
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。 12-24 19 时：append-batch.mjs 按词拒收查找失败句（lookup-failure-gloss），dry-run 验证。",
    "date": "2026-12-14"
   },
   {
