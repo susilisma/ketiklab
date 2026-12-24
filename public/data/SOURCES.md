@@ -161,6 +161,12 @@ definition) and settled by a third reader, 340 were kept; two teachers then read
 guessed the words from the meanings alone, and a fifth settled what they flagged. 72 glosses of older
 rows were narrowed at the same time so that no two cards lead with the same meaning. Those glosses are our own.
 
+2026-12-24 又复核了 987 张由词网生成的卡片（英文或印尼语生僻、词性不符、缺释义的）：每张由两人独立重写，第三人裁定；
+撤下 3 个词头，补齐全部英文定义，964 张的释义或定义换成自行编写的说法。
+Another 987 generated cards with rare or mismatched glosses, or without a definition, were gone over on
+2026-12-24: two people rewrote each one independently and a third settled it. Three headwords were withdrawn, every
+card now has a definition, and on 964 cards the glosses or the definition are our own wording.
+
 | 用途 | 来源 | 授权 |
 |---|---|---|
 | 中文词头 Chinese headwords | [Chinese Open Wordnet (omw-cmn 1.4)](https://github.com/omwn) | WordNet License |

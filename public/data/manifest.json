@@ -134,13 +134,13 @@
   "description_id": "Kata Mandarin paling sering dipakai",
   "description_en": "Highest-frequency Chinese words",
   "lang": "zh",
-  "length": 1930,
+  "length": 1929,
   "file": "zh-core.json",
   "coverage": {
    "zh": 0,
-   "id": 1930,
-   "en": 1930,
-   "def": 1930
+   "id": 1929,
+   "en": 1929,
+   "def": 1929
   }
  },
  {
@@ -152,13 +152,13 @@
   "description_id": "Kata Mandarin umum",
   "description_en": "Common Chinese words",
   "lang": "zh",
-  "length": 1239,
+  "length": 1237,
   "file": "zh-plus.json",
   "coverage": {
    "zh": 0,
-   "id": 1239,
-   "en": 1239,
-   "def": 1011
+   "id": 1237,
+   "en": 1237,
+   "def": 1237
   }
  },
  {
@@ -176,7 +176,7 @@
    "zh": 0,
    "id": 1124,
    "en": 1124,
-   "def": 1030
+   "def": 1124
   }
  }
 ]
