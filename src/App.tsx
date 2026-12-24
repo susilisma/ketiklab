@@ -420,8 +420,9 @@ const trioGlosses = (w: Word, lg: Lang) => cleanGlosses({ zh: w.zh, id: w.id, en
 // chose the language knows which one it is. The stored form keeps it — favourites carry it
 // and the pinyin readers parse it (pinyinOf).
 // a voice's language code as BCP 47 writes it: some systems join it with "_", list Indonesian as "in" (its code
-// before 1989) or Mandarin as "cmn"
-const voiceCode = (code: string) => code.toLowerCase().replace(/_/g, "-").replace(/^in(?=-|$)/, "id").replace(/^cmn(?=-|$)/, "zh");
+// before 1989), Mandarin as "cmn", or a language by its three letters
+const VOICE_CODES: Record<string, Lang> = { in: "id", ind: "id", cmn: "zh", zho: "zh", chi: "zh", eng: "en" };
+const voiceCode = (code: string) => { const [first, ...rest] = code.toLowerCase().replace(/_/g, "-").split("-"); return [VOICE_CODES[first] || first, ...rest].join("-"); };
 // the voices that can read a locale: the exact one first (the first voice of the bare language could be zh-TW or
 // en-GB on a device that ships both, and Mandarin then came out in a Taiwanese voice and the American headword in a
 // British one), then the language's others. A Hong Kong voice reads Cantonese, so it is none for Mandarin.
@@ -2737,6 +2738,9 @@ export default function Home() {
   const hiddenWordName = practiceLang === "zh"
     ? TX(`隐藏的词，${hiddenLetters} 个字`, `Kata tersembunyi, ${hiddenLetters} karakter`, hiddenLetters === 1 ? "Hidden word, 1 character" : `Hidden word, ${hiddenLetters} characters`, uiLang)
     : TX(`隐藏的词，${hiddenLetters} 个字母`, `Kata tersembunyi, ${hiddenLetters} huruf`, hiddenLetters === 1 ? "Hidden word, 1 letter" : `Hidden word, ${hiddenLetters} letters`, uiLang);
+  // ...and under 隐元音 and 随机 the heading says the letters that stand, as the screen shows them: "s, c, h, blank, blank, l"
+  const hiddenWordLetters = dictation === "all" ? hiddenWordName
+    : `${hiddenWordName}: ${targetWord.split("").map((ch, i) => ch === " " ? TX("空格", "spasi", "space", uiLang) : letterVisible(i) ? ch : TX("空", "kosong", "blank", uiLang)).join(", ")}`;
   // the learner's day runs 04:00 to 04:00, the day the SRS keeps (srs.ts dayBoundary): counted
   // from midnight, a word typed at 00:30 met a new day's goal while 今日待复习 still showed
   // yesterday's words due and the streak's day had already turned
@@ -4279,7 +4283,7 @@ export default function Home() {
             <p className="zh-annot" lang="zh-Latn" onClick={e => { e.stopPropagation(); speak(); }}>{zhToneText || "—"}</p>}
           {practiceLang === "zh" && rung === "choose" &&
             <h1 className="zh-annot solo" lang="zh-Latn" onClick={e => { e.stopPropagation(); speak(); }}>{zhToneText || "—"}</h1>}
-          {!(practiceLang === "zh" && rung === "choose") && <h1 className={`target-word ${practiceLang === "zh" ? "zh" : practiceLang} ${wrongFlash ? "shake" : ""}`} lang={wordMasked ? undefined : htmlLang(practiceLang)} aria-label={wordMasked ? hiddenWordName : undefined} style={wordScale < 1 ? { "--word-scale": wordScale } as React.CSSProperties : undefined}>{targetWord.split("").map((letter,i)=><Fragment key={i}><span aria-hidden={wordMasked || undefined} className={`${typed[i] ? ((practiceLang === "zh" ? typed[i] === letter : typed[i].toLowerCase() === letter.toLowerCase()) ? "letter right" : "letter wrong") : "letter"}${letterVisible(i) ? "" : " masked"}`}>{letter === " " ? "\u00a0" : letter}</span>{/* the space is a no-break space so its span keeps its width at a line end, and
+          {!(practiceLang === "zh" && rung === "choose") && <h1 className={`target-word ${practiceLang === "zh" ? "zh" : practiceLang} ${wrongFlash ? "shake" : ""}`} lang={wordMasked ? undefined : htmlLang(practiceLang)} aria-label={wordMasked ? hiddenWordLetters : undefined} style={wordScale < 1 ? { "--word-scale": wordScale } as React.CSSProperties : undefined}>{targetWord.split("").map((letter,i)=><Fragment key={i}><span aria-hidden={wordMasked || undefined} className={`${typed[i] ? ((practiceLang === "zh" ? typed[i] === letter : typed[i].toLowerCase() === letter.toLowerCase()) ? "letter right" : "letter wrong") : "letter"}${letterVisible(i) ? "" : " masked"}`}>{letter === " " ? "\u00a0" : letter}</span>{/* the space is a no-break space so its span keeps its width at a line end, and
               the <wbr> after it is the only break opportunity: without one, overflow-wrap:anywhere
               splits a phrase in the middle of a word (pelayan / an) */}{letter === " " && <wbr />}</Fragment>)}</h1>}
           {/* the pronunciation line is in the word's language ("普通话 · nǐ hǎo"); one that ends in the interface-language
@@ -4339,7 +4343,7 @@ export default function Home() {
             canFocus={() => !pausedByButton.current && !leftByKey.current}
             isRunning={() => runningRef.current}
           /> : <>
-          <input ref={input} key={practiceLang} lang={practiceLang === "zh" ? "zh-CN" : practiceLang} placeholder={practiceLang === "zh" ? TX("请用拼音输入", "Ketik lewat pinyin", "Type it in pinyin", uiLang) : ""} className={practiceLang === "zh" ? "ime-input" : "ghost-input"} defaultValue="" onChange={e=>{ if (!(e.nativeEvent as InputEvent).isComposing) isComposing.current = false; handleType(e.target.value); }} onCompositionStart={e=>{ isComposing.current = true; compStartLen.current = e.currentTarget.value.length; }} onCompositionUpdate={e => {
+          <input ref={input} key={practiceLang} lang={practiceLang === "zh" ? "zh-CN" : practiceLang} placeholder={practiceLang === "zh" ? TX("请用拼音输入", "Ketik lewat pinyin", "Type with pinyin", uiLang) : ""} className={practiceLang === "zh" ? "ime-input" : "ghost-input"} defaultValue="" onChange={e=>{ if (!(e.nativeEvent as InputEvent).isComposing) isComposing.current = false; handleType(e.target.value); }} onCompositionStart={e=>{ isComposing.current = true; compStartLen.current = e.currentTarget.value.length; }} onCompositionUpdate={e => {
             // an input method holding two letters or more on an English or Indonesian word: the notice comes
             // up before anything is committed. Not on a touch screen, whose keyboards compose plain Latin words
             // for their suggestions, nor for one character (a dead key, the macOS accent menu)
@@ -4544,7 +4548,7 @@ export default function Home() {
                 </div>
                 {readingTrans && readingTransLang && <p className="target-trans" lang={htmlLang(readingTransLang)}>{readingTrans}</p>}
                 <div className="reading-input-wrap">
-                  <textarea ref={readingInput} value={readingTyped} onFocus={() => setReadingActive(true)} onChange={e => readingTypedNow(e.target.value, readingComposingRef.current)} onCompositionStart={e => { readingComposingRef.current = true; readingCompBase.current = e.currentTarget.selectionStart ?? e.currentTarget.value.length; setReadingComposing(true); }} onCompositionEnd={e => { readingComposingRef.current = false; setReadingComposing(false); readingTypedNow(e.currentTarget.value, false); }} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); submitReading(); }}} placeholder={TX("照着上方文字输入…", "Ketik baris di atas…", "Type the line above…", uiLang)} aria-label={TX("照着上方文字输入", "Ketik baris di atas", "Type the line above", uiLang)} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} />
+                  <textarea ref={readingInput} value={readingTyped} onFocus={() => setReadingActive(true)} onChange={e => readingTypedNow(e.target.value, readingComposingRef.current)} onCompositionStart={e => { readingComposingRef.current = true; readingCompBase.current = e.currentTarget.selectionStart ?? e.currentTarget.value.length; setReadingComposing(true); }} onCompositionEnd={e => { readingComposingRef.current = false; setReadingComposing(false); readingTypedNow(e.currentTarget.value, false); }} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); submitReading(); }}} placeholder={TX("照着上方文字输入…", "Ketik baris di atas…", "Type the line above…", uiLang)} aria-label={TX("照着上方文字输入", "Ketik baris di atas", "Type the line above", uiLang)} autoComplete="off" autoCapitalize={/^[^\p{L}]*\p{Lu}/u.test(readingTarget) ? "sentences" : "none"} autoCorrect="off" spellCheck={false} />
                   <button className={readingLineDone ? "ready" : ""} onClick={() => submitReading()} disabled={!readingLineDone}>{t.nextLine} <span>↵</span></button>
                 </div>
                 {!readingComposing && !readingLineDone && (readingHasWrong || readingGraded.length >= readingTarget.length) && <p className="typing-help">{t.typingHelp}</p>}

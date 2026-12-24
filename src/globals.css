@@ -714,4 +714,4 @@ html.dark,.app.dark{--bg:#fff;--surface:#fff;--text:#171822;--muted:#62657a;--li
 @media(hover:none) and (pointer:coarse){.setting-keys{display:none}}
 
 /* Windows high-contrast themes drop the page's colours: typed, wrong and coming letters looked the same */
-@media(forced-colors:active){.letter.right{color:Highlight;border-color:Highlight}.letter.wrong{text-decoration:line-through}.target-line span.right{color:Highlight;border-color:Highlight}.target-line span.wrong{text-decoration:line-through}.target-line span.cursor::after{background:Highlight}.zh-options button.ok{outline:3px solid Highlight}.zh-options button.no{outline:3px dashed CanvasText}}
+@media(forced-colors:active){.letter.masked{forced-color-adjust:none;color:transparent;border-bottom-color:CanvasText}.letter.right{color:Highlight;border-color:Highlight}.letter.wrong{text-decoration:line-through}.target-line span.right{color:Highlight;border-color:Highlight}.target-line span.wrong{text-decoration:line-through}.target-line span.cursor::after{background:Highlight}.zh-options button.ok{outline:3px solid Highlight}.zh-options button.no{outline:3px dashed CanvasText}}
