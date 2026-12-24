@@ -937,6 +937,9 @@ export default function Home() {
   // staleLen is how much of the box to ignore when the commit is graded.
   const compStartLen = useRef(0);
   const staleLen = useRef(0);
+  // ...and those letters themselves: a keyboard that rewrote them (it split familykeep in two) left something else
+  // behind that length than the next word's letters
+  const staleText = useRef("");
   // a phone keyboard that composes a Latin word letter by letter (handleType): what the word held before the letters
   // lit from the open composition (null: none are), the length of the box when they completed the word, and whether
   // the composition now open began on the word before this one
@@ -1004,7 +1007,9 @@ export default function Home() {
   // does the same but only fires when the index actually changes
   // ...and an input-method notice is about the word it came up on: left up, the 输入法 one told the English
   // word an ENTER skip brought in to switch to a Chinese input method
-  const resetWordRun = () => { if (lit.current !== null && isComposing.current && input.current) { staleLen.current = input.current.value.length; crossed.current = true; } lit.current = null; passedAt.current = 0; autoAdvance.current++; finishing.current = false; carry.current = ""; dropPinyinCarry(); hadWrong.current = false; lapseRecorded.current = false; cancelFlash(); setLoopIx(0); setReveal(false); setMeaningPeek(false); setWrongCountWord(0); window.clearTimeout(imeHintTimer.current); setImeHint(false); if (nextPos.current !== null) { nextPos.current = null; setJudged(n => n + 1); } };
+  // ...and what a phone's keyboard was still composing on the word left (跳过这个词) is not the next word's, right letters
+  // or wrong ones; on the finish card the box is gone, and its composition with it
+  const resetWordRun = () => { const box = input.current; crossed.current = false; if (!box) isComposing.current = false; else if (COARSE && isComposing.current && box.classList.contains("ghost-input")) { staleLen.current = box.value.length; staleText.current = box.value; crossed.current = true; } lit.current = null; passedAt.current = 0; autoAdvance.current++; finishing.current = false; carry.current = ""; dropPinyinCarry(); hadWrong.current = false; lapseRecorded.current = false; cancelFlash(); setLoopIx(0); setReveal(false); setMeaningPeek(false); setWrongCountWord(0); window.clearTimeout(imeHintTimer.current); setImeHint(false); if (nextPos.current !== null) { nextPos.current = null; setJudged(n => n + 1); } };
   // every path that starts a list from its first word: the chapter's tally, its finish
   // card and its clock start over too — choosing the list that is already open used to
   // reset the index alone, so the old finish card stayed up or the tally ran to 25 / 20
@@ -1242,9 +1247,10 @@ export default function Home() {
     if (n === want.length && letters.length > n) carry.current = letters.slice(n);
   });
   // a word left behind while a composition is open: remember what the box still holds
-  const markStale = () => { if (isComposing.current) { staleLen.current = passedAt.current || compStartLen.current; crossed.current = passedAt.current > 0; } lit.current = null; passedAt.current = 0; };
+  // (no more than the box holds: a Backspace after the word took one of its letters, not the next word's first)
+  const markStale = () => { if (isComposing.current) { const box = input.current?.value ?? ""; staleLen.current = Math.min(passedAt.current || compStartLen.current, box.length); staleText.current = box.slice(0, staleLen.current); crossed.current = passedAt.current > 0; } lit.current = null; passedAt.current = 0; };
   // letters a phone keyboard composed on past the word it had just finished are the start of this one
-  useLayoutEffect(() => { const el = input.current; if (COARSE && el && crossed.current && isComposing.current && !finishing.current && !typed && practiceLang !== "zh" && el.value.length > staleLen.current) handleType(el.value); });
+  useLayoutEffect(() => { const el = input.current; if (COARSE && el && staleLen.current > 0 && isComposing.current && !finishing.current && !typed && practiceLang !== "zh" && el.value.length > staleLen.current) handleType(el.value); });
   const t = UI[uiLang];
 
   // a dictionary is what this learner practises or was sent to: the list in hand, a ?lib= link, or the
@@ -3567,7 +3573,12 @@ export default function Home() {
       const n = targetWord.length;
       // a carried word passed under an open composition: the box still shows the word before it,
       // so the commit that ends the composition is read behind that stale prefix here too
-      if (!isComposing.current && staleLen.current > 0) { raw = (lit.current ?? typed) + raw.slice(staleLen.current); staleLen.current = 0; }
+      // ...and the box and passedAt go with it: with the word before left in the box, the next composition was measured
+      // from a wrong place, and at 60 words a minute on a phone a word typed right was dropped and the next one missed
+      if (!isComposing.current) {
+        passedAt.current = 0; crossed.current = false;
+        if (staleLen.current > 0) { raw = (lit.current ?? typed) + raw.slice(staleLen.current); staleLen.current = 0; if (input.current) input.current.value = raw; }
+      }
       if (!isComposing.current && raw.length > n && fold(raw.slice(0, n)).toLowerCase() === fold(targetWord).toLowerCase()) {
         carry.current += raw.slice(n);
         if (input.current) input.current.value = raw.slice(0, n);
@@ -3580,14 +3591,20 @@ export default function Home() {
     // waits for the commit, as before, and nothing is written into the box, which would end the composition
     if (isComposing.current && !carried) {
       if (!COARSE || practiceLang === "zh" || flashRoll.current) return;
+      staleLen.current = Math.min(staleLen.current, raw.length);
+      if (staleLen.current > 0 && !raw.startsWith(staleText.current.slice(0, staleLen.current))) return;
       const base = lit.current ?? typed;
-      const text = fold(staleLen.current > 0 ? base + raw.slice(staleLen.current) : raw);
-      if (!fold(targetWord).toLowerCase().startsWith(text.toLowerCase())) return;
+      let text = fold(staleLen.current > 0 ? base + raw.slice(staleLen.current) : raw);
+      const whole = fold(targetWord).toLowerCase();
+      // two short words run together inside the window of the one before (no, no, no): the first passes, the rest is the next one's
+      const past = staleLen.current > 0 && text.length > whole.length && text.toLowerCase().startsWith(whole) ? text.length - whole.length : 0;
+      if (past) text = text.slice(0, whole.length);
+      if (!whole.startsWith(text.toLowerCase())) return;
       lit.current = base;
       if (text.length > typed.length) keyClick();
       if (autoSpeak && text && autoSpokenWord.current !== targetKey && !holdSpeech) { autoSpokenWord.current = targetKey; speak(targetWord, targetVoice, true); }
       setTyped(text);
-      if (text.length === targetWord.length) { passedAt.current = raw.length; finishWord(); }
+      if (text.length === targetWord.length) { passedAt.current = raw.length - past; finishWord(); }
       return;
     }
     // what the word holds before this input: the graded text, or during a strict-mode red flash the
@@ -3614,7 +3631,7 @@ export default function Home() {
     // text, so the stale prefix is gone — a composition cancelled over it graded nothing and
     // rendered nothing, and the word committed next, within the second before the clock tick
     // re-rendered, was cut by that length and filed as a lapse (自信的 graded as 的)
-    if (staleLen.current > 0 && !carried) { raw = prev + raw.slice(staleLen.current); staleLen.current = 0; }
+    if (staleLen.current > 0 && !carried) { raw = raw.startsWith(staleText.current.slice(0, staleLen.current)) ? prev + raw.slice(staleLen.current) : prev; staleLen.current = 0; }
     // iOS and macOS smart punctuation type ’ for the apostrophe in driver's license and
     // – for the hyphen in cost-benefit analysis: folded the way the reader folds its texts
     raw = foldTypography(raw);
@@ -3654,7 +3671,7 @@ export default function Home() {
     // over both, so it counts only where it is right and never as a miss
     if (crossed.current && !carried) {
       crossed.current = false;
-      if (!expected.startsWith(current)) { if (input.current) input.current.value = prev; setTyped(prev); return; }
+      if (overlong || !expected.startsWith(current)) { if (input.current) input.current.value = prev; setTyped(prev); return; }
     }
     // an input method's commit is never a slip (no buzz, red letter, wrong-key count, lapse, 错词本 entry or
     // chapter miss): the letters in it stay only where they go on with the word (了sa on said), and anything
@@ -3755,7 +3772,7 @@ export default function Home() {
     // with a lapse on a word nobody had tried. No word needs a held key
     if (event.repeat && event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) { event.preventDefault(); return; }
     // the caret of the Latin box, which nobody sees, stays behind the last letter (caretEnd below)
-    if ((event.key === "Home" || event.key === "ArrowLeft" || event.key === "ArrowUp") && practiceLang !== "zh") { event.preventDefault(); return; }
+    if ((event.key === "Home" || event.key === "ArrowLeft" || event.key === "ArrowUp") && practiceLang !== "zh" && !event.altKey) { event.preventDefault(); return; }
     if (event.key === " " && (event.ctrlKey || event.metaKey)) {
       event.preventDefault(); speak(targetWord, targetVoice); return;
     }
@@ -4564,7 +4581,7 @@ export default function Home() {
             // up before anything is committed. Not on a touch screen, whose keyboards compose plain Latin words
             // for their suggestions, nor for one character (a dead key, the macOS accent menu)
             if (practiceLang !== "zh" && !COARSE && e.data.length >= 2) { window.clearTimeout(imeHintTimer.current); setImeHint("latin"); }
-          }} onCompositionEnd={e=>{ isComposing.current = false; handleType(e.currentTarget.value); }} onKeyDown={handleGhostKeys} onKeyUp={e => { if (e.key === "Tab") { setReveal(false); caretEnd(e.currentTarget, true); } }} onMouseUp={e => caretEnd(e.currentTarget, false)} onFocus={()=>{ isComposing.current = false; pausedByButton.current = false; leftByKey.current = false; setTypingFocus(true); resumeFocus.at = Date.now(); setRunning(true); }} onBlur={e=>{ setTypingFocus(false); setReveal(false); if (!finishing.current && !leftForControl(e)) { leftByKey.current = true; setRunning(false); } }} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label={PROMPTS[uiLang][practiceLang]} />
+          }} onCompositionEnd={e=>{ isComposing.current = false; handleType(e.currentTarget.value); }} onKeyDown={handleGhostKeys} onKeyUp={e => { if (e.key === "Tab") { setReveal(false); caretEnd(e.currentTarget, true); } }} onMouseUp={e => caretEnd(e.currentTarget, false)} onFocus={()=>{ /* a new box (each language has its own) holds nothing of the old one, whose open composition went with it */ if (isComposing.current) crossed.current = true; isComposing.current = false; staleLen.current = 0; pausedByButton.current = false; leftByKey.current = false; setTypingFocus(true); resumeFocus.at = Date.now(); setRunning(true); }} onBlur={e=>{ setTypingFocus(false); setReveal(false); if (!finishing.current && !leftForControl(e)) { leftByKey.current = true; setRunning(false); } }} autoComplete="off" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label={PROMPTS[uiLang][practiceLang]} />
           {/* the notice the value names, not the word's language: in a mixed list it never gives the other one's advice */}
           {/* the three are one paragraph to React, which keeps its node: role=status sits on all of them, so the live
               region is in the page before a notice's text arrives in it. Put on the Latin notice alone, the role came
