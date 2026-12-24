@@ -126,6 +126,10 @@ jobs:
       - name: Check the English transcriptions
         run: python3 scripts/check-ipa.py --annotate
 
+      # one reading per Chinese word: the rows, the map the app asks first and the pins agree (scripts/pinyin-fixes.json)
+      - name: Check the pinyin
+        run: python3 scripts/check-pinyin.py --annotate
+
       - name: Commit the regenerated lockfile
         if: github.event_name == 'push'
         env:

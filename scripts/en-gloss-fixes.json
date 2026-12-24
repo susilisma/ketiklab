@@ -76576,15 +76576,12 @@
    "def": "money saved or collected for a particular purpose; an organization that invests money for others"
   },
   "goodwill": {
-   "def": "friendly feelings and a wish to help others; the value of a company's good name",
+   "def": "the extra value a company has because of its name, reputation, and loyal customers",
    "trans": [
-    "善意",
-    "友好",
     "商誉"
    ],
    "idtrans": [
-    "niat baik",
-    "iktikad baik"
+    "goodwill"
    ]
   },
   "grant": {
@@ -76597,14 +76594,14 @@
    ]
   },
   "gross": {
-   "def": "very unpleasant to see, smell or think about; total, before anything is taken away",
+   "def": "total, before taxes, costs, or other amounts are taken away",
    "trans": [
-    "恶心的",
-    "总的"
+    "毛",
+    "总额"
    ],
    "idtrans": [
-    "menjijikkan",
-    "bruto"
+    "bruto",
+    "kotor"
    ]
   },
   "guarantee": {
@@ -76617,15 +76614,12 @@
    "def": "to protect yourself from a loss on one investment by making another; a deal made for this purpose"
   },
   "holding": {
-   "def": "having something in the hand or arms; land or shares that someone owns",
+   "def": "ownership of shares in a company, sometimes enough to control it; the shares or property that someone owns",
    "trans": [
-    "拿着（hold 现在分词）",
-    "握着",
-    "持有的财产"
+    "控股",
+    "持有"
    ],
    "idtrans": [
-    "memegang",
-    "menahan",
     "kepemilikan"
    ]
   },
@@ -76688,15 +76682,13 @@
    "def": "a large and important organization, such as a bank, university, or hospital"
   },
   "instrument": {
-   "def": "a thing you play to make music, such as a piano; a tool for exact work, as in science or medicine",
+   "def": "a stock, bond, or other contract that can be bought and sold as an investment; a formal legal document",
    "trans": [
-    "乐器",
-    "仪器"
+    "金融工具",
+    "文书"
    ],
    "idtrans": [
-    "alat musik",
-    "instrumen",
-    "alat"
+    "instrumen"
    ]
   },
   "insurance": {
@@ -76899,14 +76891,12 @@
    "def": "the legal right to be the only one to make or sell an invention for a number of years"
   },
   "payable": {
-   "def": "that must be paid, by a certain date or to a certain person",
+   "def": "money that a company owes its suppliers for goods or services it has already received",
    "trans": [
-    "应付的",
-    "应支付的"
+    "应付款"
    ],
    "idtrans": [
-    "harus dibayar",
-    "terutang"
+    "utang usaha"
    ]
   },
   "payment": {
@@ -77067,14 +77057,11 @@
    "def": "all the money that a business receives from sales, before any costs are taken away"
   },
   "royalty": {
-   "def": "kings, queens, and their families; money paid to a writer or inventor each time a work is used",
+   "def": "money paid to a writer, musician, or inventor each time their work or invention is sold or used",
    "trans": [
-    "王室成员",
-    "皇室",
-    "版税"
+    "特许权使用费"
    ],
    "idtrans": [
-    "keluarga kerajaan",
     "royalti"
    ]
   },
