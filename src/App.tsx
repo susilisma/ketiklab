@@ -1144,6 +1144,13 @@ export default function Home() {
   const markStale = () => { if (isComposing.current) staleLen.current = compStartLen.current; };
   const t = UI[uiLang];
 
+  // a dictionary is what this learner practises or was sent to: the list in hand, a ?lib= link, or the
+  // one saved on the device (kept while the manifest is missing, so a failed load still names it)
+  function dictWanted() {
+    if (source !== "trio" && source !== "fav") return true;
+    if (ENTRY.lib && ENTRY.lib !== "trio" && !sourceReq.current) return true;
+    try { const s = localStorage.getItem("ketiklab-source"); return !!s && s !== "trio" && s !== "fav"; } catch { return false; }
+  }
   // The exam libraries live behind manifest.json. Run at mount and again from the
   // retry button, so it cannot rely on the mount effect's own cleanup flag.
   function loadManifest() {
@@ -4046,7 +4053,9 @@ export default function Home() {
         {/* the ⚠ banners here, in the library and in 错词本 are role=status (polite): one that appears while the
             learner is typing or reading the list is announced without taking the focus off the word */}
         {signedOutByServer && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX("这台设备已被退出登录（账号的密码可能在别处改过），练习只保存在本机，没有同步", "Perangkat ini sudah dikeluarkan dari akun (kata sandi mungkin diganti di tempat lain); latihan hanya tersimpan di sini dan tidak disinkronkan", "This device was signed out (the password was probably changed elsewhere); practice is saved here only and not synced", uiLang)}</span><button onClick={() => setView("account")}>{TX("重新登录", "Masuk lagi", "Sign in again", uiLang)}</button></div>}
-        {dictsError && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX("考试与高频词库加载失败", "Daftar kata ujian & frekuensi gagal dimuat", "Exam & frequency word lists failed to load", uiLang)}</span><button onClick={loadManifest}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
+        {/* on the practice page only for a learner who asked for one of those lists (a saved one, a ?lib= link):
+            one who practises the topic words lost nothing, and the banner told them otherwise; the library keeps it */}
+        {dictsError && dictWanted() && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX("考试与高频词库加载失败", "Daftar kata ujian & frekuensi gagal dimuat", "Exam & frequency word lists failed to load", uiLang)}</span><button onClick={loadManifest}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
         {dictLoadError && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX(`${dictName(dictLoadError)} 加载失败`, `${dictName(dictLoadError)} gagal dimuat`, `${dictName(dictLoadError)} failed to load`, uiLang)}</span><button onClick={() => selectDict(dictLoadError)}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
         {/* the level map that sorts the Chinese ladder failed to load (useZhMap): the rung offers every word of
             the category meanwhile, which used to happen in silence. Only the topic ladder is sorted by level:
