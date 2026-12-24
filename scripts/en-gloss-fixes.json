@@ -3512,7 +3512,7 @@
     "hamil"
    ],
    "trans": [
-    "怀孕"
+    "怀孕的"
    ],
    "def": "having a baby growing inside the body"
   },
@@ -7228,7 +7228,12 @@
     "mengantar",
     "menyampaikan"
    ],
-   "def": "to take something to a person or place; to give a speech; to give birth to a baby"
+   "def": "to take something to a person or place; to give a speech; to give birth to a baby",
+   "trans": [
+    "递送",
+    "投递",
+    "发表（演讲）"
+   ]
   },
   "dirty": {
    "idtrans": [
@@ -14386,7 +14391,12 @@
     "merawat",
     "menjaga"
    ],
-   "def": "to be likely to act or happen in a certain way; to take care of someone or something"
+   "def": "to be likely to act or happen in a certain way; to take care of someone or something",
+   "trans": [
+    "倾向",
+    "易于",
+    "照料"
+   ]
   },
   "transportation": {
    "idtrans": [
@@ -14418,8 +14428,9 @@
    ],
    "def": "having its meaning, limits or outline stated or marked clearly",
    "trans": [
-    "明确",
-    "轮廓分明"
+    "定义（define 过去式）",
+    "明确的",
+    "轮廓分明的"
    ]
   },
   "excuse": {
@@ -18351,7 +18362,12 @@
     "perawatan",
     "pemeliharaan"
    ],
-   "def": "the work of keeping something in good condition; the act of keeping something at the same level"
+   "def": "the work of keeping something in good condition; the act of keeping something at the same level",
+   "trans": [
+    "维护",
+    "保养",
+    "维持"
+   ]
   },
   "reporting": {
    "idtrans": [
@@ -21294,7 +21310,12 @@
     "penolakan",
     "hambatan"
    ],
-   "def": "the act of fighting against something or refusing to accept it; a force that slows movement"
+   "def": "the act of fighting against something or refusing to accept it; a force that slows movement",
+   "trans": [
+    "抵抗",
+    "反抗",
+    "阻力"
+   ]
   },
   "wealth": {
    "trans": [
@@ -22075,7 +22096,12 @@
    "def": "easy to see or understand; seeming to be true, although it may not be"
   },
   "depression": {
-   "def": "a feeling of great sadness and loss of hope; a long period when business is bad and jobs are few"
+   "def": "a feeling of great sadness and loss of hope; a long period when business is bad and jobs are few",
+   "trans": [
+    "抑郁",
+    "抑郁症",
+    "萧条"
+   ]
   },
   "appreciate": {
    "def": "to be thankful for something; to understand how good or important something is"
