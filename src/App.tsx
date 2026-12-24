@@ -1781,18 +1781,25 @@ export default function Home() {
   // the word a place was saved on (its `w`), found again in a list whose rows changed under its number: words
   // withdrawn before it moved the learner on, past up to 97 words never shown. Null when there is nothing to
   // follow: the word stands at its number, the list holds it no more, or the place has no word with it yet
+  // (without zh-pinyin.json a Chinese step shows the whole category instead of its own words: no place is read off that)
+  const noLevels = () => source === "trio" && lang === "zh" && zhStep !== "hanzi" && !Object.keys(zhMap).length;
   const placeByWord = (key: string, ch: number, pos: number): { ch: number; pos: number } | null => {
+    if (noLevels()) return null;
     const v = positionOf(key) as { ch?: unknown; w?: unknown } | undefined, list = activeItemsRef.current;
     if (!v || typeof v !== "object" || Number(v.ch) !== ch || !validMistakeKey(v.w)) return null;
     const id = currentKey(v.w), is = (it?: PracticeItem) => !!it && `${it.lang}:${it.key}` === id;
     if (is(list[ch * 20 + pos])) return null;
     const at = list.findIndex(is);
-    return at < 0 ? null : { ch: Math.floor(at / 20), pos: at % 20 };
+    // withdrawals moved a place by up to 380 rows since October; a word further off was moved itself (liat went to the
+    // back of the list, harbour into harbor's row), and following it skipped 185 chapters
+    return at < 0 || Math.abs(at - (ch * 20 + pos)) > 450 ? null : { ch: Math.floor(at / 20), pos: at % 20 };
   };
   // ...and a place saved without one gets the word it shows: on the first load after an update the worker still
   // answers with the lists its number was counted in
   const nameSavedPlace = (key: string, ch: number, pos: number) => {
-    const it = activeItemsRef.current[ch * 20 + pos], v = positionOf(key) as { ch?: unknown; pos?: unknown; w?: unknown } | undefined;
+    const it = activeItemsRef.current[ch * 20 + pos], v = positionOf(key) as { ch?: unknown; pos?: unknown; w?: unknown; done?: unknown; skip?: unknown; slip?: unknown } | undefined;
+    // (a chapter not begun yet goes by its number: by its first word it became the end of the chapter just finished)
+    if (noLevels() || !pos && !v?.done && !v?.skip && !v?.slip) return;
     if (!it || !v || typeof v !== "object" || Number(v.ch) !== ch || clampPos(v.pos) !== pos || validMistakeKey(v.w)) return;
     try { writePosition(readPositions(), key, { ...v, w: `${it.lang}:${it.key}` }); } catch { /* ignore */ }
   };
@@ -1836,7 +1843,7 @@ export default function Home() {
   // list arrived in the same commit (a saved dictionary resolving with setSource) it saw the old
   // list's chapter 0, found 20 words there and gave up — the stale chapter 999 then stood, the
   // view clamped to the last chapter but the position written under 999 and words 1–5 never shown
-  const clampAt = useRef<{ ch: number; pos: number } | null>(null);
+  const clampAt = useRef<{ ch: number; pos: number; shown?: boolean } | null>(null);
   // restore chapter per source, and reset the chapter run when switching source/category
   useEffect(() => {
     // a review session is its own list: picking another rung or learning language
@@ -1905,7 +1912,8 @@ export default function Home() {
       // the word at that number goes with it (placeByWord). A place whose list has not arrived, or has and was not
       // looked at yet (clampAt, settled further down), keeps the word it was saved with
       const on = activeItemsRef.current[chapter * 20 + pos], stays = !!cur && typeof cur === "object" && cur.ch === chapter && cur.pos === pos;
-      const w = on && !(stays && clampAt.current) ? `${on.lang}:${on.key}` : stays && typeof cur.w === "string" ? cur.w : "";
+      const w = chapterFinished || endsChapter || !pos && !done && !skipped && !slip ? ""
+        : on && !noLevels() && !(stays && clampAt.current) ? `${on.lang}:${on.key}` : stays && typeof cur.w === "string" ? cur.w : "";
       if (cur && typeof cur === "object" && cur.ch === chapter && cur.pos === pos && (cur.w ?? "") === w && (cur.done ?? 0) === done && (cur.skip ?? 0) === skipped && JSON.stringify(cur.wrong ?? []) === JSON.stringify(wrong) && (cur.slip ?? "") === slip && JSON.stringify(cur.tm) === JSON.stringify(tm)) return;
       // another tab (or the installed app beside a browser tab) moved this list to another chapter:
       // neither key is in the storage listener, and this tab's write, under its own chapter, left
@@ -1962,17 +1970,35 @@ export default function Home() {
     const auto = readingDefaulted.current && !readingLine && !readingDone;
     try { localStorage.setItem("ketiklab-reading", JSON.stringify(auto ? { id: readingId, line: 0, auto } : { id: readingId, line: readingDone ? 0 : readingLine })); } catch { /* ignore */ }
   }, [readingId, readingLine, readingDone, view]);
+  // a list read from the server joins the one in hand: a word this tab could find before stays findable until it reloads
+  const keepRows = (d: DictInfo, rows: DictEntry[]) => {
+    const names = new Set(rows.map(e => e.name));
+    dictCache.current.set(d.id, [...rows, ...(dictCache.current.get(d.id) ?? []).filter(e => !names.has(e.name))]);
+  };
   // the restored position meets its list only now (words.json, a dictionary file or the
   // favourites arrived after the [sourceKey] effect): past the chapter's end, its last word
   // ...but the list may be the copy from before a release that made it longer (the worker's, or a tab's since
   // yesterday): chapter 140 was stored back as 132. So it is read from the server once before the place gives
-  // way, and an answer that does not come leaves the saved place alone, whatever the card shows meanwhile
+  // way, and an answer that does not come leaves the saved place alone, whatever the card shows meanwhile: the last
+  // chapter, with nothing stored (the write effect stands down while the saved chapter is another). The learner may
+  // be typing there, or have chosen a chapter, when the answer comes: then the card stays as it is
   const freshened = useRef(new Map<string, "asked" | "read" | "failed">());
   const [freshTick, setFreshTick] = useState(0);
+  const cardNow = useRef({ index, chapterFinished }); cardNow.current = { index, chapterFinished };
+  const cardInUse = () => cardNow.current.index !== 0 || cardNow.current.chapterFinished || cardTouched();
   useEffect(() => {
     const at = clampAt.current;
     if (!at || reviewKeys) return;
     const moved = placeByWord(posKey, at.ch, at.pos);
+    // the saved chapter after all, with its tally and the slip on its word
+    const back = (pos: number) => {
+      const t = savedTally(posKey, at.ch), slip = savedSlip(posKey, at.ch, at.pos);
+      setChapter(at.ch); setChDone(t?.done ?? 0); setChSkipped(t?.skipped ?? 0); setChWrongKeys(t?.wrong ?? []); resetTomorrow(t?.tomorrow ?? 0);
+      chapterStart.current = secondsRef.current - (t?.el ?? 0);
+      if (pos !== index) restoredSlip.current = slip; else slipOn.current = slip;
+      setIndex(pos);
+    };
+    if (moved && at.shown) { clampAt.current = null; back(moved.pos); followPlace(at, moved); return; }
     if (moved) {
       clampAt.current = null;
       // (the slip restored on that word stays with it past the [index] reset)
@@ -1998,14 +2024,27 @@ export default function Home() {
       if (file && !asked) {
         const d = dictInfo, settle = (how: "read" | "failed") => { freshened.current.set(file, how); if (mounted.current) setFreshTick(k => k + 1); };
         freshened.current.set(file, "asked");
-        (d ? freshJson<DictEntry[]>(file).then(data => { const rows = dictRows(d, data); if (!rows.length) throw new Error("empty list"); dictCache.current.set(d.id, rows); if (mounted.current && sourceRef.current === d.id) setDictWords(rows); })
-          : freshJson<Word[]>(file).then(data => { const rows = wordRows(data); if (!rows.length) throw new Error("empty list"); if (mounted.current) setWords(rows); })).then(() => settle("read"), () => settle("failed"));
+        // (a list that changed is not put under a word being typed, nor under a chapter chosen meanwhile: the place it
+        // holds stays saved for the next visit)
+        const take = (longer: boolean, put: () => void) => {
+          if (!mounted.current || clampAt.current !== at) return;
+          if (!cardInUse()) put(); else if (longer) clampAt.current = null;
+        };
+        (d ? freshJson<DictEntry[]>(file).then(data => { const rows = dictRows(d, data); if (!rows.length) throw new Error("empty list"); keepRows(d, rows); if (sourceRef.current === d.id) take(rows.length > at.ch * 20, () => setDictWords(rows)); })
+          : freshJson<Word[]>(file).then(data => { const rows = wordRows(data); if (!rows.length) throw new Error("empty list"); take(rows.length > words.length, () => setWords(rows)); })).then(() => settle("read"), () => settle("failed"));
       }
-      if (file && freshened.current.get(file) === "asked") return;
-      clampAt.current = null; const last = Math.ceil(len / 20) - 1; setIndex(0); setChapter(last); if (asked !== "failed") writeChapter(sourceKey, last); setChDone(0); setChSkipped(0); setChWrongKeys([]); resetTomorrow(); chapterStart.current = secondsRef.current;
+      const last = Math.ceil(len / 20) - 1, empty = () => { setChDone(0); setChSkipped(0); setChWrongKeys([]); resetTomorrow(); chapterStart.current = secondsRef.current; };
+      if (file && freshened.current.get(file) === "asked") {
+        if (!at.shown) { at.shown = true; setIndex(0); setChapter(last); empty(); }
+        return;
+      }
+      clampAt.current = null;
+      if (at.shown && cardInUse()) { setChapter(last); if (asked !== "failed") writeChapter(sourceKey, last); return; }
+      setIndex(0); setChapter(last); if (asked !== "failed") writeChapter(sourceKey, last); empty();
       return;
     }
     clampAt.current = null;
+    if (at.shown) { back(Math.min(at.pos, n - 1)); return; }
     nameSavedPlace(posKey, at.ch, at.pos);
     if (at.pos >= n) setIndex(n - 1);
     // sourceKey too: a list switched to inside the session (a rung pill, 我的收藏, a category tab)
@@ -3453,6 +3492,7 @@ export default function Home() {
     const scope = dictationScope.current;
     if (scope && (scope.chapter !== target || scope.key !== sourceKey || scope.lang !== lang)) endChapterDictation();
     sourceReq.current++;
+    clampAt.current = null;
     setChapter(target);
     try {
       const m = readChapters();
@@ -3902,6 +3942,7 @@ export default function Home() {
   // sourceKey does not change, the restore effect will not re-fire to do it.
   function moveWithinList(gi: number) {
     const ch = Math.floor(gi / 20);
+    clampAt.current = null;
     writeChapter(sourceKey, ch); setChapter(ch);
     finishedBeforeReview.current = null;
     setChapterFinished(false); setChDone(0); setChSkipped(0); resetTomorrow(); setChWrongKeys([]); setWrongCountWord(0);
@@ -4094,20 +4135,20 @@ export default function Home() {
   // the words the server's lists hold now in the languages of these keys, and the topic words: undefined when one of
   // the files could not be read. What is read here serves the reviews from now on; the list on the card stays as
   // it is under the learner's hands
-  // ...and undefined to a tab older than the lists: its rename tables do not know a word renamed since, which then
-  // looks like one withdrawn, and its row was deleted before the new build could move it (see oldBuild)
-  async function keysOnServer(keys: string[], wait: number): Promise<Set<string> | undefined> {
+  // ...and to a tab older than the lists it is no reason to delete (old): its rename tables do not know a word renamed
+  // since, which then looks like one withdrawn, and its row was gone before the new build could move it
+  async function keysOnServer(keys: string[], wait: number): Promise<{ have: Set<string>; old: boolean } | undefined> {
     const lgs = new Set(keys.map(k => splitId(k)[0]));
     try {
       const [listed, topic, build] = await Promise.all([freshJson<DictInfo[]>("manifest.json", wait), freshJson<Word[]>("words.json", wait), freshJson<{ entry: string }>("build.json", wait)]);
-      if (!new URL(import.meta.url).pathname.endsWith("/" + build.entry)) { oldBuild.current = true; return undefined; }
+      const old = oldBuild.current = !new URL(import.meta.url).pathname.endsWith("/" + build.entry);
       const read = await Promise.all(listed.filter(d => lgs.has(d.lang)).map(d => freshJson<DictEntry[]>(d.file, wait).then((data): [DictInfo, DictEntry[]] => [d, dictRows(d, data)])));
       // (an empty list is no answer: every due word of its language was given up on it)
       if (!listed.length || !topic.length || read.some(([, rows]) => !rows.length)) return undefined;
       const have = new Set<string>();
       for (const w of wordRows(topic)) for (const lg of LANGS) for (const name of [TRIO + w.en, w.en, ...(lg === "zh" ? [wordValue(w, lg)] : [])]) if (!isWithdrawn(lg, name)) have.add(`${lg}:${name}`);
-      for (const [d, rows] of read) { dictCache.current.set(d.id, rows); for (const e of rows) have.add(`${d.lang}:${e.name}`); }
-      return have;
+      for (const [d, rows] of read) { keepRows(d, rows); for (const e of rows) have.add(`${d.lang}:${e.name}`); }
+      return { have, old };
     } catch { return undefined; }
   }
   // the newest press opens the session, and only while the learner waits for it here: two presses while the lists were
@@ -4146,8 +4187,8 @@ export default function Home() {
       // when it comes
       const asked = keysOnServer(report.unresolved, refs.length ? 60000 : 10000);
       const have = refs.length ? await Promise.race([asked, new Promise<undefined>(r => window.setTimeout(r, 2500))]) : await asked;
-      if (have) { refs = await resolveReviewRefs(keys, report); giveUp(have); }
-      else if (refs.length) asked.then(late => { if (!late || !mounted.current) return; giveUp(late); setReviewDueTotal(n => Math.max(0, n - gone.size)); });
+      if (have) { refs = await resolveReviewRefs(keys, report); if (!have.old) giveUp(have.have); }
+      else if (refs.length) asked.then(late => { if (!late || late.old || !mounted.current) return; giveUp(late.have); setReviewDueTotal(n => Math.max(0, n - gone.size)); });
     }
     if (gone.size) {
       // the retired keys leave the session too, or the banner counted them (2 / 3)
@@ -4201,15 +4242,19 @@ export default function Home() {
     // inside the review moves the list, and the chapter then opens at its own saved word, as below)
     const kept = finishedBeforeReview.current; finishedBeforeReview.current = null;
     const restore = !!kept && kept.key === sourceKey && kept.lang === lang && kept.chapter === ch;
-    let pos = savedPosition(posKey, ch);
+    let pos = savedPosition(posKey, ch), favMoved = false;
+    const saved = { ch, pos };
     // the favourites moved under the review: the card follows the word it was on, as favListChanged
     // does outside a review — restored by index it landed on a word already answered (★ on a review
     // word had put it at the front). Not under a finish card, which keeps its chapter (154d29c)
     const was = wordBeforeReview.current; wordBeforeReview.current = null;
     if (!restore && source === "fav" && was && was.key === sourceKey) {
       const at = activeItems.findIndex(it => `${it.lang}:${it.key}` === was.id);
-      if (at >= 0 && at !== ch * 20 + pos) { ch = Math.floor(at / 20); pos = at % 20; writeChapter(sourceKey, ch); }
+      if (at >= 0 && at !== ch * 20 + pos) { ch = Math.floor(at / 20); pos = at % 20; writeChapter(sourceKey, ch); favMoved = true; }
     }
+    // (the list now current may be one opened inside the review, whose place goes by its word as after a reload)
+    const moved = restore || favMoved ? null : placeByWord(posKey, ch, pos);
+    if (moved) ({ ch, pos } = moved);
     // ...or shrank (the word itself unstarred in the review): the chapter's last word, not a wrap-round
     const n = activeItems.slice(ch * 20, ch * 20 + 20).length;
     if (n && pos >= n) pos = n - 1;
@@ -4220,11 +4265,12 @@ export default function Home() {
     setChapter(ch);
     // a review started half-way through the chapter (开始复习 from the 错词本): the chapter's tally,
     // saved with its position, comes back with the word, as after a reload
-    const mid = restore ? null : savedTally(posKey, ch);
+    const mid = restore ? null : savedTally(posKey, moved ? saved.ch : ch);
     setChapterFinished(restore); setChDone(restore ? kept.done : mid?.done ?? 0); setChSkipped(restore ? kept.skipped : mid?.skipped ?? 0); setChWrongKeys(restore ? kept.wrong : mid?.wrong ?? []); resetTomorrow(restore ? kept.tomorrow : mid?.tomorrow ?? 0);
     // the card has no word to type, so the clock stops as it does when a chapter ends
     if (restore) { setFinishedChapter(kept.chapter); setChElapsed(kept.elapsed); setRunning(false); }
     chapterStart.current = secondsRef.current - (mid?.el ?? 0);
+    if (moved) followPlace(saved, moved);
     // same as startReview: the slip noted inside the review must not grade the list's word
     setIndex(pos); setTyped(""); resetWordRun(); slipOn.current = ""; peeked.current = ""; autoSpokenWord.current = null;
     // the banner's button took the focus without pausing (leftForControl): the list's card gets it back,
