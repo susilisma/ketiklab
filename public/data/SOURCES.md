@@ -70,10 +70,10 @@ name, a place, a brand, a clipped form or a vulgar word left the lists (anna, ji
 such as dal and sawyer, stay), 17 took the form Americans write (august → August, atm → ATM, in `src/en-dict-renames.json`), and about 200 cards
 on which both asked for the same change now lead with the everyday sense (tip, tissue, volume).
 
-2026-12-24 起，这四个词频表里还没有逐张看过的卡片也在通读：每张经两轮独立阅读、第三轮裁定。已读完 en-core、en-plus、en-upper 与 en-academic 的一部分，共 4,127 张，改了其中 3,883 张：
+2026-12-24，这四个词频表里还没有逐张看过的 5,252 张卡片全部通读了一遍：每张经两轮独立阅读、第三轮裁定，改了其中 4,982 张：
 先给最常用的意思，中文、印尼语和英文释义讲同样的几个义项，屈折形式在括号里注明（见 see 过去式），词网里难懂的定义换成自行编写的浅近说法。
-The cards of these four lists that had not been gone over one by one are being read too, each in two independent passes with a
-third to settle. 4,127 cards of en-core, en-plus, en-upper and part of en-academic are read and 3,883 of them changed: the most common sense stands first, the
+On 2026-12-24 the 5,252 cards of these four lists that had not been gone over one by one were all read, each in two independent
+passes with a third to settle, and 4,982 of them changed: the most common sense stands first, the
 Chinese, the Indonesian and the English definition teach the same senses, an inflected form says so in a bracket, and definitions
 of the wordnet that were hard to read gave way to plain ones written in-house.
 
