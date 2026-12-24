@@ -3157,7 +3157,8 @@
   },
   "pack": {
    "trans": [
-    "包",
+    "打包",
+    "一包",
     "背包"
    ],
    "idtrans": [
@@ -3254,8 +3255,9 @@
   },
   "ministry": {
    "trans": [
-    "部",
-    "部委"
+    "政府部门",
+    "部委",
+    "神职"
    ],
    "def": "a government department led by a minister"
   },
@@ -13521,8 +13523,8 @@
    ],
    "def": "past participle of grow; fully developed",
    "trans": [
-    "成年",
-    "长大的",
+    "长大（grow 过去分词）",
+    "成年的",
     "成熟的"
    ]
   },
@@ -13672,7 +13674,7 @@
     "barang tiruan"
    ],
    "trans": [
-    "假",
+    "假的",
     "赝品"
    ],
    "def": "not real, but made to look real; a copy made to fool people"
@@ -13771,7 +13773,7 @@
     "suci"
    ],
    "trans": [
-    "纯",
+    "纯净",
     "纯粹的",
     "纯洁的"
    ],
@@ -13932,7 +13934,12 @@
     "ringan",
     "minor"
    ],
-   "def": "not very large, important, or serious"
+   "def": "not very large, important, or serious",
+   "trans": [
+    "次要的",
+    "较小的",
+    "未成年人"
+   ]
   },
   "struggle": {
    "idtrans": [
@@ -14245,8 +14252,9 @@
     "memuat"
    ],
    "trans": [
-    "负载",
-    "装载"
+    "装载",
+    "负荷",
+    "一批货物"
    ],
    "def": "something heavy that is carried; to put things onto a truck or into a machine"
   },
@@ -21639,8 +21647,9 @@
   },
   "liberal": {
    "trans": [
-    "自由",
-    "开明"
+    "自由派的",
+    "开明的",
+    "慷慨的"
    ],
    "def": "open to new ideas and to different opinions or ways of living; generous"
   },
@@ -22017,6 +22026,10 @@
    "idtrans": [
     "kompetitif",
     "bersaing"
+   ],
+   "trans": [
+    "竞争的",
+    "有竞争力的"
    ]
   },
   "intention": {
