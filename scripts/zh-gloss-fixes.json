@@ -13,7 +13,8 @@
  "电话": {
   "idtrans": [
    "telepon"
-  ]
+  ],
+  "def": "a device for talking with someone who is far away; a call made with it"
  },
  "造成": {
   "trans": [
@@ -321,15 +322,14 @@
  },
  "抓紧": {
   "idtrans": [
-   "memegang erat",
+   "memanfaatkan waktu",
    "bergegas"
   ],
   "trans": [
-   "grasp firmly",
-   "seize",
-   "make the most of"
+   "make the most of (time)",
+   "lose no time in"
   ],
-  "def": "take into your hands deliberately"
+  "def": "to do something at once and without wasting time"
  },
  "大麻": {
   "idtrans": [
@@ -1127,7 +1127,8 @@
   ],
   "idtrans": [
    "mil laut"
-  ]
+  ],
+  "def": "a unit of distance at sea, equal to 1,852 meters"
  },
  "居住区": {
   "trans": [
@@ -1234,7 +1235,8 @@
   "idtrans": [
    "seminar",
    "diskusi"
-  ]
+  ],
+  "def": "a meeting held to talk about a subject"
  },
  "答谢": {
   "trans": [
@@ -1441,7 +1443,8 @@
   "idtrans": [
    "spons",
    "busa"
-  ]
+  ],
+  "def": "a soft material full of small holes that soaks up water, used for washing"
  },
  "示威者": {
   "idtrans": [
@@ -1451,9 +1454,9 @@
  },
  "蘑菇": {
   "idtrans": [
-   "jamur",
-   "cendawan"
-  ]
+   "jamur"
+  ],
+  "def": "a plantlike living thing with a short stem and a round top, often eaten as food"
  },
  "下狱": {
   "idtrans": [
@@ -1741,13 +1744,14 @@
  },
  "恶性肿瘤": {
   "idtrans": [
-   "kanker",
-   "tumor ganas"
+   "tumor ganas",
+   "kanker"
   ],
   "trans": [
    "malignant tumor",
    "cancer"
-  ]
+  ],
+  "def": "a growth in the body that spreads and can kill"
  },
  "痢疾": {
   "idtrans": [
@@ -2205,7 +2209,8 @@
  "鲨鱼": {
   "idtrans": [
    "hiu"
-  ]
+  ],
+  "def": "a large sea fish with sharp teeth and a fin on its back"
  },
  "受害人": {
   "idtrans": [
@@ -2270,7 +2275,8 @@
   ],
   "trans": [
    "member (of a club or society)"
-  ]
+  ],
+  "def": "a person who belongs to a club or society"
  },
  "删除": {
   "idtrans": [
@@ -2639,7 +2645,8 @@
   "idtrans": [
    "pendapat",
    "pandangan"
-  ]
+  ],
+  "def": "what someone thinks about something"
  },
  "用户": {
   "idtrans": [
@@ -3227,7 +3234,8 @@
  "机器": {
   "idtrans": [
    "mesin"
-  ]
+  ],
+  "def": "a thing with moving parts that uses power to do a job"
  },
  "竞争": {
   "idtrans": [
@@ -3528,7 +3536,11 @@
  "地址": {
   "idtrans": [
    "alamat"
-  ]
+  ],
+  "trans": [
+   "address"
+  ],
+  "def": "the number, street, and city that show where a person lives or a place is"
  },
  "成果": {
   "idtrans": [
@@ -3912,7 +3924,8 @@
   "idtrans": [
    "mengunggah",
    "unggah"
-  ]
+  ],
+  "def": "to send a file from your own device to the internet or another computer"
  },
  "冲击": {
   "idtrans": [
@@ -3995,7 +4008,8 @@
  "金属": {
   "idtrans": [
    "logam"
-  ]
+  ],
+  "def": "a hard, shiny material such as iron, gold, or copper"
  },
  "围绕": {
   "idtrans": [
@@ -4155,7 +4169,7 @@
   "trans": [
    "missile"
   ],
-  "def": "a rocket carrying a warhead of conventional or nuclear explosives; may be ballistic or directed by remote control"
+  "def": "a weapon that flies a long way by itself and explodes when it hits its target"
  },
  "引用": {
   "idtrans": [
@@ -4167,7 +4181,13 @@
   "idtrans": [
    "makalah",
    "tesis"
-  ]
+  ],
+  "trans": [
+   "academic paper",
+   "thesis",
+   "dissertation"
+  ],
+  "def": "a long piece of writing by a student or researcher on one subject"
  },
  "主权": {
   "idtrans": [
@@ -4405,13 +4425,18 @@
   "trans": [
    "academic degree",
    "degree"
-  ]
+  ],
+  "def": "a title that a university gives to someone who has finished a course of study"
  },
  "微笑": {
   "idtrans": [
    "tersenyum",
    "senyum"
-  ]
+  ],
+  "trans": [
+   "smile"
+  ],
+  "def": "to turn up the corners of the mouth a little to show that one is pleased"
  },
  "金钱": {
   "idtrans": [
@@ -4715,7 +4740,12 @@
   "idtrans": [
    "motif",
    "motivasi"
-  ]
+  ],
+  "trans": [
+   "motivation",
+   "motive"
+  ],
+  "def": "the reason why someone does something"
  },
  "包围": {
   "idtrans": [
@@ -4956,7 +4986,8 @@
   "idtrans": [
    "baterai",
    "aki"
-  ]
+  ],
+  "def": "an object that stores electricity and gives power to a phone, toy, or car"
  },
  "预定": {
   "idtrans": [
@@ -4992,7 +5023,8 @@
   "trans": [
    "agricultural products",
    "farm produce"
-  ]
+  ],
+  "def": "things grown or raised on farms, such as grain, vegetables, and meat"
  },
  "剧本": {
   "idtrans": [
@@ -5180,7 +5212,8 @@
   "idtrans": [
    "mata-mata",
    "spion"
-  ]
+  ],
+  "def": "a person who secretly collects information about another country or company"
  },
  "变动": {
   "idtrans": [
@@ -5444,7 +5477,7 @@
   "trans": [
    "ownership"
   ],
-  "def": "the relation of an owner to the thing possessed; possession with the right to transfer possession to others"
+  "def": "the legal right to own something"
  },
  "改编": {
   "idtrans": [
@@ -5487,9 +5520,10 @@
  },
  "上诉": {
   "idtrans": [
-   "banding",
-   "naik banding"
-  ]
+   "naik banding",
+   "mengajukan banding"
+  ],
+  "def": "to ask a higher court to change the decision of a lower court"
  },
  "分成": {
   "idtrans": [
@@ -6297,7 +6331,8 @@
    "record (music)",
    "phonograph record",
    "album"
-  ]
+  ],
+  "def": "a flat disc with music recorded on it; a set of songs sold together"
  },
  "嘲笑": {
   "idtrans": [
@@ -6525,7 +6560,8 @@
  "手臂": {
   "idtrans": [
    "lengan"
-  ]
+  ],
+  "def": "the part of the body between the shoulder and the hand"
  },
  "人质": {
   "idtrans": [
@@ -6933,9 +6969,14 @@
  },
  "导航": {
   "idtrans": [
-   "navigasi",
-   "memandu arah"
-  ]
+   "memandu arah",
+   "navigasi"
+  ],
+  "trans": [
+   "navigate",
+   "navigation"
+  ],
+  "def": "to find the way to a place, as a phone map does for a driver"
  },
  "尽头": {
   "idtrans": [
@@ -7067,10 +7108,10 @@
    "hangat"
   ],
   "trans": [
-   "kind",
-   "cordial"
+   "friendly",
+   "warm"
   ],
-  "def": "having or showing a tender and considerate and helpful nature; used especially of persons and their behavior"
+  "def": "warm and friendly in a way that makes people feel comfortable"
  },
  "倾听": {
   "idtrans": [
@@ -7110,7 +7151,8 @@
  "蜘蛛": {
   "idtrans": [
    "laba-laba"
-  ]
+  ],
+  "def": "a small animal with eight legs that spins webs to catch insects"
  },
  "万物": {
   "idtrans": [
@@ -7629,7 +7671,7 @@
    "way",
    "method"
   ],
-  "def": "a way of doing something, especially a systematic way; implies an orderly logical arrangement (usually in steps)",
+  "def": "a way of doing something or of solving a problem",
   "idtrans": [
    "jalan keluar",
    "cara"
@@ -8610,7 +8652,8 @@
   ],
   "trans": [
    "expose"
-  ]
+  ],
+  "def": "to make known something wrong that someone has been hiding"
  },
  "流浪": {
   "idtrans": [
@@ -8637,7 +8680,8 @@
   "idtrans": [
    "penyakit jiwa",
    "gangguan jiwa"
-  ]
+  ],
+  "def": "a serious illness of the mind"
  },
  "赞赏": {
   "idtrans": [
@@ -9170,7 +9214,8 @@
  "仲裁": {
   "idtrans": [
    "arbitrase"
-  ]
+  ],
+  "def": "settling a dispute by letting an independent person decide"
  },
  "固体": {
   "idtrans": [
@@ -9332,7 +9377,8 @@
  "炸药": {
   "idtrans": [
    "bahan peledak"
-  ]
+  ],
+  "def": "a substance used to blow things up"
  },
  "保姆": {
   "trans": [
@@ -10002,7 +10048,12 @@
   "idtrans": [
    "komponen",
    "elemen"
-  ]
+  ],
+  "trans": [
+   "component",
+   "element"
+  ],
+  "def": "one of the parts that make up a machine or an electronic device"
  },
  "口交": {
   "idtrans": [
@@ -10040,14 +10091,12 @@
  },
  "款式": {
   "trans": [
-   "cut",
-   "style",
-   "design",
-   "pattern"
+   "style (of clothes or goods)",
+   "design"
   ],
-  "def": "the style or design (of clothes, products)",
+  "def": "the style or design of clothes or products",
   "idtrans": [
-   "potongan",
+   "model pakaian",
    "gaya"
   ]
  },
@@ -10560,7 +10609,8 @@
   "trans": [
    "shipping container",
    "container"
-  ]
+  ],
+  "def": "a very large metal box in which goods are carried by ship, train, or truck"
  },
  "香料": {
   "idtrans": [
@@ -10934,9 +10984,10 @@
    "modal saham"
   ],
   "trans": [
-   "share capital",
+   "capital stock",
    "equity capital"
-  ]
+  ],
+  "def": "the money a company gets by selling shares"
  },
  "账目": {
   "idtrans": [
@@ -11178,7 +11229,8 @@
  "带宽": {
   "idtrans": [
    "lebar pita"
-  ]
+  ],
+  "def": "how much data can be sent through a connection in a given time"
  },
  "庭院": {
   "idtrans": [
@@ -11488,7 +11540,8 @@
   "trans": [
    "stock option",
    "option"
-  ]
+  ],
+  "def": "the right to buy or sell shares at a fixed price by a certain date"
  },
  "游荡": {
   "idtrans": [
@@ -11813,7 +11866,8 @@
   "trans": [
    "electric charge",
    "charge"
-  ]
+  ],
+  "def": "the amount of electricity that something carries, positive or negative"
  },
  "经济危机": {
   "trans": [
@@ -13615,7 +13669,8 @@
   "idtrans": [
    "microwave",
    "oven microwave"
-  ]
+  ],
+  "def": "an oven that heats food very quickly with electric waves"
  },
  "快照": {
   "trans": [
@@ -14851,12 +14906,17 @@
  "球门": {
   "idtrans": [
    "gawang"
-  ]
+  ],
+  "trans": [
+   "goal (in sports)"
+  ],
+  "def": "the place with a net into which players try to put the ball"
  },
  "粉笔": {
   "idtrans": [
    "kapur tulis"
-  ]
+  ],
+  "def": "a soft stick used for writing on a blackboard"
  },
  "诱骗": {
   "trans": [
@@ -14897,7 +14957,8 @@
  "蜻蜓": {
   "idtrans": [
    "capung"
-  ]
+  ],
+  "def": "an insect with a long thin body and four clear wings, often seen near water"
  },
  "轻信": {
   "idtrans": [
@@ -15095,7 +15156,8 @@
   "idtrans": [
    "beri",
    "buah beri"
-  ]
+  ],
+  "def": "a small, soft, juicy fruit with seeds inside, such as a blueberry or a grape"
  },
  "受孕": {
   "trans": [
@@ -15395,7 +15457,8 @@
   ],
   "idtrans": [
    "mata bor"
-  ]
+  ],
+  "def": "the pointed metal part of a drill that makes the hole"
  },
  "中空": {
   "trans": [
@@ -15601,7 +15664,8 @@
   "idtrans": [
    "laba bersih",
    "keuntungan bersih"
-  ]
+  ],
+  "def": "the money a business has left after all costs are paid"
  },
  "变老": {
   "idtrans": [
@@ -15839,7 +15903,8 @@
   "idtrans": [
    "teripang",
    "gamat"
-  ]
+  ],
+  "def": "a soft sea animal shaped like a cucumber, eaten in China as an expensive food"
  },
  "书库": {
   "trans": [
@@ -15991,7 +16056,8 @@
   "trans": [
    "broadcasting network",
    "radio network"
-  ]
+  ],
+  "def": "a group of radio or TV stations that send out the same programs"
  },
  "引退": {
   "idtrans": [
@@ -16093,7 +16159,8 @@
  "竖琴": {
   "idtrans": [
    "harpa"
-  ]
+  ],
+  "def": "a large musical instrument with strings on a tall frame, played with the fingers"
  },
  "亏本": {
   "trans": [
@@ -16377,7 +16444,8 @@
    "bail money",
    "bail",
    "bond"
-  ]
+  ],
+  "def": "the money paid so that an accused person can go free until the trial"
  },
  "做广告": {
   "idtrans": [
@@ -16705,7 +16773,8 @@
   "idtrans": [
    "pohon teh",
    "tanaman teh"
-  ]
+  ],
+  "def": "the plant whose leaves are used to make tea"
  },
  "驯养": {
   "idtrans": [
@@ -18451,7 +18520,8 @@
   "idtrans": [
    "salad",
    "selada"
-  ]
+  ],
+  "def": "a dish of mixed raw vegetables or fruit, usually with a sauce"
  },
  "洽谈": {
   "trans": [
@@ -19568,7 +19638,8 @@
   "idtrans": [
    "pakta",
    "perjanjian"
-  ]
+  ],
+  "def": "a formal agreement between countries that become allies"
  },
  "废黜": {
   "trans": [
@@ -20089,7 +20160,8 @@
    "pita kaset",
    "kaset",
    "pita magnetik"
-  ]
+  ],
+  "def": "a long, thin plastic strip on which sound, pictures, or data are recorded"
  },
  "传球": {
   "idtrans": [
@@ -20321,7 +20393,7 @@
    "satu pertandingan",
    "satu pertunjukan"
   ],
-  "def": "one occurrence of an event such as a match, a show or a battle",
+  "def": "one occurrence of an event such as a match, a show, or a battle",
   "trans": [
    "one (match, show)",
    "a round"
@@ -22529,7 +22601,8 @@
   "idtrans": [
    "statistik",
    "statistika"
-  ]
+  ],
+  "def": "numbers collected to show facts; the work of collecting and studying such numbers"
  },
  "回答": {
   "idtrans": [
@@ -22615,13 +22688,12 @@
  },
  "名称": {
   "trans": [
-   "designation",
-   "name"
+   "name (of a thing)"
   ],
   "idtrans": [
-   "sebutan",
-   "nama"
-  ]
+   "nama (benda, lembaga)"
+  ],
+  "def": "the word or words that something is called by"
  },
  "处于": {
   "trans": [
@@ -22756,14 +22828,15 @@
  },
  "做法": {
   "idtrans": [
-   "praktik",
-   "cara",
-   "metode"
+   "cara melakukan",
+   "metode",
+   "praktik"
   ],
   "trans": [
    "way of doing",
    "method"
-  ]
+  ],
+  "def": "the way in which something is done or made"
  },
  "大使": {
   "idtrans": [
@@ -22906,7 +22979,8 @@
   "idtrans": [
    "ilmu ekonomi",
    "ekonomi"
-  ]
+  ],
+  "def": "the study of how goods, services, and money are made, shared, and used"
  },
  "叙述": {
   "def": "give an account of events",
@@ -22943,7 +23017,8 @@
  "症状": {
   "idtrans": [
    "gejala"
-  ]
+  ],
+  "def": "a change in the body that shows someone has an illness"
  },
  "处罚": {
   "idtrans": [
@@ -23457,7 +23532,8 @@
   "trans": [
    "film",
    "movie"
-  ]
+  ],
+  "def": "a story or report told in moving pictures and sound"
  },
  "体制": {
   "idtrans": [
@@ -23535,7 +23611,8 @@
    "omen",
    "sign",
    "portent"
-  ]
+  ],
+  "def": "a sign of something that is going to happen"
  },
  "住户": {
   "idtrans": [
@@ -24396,13 +24473,13 @@
  "夜店": {
   "trans": [
    "nightclub",
-   "cabaret",
    "club"
   ],
   "idtrans": [
    "kelab malam",
    "disko"
-  ]
+  ],
+  "def": "a place open late at night where people drink, dance, and listen to music"
  },
  "乐曲": {
   "trans": [
@@ -25503,7 +25580,8 @@
   "idtrans": [
    "pola pikir",
    "sikap"
-  ]
+  ],
+  "def": "the way a person thinks and feels about things"
  },
  "教室": {
   "idtrans": [
@@ -25700,7 +25778,8 @@
   "trans": [
    "jail",
    "jailhouse"
-  ]
+  ],
+  "def": "a place where prisoners are kept"
  },
  "相关性": {
   "idtrans": [
@@ -26060,7 +26139,8 @@
   "idtrans": [
    "satuan kredit semester",
    "kredit"
-  ]
+  ],
+  "def": "a unit a student earns for passing a class, counted toward a college degree"
  },
  "安放": {
   "trans": [
@@ -26141,7 +26221,8 @@
   "idtrans": [
    "alat pemantau",
    "monitor"
-  ]
+  ],
+  "def": "a screen that shows what a security camera or a machine is recording"
  },
  "积雪": {
   "trans": [
@@ -26280,9 +26361,12 @@
  "假说": {
   "idtrans": [
    "dugaan sementara",
-   "teori",
    "hipotesis"
-  ]
+  ],
+  "trans": [
+   "hypothesis"
+  ],
+  "def": "an idea that would explain something but has not yet been proved"
  },
  "光荣": {
   "idtrans": [
@@ -26493,7 +26577,8 @@
   "idtrans": [
    "elips",
    "lonjong"
-  ]
+  ],
+  "def": "a shape like a flattened circle"
  },
  "武装": {
   "idtrans": [
@@ -26600,7 +26685,8 @@
   "idtrans": [
    "arbitrase keuangan",
    "arbitrase"
-  ]
+  ],
+  "def": "buying something in one market and selling it in another to profit from the difference in price"
  },
  "三角": {
   "trans": [
@@ -26702,10 +26788,14 @@
  },
  "标的": {
   "trans": [
-   "bull's-eye",
-   "target",
-   "mark"
-  ]
+   "subject matter (of a contract)",
+   "target"
+  ],
+  "idtrans": [
+   "objek kontrak",
+   "sasaran"
+  ],
+  "def": "the thing that a contract, a bid, or an investment is about"
  },
  "测量": {
   "trans": [
@@ -26859,7 +26949,11 @@
   "def": "still; or (in questions); had better"
  },
  "不理": {
-  "def": "to ignore; to pay no attention to (deliberately)"
+  "def": "to ignore; to pay no attention to (deliberately)",
+  "idtrans": [
+   "mengabaikan",
+   "tidak menghiraukan"
+  ]
  },
  "出血": {
   "def": "to bleed; bleeding, hemorrhage",
@@ -27012,7 +27106,8 @@
  "珠宝": {
   "trans": [
    "jewelry"
-  ]
+  ],
+  "def": "precious stones, and the rings and necklaces made with them"
  },
  "全球化": {
   "trans": [
@@ -27053,7 +27148,8 @@
  "白血病": {
   "trans": [
    "leukemia"
-  ]
+  ],
+  "def": "a cancer of the blood in which the body makes too many abnormal white cells"
  },
  "象牙": {
   "def": "a hard smooth ivory colored dentin that makes up most of the tusks of elephants and walruses"
@@ -27124,7 +27220,8 @@
  "雌激素": {
   "trans": [
    "estrogen"
-  ]
+  ],
+  "def": "a hormone that gives women their female features"
  },
  "广告商": {
   "trans": [
@@ -27144,7 +27241,8 @@
  "血红蛋白": {
   "trans": [
    "hemoglobin"
-  ]
+  ],
+  "def": "the red substance in blood that carries oxygen"
  },
  "麻药": {
   "trans": [
@@ -27287,9 +27385,9 @@
  },
  "保险套": {
   "trans": [
-   "condom",
-   "rubber"
-  ]
+   "condom"
+  ],
+  "def": "a thin rubber cover worn on the penis during sex to prevent pregnancy and disease"
  },
  "帆布": {
   "trans": [
@@ -27320,7 +27418,11 @@
  "口琴": {
   "idtrans": [
    "harmonika"
-  ]
+  ],
+  "trans": [
+   "harmonica"
+  ],
+  "def": "a small musical instrument played by blowing and sucking air through it"
  },
  "发笑": {
   "idtrans": [
@@ -27343,7 +27445,8 @@
  "电子学": {
   "idtrans": [
    "elektronika"
-  ]
+  ],
+  "def": "the study of how electronic devices such as phones and computers work"
  },
  "作乐": {
   "trans": [
@@ -27358,8 +27461,12 @@
  },
  "乔木": {
   "idtrans": [
-   "pohon"
-  ]
+   "pohon (berbatang tunggal)"
+  ],
+  "trans": [
+   "tree (with one main trunk)"
+  ],
+  "def": "a tall plant with one main trunk, such as an oak or a pine"
  },
  "学习者": {
   "idtrans": [
@@ -27379,9 +27486,9 @@
  "凹槽": {
   "idtrans": [
    "alur",
-   "lekukan",
-   "parit"
-  ]
+   "lekukan"
+  ],
+  "def": "a long, narrow cut in the surface of something"
  },
  "休假": {
   "trans": [
@@ -27398,7 +27505,8 @@
   "idtrans": [
    "semangat juang",
    "moral"
-  ]
+  ],
+  "def": "how confident and eager a group such as a team or an army feels"
  },
  "意图": {
   "trans": [
@@ -31074,12 +31182,330 @@
   "idtrans": [
    "operasi bedah",
    "pembedahan"
-  ]
+  ],
+  "def": "medical treatment in which a doctor cuts into the body to repair or remove something"
  },
  "出租汽车": {
   "idtrans": [
    "mobil taksi",
    "taksi"
   ]
+ },
+ "气体": {
+  "def": "a substance like air that is neither solid nor liquid and spreads to fill whatever holds it"
+ },
+ "蛋白质": {
+  "def": "a substance in food such as meat, eggs, and beans that the body needs to grow and repair itself"
+ },
+ "病毒": {
+  "def": "a tiny thing that lives in cells and causes disease; a program that harms computers"
+ },
+ "细胞": {
+  "def": "the smallest living part of a plant or animal"
+ },
+ "元素": {
+  "def": "a basic substance, such as iron or oxygen, that cannot be split into simpler ones; one part of a whole"
+ },
+ "塑料": {
+  "def": "a light, cheap man-made material used for bottles, bags, and many other things"
+ },
+ "水泥": {
+  "def": "a gray powder that becomes hard when mixed with water, used in building"
+ },
+ "土豆": {
+  "def": "a round vegetable with brown or yellow skin that grows under the ground"
+ },
+ "头发": {
+  "def": "the thin threads that grow on a person's head"
+ },
+ "直径": {
+  "def": "the length of a straight line through the center of a circle, from one side to the other"
+ },
+ "人口": {
+  "def": "the number of people who live in a place"
+ },
+ "化学": {
+  "def": "the science of what substances are made of and how they change"
+ },
+ "天气": {
+  "trans": [
+   "weather"
+  ],
+  "def": "how hot, cold, sunny, rainy, or windy it is outside"
+ },
+ "音乐": {
+  "def": "sounds made by voices or instruments and arranged to be pleasant to hear"
+ },
+ "数量": {
+  "idtrans": [
+   "jumlah",
+   "kuantitas"
+  ],
+  "def": "how much or how many of something there is"
+ },
+ "钥匙": {
+  "def": "a small piece of metal used to open or close a lock"
+ },
+ "钢琴": {
+  "trans": [
+   "piano"
+  ],
+  "def": "a large musical instrument played by pressing black and white keys"
+ },
+ "帐篷": {
+  "def": "a shelter made of cloth and poles that can be put up and taken down"
+ },
+ "器官": {
+  "def": "a part of the body with its own job, such as the heart or the liver"
+ },
+ "蔬菜": {
+  "trans": [
+   "vegetable"
+  ],
+  "def": "a plant, or part of one, eaten as food, such as cabbage or carrots"
+ },
+ "鼻子": {
+  "def": "the part of the face used for breathing and smelling"
+ },
+ "右边": {
+  "def": "the side toward the east when you face north"
+ },
+ "下载": {
+  "def": "to copy a file from the internet or another computer to your own device"
+ },
+ "左边": {
+  "def": "the side toward the west when you face north"
+ },
+ "内阁": {
+  "trans": [
+   "cabinet (of ministers)"
+  ],
+  "def": "the group of ministers who lead a government with a president or prime minister"
+ },
+ "啤酒": {
+  "def": "a bitter yellow or brown alcoholic drink made from grain"
+ },
+ "一些": {
+  "def": "a small number or amount of something"
+ },
+ "资本": {
+  "def": "money or property used to start a business or make more money"
+ },
+ "原子": {
+  "def": "the smallest part of a chemical element"
+ },
+ "乙醇": {
+  "def": "the alcohol in beer, wine, and liquor, also used as fuel and to kill germs"
+ },
+ "保释": {
+  "trans": [
+   "release on bail",
+   "bail"
+  ],
+  "idtrans": [
+   "membebaskan dengan jaminan",
+   "pembebasan dengan jaminan"
+  ],
+  "def": "to let an accused person go free until the trial, usually after money is paid"
+ },
+ "抗体": {
+  "def": "a substance the body makes in the blood to fight a disease"
+ },
+ "肺炎": {
+  "def": "a serious illness in which the lungs are infected and breathing is hard"
+ },
+ "矩阵": {
+  "def": "a set of numbers arranged in rows and columns"
+ },
+ "油漆": {
+  "trans": [
+   "paint"
+  ],
+  "def": "a colored liquid put on walls, doors, or furniture to protect or decorate them"
+ },
+ "反应堆": {
+  "def": "a large machine that makes energy by splitting atoms"
+ },
+ "小行星": {
+  "def": "a large rock that moves around the sun, smaller than a planet"
+ },
+ "传感器": {
+  "trans": [
+   "sensor"
+  ],
+  "def": "a device that notices heat, light, movement, or pressure and sends a signal"
+ },
+ "照相机": {
+  "def": "a device for taking photographs"
+ },
+ "犀牛": {
+  "def": "a large, heavy animal with thick skin and one or two horns on its nose"
+ },
+ "混合物": {
+  "idtrans": [
+   "campuran"
+  ],
+  "def": "something made of two or more substances mixed together"
+ },
+ "化石": {
+  "def": "the remains or shape of an ancient plant or animal kept in rock"
+ },
+ "毒素": {
+  "def": "a poison made by a living thing such as a plant, an animal, or a germ"
+ },
+ "瓦特": {
+  "def": "the unit used to measure power, as on a light bulb"
+ },
+ "牛顿": {
+  "def": "the unit used to measure force"
+ },
+ "高尔夫球": {
+  "def": "a game in which players hit a small ball into holes in the ground with long sticks"
+ },
+ "企鹅": {
+  "def": "a black and white sea bird that swims well but cannot fly"
+ },
+ "火药": {
+  "trans": [
+   "gunpowder"
+  ],
+  "def": "a powder that explodes, used in guns and fireworks"
+ },
+ "房租": {
+  "idtrans": [
+   "uang sewa rumah"
+  ],
+  "def": "the money paid regularly to live in a home owned by someone else"
+ },
+ "领带": {
+  "def": "a long strip of cloth worn around the neck with a shirt"
+ },
+ "狐狸": {
+  "idtrans": [
+   "rubah"
+  ],
+  "def": "a wild animal like a small dog with red-brown fur and a thick tail"
+ },
+ "抗生素": {
+  "def": "a medicine that kills bacteria"
+ },
+ "网球": {
+  "def": "a game in which two or four players hit a ball over a net with rackets"
+ },
+ "油脂": {
+  "trans": [
+   "oils and fats",
+   "grease"
+  ],
+  "idtrans": [
+   "minyak dan lemak"
+  ],
+  "def": "the oil or fat found in plants and animals"
+ },
+ "蚊子": {
+  "def": "a small flying insect that bites people and sucks their blood"
+ },
+ "老鹰": {
+  "def": "a large bird with strong wings and sharp claws that hunts small animals"
+ },
+ "检疫": {
+  "def": "checking people, animals, or goods, or keeping them apart, so that disease does not spread"
+ },
+ "花岗岩": {
+  "def": "a very hard gray or pink rock used in building"
+ },
+ "陶瓷": {
+  "trans": [
+   "ceramics"
+  ],
+  "def": "things such as bowls and vases made of clay and baked hard"
+ },
+ "伏特": {
+  "def": "the unit used to measure the pushing force of electricity, as on a battery"
+ },
+ "等离子体": {
+  "def": "a very hot gas whose atoms have split into charged parts, as in the sun"
+ },
+ "脑膜炎": {
+  "def": "a dangerous infection of the thin covering around the brain"
+ },
+ "结核": {
+  "def": "a serious infectious disease that mostly attacks the lungs"
+ },
+ "欧姆": {
+  "def": "the unit used to measure electrical resistance"
+ },
+ "疟疾": {
+  "def": "a disease with high fever that people get from mosquito bites"
+ },
+ "触手": {
+  "def": "a long, soft arm that an animal such as an octopus uses to feel and hold things"
+ },
+ "漏斗": {
+  "def": "a tool with a wide top and a narrow tube, used to pour liquid into a bottle"
+ },
+ "殖民主义": {
+  "def": "the policy of one country taking over another and using its wealth"
+ },
+ "彗星": {
+  "def": "an object of ice and dust with a long bright tail that moves around the sun"
+ },
+ "龙骨": {
+  "idtrans": [
+   "lunas kapal"
+  ],
+  "def": "the long beam along the bottom of a ship"
+ },
+ "极光": {
+  "def": "colored lights in the night sky near the North or South Pole"
+ },
+ "凤梨": {
+  "def": "a large sweet tropical fruit with rough skin and stiff leaves on top"
+ },
+ "美洲豹": {
+  "trans": [
+   "jaguar"
+  ],
+  "def": "a large wild cat with black spots that lives in Central and South America"
+ },
+ "抗原": {
+  "def": "a substance that makes the body produce antibodies"
+ },
+ "痤疮": {
+  "def": "a skin problem with many small red spots on the face, common in teenagers"
+ },
+ "正弦": {
+  "trans": [
+   "sine"
+  ],
+  "def": "in a right triangle, the side opposite an angle, divided by the longest side"
+ },
+ "甲虫": {
+  "def": "an insect with hard, shiny wing covers"
+ },
+ "三文鱼": {
+  "def": "a large fish with pink meat that is often eaten raw"
+ },
+ "玛瑙": {
+  "def": "a hard stone with bands of color, used in jewelry"
+ },
+ "盖子": {
+  "def": "the cover on the top of a pot, box, or bottle"
+ },
+ "葡萄酒": {
+  "trans": [
+   "wine"
+  ],
+  "idtrans": [
+   "anggur",
+   "minuman anggur"
+  ],
+  "def": "an alcoholic drink made from grapes"
+ },
+ "果汁": {
+  "def": "the liquid pressed out of fruit, used as a drink"
+ },
+ "图书馆": {
+  "def": "a building or room where people can read and borrow books"
  }
 }
