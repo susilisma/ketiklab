@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
@@ -18,7 +18,10 @@ const swVersion = () => ({
     const file = resolve("dist/sw.js");
     const stamp = Date.now().toString(36);
     const html = readFileSync(resolve("dist/index.html"), "utf8");
-    const assets = Array.from(html.matchAll(/(?:src|href)="\.?\/?(assets\/[^"]+)"/g), (m) => "./" + m[1]);
+    // index.html names the entry bundle and CSS; a lazily loaded chunk (the account panel) is named only inside the
+    // bundle, so every file of dist/assets is listed too (emptyOutDir: they are all this build's)
+    const assets = Array.from(html.matchAll(/(?:src|href)="\.?\/?(assets\/[^"]+)"/g), (m) => "./" + m[1])
+      .concat(readdirSync(resolve("dist/assets")).sort().map((f) => "./assets/" + f));
     writeFileSync(file, readFileSync(file, "utf8")
       .replace(/const VERSION = "[^"]*"/, `const VERSION = "kl-${stamp}"`)
       .replace(/const ASSETS = \[\]/, `const ASSETS = ${JSON.stringify(Array.from(new Set(assets)))}`));

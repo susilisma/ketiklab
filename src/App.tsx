@@ -1,8 +1,14 @@
-import { Fragment, cloneElement, isValidElement, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, Suspense, cloneElement, isValidElement, lazy, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { Lang, MeaningLang, Word, WordCategory, ReadingPiece, DictEntry, DictInfo, PracticeItem } from "./types";
 import { recordReview, getStats, getDueKeys, deleteRecords, renameRecords, resetAll, getAllRecords, restoreRecords, REVIEW_CAP, dayBoundary, endOfToday, type SrsStats, type ReviewRecord } from "./srs";
 import { keyClick, errorBeep, successChime, setSoundProfile, initSoundPref, type SoundProfile } from "./sounds";
-import { Account } from "./Account";
+// The account panel is its own chunk (about 12 kB gzipped): only a learner who opens 账号 needs it, so the first
+// card no longer waits on it. The worker precaches it with the rest of the build (vite.config.ts lists every file
+// of dist/assets). A tab still running an earlier build after a deploy asks for a chunk name the site no longer
+// has: that failure renders a sentence and a reload button instead of unmounting the app.
+const Account = lazy(() => import("./Account").then((m) => ({ default: m.Account }), () => ({
+  default: ({ uiLang }: { uiLang: Lang }) => <div className="acct"><div className="acct-card account-load-failed" role="alert"><p className="acct-err">{TX("账号页面没有载入：可能是网站刚更新，或者网络断了。", "Halaman akun tidak termuat: situs mungkin baru diperbarui, atau koneksi terputus.", "The account page did not load: the site may have just been updated, or the connection dropped.", uiLang)}</p><button className="acct-btn primary" onClick={() => location.reload()}>{TX("重新载入", "Muat ulang", "Reload", uiLang)}</button></div></div>,
+})));
 import { EPOCH_KEY, FAV_OFF_KEY, favOffs, keepMovedStars, renameFavOffs, mergeProgress, noteStarred, noteUnstarred, onAccountWanted, resetCloudProgress, RESET_FOLLOWED, syncedAccount, sessionEnded, onSessionEnded, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
 import { ZhSteps, ZH_STEPS, dropPinyinCarry, keepOffline, keptPinyinLetters, leftForControl, pinyinCarry, pinyinNext, resumeFocus, uncontrolled, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
 // first Chinese senses that were re-glossed since topic words were keyed by the hanzi typed
@@ -4365,7 +4371,7 @@ export default function Home() {
       </Panel>}
 
       {view === "account" && <Panel title={TX("账号", "Akun", "Account", uiLang)} eyebrow={TX("登录与云端同步", "Masuk & Sinkronisasi Cloud", "SIGN IN & CLOUD SYNC", uiLang)}>
-        <Account uiLang={uiLang} name={profileName} onName={setProfileName} />
+        <Suspense fallback={<p className="acct-note account-loading" role="status">{TX("载入中…", "Memuat…", "Loading…", uiLang)}</p>}><Account uiLang={uiLang} name={profileName} onName={setProfileName} /></Suspense>
       </Panel>}
 
       {view === "settings" && <Panel title={t.settings} eyebrow={EYEBROW.settings[uiLang]}>
