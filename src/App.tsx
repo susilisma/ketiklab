@@ -438,6 +438,16 @@ const voicesFor = (locale: string): SpeechSynthesisVoice[] | undefined => {
 const VOICE_FAILED = new Set(["language-unavailable", "voice-unavailable", "synthesis-unavailable", "synthesis-failed", "network"]);
 const failedVoices = new Set<string>();
 
+// a value made again only when something it is made of changes: useMemo for the code after the loading screens'
+// return, where no hook may stand
+function remade<T>(ref: { current: { deps: unknown[]; value: T } | null }, deps: unknown[], make: () => T): T {
+  const was = ref.current;
+  if (was && was.deps.length === deps.length && deps.every((d, i) => d === was.deps[i])) return was.value;
+  const value = make();
+  ref.current = { deps, value };
+  return value;
+}
+
 const LANG_NAME_PREFIX = /^(普通话|Bahasa Indonesia|American English)(?: · |$)/;
 const dropLangName = (s: string) => s.replace(LANG_NAME_PREFIX, "");
 
@@ -1730,6 +1740,9 @@ export default function Home() {
   const restoredSlip = useRef("");
   // the list as rendered, for the effect above: activeItems itself is derived further down
   const activeItemsRef = useRef<PracticeItem[]>([]);
+  // what the list and the pool of 选汉字 were last made of (remade)
+  const itemsMade = useRef<{ deps: unknown[]; value: PracticeItem[] } | null>(null);
+  const poolMade = useRef<{ deps: unknown[]; value: string[] } | null>(null);
   // the chapter and position the [sourceKey] effect restored before the list was here, for the
   // clamp effect below: it used to read `chapter` and `index` from its own render, and when the
   // list arrived in the same commit (a saved dictionary resolving with setSource) it saw the old
@@ -2444,11 +2457,13 @@ export default function Home() {
     }
     const w = favWord(f); const cur = w ? trioItem(w, f.lang) : undefined; return cur && cur.text === f.text ? { ...f, sub: cur.sub, glosses: cur.glosses, example: cur.example } : f;
   }));
+  // Every key, every second of the clock and every flash draws the card again, and each time all rows of the list
+  // were made into items anew (3,756 of them in the Indonesian one, 4,909 today): letters lagged on a slow phone
   const activeItems: PracticeItem[] = source === "fav" && favorites.length
     ? favItems()
     : (dictInfo && dictWords && dictWords.length)
-    ? dictWords.map(e => dictItem(dictInfo, e))
-    : ladderWords.map(w => trioItem(w));
+    ? remade(itemsMade, [dictInfo, dictWords, uiLang, defByLearn], () => dictWords.map(e => dictItem(dictInfo, e)))
+    : remade(itemsMade, [ladderWords, lang, uiLang, defByLearn, zhMap], () => ladderWords.map(w => trioItem(w)));
   // Due keys span every category, rung and dictionary. Intersecting them with the
   // current list practised 4 of 47 due words — or, when none overlapped, fell back to
   // an ordinary chapter while still calling it review. Practise the due words themselves.
@@ -2474,7 +2489,8 @@ export default function Home() {
   // the favourites are a list of their own in the library too: with ★ 我的收藏 lit, the grid and
   // its counter used to show the topic category's words (300 / 614) under the favourites' header
   const favList = source === "fav" && favorites.length > 0;
-  const libMatches = dictInfo || favList
+  // (only the library shows it)
+  const libMatches = view !== "library" ? 0 : dictInfo || favList
     ? activeItems.filter(it => `${it.text} ${it.meaning}`.toLowerCase().includes(query)).length
     : filtered.length;
   // ...and not the previous language's list either: an id learner who picked 中文 in the header
@@ -2638,7 +2654,6 @@ export default function Home() {
   const pronHidden = (holdSpeech || (dictation !== "off" && !zhLadder && subSpellsWord)) && !reveal;
   // 选汉字 distractors: hanzi only, and enough of them — a favourites list holds a
   // few zh words next to English and Indonesian ones
-  const zhOwn = Array.from(new Set(learnItems.filter(i => i.lang === "zh").map(i => i.text)));
   // and of every length the list holds, at least four words (the answer and three of its own
   // length): 票 alone among 19 two-character words was the one short option on its card, and
   // its length gave it away (43 of the 2342 cards over the five category filters). A length
@@ -2646,7 +2661,9 @@ export default function Home() {
   // within the rung's level, then from all topic words, and never a word read exactly like the answer: 权利 sat beside 权力 (both quán lì, chapter 3 of
   // 学习) on a sixth of that card's mounts, and with no meaning language chosen the card showed
   // only "quán lì" and both — a pick between them was a coin toss that buzzed and wrote a lapse
-  const zhPool = (() => {
+  // made for a Chinese word only, and once per card, not at every key
+  const zhPool = item.lang !== "zh" ? [] : remade(poolMade, [targetWord, zhToneText, zhMap, words, ladderWords, zhRowPinyin, zhStep, activeItems, chapterSafe, reviewRefs], () => {
+    const zhOwn = Array.from(new Set(learnItems.filter(i => i.lang === "zh").map(i => i.text)));
     const toneOf = (z: string) => zhToned(zhMap, z) || zhRowPinyin.get(z) || "";
     const tone = toneOf(targetWord) || zhToneText;
     const homophone = (z: string) => !!tone && z !== targetWord && toneOf(z) === tone;
@@ -2674,7 +2691,7 @@ export default function Home() {
     }
     // a list of one or two words whose length no topic word shares still gets its four options
     return pool.length >= 4 ? pool : pool.concat(ladderWords.concat(words).map(w => wordValue(w, "zh")).filter(z => z && !have.has(z) && !homophone(z)).slice(0, 40));
-  })();
+  });
   // a favourite from before rows carried a voice (an old cloud blob, a hand-edited backup) has none:
   // speak() read voiceLang.toLowerCase() on it, and 打拼音 speaks before it passes, so the last
   // letter threw and the word could never be finished — the language's voice stands in
