@@ -8,12 +8,12 @@
   "description_id": "Kata umum bahasa Indonesia",
   "description_en": "Common Indonesian words",
   "lang": "id",
-  "length": 3756,
+  "length": 4909,
   "file": "indonesian.json",
   "coverage": {
-   "zh": 3756,
+   "zh": 4909,
    "id": 0,
-   "en": 3756,
+   "en": 4909,
    "def": 0
   }
  },
