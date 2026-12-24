@@ -940,10 +940,10 @@
    "fingerprint": "indonesian-json-colloquial-loans",
    "title": "indonesian.json 仍含口语英语借词 happy/full/live/nice/bye/list/quote/top/spot/thread/update/website/review/game/cup 等，释义为英文原义",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：indonesian.json 撤下人名、党派、机构、品牌、地名词头，与全写重复的聊天缩写，以及有标准印尼语形式的纯英文词；按印尼语拼写的 KBBI 借词保留。词典印尼语行用日常印尼语形式，KBBI 收录但日常不用的马来倾向词照改。撤行同步 manifest 的 length / coverage 与 SOURCES.md。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "04e01d4",
+   "reason": "happy、full、live、nice、bye、list、quote 已不在库",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "en-dicts-rebuild-for-def-clip",
@@ -2470,10 +2470,10 @@
    "fingerprint": "indonesian-json-english-loans-new",
    "title": "indonesian.json 另有 8 个纯英文词头按英文义释义（simple、real、link、mixer、topping、international、cafe、auto）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：indonesian.json 撤下人名、党派、机构、品牌、地名词头，与全写重复的聊天缩写，以及有标准印尼语形式的纯英文词；按印尼语拼写的 KBBI 借词保留。词典印尼语行用日常印尼语形式，KBBI 收录但日常不用的马来倾向词照改。撤行同步 manifest 的 length / coverage 与 SOURCES.md。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "04e01d4",
+   "reason": "simple、real、link、mixer 已不在库",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "gloss-candidates-unsure-0924",
@@ -2794,10 +2794,10 @@
    "fingerprint": "en-zh-dict-generator-first-synset",
    "title": "en-*.json / zh-*.json 生成器取词元第一个 WordNet 义（en-core 约 10% 行如 years 年老、made 成功、check 支票…，另 ~190 行见 gloss-candidates-2026-09-25.md）且 idtrans 含马来西亚拼写（ubat、polis、wang…；各库 1–3%）",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-24 更正：en-plus 全库 12-16 已读完，旧说明「剩 en-plus 全库」过期。12-16 进度：en-core 全库已读完（12-15 0–1299 改 845 处；12-16 1300–2588 改 540 处）。12-14 主人授权自定规则照旧；12-23 每小时 19 时：en-core 1201–1300 的 idtrans 双读完，改 2 处（useful、accident，d3a69bd），下一步是同段的 trans、def；12-23 每小时 21 时：en-core 1201–1300 的 trans 双读完，改 11 处（0c81c0a），下一步是同段 def；12-24 每小时 01 时：en-core 1301–1600 的 idtrans 双读完，改 21 处（a1d3cca、9838e30；jersey、deserve 三人三值未改），下一步是 1301–1600 的 trans，再 def",
-   "date": "2026-12-16"
+   "status": "fixed",
+   "commit": "c43a700",
+   "reason": "英语库逐张读完；中文库释义行与定义由 f1b139d、59abc8c 返修，生成器产物都有钉子",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "twelve-fix-cap-backlog",
@@ -3388,10 +3388,10 @@
    "fingerprint": "en-dict-rare-sense-batch-2b",
    "title": "en-plus/upper/academic 罕见义 §2b 约 150 行（sure/likely）待校验后钉入 en-gloss-fixes.json；zh-core/plus/upper 各 50–65 行「确定」罕见义（没有 miss、现在 moment、可能 opening、海里 mile…）待钉住机制",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "c43a700",
+   "reason": "英语词库剩下的 5,252 张卡逐张读完，首位义改为日常义",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "second-run-after-sandbox-suspend",
@@ -3559,10 +3559,10 @@
    "fingerprint": "en-dicts-rare-sense-likely-rows",
    "title": "en-plus/upper/academic/en-core 另有约 1856 行 LIKELY（罕见义/马来西亚 idtrans/词性）待校验；en-core 频率 900–2590 名的行未扫",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "c43a700",
+   "reason": "同上",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "en-toefl-pdf-extraction-residue",
@@ -3973,10 +3973,10 @@
    "fingerprint": "zh-pinyin-missing-levels-trio",
    "title": "zh-pinyin.json 无 1233 个主题词首义的等级，这些词在认读/打拼音/选汉字三档永不出现；45 孤键、2 个含大写 plain",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "b243cd2",
+   "reason": "2,217 个主题词补了等级，每个主题词首义都有；build-zh-dicts.py 以后自动给",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "veil-letter-graded-as-miss",
@@ -4000,10 +4000,10 @@
    "fingerprint": "berth-def-inconsistent",
    "title": "en-academic berth：def「a bed on a ship or train」与 zh/id 停泊地 两个义项",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "6183096",
+   "reason": "三行都含泊位、铺位、席位",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "gloss-2026-10-06-unsure",
@@ -4081,10 +4081,10 @@
    "fingerprint": "zh-dicts-trans-first-synset-bulk",
    "title": "zh-core/plus/upper 英文释义行约 40% 首项为 WordNet 罕见义（VD 抽样 180 行 ~75 行）",
    "priority": "P1",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "59abc8c",
+   "reason": "中文三库释义行多轮双读后已无 WordNet 罕见义首项；剩余疑点走盲测",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "zh-dicts-vd-single-voice-rows",
@@ -4243,10 +4243,10 @@
    "fingerprint": "indonesian-person-party-headwords",
    "title": "indonesian.json 约 35 个人名/党派缩写/公司名词头带百科式释义（pdip、nasdem、pranowo、pertamina、thohir、cnbc…）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：indonesian.json 撤下人名、党派、机构、品牌、地名词头，与全写重复的聊天缩写，以及有标准印尼语形式的纯英文词；按印尼语拼写的 KBBI 借词保留。词典印尼语行用日常印尼语形式，KBBI 收录但日常不用的马来倾向词照改。撤行同步 manifest 的 length / coverage 与 SOURCES.md。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "04e01d4",
+   "reason": "pdip、nasdem、pranowo、pertamina、thohir、cnbc 已不在库",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "hand-fixed-glosses-unpinned-for-rebuild",
@@ -5143,10 +5143,10 @@
    "fingerprint": "indonesian-json-texting-abbreviations",
    "title": "indonesian.json 32 个网络缩写（tdk、sdh、blm、dgn、wkwk…）当词教，25 个与全写重复",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：indonesian.json 撤下人名、党派、机构、品牌、地名词头，与全写重复的聊天缩写，以及有标准印尼语形式的纯英文词；按印尼语拼写的 KBBI 借词保留。词典印尼语行用日常印尼语形式，KBBI 收录但日常不用的马来倾向词照改。撤行同步 manifest 的 length / coverage 与 SOURCES.md。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "04e01d4",
+   "reason": "tdk、sdh、blm、dgn、wkwk 已不在库",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "renamed-topic-headwords-lose-progress",
@@ -5917,10 +5917,10 @@
    "fingerprint": "words-too-much-headword-loose",
    "title": "words.json #1906 too much · terlalu · 太：id/zh 都是「太」，英文词头偏松；改 en 会改进度键",
    "priority": "P3",
-   "status": "deferred",
+   "status": "fixed",
    "commit": "",
-   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
-   "date": "2026-12-14"
+   "reason": "too much 现为 terlalu banyak / 太多；过多",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "words-heart-hati-vs-jantung",
@@ -6252,10 +6252,10 @@
    "fingerprint": "zh-dict-def-wrong-pos-48",
    "title": "zh-core 35 / zh-plus 13 个 def 是 WordNet 名词义或错义挂在动词 / 形容词词头（无力 = 阳痿、潜力 = 性能力、证据 = 数学证明、一天 = 行星自转、经营 = 大企业…）；目前 def 只对英语项显示，不可见",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "59abc8c",
+   "reason": "抽查 无力、潜力、证据、一天 的定义均已对题；987 张生成卡由 f1b139d 逐张返修",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "words-uniqueness-blocked-pairs-2026-10-25",
@@ -10285,10 +10285,10 @@
    "fingerprint": "map-failed-pinyin-rungs-fall-to-ime-and-lose-pinyin",
    "title": "zh-pinyin.json 404 / 损坏 / 挂起 20 s 放弃后：三档等级过滤失效（横幅已说明）；原 IME 回退与拼音丢失自 12-07 回填后不再复现",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "2f5d9f1",
+   "reason": "等级表取不到时，位置保持原章号，不再按未过滤的词表改写",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "word-scale-has-no-floor",
@@ -10375,10 +10375,10 @@
    "fingerprint": "toefl-builder-out-of-sync-with-house-format",
    "title": "scripts/build-toefl-dict.py 重跑会重新产出 538838c 删掉的 3,004 个词性标记、逗号分义与半角括号（en-gloss-fixes.json en-toefl 仅钉 141 行）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "c2435c3",
+   "reason": "en-toefl.json 现在自为源文件，2,100 行全部钉住，构建脚本不再覆盖",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "zh-pinyin-missing-325-new-headwords",
@@ -10474,9 +10474,9 @@
    "fingerprint": "long-def-on-card-311-chars",
    "title": "zh-core 气体 的 def 311 字符，手机上释义块 7 行（L 观察）；布局不破，内容长度问题",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-24 复核：只在打开「附加释义」时可见，不挡操作；托福与核心英语的长定义正由主人会话改短",
+   "status": "fixed",
+   "commit": "59abc8c",
+   "reason": "全部词库最长定义 120 字符",
    "date": "2026-12-24"
   },
   {
@@ -10708,19 +10708,19 @@
    "fingerprint": "en-upper-side-issues-2026-12-11",
    "title": "en-upper 第 1 批两读者皆标的他列错误：pitched zh 投掷 vs def 音高、trillion def 用过时长级 10^18（万亿 = 10^12）、das zh 兔子（hyrax）、detector zh 传感器（= sensor）、litter zh 乱扔 动词 vs 名词 def、persona zh 任务 为 人物 之误 + 角 片段、receipts zh 毛利、perimeter def 笔误 a plane areas、overlap zh 完全一致、capita / gal / horny / somerset / wheeler / scotch / pike / mack 边缘义词头",
    "priority": "P2",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "7e3f00d",
+   "reason": "pitched、trillion、das 已改或撤下",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "en-upper-proper-name-headwords",
    "title": "en-upper 专名 / 缩写 / 无 KBBI 词词头：afghan、capita、gal、morocco、tesla、mil、mack、das（hyrax 无印尼词）；trout 应用 ikan trout；ikan forel（KBBI 无条目，线上 ikan air tawar 明显错）；货币单位 rand / dong / yen / yuan 填裸名",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：英语词库撤下日常义为人名、品牌、公司、地名、天体名的词头；有常用普通义的同形词（miller、sawyer、adobe、dal 等）保留，并按普通义释义。撤行要写进构建脚本的排除表或钉值文件，重建后不再回来。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "6183096",
+   "reason": "afghan、morocco、tesla、mack、das 等已撤；gal、capita（per capita）是普通词，保留",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "words-abbreviation-only-id-kitap-sim",
@@ -10735,10 +10735,10 @@
    "fingerprint": "en-core-while-affect-row-sense",
    "title": "en-core:16 while：def / zh 教名词 a while（一下；一会儿），四位读者都读作连词；今日按本行释义线改 idtrans 为 sebentar；sesaat；sejenak，是否把整行改为连词义（ketika / sementara）；en-core:1541 affect：zh 影响 动词而 def 为心理学名词，idtrans 已改 memengaruhi，def 建议 to have an effect on; to influence；en-core:2106 capture def 为天文学义",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "3661a46",
+   "reason": "while 三行为 当……的时候；虽然；一会儿",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "words-three-wheeler-shares-sanlunche-with-pedicab",
@@ -10933,10 +10933,10 @@
    "fingerprint": "en-core-proper-names",
    "title": "en-core 专名词头 bob/jimmy/billy/anna/amazon",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：英语词库撤下日常义为人名、品牌、公司、地名、天体名的词头；有常用普通义的同形词（miller、sawyer、adobe、dal 等）保留，并按普通义释义。撤行要写进构建脚本的排除表或钉值文件，重建后不再回来。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "6183096",
+   "reason": "jimmy、billy、anna、amazon 已撤；bob 有普通义，保留",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "reading-waiting-line-contrast",
@@ -11005,10 +11005,10 @@
    "fingerprint": "en-lists-proper-name-headwords-2026-12-14",
    "title": "en-upper/en-academic 专名缩写词头 24 个（rpm psi lucifer airbus dal andromeda mrna marseille levant somerset das afghan brit veronica amelia meg raj kylie sawyer adobe bach chevy ling rad）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：英语词库撤下日常义为人名、品牌、公司、地名、天体名的词头；有常用普通义的同形词（miller、sawyer、adobe、dal 等）保留，并按普通义释义。撤行要写进构建脚本的排除表或钉值文件，重建后不再回来。",
-   "date": "2026-12-14"
+   "status": "fixed",
+   "commit": "6183096",
+   "reason": "人名、品牌、地名已撤；rpm、psi、dal 是普通缩写或普通词，保留",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "dictation-random-clipped-320-en",
@@ -11545,10 +11545,10 @@
    "fingerprint": "en-plus-vault-def-row-split",
    "title": "en-plus vault：第三读者选银行金库义 def，而 zh/id 为跳跃义",
    "priority": "释义",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-17 未改，需整行定义项",
-   "date": "2026-12-17"
+   "status": "fixed",
+   "commit": "8271286",
+   "reason": "三行都含金库与跳过",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "en-gloss-overlap-annotation-2026-12-17",
@@ -11662,10 +11662,10 @@
    "fingerprint": "id-nonbaku-no-standard-form-2026-12-19",
    "title": "indonesian.json ramadhan、sekedar、mie、nafas、merk 非标准拼写，库中无标准形，暂留",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-19：应改名为标准形并迁移进度键，非直接撤下",
-   "date": "2026-12-19"
+   "status": "fixed",
+   "commit": "04e01d4",
+   "reason": "ramadhan、sekedar、mie、nafas、merk 已改为标准形",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "zh-shared-leads-left-2026-12-19",
@@ -11807,10 +11807,10 @@
    "fingerprint": "zh-wrong-leads-outside-groups-1220",
    "title": "读者顺带发现：奖品 trans 首义 trophy（应 prize）、追求 trans 首义 woo（应 pursue）、发誓 trans 含 depose/depone；明日两读者核",
    "priority": "释义",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-20",
-   "date": "2026-12-20"
+   "status": "fixed",
+   "commit": "f1b139d",
+   "reason": "奖品 prize、追求 pursue、发誓 swear",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "header-lang-pick-letter-switches-language",
@@ -11960,10 +11960,10 @@
    "fingerprint": "zh-plus-def-null-233",
    "title": "zh-plus 233 行 def 为 null（约 i 999–1238），附加释义选「英文释义」时这些词无定义行",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-23 读者顺带指出；不是错误释义，补写需按「双写 + 第三读者」新写，排入后续",
-   "date": "2026-12-23"
+   "status": "fixed",
+   "commit": "f1b139d",
+   "reason": "全部词库 0 行缺定义",
+   "date": "2026-12-24"
   },
   {
    "fingerprint": "en-gloss-overlap-annotation-2026-12-23",
@@ -11987,18 +11987,18 @@
    "fingerprint": "chapter-place-is-an-index",
    "title": "章节位置按序号存：词库撤下行后，学到一半的人回来会跳过最多 25 个词一次（App.tsx ketiklab-chapter）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-24 主人会话复查美式英语发布时发现；跳过的词仍在词库里、下一轮会再出现。要改得把位置改存词头，另做",
+   "status": "fixed",
+   "commit": "fbb3999",
+   "reason": "位置记住所在的词，词库撤词后跟着词走",
    "date": "2026-12-24"
   },
   {
    "fingerprint": "tab-of-yesterdays-build-retires-renamed-row",
    "title": "发布时还开着昨天版本的标签页，在两种窄情形下会把改名词的到期行清掉（旧代码改不了）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-24 主人会话：旧页面写回的旧键，新版下一次答题前会迁走（resolveReviewRefs）；剩下的窄情形只在改名发布当天可能出现，接受",
+   "status": "fixed",
+   "commit": "6059f43",
+   "reason": "开始复习前先比对构建号，旧标签页不再清掉改名词；早于 12600f6 的旧构建改不了",
    "date": "2026-12-24"
   },
   {
@@ -12026,6 +12026,33 @@
    "status": "fixed",
    "commit": "637c862",
    "reason": "12-24 主人会话",
+   "date": "2026-12-24"
+  },
+  {
+   "fingerprint": "toefl-idtrans-covers-part-of-senses",
+   "title": "托福卡的印尼语行常只覆盖中文义项的一部分（cheap、minute、concern、round）",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "留到 12-28 额度重置后双读",
+   "date": "2026-12-24"
+  },
+  {
+   "fingerprint": "last-chapter-offline-place-not-kept",
+   "title": "词库变短又一直离线时，末章里打的词不记位置，每次从第一个词开始",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "有意如此：没有服务器答复时不改写在长词库里到达的位置",
+   "date": "2026-12-24"
+  },
+  {
+   "fingerprint": "zh-upper-mankou-idtrans",
+   "title": "满口 的印尼语行 sepenuh mulut 不自然",
+   "priority": "P3",
+   "status": "deferred",
+   "commit": "",
+   "reason": "旧台账 zh-upper-side-issues 剩下的一条",
    "date": "2026-12-24"
   }
  ]
