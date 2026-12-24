@@ -502,7 +502,7 @@ button.profile:hover>i{color:var(--purple)}
 .word-card.zh-compact .meanings>span{padding:0 12px}
 .word-card.zh-compact .zh-ladder{margin:16px 0 2px}
 /* 320×568 with the 输入法 mode-row (93 px) above the card (rules after the zh-compact margins they override): the 选汉字 second row sat 16 px under the fixed bottom bar (452–520 vs 504) and the idle 输入法 box 53 px under it (505–557); 48 px card padding and tighter rungs put both option rows above the bar (418–478) and lift the box to 471 */
-@media(max-width:344px){.word-card.zh-compact{--card-pad-t:48px}.word-card.zh-compact .zh-ladder{margin-top:8px}.word-card.zh-compact .zh-options button{padding:10px 4px}.word-card.zh-compact .ime-input{margin-top:8px}.word-card.zh-compact h1.target-word.zh{margin:2px 0 0}.word-card.zh-compact .meanings{margin-top:4px}}
+@media(max-width:344px){.word-card.zh-compact{--card-pad-t:58px;--air-min:6px}.word-card.zh-compact .zh-ladder{margin-top:8px}.word-card.zh-compact .zh-options button{padding:10px 4px}.word-card.zh-compact .ime-input{margin-top:8px}.word-card.zh-compact h1.target-word.zh{margin:2px 0 0}.word-card.zh-compact .meanings{margin-top:4px}}
 /* ...and there the word rides up into the 16-56px button band: the eye, 48px left of ★ as elsewhere, sat on the top of the hanzi
    under it (every word at 320px, every word of two or more at 344px), where ★ further right meets only words of four or more
    (five at 344px). On that card it sits at the band's other end, 8px right of the counter as ★ is 8px left of ▶, and meets the
