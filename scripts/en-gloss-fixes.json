@@ -18263,7 +18263,12 @@
     "gerakan",
     "gerak"
    ],
-   "def": "the act or process of moving; movement"
+   "def": "the act or process of moving; movement",
+   "trans": [
+    "运动",
+    "动作",
+    "移动"
+   ]
   },
   "nick": {
    "idtrans": [
@@ -18577,7 +18582,12 @@
     "jalur",
     "potongan"
    ],
-   "def": "a long, narrow piece of something; to remove the covering or outer layer from something"
+   "def": "a long, narrow piece of something; to remove the covering or outer layer from something",
+   "trans": [
+    "长条",
+    "狭长地带",
+    "剥去"
+   ]
   },
   "ate": {
    "idtrans": [
@@ -77516,7 +77526,12 @@
     "membagikan",
     "menyalurkan"
    ],
-   "def": "to give or send something to many people or places; to spread something over an area"
+   "def": "to give or send something to many people or places; to spread something over an area",
+   "trans": [
+    "分发",
+    "分配",
+    "散布"
+   ]
   },
   "neglect": {
    "trans": [
