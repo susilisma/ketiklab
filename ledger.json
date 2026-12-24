@@ -10692,16 +10692,16 @@
    "priority": "P2",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。 ｜12-24 13 时 hourly：en-upper 12 行与携带 10 行的 trans 列两读者独立读完，strip、motion、distribute 两人判错、第三读者定值后已改（20d7a56），其余 19 行无误；剩 en-upper KEEP☆ 26（未具名）、zh-upper KEEP☆ 9、日样本 KEEP☆ 10。",
    "date": "2026-12-14"
   },
   {
    "fingerprint": "zh-upper-side-issues-2026-12-11",
    "title": "zh-upper 他列问题（单读者或两读者不同列）：乌贼 trans squid / idtrans cumi-cumi；满口 idtrans sepenuh mulut；俏皮话 idtrans 词性；水牛 trans buffalo → water buffalo；极点 idtrans ban（轮胎）；癫狂 trans 名词；铁饼 saucer、滚开 get、作乐 racket 等无用英译；idtrans 列整体像词库倾倒（VGZ 建议 zh-upper idtrans 单独双盲读）",
    "priority": "P2",
-   "status": "deferred",
+   "status": "fixed",
    "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。 ｜12-24 13 时 hourly 复核现值：乌贼 cuttlefish/sotong、水牛 def 已写 water buffalo、极点 无 ban、癫狂/铁饼/滚开/作乐 英译已换，各条已修；唯一剩下的 满口 idtrans 已另立 zh-upper-mankou-idtrans（P3）。",
    "date": "2026-12-14"
   },
   {
