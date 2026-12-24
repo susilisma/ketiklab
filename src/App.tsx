@@ -1438,8 +1438,13 @@ export default function Home() {
     // 重置进度 on another device, met by this one's push (cloud.ts followReset): storage is cleared already, and
     // the counts held here would otherwise be written straight back by the persisting effects
     // the review schedule goes too, as on the device that reset: the confirmation says the other devices are emptied, and
-    // this one kept its 12 due words and its mastered count beside 0 words typed
-    const onResetFollowed = () => { setCorrect(0); setAttempts(0); setMistakes([]); setDayCounts({}); setSessionWords(0); resetAll().then(refreshSrs).catch(() => {}); };
+    // this one kept its 12 due words and its mastered count beside 0 words typed. Not the words practised here since
+    // that reset: a row carries its time (the account's epoch is in storage by now)
+    const onResetFollowed = () => {
+      setCorrect(0); setAttempts(0); setMistakes([]); setDayCounts({}); setSessionWords(0);
+      let at = 0; try { at = Number(localStorage.getItem(EPOCH_KEY)) || 0; } catch { /* ignore */ }
+      getAllRecords().then(rs => deleteRecords(rs.filter(r => !(at && r.updatedAt >= at)).map(r => r.en))).then(refreshSrs).catch(() => {});
+    };
     window.addEventListener(RESET_FOLLOWED, onResetFollowed);
     return () => { window.removeEventListener("storage", onStorage); window.removeEventListener(RESET_FOLLOWED, onResetFollowed); };
   }, []);

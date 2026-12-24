@@ -15,9 +15,11 @@ export const SUPABASE_KEY = "sb_publishable_VpcThUaQF-oMgpeLu02bXw_zf-KnkRd";
 // the status, so a 5xx becomes a retryable error with its status and a 429 an API error coded "429".
 // Only /auth/v1/ answers: PostgREST writes already carry their status (saveProgress).
 async function fetchWithGatewayStatus(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  const refresh = url.includes("/auth/v1/token") && url.includes("grant_type=refresh_token");
+  if (refresh && Date.now() < throttledUntil) return gatewayAnswer(429, { status: 503 });
   const res = await fetch(input, init);
   if (res.ok || res.status < 400) return res;
-  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
   // GoTrue itself refused this device's refresh token (revoked by a password change or a sign-out of every
   // device elsewhere): the SIGNED_OUT auth-js raises for it, now or once the access token has run out, is the
   // server's doing and not the learner's (see sessionEnded below). Not a gateway's 429 or 5xx
@@ -25,7 +27,6 @@ async function fetchWithGatewayStatus(input: RequestInfo | URL, init?: RequestIn
   // "Invalid API key" is no word on the password. Nor a refusal auth-js survives: with the access token still
   // running it keeps the session (a refresh ahead of expiry), and the next SIGNED_OUT may be a sign-out asked
   // for in another tab, which clears the sign-out mark before this tab hears of it
-  const refresh = url.includes("/auth/v1/token") && url.includes("grant_type=refresh_token");
   let refused = false;
   if (refresh && [400, 401, 403].includes(res.status) && /json/i.test(res.headers.get("content-type") || "")) {
     try {
@@ -41,16 +42,16 @@ async function fetchWithGatewayStatus(input: RequestInfo | URL, init?: RequestIn
   // behind one router), a WAF's page or a gateway's "Invalid API key" signed the learner out without a word while
   // the session was still good. Such an answer is handed over as a 503: the session stays and is refreshed later
   const retried = res.status >= 500 && res.status <= 504 || res.status >= 520 && res.status <= 530; // the ones auth-js tries again
-  if (refresh && !refused && !retried) return new Response(JSON.stringify({ msg: "gateway error " + res.status, error_code: String(res.status) }), {
-    status: 503, headers: { "content-type": "application/json" },
-  });
+  if (refresh && res.status === 429) throttledUntil = Date.now() + 10000 + Math.random() * 12000;
+  if (refresh && !refused && !retried) return gatewayAnswer(res.status, { status: 503 });
   if (!url.includes("/auth/v1/") || /json/i.test(res.headers.get("content-type") || "")) return res;
-  return new Response(JSON.stringify({ msg: "gateway error " + res.status, error_code: String(res.status) }), {
-    status: res.status,
-    statusText: res.statusText,
-    headers: { "content-type": "application/json" },
-  });
+  return gatewayAnswer(res.status, { status: res.status, statusText: res.statusText });
 }
+const gatewayAnswer = (code: number, how: ResponseInit) => new Response(JSON.stringify({ msg: "gateway error " + code, error_code: String(code) }), { ...how, headers: { "content-type": "application/json" } });
+// ...and a throttled refresh is not asked again at once: auth-js tries a 503 eight times in half a minute, every
+// device behind the same router did, and each try counted against the limit they share. The last of the eight, after
+// some 25 s, is past this wait
+let throttledUntil = 0;
 
 // the refresh token GoTrue last refused, and the one this tab's session holds: a SIGNED_OUT is the server's
 // doing only while the two are the same (a later sign-in brings a token of its own)
@@ -1236,7 +1237,10 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   if (typeof ownLangs === "string" && storable("ketiklab-langs", ownLangs)) {
     merged["ketiklab-langs"] = ownLangs;
     // ...and the word list goes with it: a phone set to Indonesian a moment ago came back on the account's English list
-    if ("ketiklab-source" in cloud && record(ownLangs).learn !== record(cloud["ketiklab-langs"]).learn) merged["ketiklab-source"] = typeof local["ketiklab-source"] === "string" ? local["ketiklab-source"] : "trio";
+    if (record(ownLangs).learn !== record(cloud["ketiklab-langs"]).learn) {
+      if ("ketiklab-source" in cloud) merged["ketiklab-source"] = typeof local["ketiklab-source"] === "string" ? local["ketiklab-source"] : "trio";
+      if (typeof local["ketiklab-category"] === "string") merged["ketiklab-category"] = local["ketiklab-category"]; // the topic it was on
+    }
   }
   if (profileName || wasLinked) merged["ketiklab-name"] = profileName;
   try { await saveProgress(userId, { ...r.data, ...merged }, casVer(round, r.ver)); } catch (e) { if (retry(e)) continue; } // keys this build does not know stay in the row (see pushProgress)

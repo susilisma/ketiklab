@@ -493,10 +493,11 @@ await test("合并进这个账号 on a device linked to another account leaves t
 await test("合并进这个账号 on a device set to another learning language keeps that language's word list too", async () => {
   const langs = (learn) => JSON.stringify({ v: 2, ui: "zh", learn, defByLearn: { [learn]: "zh" } });
   const link = async (own, source) => {
-    const t = fakeTable({ user_id: "u1", data: { "ketiklab-langs": langs("en"), "ketiklab-source": "en-core" } });
+    const t = fakeTable({ user_id: "u1", data: { "ketiklab-langs": langs("en"), "ketiklab-source": "en-core", "ketiklab-category": "food" } });
     signedIn(t); localStorage.removeItem("ketiklab-sync-uid");
-    localStorage.setItem("ketiklab-langs", langs(own)); if (source) localStorage.setItem("ketiklab-source", source);
+    localStorage.setItem("ketiklab-langs", langs(own)); localStorage.setItem("ketiklab-category", "travel"); if (source) localStorage.setItem("ketiklab-source", source);
     await cloud.linkThisDevice("u1", "merge", "Y");
+    assert.equal(localStorage.getItem("ketiklab-category"), own === "en" ? "food" : "travel", "and the topic it was on");
     return [t.row.data["ketiklab-source"], JSON.parse(t.row.data["ketiklab-langs"]).learn];
   };
   assert.deepEqual(await link("id", "id-core"), ["id-core", "id"]);
@@ -506,9 +507,11 @@ await test("合并进这个账号 on a device set to another learning language k
 });
 
 await test("a refresh that was throttled or stopped by a gateway reaches auth-js as a 503, GoTrue's own refusal as it came", async () => {
-  const real = globalThis.fetch, url = cloud.SUPABASE_URL + "/auth/v1/token?grant_type=";
-  const ask = async (status, body, type = "application/json", grant = "refresh_token") => {
-    globalThis.fetch = async () => new Response(body, { status, headers: { "content-type": type } });
+  const real = globalThis.fetch, url = cloud.SUPABASE_URL + "/auth/v1/token?grant_type=", now = Date.now;
+  let sent = 0, later = 0; // each case a minute after the one before: a throttled refresh is not repeated at once
+  const ask = async (status, body, type = "application/json", grant = "refresh_token", wait = 60000) => {
+    later += wait; Date.now = () => now() + later;
+    globalThis.fetch = async () => { sent++; return new Response(body, { status, headers: { "content-type": type } }); };
     try { const r = await globalThis.__sbFetch(url + grant, { method: "POST", body: JSON.stringify({ refresh_token: "r" }) }); return [r.status, await r.text()]; } finally { globalThis.fetch = real; }
   };
   assert.equal((await ask(429, JSON.stringify({ code: 429, error_code: "over_request_rate_limit" })))[0], 503);
@@ -518,7 +521,12 @@ await test("a refresh that was throttled or stopped by a gateway reaches auth-js
   assert.equal((await ask(400, JSON.stringify({ code: 400, error_code: "refresh_token_not_found" })))[0], 400, "revoked: the session is over");
   assert.equal((await ask(429, JSON.stringify({ code: 429, error_code: "over_request_rate_limit" }), "application/json", "password"))[0], 429, "a sign-in keeps its own answer");
   assert.deepEqual(await ask(200, JSON.stringify({ access_token: "new" })), [200, JSON.stringify({ access_token: "new" })]);
-  localStorage.clear();
+  await ask(429, "{}"); sent = 0;
+  const again = await ask(200, "{}", "application/json", "refresh_token", 5000);
+  assert.deepEqual([again[0], JSON.parse(again[1]).error_code, sent], [503, "429", 0], "throttled a moment ago: answered here, the server is not asked");
+  assert.equal((await ask(200, "{}", "application/json", "password", 0))[0], 200, "a sign-in goes out all the same");
+  assert.equal((await ask(200, "{}", "application/json", "refresh_token", 30000))[0], 200, "half a minute later it is asked again");
+  Date.now = now; localStorage.clear();
 });
 
 await test("a row that cannot be asked for because the server is out of reach is not reported as an ended sign-in", async () => {

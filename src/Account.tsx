@@ -804,7 +804,8 @@ export function Account({ uiLang, name, onName }: {
           <span>{T("显示名字", "Nama tampilan", "Display name", uiLang)}</span>
           <input value={shownName} maxLength={24} readOnly={untrustedView} enterKeyHint="done"
             // Enter saves the name as leaving the field does: the heading already showed it, and closing the page then lost it
-            onKeyDown={e => { if (e.key === "Enter" && !e.nativeEvent.isComposing) e.currentTarget.blur(); }}
+            // (not the Enter that commits a name in an input method: Safari sends it after the composition, with code 229)
+            onKeyDown={e => { if (e.key === "Enter" && !e.nativeEvent.isComposing && e.keyCode !== 229) e.currentTarget.blur(); }}
             onChange={e => { if (!untrustedView) { nameEdited.current = true; onName(e.target.value); } }}
             // with the profile unreadable (offline) profName is "", not the account's name: a bare focus and blur used to
             // try a save against it, fail, and put that "" over the name the device held — the header said 学习者 and the
