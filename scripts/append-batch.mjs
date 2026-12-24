@@ -71,6 +71,12 @@ const badZhChars = (zh) => String(zh).split("；").some((x) => !HAN_SENSE.test(x
 // (App.tsx trioItem strips it), so it is stripped here too before the test
 const TYPEABLE_LATIN = /^[a-zA-Z0-9 '\-\.&]+$/;
 const badLatin = (en, id) => !TYPEABLE_LATIN.test(noteless(en)) || !TYPEABLE_LATIN.test(noteless(id));
+// a model's lookup-failure sentence is no gloss: indonesian.json once printed 「无法找到该词的定义」
+// in bold as the meaning of ikn and egianus (2026-09-23). Written without punctuation such a
+// sentence is Chinese characters only and passed every test above, so it is refused by its words
+const LOOKUP_FAILED_ZH = /无法找到|未找到|没有找到|找不到|查不到|无法查|无此词|无释义|无定义|无翻译|无法翻译/;
+const LOOKUP_FAILED_LATIN = /\b(not found|no (translation|definition|meaning)|tidak (dapat |bisa )?ditemukan|tidak ada (terjemahan|definisi|arti))\b/i;
+const lookupFailed = (en, id, zh) => LOOKUP_FAILED_ZH.test(zh) || LOOKUP_FAILED_LATIN.test(en) || LOOKUP_FAILED_LATIN.test(id);
 const readIdSet = new Set(readings.map((r) => r.id));
 const readTA = new Set(readings.map((r) => (r.title + "|" + r.author).toLowerCase()));
 
@@ -88,6 +94,7 @@ function materializeWord(w) {
     if (badZh(zh)) return { err: "bad-zh-senses" };
     if (badZhChars(zh)) return { err: "bad-zh-charset" };
     if (badLatin(en, id)) return { err: "untypeable-en-or-id" };
+    if (lookupFailed(en, id, zh)) return { err: "lookup-failure-gloss" };
     // the tuple form carries no example text; inventing one filled the library with one sentence
     return { obj: { en, id, zh, category, level, source: DEFAULT_SOURCE, examples: {} } };
   }
@@ -105,6 +112,7 @@ function materializeWord(w) {
   if (badZh(zh)) return { err: "bad-zh-senses" };
   if (badZhChars(zh)) return { err: "bad-zh-charset" };
   if (badLatin(en, id)) return { err: "untypeable-en-or-id" };
+  if (lookupFailed(en, id, zh)) return { err: "lookup-failure-gloss" };
   // keep whichever languages the batch supplied; the card skips a missing row
   const ex = {};
   if (examples) for (const k of ["en", "id", "zh"]) {
