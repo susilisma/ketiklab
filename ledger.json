@@ -1444,9 +1444,9 @@
    "fingerprint": "pinyin-fixes-candidates",
    "title": "校验者另提：因子 yīn zi→zǐ、算子 suàn zi→zǐ（现汉数学义），查找者未提、未改",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "status": "fixed",
+   "commit": "bf13250",
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。｜12-24 每小时 18 时复核：scripts/pinyin-fixes.json 已有 因子 yīn zǐ、算子 suàn zǐ，zh-plus/zh-upper 行 usphone 与 zh-pinyin.json 都已是 zǐ（bf13250），关闭。",
    "date": "2026-12-14"
   },
   {
@@ -10753,9 +10753,9 @@
    "fingerprint": "words-dais-phonetic-vs-cmudict",
    "title": "words:3593 dais 音标 /dˈeɪz/（= daze）改为 /dˈeɪɪs/（两读者 + 词典）；但本地 CMUdict 恰给 D EY1 Z，若将来按 CMUdict 重生成音标会回退，而音标无钉文件",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "881753a",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "status": "fixed",
+   "commit": "881753a, d13184c",
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。｜12-24 每小时 18 时复核：scripts/ipa-fixes.json 已钉 dais ˈdeɪəs（d13184c），words.json 现为 /ˈdeɪəs/，按 CMUdict 重生成不会回退，关闭。",
    "date": "2026-12-14"
   },
   {
