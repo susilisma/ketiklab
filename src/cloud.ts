@@ -25,16 +25,25 @@ async function fetchWithGatewayStatus(input: RequestInfo | URL, init?: RequestIn
   // "Invalid API key" is no word on the password. Nor a refusal auth-js survives: with the access token still
   // running it keeps the session (a refresh ahead of expiry), and the next SIGNED_OUT may be a sign-out asked
   // for in another tab, which clears the sign-out mark before this tab hears of it
-  if (url.includes("/auth/v1/token") && url.includes("grant_type=refresh_token") && [400, 401, 403].includes(res.status)
-      && /json/i.test(res.headers.get("content-type") || "")) {
+  const refresh = url.includes("/auth/v1/token") && url.includes("grant_type=refresh_token");
+  let refused = false;
+  if (refresh && [400, 401, 403].includes(res.status) && /json/i.test(res.headers.get("content-type") || "")) {
     try {
       const why = await res.clone().json() as { error_code?: unknown; error?: unknown };
+      refused = typeof why?.error_code === "string" || why?.error === "invalid_grant";
       const token = String(JSON.parse(String(init?.body)).refresh_token || "");
       const stored = JSON.parse(localStorage.getItem(AUTH_STORE) || "null");
       const kept = stored?.refresh_token === token && Number(stored.expires_at) * 1000 > Date.now();
-      if ((typeof why?.error_code === "string" || why?.error === "invalid_grant") && !kept) refusedToken = token;
+      if (refused && !kept) refusedToken = token;
     } catch { /* not ours to judge */ }
   }
+  // ...and auth-js drops the session on every refused refresh but the usual 5xx, so a throttled one (429, a classroom
+  // behind one router), a WAF's page or a gateway's "Invalid API key" signed the learner out without a word while
+  // the session was still good. Such an answer is handed over as a 503: the session stays and is refreshed later
+  const retried = res.status >= 500 && res.status <= 504 || res.status >= 520 && res.status <= 530; // the ones auth-js tries again
+  if (refresh && !refused && !retried) return new Response(JSON.stringify({ msg: "gateway error " + res.status, error_code: String(res.status) }), {
+    status: 503, headers: { "content-type": "application/json" },
+  });
   if (!url.includes("/auth/v1/") || /json/i.test(res.headers.get("content-type") || "")) return res;
   return new Response(JSON.stringify({ msg: "gateway error " + res.status, error_code: String(res.status) }), {
     status: res.status,
@@ -520,8 +529,13 @@ export async function loadProgress(userId: string): Promise<{ ok: true; data: Pr
   // linked it to an account whose row was never read, and the panel said the records had been
   // swapped in. getSession is what the request would use: a token it can still refresh passes,
   // one it cannot (GoTrue down past the expiry) is "could not ask"
-  const live = await supabase.auth.getSession().then(({ data }) => withUser(data.session ?? null), () => null);
-  if (live?.user.id !== userId) return { ok: false, error: "session missing" };
+  // ...and says so: with the token run out and no connection the panel read "登录已过期，请重新登录" over a session
+  // that was still good, and a learner who obeyed signed out and could not sign in again while offline
+  const { live, why } = await supabase.auth.getSession().then(
+    ({ data, error }) => ({ live: withUser(data.session ?? null), why: error as { name?: string; message?: string; status?: number } | null }), () => ({ live: null, why: null }));
+  if (live?.user.id !== userId) return why?.name === "AuthRetryableFetchError"
+    ? { ok: false, error: why.status ? "gateway error" : why.message || "failed to fetch", code: why.status ? /gateway error (\d+)/.exec(why.message || "")?.[1] || String(why.status) : undefined }
+    : { ok: false, error: "session missing" };
   const { data, error, count, status } = await supabase
     .from("progress").select("data,updated_at", { count: "exact" }).eq("user_id", userId).maybeSingle();
   // a gateway's HTML page arrives whole in error.message (as on a write, saveProgress): the
@@ -1198,6 +1212,9 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
     // reset. It goes first, so a refusal leaves the device as it was rather than half replaced
     try { await resetAll(); } catch { throw new Error("review store refused"); }
     replaceLocal(next); linkDevice(userId);
+    // the place inside each chapter and in a reading is the previous learner's as well (device-local, so replaceLocal
+    // leaves it): the new account opened at word 16, and its finish card counted the other one's words and misses
+    try { localStorage.removeItem("ketiklab-position"); localStorage.removeItem("ketiklab-reading"); } catch { /* ignore */ }
     if (linkedUid() !== userId) return "same";
     noteAfterReload("switched"); location.reload();
     return "reloading";
@@ -1216,7 +1233,11 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   // the language pair is this device's own choice (the first-visit dialog writes it only on save): the
   // account's pair replaced the one the learner had just picked here, and the page came back in another language
   const ownLangs = local["ketiklab-langs"];
-  if (typeof ownLangs === "string" && storable("ketiklab-langs", ownLangs)) merged["ketiklab-langs"] = ownLangs;
+  if (typeof ownLangs === "string" && storable("ketiklab-langs", ownLangs)) {
+    merged["ketiklab-langs"] = ownLangs;
+    // ...and the word list goes with it: a phone set to Indonesian a moment ago came back on the account's English list
+    if ("ketiklab-source" in cloud && record(ownLangs).learn !== record(cloud["ketiklab-langs"]).learn) merged["ketiklab-source"] = typeof local["ketiklab-source"] === "string" ? local["ketiklab-source"] : "trio";
+  }
   if (profileName || wasLinked) merged["ketiklab-name"] = profileName;
   try { await saveProgress(userId, { ...r.data, ...merged }, casVer(round, r.ver)); } catch (e) { if (retry(e)) continue; } // keys this build does not know stay in the row (see pushProgress)
   if (!signedInAs(userId)) return "same";

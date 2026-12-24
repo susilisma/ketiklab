@@ -58,6 +58,14 @@ async function originAnswers(): Promise<boolean> {
   } catch { return false; } finally { clearTimeout(t); }
 }
 
+/** Whether this account is signed in here, or its session waits in storage for a refresh (offline, or the server slow):
+ *  signedInAs alone is false then, and 立即同步 and 退出登录 stayed dead after one press until the panel was left. */
+const heldHere = (uid: string) => signedInAs(uid) || storedSession()?.user.id === uid;
+/** The account whose row this device has seen holding a name. A blank row there is a name cleared elsewhere, not one still to fill in. */
+const nameSeen = {
+  get() { try { return localStorage.getItem("ketiklab-name-seen"); } catch { return null; } },
+  set(uid: string) { try { localStorage.setItem("ketiklab-name-seen", uid); } catch { /* ignore */ } },
+};
 /** Supabase speaks English error codes; learners deserve their own language. */
 function humanError(e: unknown, l: Lang): string {
   const ae = (e && typeof e === "object" ? e : {}) as { name?: string; status?: number; message?: string; code?: string };
@@ -269,6 +277,9 @@ export function Account({ uiLang, name, onName }: {
   // a first link whose read failed or never answered left the device unlinked, and autoPush never
   // links a device on its own: it is tried again when the connection comes back (or on the next visit)
   const linkFailed = useRef(false);
+  // the line shown for the last failed sync, until one lands: by this panel's own retry, or by the press after it
+  const syncErr = useRef("");
+  const landed = () => { const was = syncErr.current; syncErr.current = ""; setSyncedAt(stamp()); if (was) setErr(e => e === was ? "" : e); };
   const [linkRetry, setLinkRetry] = useState(0);
   // false while the profile could not be read: its name is unknown then, not blank
   const profKnown = useRef(true);
@@ -302,6 +313,7 @@ export function Account({ uiLang, name, onName }: {
       if (!alive) return;
       // offline with an expired token auth-js reports no session but keeps it (cloud.ts storedSession)
       setSession(withUser(s) ?? (e === "INITIAL_SESSION" ? storedSession() : null));
+      if (e === "TOKEN_REFRESHED") again(); // the server answers again
       // a recovery under way is the answer to a dead link shown before it: the line stood beside the new-password form
       if (e === "PASSWORD_RECOVERY") { setRecovering(true); setUrlErr(""); }
       // a recovery another tab began (or this one, closed before the save) and cloud.ts took up for this account
@@ -315,7 +327,8 @@ export function Account({ uiLang, name, onName }: {
     });
     const n = takeNote(); if (n) setNote(n);
     const ue = takeUrlError(); if (ue) setUrlErr(ue);
-    const again = () => { if (linkFailed.current) { linkFailed.current = false; setLinkRetry(k => k + 1); } };
+    // ...and a failed sync of a linked device: the line stood over a row written since, when the connection came back
+    const again = () => { if (linkFailed.current || syncErr.current) { linkFailed.current = false; setLinkRetry(k => k + 1); } };
     window.addEventListener("online", again);
     setEnded(sessionEnded());
     const offEnded = onSessionEnded(setEnded);
@@ -375,7 +388,10 @@ export function Account({ uiLang, name, onName }: {
       let nameErr: unknown = null;
       if (prof) {
         if (alive) setProfName(prof.name || "");
-        if (prof.name && !untrusted) onName(prof.name);
+        if (prof.name) nameSeen.set(uid);
+        if (prof.name && !untrusted && !nameEdited.current) onName(prof.name);
+        // the row held a name before and is blank now: it was cleared on another device, and this one follows instead of putting it back
+        else if (!prof.name && nameSeen.get() === uid && !untrusted && !nameEdited.current) onName("");
         // bounded like the profile read above it: a write that never answered held the mount
         // here for good — no 同步中, no sync, no word of it
         // ...and the field's own comparison follows the write: profName kept the row's old "" after the save, so a
@@ -386,7 +402,7 @@ export function Account({ uiLang, name, onName }: {
           const save = saveName(uid, name.trim());
           // ...and a save that lands after the wait withdraws the refusal the wait recorded: the sync
           // landing later (or a superseding push) re-reported 名字没有保存 over a row that held the name
-          save.then(() => { nameErr = null; if (alive) { setProfName(name.trim()); nameEdited.current = false; setErr(e => e.startsWith(notSaved) ? "" : e); } }).catch(() => { /* the capped await below reports it */ });
+          save.then(() => { nameErr = null; nameSeen.set(uid); if (alive) { setProfName(name.trim()); nameEdited.current = false; setErr(e => e.startsWith(notSaved) ? "" : e); } }).catch(() => { /* the capped await below reports it */ });
           // ...worded as the blur's save is: a profile write that stalls is no sync, and "the sync did not
           // respond" stood next to a fresh 上次同步 from a sync that had responded
           await withinSyncWait(save, AUTH_TIMED_OUT).catch(e => { nameErr = e; /* an outage is reported by the sync below */ });
@@ -416,7 +432,7 @@ export function Account({ uiLang, name, onName }: {
           // ...and says what the on-time path says: a profile refusal kept above was dropped with the wait's error
           // ...and when a 立即同步 pressed after the wait's error superseded this push, that press reports the sync
           // (its message, not the error line) and the kept refusal would otherwise be dropped without a word
-          push.then(r => { if (!alive) return; if (!wanted()) { if (nameErr !== null) setErr(notSaved + humanError(nameErr, uiLang)); return; } setCloudNewer(r.cloudHasMore); if (late) { setErr(nameErr !== null ? notSaved + humanError(nameErr, uiLang) : ""); setSyncedAt(stamp()); } }).catch(() => { /* the capped await reports it */ });
+          push.then(r => { if (!alive) return; if (!wanted()) { if (nameErr !== null) setErr(notSaved + humanError(nameErr, uiLang)); return; } setCloudNewer(r.cloudHasMore); if (late) { setErr(nameErr !== null ? notSaved + humanError(nameErr, uiLang) : ""); landed(); } }).catch(() => { /* the capped await reports it */ });
           try { await withinSyncWait(push); } catch (e3) { late = true; throw e3; }
           if (!alive) return;
           // superseded by autoPush (the minute tick, the tab hidden): its push is the one that ran, and the card
@@ -437,11 +453,11 @@ export function Account({ uiLang, name, onName }: {
                 "This device's progress has been uploaded to your account.", uiLang)
             : T("已同步。", "Sudah disinkronkan.", "Synced.", uiLang));
         }
-        setSyncedAt(stamp());
+        landed();
         if (nameErr !== null && alive) setErr(notSaved + humanError(nameErr, uiLang)); // the sync landed, so this was no outage
       } catch (e2: unknown) {
         if (firstLink && linkedUid() !== uid) linkFailed.current = true;
-        if (alive) { setMsg(""); setErr(humanError(e2, uiLang)); }
+        if (alive) { setMsg(""); setErr(syncErr.current = humanError(e2, uiLang)); }
       }
     })();
     return () => { alive = false; };
@@ -584,9 +600,12 @@ export function Account({ uiLang, name, onName }: {
     e.preventDefault();
     setErr(""); setMsg(""); setBusy(true);
     try {
-      await withinSyncWait(updatePassword(newPw), AUTH_TIMED_OUT);
-      finishRecovery(); setRecovering(false); setNewPw("");
-      setMsg(T("密码已更新。", "Kata sandi sudah diperbarui.", "Password updated.", uiLang));
+      const uid = session?.user.id, save = updatePassword(newPw); let late = false;
+      const saved = () => { finishRecovery(); setRecovering(false); setNewPw(""); setErr(""); setMsg(T("密码已更新。", "Kata sandi sudah diperbarui.", "Password updated.", uiLang)); };
+      // an answer after the 15 s wait still says so: the form closed under 服务器没有响应 and nothing said the password had changed
+      save.then(() => { if (late && uid && heldHere(uid)) saved(); }, () => { /* the capped wait reports it */ });
+      await withinSyncWait(save, AUTH_TIMED_OUT).catch((e3: unknown) => { late = true; throw e3; });
+      saved();
     } catch (e2: unknown) {
       // the link's session was revoked before the save (a sign-out of every device from elsewhere):
       // GoTrue answers session_not_found and auth-js reports the session missing. The generic line
@@ -655,14 +674,14 @@ export function Account({ uiLang, name, onName }: {
         else if (name.trim()) await withinSyncWait(saveName(uid, name.trim()));
         linkDevice(uid); setLinkOnly(false);
         setCloudNewer(cloudHasMore);
-        setSyncedAt(stamp());
+        landed();
         setMsg(T("已同步。", "Sudah disinkronkan.", "Synced.", uiLang));
       };
       push.then(r => { if (late && wanted() && signedInAs(uid)) { setErr(""); finish(r.merged, r.cloudHasMore).catch((e4: unknown) => { setMsg(""); setErr(humanError(e4, uiLang)); }); } }).catch(() => { /* the capped await reports it */ });
       const { merged, cloudHasMore } = await withinSyncWait(push).catch((e3: unknown) => { late = true; throw e3; });
       await finish(merged, cloudHasMore);
-    } catch (e2: unknown) { setMsg(""); setErr(humanError(e2, uiLang)); }
-    finally { if (signedInAs(uid)) setBusy(false); } // signed out meanwhile: the reset above cleared it, and a sign-in typed since may own it now
+    } catch (e2: unknown) { setMsg(""); setErr(syncErr.current = humanError(e2, uiLang)); }
+    finally { if (heldHere(uid)) setBusy(false); } // signed out meanwhile: the reset above cleared it, and a sign-in typed since may own it now
   }
 
   // Bring what the cloud has onto this device. Reloads, because App would write its
@@ -709,7 +728,7 @@ export function Account({ uiLang, name, onName }: {
             "This device's progress has been uploaded to your account.", uiLang)
         : T("已同步。", "Sudah disinkronkan.", "Synced.", uiLang));
     } catch (e2: unknown) { setMsg(""); setErr(humanError(e2, uiLang)); }
-    finally { if (signedInAs(session.user.id)) setBusy(false); }
+    finally { if (heldHere(session.user.id)) setBusy(false); }
   }
 
   const noteText = note === "restored"
@@ -783,7 +802,10 @@ export function Account({ uiLang, name, onName }: {
 
         <label className="acct-field">
           <span>{T("显示名字", "Nama tampilan", "Display name", uiLang)}</span>
-          <input value={shownName} maxLength={24} readOnly={untrustedView} onChange={e => { if (!untrustedView) { nameEdited.current = true; onName(e.target.value); } }}
+          <input value={shownName} maxLength={24} readOnly={untrustedView} enterKeyHint="done"
+            // Enter saves the name as leaving the field does: the heading already showed it, and closing the page then lost it
+            onKeyDown={e => { if (e.key === "Enter" && !e.nativeEvent.isComposing) e.currentTarget.blur(); }}
+            onChange={e => { if (!untrustedView) { nameEdited.current = true; onName(e.target.value); } }}
             // with the profile unreadable (offline) profName is "", not the account's name: a bare focus and blur used to
             // try a save against it, fail, and put that "" over the name the device held — the header said 学习者 and the
             // next push carried the blank name to the cloud. Then only an edit is saved, and a failure keeps the edit
@@ -791,7 +813,7 @@ export function Account({ uiLang, name, onName }: {
               // the success hangs off the write itself, the report off the capped wait (as the mount's save does): chained on the
               // wait, a write that landed after 15 s had already been reported 没有保存 and reverted, the row held the new name
               // all the same, and the next visit put it back on the card without a word — the flip e601eae set out to prevent
-              save.then(() => { nameEdited.current = false; setProfName(next); onName(next); setErr(e => e.startsWith(notSaved) ? "" : e); }).catch(() => { /* reported by the capped wait below */ });
+              save.then(() => { nameEdited.current = false; if (next) nameSeen.set(session.user.id); setProfName(next); onName(next); setErr(e => e.startsWith(notSaved) ? "" : e); }).catch(() => { /* reported by the capped wait below */ });
               withinSyncWait(save, AUTH_TIMED_OUT)
               // not saved: the field, the header and storage go back to the account's name now and say so — kept, the new name
               // stood until the next visit to the panel, whose profile read put the old one back without a word

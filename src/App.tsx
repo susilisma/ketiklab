@@ -608,7 +608,9 @@ export default function Home() {
   // the key is synced, so a push in that moment carried the default
   const [inputMode, setInputMode] = useState<"strict" | "soft">(() => { try { return localStorage.getItem("ketiklab-input") === "soft" ? "soft" : "strict"; } catch { return "strict"; } });
   // No accounts yet, so the sidebar profile is whatever name this browser saved.
-  const [profileName, setProfileName] = useState("");
+  // read before the first paint, as the counts are: restored in an effect, every load wrote "" over the stored name first,
+  // another open tab took that "" for a rename and wrote it back, and the next push carried the blank to the account
+  const [profileName, setProfileName] = useState(() => { try { return localStorage.getItem("ketiklab-name") || ""; } catch { return ""; } });
   const [reveal, setReveal] = useState(false);
   // a tap on the hidden-meaning placeholder shows the meaning for the rest of this word
   const [meaningPeek, setMeaningPeek] = useState(false);
@@ -1284,7 +1286,6 @@ export default function Home() {
       // "fav" is not a manifest id, so the dictionary restore above never matches it
       if (favs.length && localStorage.getItem("ketiklab-source") === "fav") setSource("fav");
     } catch { /* ignore */ }
-    try { setProfileName(localStorage.getItem("ketiklab-name") || ""); } catch { /* ignore */ }
     return () => { alive = false; mounted.current = false; };
   }, []);
   // Another tab (or the installed app beside a browser tab) wrote its progress: this tab takes
@@ -1330,7 +1331,9 @@ export default function Home() {
     window.addEventListener("storage", onStorage);
     // 重置进度 on another device, met by this one's push (cloud.ts followReset): storage is cleared already, and
     // the counts held here would otherwise be written straight back by the persisting effects
-    const onResetFollowed = () => { setCorrect(0); setAttempts(0); setMistakes([]); setDayCounts({}); setSessionWords(0); };
+    // the review schedule goes too, as on the device that reset: the confirmation says the other devices are emptied, and
+    // this one kept its 12 due words and its mastered count beside 0 words typed
+    const onResetFollowed = () => { setCorrect(0); setAttempts(0); setMistakes([]); setDayCounts({}); setSessionWords(0); resetAll().then(refreshSrs).catch(() => {}); };
     window.addEventListener(RESET_FOLLOWED, onResetFollowed);
     return () => { window.removeEventListener("storage", onStorage); window.removeEventListener(RESET_FOLLOWED, onResetFollowed); };
   }, []);

@@ -48,11 +48,12 @@ const ok = async () => ({ data: { session: null }, error: null });
 // the tests below that write (the conditional push) put a session and a table in globalThis.__sb
 const sb = () => globalThis.__sb || {};
 export { createBackend as createClient };
-export function createBackend() {
+export function createBackend(url, key, fetchWith) {
+  if (typeof fetchWith === "function") globalThis.__sbFetch = fetchWith; // the BASELINE build passes options instead
   return {
     auth: {
       onAuthStateChange: (f) => { (globalThis.__sbEmit ??= []).push(f); return { data: { subscription: { unsubscribe() {} } } }; },
-      getSession: async () => ({ data: { session: sb().session ?? null }, error: null }), signOut: ok, initialize: ok,
+      getSession: async () => ({ data: { session: sb().session ?? null }, error: sb().sessionError ?? null }), signOut: ok, initialize: ok,
     },
     from: (t) => sb().from(t),
   };
@@ -486,6 +487,48 @@ await test("合并进这个账号 on a device linked to another account leaves t
   assert.deepEqual(JSON.parse(t.row.data["ketiklab-fav"]).map(f => f.key).sort(), ["apple", "kiwi", "pear"], "the account keeps its own star");
   assert.equal(t.row.data[FAV_OFF_KEY], undefined, "and gets no tombstone of the other account");
   assert.equal(localStorage.getItem(FAV_OFF_KEY), null, "the device took the account's tombstones (none)");
+  globalThis.__sb = undefined; localStorage.clear();
+});
+
+await test("合并进这个账号 on a device set to another learning language keeps that language's word list too", async () => {
+  const langs = (learn) => JSON.stringify({ v: 2, ui: "zh", learn, defByLearn: { [learn]: "zh" } });
+  const link = async (own, source) => {
+    const t = fakeTable({ user_id: "u1", data: { "ketiklab-langs": langs("en"), "ketiklab-source": "en-core" } });
+    signedIn(t); localStorage.removeItem("ketiklab-sync-uid");
+    localStorage.setItem("ketiklab-langs", langs(own)); if (source) localStorage.setItem("ketiklab-source", source);
+    await cloud.linkThisDevice("u1", "merge", "Y");
+    return [t.row.data["ketiklab-source"], JSON.parse(t.row.data["ketiklab-langs"]).learn];
+  };
+  assert.deepEqual(await link("id", "id-core"), ["id-core", "id"]);
+  assert.deepEqual(await link("id", null), ["trio", "id"], "no list of its own: the topic words, not the account's English list");
+  assert.deepEqual(await link("en", "trio"), ["en-core", "en"], "the same language: the account's list, as before");
+  globalThis.__sb = undefined; localStorage.clear();
+});
+
+await test("a refresh that was throttled or stopped by a gateway reaches auth-js as a 503, GoTrue's own refusal as it came", async () => {
+  const real = globalThis.fetch, url = cloud.SUPABASE_URL + "/auth/v1/token?grant_type=";
+  const ask = async (status, body, type = "application/json", grant = "refresh_token") => {
+    globalThis.fetch = async () => new Response(body, { status, headers: { "content-type": type } });
+    try { const r = await globalThis.__sbFetch(url + grant, { method: "POST", body: JSON.stringify({ refresh_token: "r" }) }); return [r.status, await r.text()]; } finally { globalThis.fetch = real; }
+  };
+  assert.equal((await ask(429, JSON.stringify({ code: 429, error_code: "over_request_rate_limit" })))[0], 503);
+  assert.equal((await ask(403, "<html>blocked</html>", "text/html"))[0], 503);
+  assert.equal((await ask(401, JSON.stringify({ message: "Invalid API key" })))[0], 503);
+  assert.equal((await ask(540, "{}"))[0], 503, "a paused project: auth-js does not count 540 among the ones to try again");
+  assert.equal((await ask(400, JSON.stringify({ code: 400, error_code: "refresh_token_not_found" })))[0], 400, "revoked: the session is over");
+  assert.equal((await ask(429, JSON.stringify({ code: 429, error_code: "over_request_rate_limit" }), "application/json", "password"))[0], 429, "a sign-in keeps its own answer");
+  assert.deepEqual(await ask(200, JSON.stringify({ access_token: "new" })), [200, JSON.stringify({ access_token: "new" })]);
+  localStorage.clear();
+});
+
+await test("a row that cannot be asked for because the server is out of reach is not reported as an ended sign-in", async () => {
+  const error = Object.assign(new Error("Failed to fetch"), { name: "AuthRetryableFetchError", status: 0 });
+  globalThis.__sb = { session: null, sessionError: error, from: () => { throw new Error("no request goes out"); } };
+  assert.deepEqual(await cloud.loadProgress("u1"), { ok: false, error: "Failed to fetch", code: undefined });
+  globalThis.__sb.sessionError = Object.assign(new Error("gateway error 429"), { name: "AuthRetryableFetchError", status: 503 });
+  assert.deepEqual(await cloud.loadProgress("u1"), { ok: false, error: "gateway error", code: "429" });
+  globalThis.__sb.sessionError = null;
+  assert.deepEqual(await cloud.loadProgress("u1"), { ok: false, error: "session missing" });
   globalThis.__sb = undefined; localStorage.clear();
 });
 
