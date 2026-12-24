@@ -43,16 +43,27 @@ const pointerFocus = { current: false };
 export const COARSE = (() => { try { return matchMedia("(hover: none) and (pointer: coarse)").matches; } catch { return false; } })();
 // a list box the learner has just picked from (the header's language, 跳到某一章) keeps the focus of the pick, and
 // the next printable key is meant for the card, whose status line asks for it. One only reached with TAB keeps
-// its keys: SPACE opens the list, a letter finds a line in it. Set by a pick, ended when the focus leaves
+// its keys: SPACE opens the list, a letter finds a line in it. Set by a pick, and by the pointer that opened the list
+// whether or not a line was changed; ended by TAB on the page. Not by the focus leaving: another window in front, or
+// the language dialog a pick opens, takes the focus away and gives it back, and SPACE then opened the list again
 export const pickedSelect: { current: Element | null } = { current: null };
+// letters typed one after another on a list reached with TAB are its own search ("english", chapter "12"): the first
+// one picks, and the rest were graded on the card as a miss. A second without one ends the search, as in Chrome
+let listSearchAt = -Infinity;
+// a key pressed on the list just picked from is the card's
+export const keyIsForCard = (e: KeyboardEvent, el: Element | null) => !!el && el === pickedSelect.current && e.timeStamp !== listSearchAt;
 // tracked from the module's load, not from a ZhSteps effect: at the 输入法 rung (and on a word
 // with no pinyin) no ZhSteps is mounted, so the click on the 认读 pill went unseen and the pill
 // kept SPACE and ENTER until the next click elsewhere
 if (typeof window !== "undefined") {
-  window.addEventListener("pointerdown", () => { pointerFocus.current = true; }, true);
-  window.addEventListener("keydown", (e: KeyboardEvent) => { if (e.key === "Tab") pointerFocus.current = false; }, true);
-  window.addEventListener("change", e => { const t = e.target; if (t instanceof HTMLSelectElement && t.matches("label.language select, .chapter-select")) pickedSelect.current = t; }, true);
-  window.addEventListener("focusout", e => { if (e.target === pickedSelect.current) pickedSelect.current = null; }, true);
+  const picked = (t: EventTarget | null) => { if (t instanceof HTMLSelectElement && t.matches("label.language select, .chapter-select")) pickedSelect.current = t; };
+  window.addEventListener("pointerdown", e => { pointerFocus.current = true; picked(e.target); }, true);
+  window.addEventListener("keydown", (e: KeyboardEvent) => {
+    const t = e.target;
+    if (e.key === "Tab") { pointerFocus.current = false; if (!(t instanceof Element && t.closest("[role=dialog]"))) pickedSelect.current = null; }
+    else if (t instanceof HTMLSelectElement && e.key.length === 1 && e.key !== " " && (t !== pickedSelect.current || e.timeStamp - listSearchAt < 1000)) listSearchAt = e.timeStamp;
+  }, true);
+  window.addEventListener("change", e => picked(e.target), true);
 }
 
 export function zhStepHint(step: ZhStep, ui: UiLang) {
@@ -286,7 +297,8 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
   // the word was completed inside a composition: it passes on compositionend, not under the open IME
   const passOnCommit = useRef(false);
   useEffect(() => { passOnCommit.current = false; }, [word, step]);
-  useEffect(() => { if (step === "pinyin" && active) setTimeout(() => { if (canFocus?.() ?? true) { autoFocus.current = true; box.current?.focus(); autoFocus.current = false; } }, 20); }, [step, word, active]); // eslint-disable-line react-hooks/exhaustive-deps
+  // ...and on a standing card not out of a list box just picked from: the second ↓ on the closed chapter list was lost
+  useEffect(() => { if (step === "pinyin" && active) setTimeout(() => { if ((canFocus?.() ?? true) && !(onPicked(document.activeElement) && !(isRunning?.() ?? true))) { autoFocus.current = true; box.current?.focus(); autoFocus.current = false; } }, 20); }, [step, word, active]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const grade = (value: string) => {
     // the typing gets the "ve" → "ue" fold only where the target itself has "ue"
@@ -367,8 +379,8 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
       const t = e.target instanceof HTMLElement ? e.target : null;
       // fields, dialogs and a control the learner tabbed to keep their own keys;
       // a button that was merely clicked still lets SPACE advance
-      // ...except SPACE on a list box just picked from (onPicked)
-      if (t && t.closest("[role=dialog], input, textarea, select, [contenteditable=true]") && !(e.key === " " && onPicked(t))) return;
+      // ...except SPACE and ENTER on a list box just picked from (keyIsForCard)
+      if (t && t.closest("[role=dialog], input, textarea, select, [contenteditable=true]") && !keyIsForCard(e, t)) return;
       if (t && t !== document.body && !t.classList.contains("zh-go") && t.closest("button, a, [role=button]") && !byPointer.current) return;
       e.preventDefault();
       // a paused card is continued, not passed (按空格继续)
@@ -454,7 +466,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
       if (e.key === " " && (e.ctrlKey || e.metaKey) && !e.repeat) { e.preventDefault(); onSpeak(); return; }
       if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.key < "1" || e.key > "4") return;
       const el = document.activeElement as HTMLElement | null;
-      if (el && !onPicked(el) && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable || el.closest("[role=dialog]"))) return;
+      if (el && !keyIsForCard(e, el) && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable || el.closest("[role=dialog]"))) return;
       const o = options[Number(e.key) - 1];
       if (!o) return;
       e.preventDefault();

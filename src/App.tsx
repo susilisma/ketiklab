@@ -10,7 +10,7 @@ const Account = lazy(() => import("./Account").then((m) => ({ default: m.Account
   default: ({ uiLang }: { uiLang: Lang }) => <div className="acct"><div className="acct-card account-load-failed" role="alert"><p className="acct-err">{TX("账号页面没有载入：可能是网站刚更新，或者网络断了。", "Halaman akun tidak termuat: situs mungkin baru diperbarui, atau koneksi terputus.", "The account page did not load: the site may have just been updated, or the connection dropped.", uiLang)}</p><button className="acct-btn primary" onClick={() => location.reload()}>{TX("重新载入", "Muat ulang", "Reload", uiLang)}</button></div></div>,
 })));
 import { EPOCH_KEY, FAV_OFF_KEY, favOffs, keepMovedStars, renameFavOffs, mergeProgress, noteStarred, noteUnstarred, onAccountWanted, resetCloudProgress, RESET_FOLLOWED, syncedAccount, sessionEnded, onSessionEnded, resetVisit, setProgressNormalizer, storable, withinBytes, starBytes, storedStar, SYNCED_KEYS, KEY_CHARS, DAYS_MAX, DAY_KEY, FAV_BYTES, type ProgressBlob } from "./cloud";
-import { COARSE, ZhSteps, ZH_STEPS, dropPinyinCarry, keepOffline, keptPinyinLetters, leftForControl, pickedSelect, pinyinCarry, pinyinNext, resumeFocus, uncontrolled, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
+import { COARSE, ZhSteps, ZH_STEPS, dropPinyinCarry, keepOffline, keptPinyinLetters, keyIsForCard, leftForControl, pinyinCarry, pinyinNext, resumeFocus, uncontrolled, useZhMap, zhToned, zhPlain, zhLevel, zhMaxLevel, type ZhStep } from "./ZhSteps";
 // first Chinese senses that were re-glossed since topic words were keyed by the hanzi typed
 // (old sense → English headword): a hanzi-era row like zh:直走 names no current word, and
 // without this map it was retired as an orphan by 开始复习. Grows with each re-gloss.
@@ -1108,8 +1108,9 @@ export default function Home() {
       // refocuses an idle card (it starts no clock), a letter went to the select's type-ahead and
       // switched the language again ("e" → English) where the veil promised "press any key to start".
       // A printable key there goes on to the card as on the page body; arrows still pick a language
-      // (pickedSelect: the box 跳到某一章 too, and only after a pick — one just reached with TAB opens on SPACE)
-      const langPick = !!el && el === pickedSelect.current && e.key.length === 1 && !e.ctrlKey && !e.metaKey && !e.altKey;
+      // (the box 跳到某一章 too, and only after a pick — one just reached with TAB opens on SPACE). ENTER as well: it is
+      // the card's start and the finish card's main button, and opened the list again
+      const langPick = keyIsForCard(e, el) && (e.key.length === 1 || e.key === "Enter") && !e.ctrlKey && !e.metaKey && !e.altKey;
       // CTRL+J (⌃J; ⌘J too) replays the word, beside Ctrl/Cmd+Space, which the input method takes on our learners'
       // machines (the Chinese IME's on/off key on Windows, ⌃Space and ⌘Space on a Mac) and the page then never
       // sees. Chrome, Edge and Firefox open Downloads on Ctrl+J, so in the learn view it is always taken: the App box
@@ -1124,8 +1125,9 @@ export default function Home() {
       }
       if (el && !langPick && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT" || el.isContentEditable)) return;
       // SPACE on a keyboard-focused button is that button's activation (下一章, 暂停, ★, a
-      // ladder pill): swallowed here it did nothing, and ENTER was the only way to press it
-      if (e.key === " " && el && el !== document.body && el.closest("button, a, [role=button]") && !keyByPointer.current) return;
+      // ladder pill): swallowed here it did nothing, and ENTER was the only way to press it. The finish card's
+      // buttons keep it after a click too: its main button has the focus from the card, not from the pointer
+      if (e.key === " " && el && el !== document.body && el.closest("button, a, [role=button]") && (!keyByPointer.current || el.closest(".chapter-complete"))) return;
       // ENTER skips, as the card says, also after Escape or a control click took the focus
       // out of the box; a focused button or link keeps its own ENTER, and the zh rungs
       // without the App box handle theirs
@@ -1135,7 +1137,7 @@ export default function Home() {
         const box = input.current ?? document.querySelector<HTMLInputElement>(".zh-typebox");
         // ...and on the finish card, where no box is left, ENTER is the card's main button (its printed keycap and
         // 键盘快捷键 say so): a click on the card's blank space took the focus to <body> and ENTER then did nothing
-        if (!box) { const go = !el || el === document.body ? document.querySelector<HTMLButtonElement>(".chapter-complete .chapter-actions .go") : null; if (go) { e.preventDefault(); if (!e.repeat && Date.now() - finishedAt.current >= 400) go.click(); } return; }
+        if (!box) { const go = !el || langPick || el === document.body ? document.querySelector<HTMLButtonElement>(".chapter-complete .chapter-actions .go") : null; if (go) { e.preventDefault(); if (!e.repeat && Date.now() - finishedAt.current >= 400) go.click(); } return; }
         if (el && el !== document.body && el.closest("button, a, [role=button], summary")) return;
         e.preventDefault();
         // on an untouched card the veil says "press any key to start / continue": ENTER is that
@@ -1158,7 +1160,8 @@ export default function Home() {
       // 打拼音 has its own box in place of the App input: after Escape or a tap on the
       // hanzi it is what the next key must land in, or typing does nothing at all
       const box = input.current ?? document.querySelector<HTMLInputElement>(".zh-typebox");
-      box?.focus();
+      // (认读 and 选汉字 have no box and no use for a letter: left on the list just picked from, it switched the language again)
+      if (box) box.focus(); else if (langPick) e.preventDefault();
       // the veil says "press any key": a SPACE is the gesture, not a letter — left alone it
       // lands in the freshly focused box and is graded as a wrong key, at the start or half-way
       // through a word. Only where the word's next letter is itself a space (a phrase whose box
@@ -2391,7 +2394,8 @@ export default function Home() {
     finishedAt.current = Date.now();
     const el = document.querySelector<HTMLButtonElement>(".chapter-actions .go");
     if (el && (!document.activeElement || document.activeElement === document.body)) { el.focus(); el.scrollIntoView({ block: "nearest" }); }
-  }, [chapterFinished, view]);
+    // (reviewKeys: the chapter's card that 退出复习 puts back has only just come up too)
+  }, [chapterFinished, view, reviewKeys]);
   // the box of 输入法 in a low window (a phone held sideways, split screen, 200% zoom): the focus scrolled the
   // idle page to it, focus mode then folded the lines above away, and the word to type ended under the header.
   // Scrolled once more when that is laid out, it brings the word along (scroll-margin-top in globals.css);
@@ -3522,7 +3526,7 @@ export default function Home() {
   // with the accuracy and the missed words was gone before it could be read
   function finishKey(e: React.KeyboardEvent) {
     const since = Date.now() - finishedAt.current;
-    if (e.key === "Enter" ? e.repeat || since < 400 : e.key === " " && since < 1500) e.preventDefault();
+    if (e.key === "Enter" ? e.repeat || since < 400 : e.key === " " && (e.repeat || since < 1500)) e.preventDefault();
   }
   function nextChapter() { setChapterTo(chapterSafe + 1 >= chapterCount ? 0 : chapterSafe + 1); }
   // the chapter's finish card, when a review is started over it, for exitReview to put back
@@ -4346,10 +4350,12 @@ export default function Home() {
   // every change of the reading textarea; the line is graded, and finished, only from committed text
   function readingTypedNow(raw: string, composing: boolean) {
     let v = raw.replace(/\n/g, "").replace(/--/g, "\u2014");
+    // (a composition begun behind a finished line stops the line's 220 ms: the next line came up under it and emptied the
+    // box. It is graded, both lines of it, when it is committed)
+    window.clearTimeout(readingNext.current);
     if (composing) { setReadingTyped(v); return; }
     // a space between two lines belongs to neither: kept at the head of the next one, it set every letter one place off
     v = v.replace(/^\s+/, "");
-    window.clearTimeout(readingNext.current);
     const end = readingEnd(v), rest = end < 0 ? "" : v.slice(end).trimStart();
     // letters typed on past the end of the line open the next one at once: those of the 220 ms before it came up were
     // thrown away, and the line was red from its first letter. A space behind the last word (a phone's suggestion puts
