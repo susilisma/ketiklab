@@ -886,6 +886,7 @@ export default function Home() {
   const autoAdvance = useRef(0);
   // the pause between a finished line of the reader and the next one
   const readingNext = useRef(0);
+  const readingSubmit = useRef(() => {});
   const hadWrong = useRef(false);
   // TAB showed the hidden answer on this word (dictation, or the 打拼音 rung's peek): the owner's rule is
   // that a peek never scores, so the word that follows is neither a right answer nor a wrong one
@@ -3772,7 +3773,7 @@ export default function Home() {
     // with a lapse on a word nobody had tried. No word needs a held key
     if (event.repeat && event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) { event.preventDefault(); return; }
     // the caret of the Latin box, which nobody sees, stays behind the last letter (caretEnd below)
-    if ((event.key === "Home" || event.key === "ArrowLeft" || event.key === "ArrowUp") && practiceLang !== "zh" && !event.altKey) { event.preventDefault(); return; }
+    if ((event.key === "Home" || event.key === "ArrowLeft" || event.key === "ArrowUp") && practiceLang !== "zh" && (!event.altKey || navigator.platform.startsWith("Mac"))) { event.preventDefault(); return; }
     if (event.key === " " && (event.ctrlKey || event.metaKey)) {
       event.preventDefault(); speak(targetWord, targetVoice); return;
     }
@@ -4385,12 +4386,16 @@ export default function Home() {
     window.clearTimeout(readingNext.current);
     if (readingLine === reading.lines.length - 1) { setReadingDone(true); setReadingActive(false); return; }
     setReadingLine(readingLine + 1); setReadingTyped(typedAhead);
+    // the letters typed on may be the whole next line (a commit of two lines): nothing more is typed there, so it
+    // moves on by itself as well
+    if (foldReading(typedAhead).startsWith(foldReading(reading.lines[readingLine + 1]))) readingNext.current = window.setTimeout(() => readingSubmit.current(), 220);
     setTimeout(() => readingInput.current?.focus(), 30);
   }
   function submitReading() {
     const end = readingEnd(readingTyped);
     if (end >= 0) nextReadingLine(readingTyped.slice(end).trimStart());
   }
+  readingSubmit.current = submitReading;
   function restartReading() {
     window.clearTimeout(readingNext.current);
     setReadingLine(0); setReadingTyped(""); setReadingSeconds(0); setReadingDone(false); setReadingActive(false);
