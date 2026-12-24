@@ -88,7 +88,7 @@ GitHub Actions（`.github/workflows/site.yml`）在每次 push 到 `main` 时构
 - 主题词汇（内部 id 仍为 `trio`）：`public/data/words.json`（`Word` 对象数组）
 - 考试与高频词库：`public/data/manifest.json` 登记，各词库 `public/data/<id>.json` 按需加载
 - 朗读：`public/data/readings.json`（公共领域全文与两篇本站原创练习短文，带作者 / 年代 / 来源 / 授权）
-- 拼音与分级：`public/data/zh-pinyin.json`
+- 拼音与分级：`public/data/zh-pinyin.json`（主题词按 wordfreq 词频分四级，由 `scripts/build-zh-dicts.py` 写入；新增主题词后要跑一次，没有分级的词只在“输入法”一级出现）
 
 ### 间隔复习（艾宾浩斯 / IndexedDB）
 `src/srs.ts` 用 Dexie 在浏览器 IndexedDB 记录每个词的复习状态：答对沿 1/2/4/7/15/30/60/120 天间隔阶梯上升，答错回到起点并很快重现；到期前答对不提前升级。"间隔复习"页显示今日待复习 / 已掌握 / 学习中，可一键复习到期词。

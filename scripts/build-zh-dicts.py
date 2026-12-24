@@ -304,6 +304,9 @@ def main():
     malformed = [w for w, v in pinmap.items() if not (isinstance(v, str) and v.count("|") == 2)]
     if malformed:
         stop(f"{pin_path}: each entry reads \"toned|plain|level\"; fix " + ", ".join(malformed[:20]))
+    topics = load_json(os.path.join(DATA, "words.json"), None)
+    if not isinstance(topics, list) or not all(isinstance(r, dict) and r.get("en") for r in topics):
+        stop(f"{os.path.join(DATA, 'words.json')} is missing or not a list of topic words")
     committed = {band[0]: load_rows(os.path.join(DATA, band[0] + ".json")) for band in BANDS}
     withdrawn = load_withdrawn()
     generated = {r["name"] for r in kept}
@@ -415,6 +418,25 @@ def main():
                 level = pinmap[w].split("|")[2] if w in pinmap else "4"
                 pinmap[w] = f"{toned(w)}|{plain(w)}|{level}"
         print(f"{dict_id}: {len(rows)} words, {n_hand} of them hand-written")
+
+    # a topic word is offered on 认读, 打拼音 and 选汉字 by the level its first sense has here: how common it is.
+    # One with no entry, or with the 4 every library word is entered with above, waited for 输入法 however
+    # common it was: 大, 小, 好, 热 (they lost their 的, and their entry with it), 小时, 支持 and 2,500 more.
+    # A level given before stays; words.json carries the reading
+    rated = 0
+    for row in topics:
+        w = (row.get("zh") or "").split("；")[0]
+        if not w or (w in pinmap and not pinmap[w].endswith("|4")):
+            continue
+        z = zipf_frequency(w, "zh")
+        level = 1 if z >= 4.6 else 2 if z >= 3.85 else 3 if z >= 2.7 else 4
+        reading = row.get("pinyin") or toned(w)
+        entry = f"{pinmap[w][:-1]}{level}" if w in pinmap else f"{reading}|{strip_tones(reading)}|{level}"
+        if pinmap.get(w) != entry:
+            pinmap[w] = entry
+            rated += 1
+    if rated:
+        print(f"topic words given a level: {rated}")
 
     # a pin on a key that is no dictionary headword (a topic word's first sense, kept in the map
     # by hand) was never revisited: only the bands above are, so pinyin-fixes.json changed the

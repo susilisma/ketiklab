@@ -1679,7 +1679,7 @@ export default function Home() {
   const query = search.trim().toLowerCase();
   const filtered = useMemo(() => activeWords.filter(w => `${w.en} ${w.id} ${w.zh}`.toLowerCase().includes(query)), [activeWords, query]);
   const wordByEn = useMemo(() => new Map(words.map(w => [w.en, w])), [words]);
-  // a topic word's reading when zh-pinyin.json has no entry for it (about 1,200 first senses): the card's
+  // a topic word's reading when zh-pinyin.json has no entry for it (one added since its last rebuild): the card's
   // own reading line falls back to the row's pinyin, and the 选汉字 homophone exclusion must read
   // the same way — 蜜蜂 (no entry) sat beside 密封 under one "mì fēng", a coin toss that buzzed
   const zhRowPinyin = useMemo(() => { const m = new Map<string, string>(); for (const w of words) { const z = wordValue(w, "zh"); if (z && w.pinyin && !m.has(z)) m.set(z, w.pinyin); } return m; }, [words]);
@@ -2747,7 +2747,7 @@ export default function Home() {
   // 选汉字 hides the hanzi and asks for it: the Chinese example sentence contains that very
   // word, so on that rung it is not shown (the other extra lines carry no hanzi to give away)
   const itemExtras = extrasFor(item).filter(x => !(practiceLang === "zh" && rung === "choose" && x.kind === "example"));
-  // about 1,200 trio first senses have no zh-pinyin entry; the ladder filters them out but
+  // a few trio first senses may have no zh-pinyin entry (a topic word added since the map was built); the ladder filters them out but
   // favourites do not, so fall back to the word's own (toned) pinyin
   // A favourite keeps the sense it was saved with; the row may have been re-glossed since, so its
   // pinyin is trusted only while it still names this word, else the saved line is read. A favourite

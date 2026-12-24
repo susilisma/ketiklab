@@ -64,6 +64,10 @@ def main():
                 part = word[i:j]
                 if part != word and part in pins and pins[part].split(" ") != got[i:j]:
                     problems.append(f"{word}: {' '.join(got)}, but {part} is pinned as {pins[part]}")
+    # not a fault, but a topic word without its entry is offered on 输入法 alone (see build-zh-dicts.py)
+    unrated = sorted({r["zh"].split("；")[0] for r in load("public/data/words.json")} - set(load("public/data/zh-pinyin.json")))
+    if unrated:
+        print(f"{len(unrated)} topic word(s) have no level yet, run scripts/build-zh-dicts.py: {' '.join(unrated[:20])}")
     for line in problems:
         print(("::error title=Pinyin::" if "--annotate" in sys.argv else "") + line)
     print(f"{len(used)} words, {len(pins)} pins, {len(problems)} problem(s)")
