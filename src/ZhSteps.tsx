@@ -31,7 +31,7 @@ const HINTS: Record<ZhStep, [string, string, string]> = {
   hanzi: [
     "打开中文输入法，用拼音打出这个词。",
     "Nyalakan IME Mandarin, lalu ketik kata ini lewat pinyin.",
-    "Turn on a Chinese IME and type the word through pinyin.",
+    "Turn on a Chinese IME and type the word in pinyin.",
   ],
 };
 

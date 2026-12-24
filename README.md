@@ -11,7 +11,7 @@ Type words and classic readings; the site teaches you the vocabulary while you t
 
 ## What is in it
 
-Counts as of 2026-12-24. New words are generated in batches, reviewed by hand, and released by the hourly job (see *Content pipeline* below).
+Counts as of 2026-12-24. New words are generated in batches, reviewed one by one, and released by the hourly job (see *Content pipeline* below).
 
 | | |
 |---|---|
@@ -72,7 +72,7 @@ Sumber dan lisensi tiap daftar kata ada di [public/data/SOURCES.md](public/data/
 
 ## Development
 
-Vite + React 19 + TypeScript, plain CSS, no backend: a static site on GitHub Pages. Content is JSON under `public/data/`, fetched at runtime, so the bundle does not grow with the content.
+Vite + React 19 + TypeScript, CSS in `src/globals.css` (Tailwind v4 is imported): a static site on GitHub Pages. The optional accounts use Supabase (`supabase/schema.sql`). Content is JSON under `public/data/`, fetched at runtime, so the bundle does not grow with the content.
 
 ```bash
 npm install

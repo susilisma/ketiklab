@@ -9,6 +9,16 @@ KetikLab 的词库，除下方单独标注来源的文件外，均来自可自�
 Except where a file below states otherwise, KetikLab's word libraries come from openly
 redistributable data or are authored in-house.
 
+## 谁写的、谁核对的 / Who wrote and checked this
+
+项目自行编写的释义、定义和译文由语言模型（Anthropic 的 Claude）写成并核对；本页的「一轮」「两轮独立」「第三轮」指它各自独立的
+工作轮次，不是真人教师或编辑。「人工词条」「人工校订」指逐条编写或修改，不是脚本批量生成。规则由项目主人制定。
+发现错误，请到 https://github.com/susilisma/ketiklab/issues 告诉我们。
+The glosses, definitions and translations authored in-house were written and checked by a language model (Anthropic's Claude).
+A "pass" on this page is one independent run of it over the material, not a human teacher or editor; "by hand" means entry by
+entry rather than by a script. The project's owner sets the rules. If you find a mistake, please tell us at
+https://github.com/susilisma/ketiklab/issues.
+
 ## 英语词库 / English libraries
 
 `en-core.json` · `en-plus.json` · `en-upper.json` · `en-academic.json`
@@ -25,7 +35,7 @@ and words whose only everyday sense is vulgar (4 in en-core, 6 in en-plus, 2 in 
 
 英语只用美式拼写（主人 2026-12-21 的规则）：2026-12-24 起，词库里的英式词头改为美式。美式词头本库已有的（colour 旁边的 color），撤下英式行，共 75 行；没有的（cancelled → canceled）改名，共 13 行。另有几个美国词典不列为首选的写法（aunty、cashflow、glamor）同样处理，计在内。对照表是 `src/en-dict-renames.json`：重建脚本按它改，应用的键迁移按它把学习者的进度、收藏和错词本移到美式词头，所以表里的词对不能删。释义里的英式拼写由 `scripts/british-forms.json` 换成美式，`scripts/check-us-spelling.py` 在每次推送时检查。
 English is American only (the owner's rule of 2026-12-21). Since 2026-12-24 the British headwords of the
-English lists are their American forms: 73 rows went where the American headword was already in a list
+English lists are their American forms: 75 rows went where the American headword was already in a list
 (colour beside color) and 13 were renamed (cancelled → canceled), counting a few variants American dictionaries
 do not lead with (aunty, cashflow, glamor). `src/en-dict-renames.json` is the table:
 the build scripts apply it and the app's key migration moves a learner's progress, favorites and 错词本
@@ -35,27 +45,27 @@ American through `scripts/british-forms.json`, and `scripts/check-us-spelling.py
 2026-12-24 起，用词与释义也以美国人的说法为准，不只是拼写：英国人才用的 28 个词头撤下（petrol、lorry、fortnight、rubbish、telly、quid 等；美国的说法本库另有词条），
 barrow、accommodation 改名为 wheelbarrow、accommodations；football、lift、flat、purse、pants 等约 190 行先给美国的意思，英国的意思排在后面或在英文释义里注明；
 主题词汇有 57 个词头改为美国说法（driving license → driver's license、queue → line、public transport → public transportation、metro → subway）。
-由一位没有看过改动的读者按中文与印尼语写出美国说法，另两位分别以美国编辑和中印（尼）双语教师的身份逐行复核后定稿。改名的对照在 `src/en-renames.json` 与 `src/en-dict-renames.json`。
+一轮不看改动，只按中文与印尼语写出美国说法；另两轮分别从美国编辑和中文、印尼语教师的角度逐行复核后定稿。改名的对照在 `src/en-renames.json` 与 `src/en-dict-renames.json`。
 Since 2026-12-24 the words and meanings are the American ones too, not only the spelling. 28 headwords only the British
 use left the lists (petrol, lorry, fortnight, rubbish, telly, quid ...; the American word has its own row), barrow and
 accommodation became wheelbarrow and accommodations, and about 190 rows such as football, lift, flat, purse and pants lead with the
 American sense, the British one second or marked in the definition. 57 topic words took the American name (driving license →
-driver's license, queue → line, public transport → public transportation, metro → subway). One reader who had not seen the changes
-wrote the American term from the Chinese and Indonesian; an American editor and a teacher of Chinese and Indonesian then read
-every row. The renames are in `src/en-renames.json` and `src/en-dict-renames.json`.
+driver's license, queue → line, public transport → public transportation, metro → subway). One pass that had not seen the
+changes wrote the American term from the Chinese and Indonesian; two more, one from the side of an American editor and one from that
+of a teacher of Chinese and Indonesian, then went over every row. The renames are in `src/en-renames.json` and `src/en-dict-renames.json`.
 
 美式音标（2026-12-24 起）：`scripts/ipa.py` 把 CMUdict 的读音写成学习词典的样式（love /lʌv/、number /ˈnʌmbɚ/、bedroom /ˈbɛdˌrum/），重音符号放在音节前，单音节词不标重音。此前的写法把重音标在元音前、把 love 写成 /ləv/，全部重写，并给 1,328 个没有音标的词条补上。
-11,482 条音标由两位读者分别逐条检查、第三位裁定分歧，CMUdict 没有或不合适的约 780 条记在 `scripts/ipa-fixes.json`（优先于 CMUdict）。`scripts/check-ipa.py` 在每次推送时检查每个英文词条都有音标、写法一致。
+11,482 条音标经两轮独立逐条检查、第三轮裁定分歧，CMUdict 没有或不合适的约 780 条记在 `scripts/ipa-fixes.json`（优先于 CMUdict）。`scripts/check-ipa.py` 在每次推送时检查每个英文词条都有音标、写法一致。
 American transcriptions, since 2026-12-24: `scripts/ipa.py` writes the readings of CMUdict the way a learner's dictionary
 prints them (love /lʌv/, number /ˈnʌmbɚ/, bedroom /ˈbɛdˌrum/), with the stress mark before the syllable and none on a word of
 one syllable. The earlier ones put it before the vowel and spelled love /ləv/; all were rewritten and 1,328 rows that had
-none have one. Two readers checked 11,482 transcriptions independently and a third settled where they differed; about 780
+none have one. Two independent passes checked 11,482 transcriptions and a third settled where they differed; about 780
 that CMUdict lacks or has in another sense are in `scripts/ipa-fixes.json`, which goes before it. `scripts/check-ipa.py`
 checks on every push that each English row has a transcription in this one notation.
 
-2026-12-24 起四个词频表与商务表的 9,494 个词头又由两位读者各通读一遍。两人都认为只作人名、地名、品牌、缩写碎片或粗俗词的 125 个撤下（anna、jimmy、tesla、cant、sept 等；
-dal、sawyer 这类另有普通义的留下），17 个改成美国人的写法（august → August、atm → ATM，记在 `src/en-dict-renames.json`），两人改法一致的约 200 条把常用义放到首位（tip 小费、tissue 纸巾、volume 音量）。
-On 2026-12-24 two people each read all 9,494 headwords of the four frequency lists and the business list once more. 125 that both knew only as a
+2026-12-24 起四个词频表与商务表的 9,494 个词头又经两轮独立通读。两轮都认为只作人名、地名、品牌、缩写碎片或粗俗词的 125 个撤下（anna、jimmy、tesla、cant、sept 等；
+dal、sawyer 这类另有普通义的留下），17 个改成美国人的写法（august → August、atm → ATM，记在 `src/en-dict-renames.json`），两轮改法一致的约 200 条把常用义放到首位（tip 小费、tissue 纸巾、volume 音量）。
+On 2026-12-24 two independent passes read all 9,494 headwords of the four frequency lists and the business list once more. 125 that both knew only as a
 name, a place, a brand, a clipped form or a vulgar word left the lists (anna, jimmy, tesla, cant, sept; words with a plain sense beside the name,
 such as dal and sawyer, stay), 17 took the form Americans write (august → August, atm → ATM, in `src/en-dict-renames.json`), and about 200 cards
 on which both asked for the same change now lead with the everyday sense (tip, tissue, volume).
@@ -68,10 +78,10 @@ on which both asked for the same change now lead with the everyday sense (tip, t
 | 词频分档 Frequency banding | [wordfreq 3.x](https://github.com/rspeer/wordfreq) | Apache-2.0 |
 | 美式音标 US pronunciation | [CMUdict](https://github.com/cmusphinx/cmudict) | BSD-2-Clause |
 
-2026-12-24 起约 1000 条英文释义不再出自词网：两人核对托福词条时认为太难、绕圈、被截断或给了少见义项的，换成自行编写的浅近释义（`scripts/en-gloss-fixes.json` 里有 `def` 的词条）。
-Since 2026-12-24 about 1000 English definitions no longer come from the wordnet: where two readers of the
-TOEFL entries found one hard, circular, cut off or about a rare sense, a plain one written in-house took its
-place (the entries with a `def` in `scripts/en-gloss-fixes.json`).
+2026-12-24 起，词网里太难、绕圈、被截断或给了少见义项的英文释义陆续换成自行编写的浅近释义：先是托福词条与四个词表共有的词，再是逐张通读时发现的（钉在 `scripts/en-gloss-fixes.json` 的 `def`）。
+Since 2026-12-24 definitions of the wordnet that are hard, circular, cut off or about a rare sense have given way to plain
+ones written in-house: first for the words the TOEFL list shares with these four, then wherever a reading of the cards
+found one (pinned under `def` in `scripts/en-gloss-fixes.json`).
 
 以上四个词表按词频 Zipf 值分档，不使用任何考试机构的官方词表。
 Those four libraries select by objective Zipf frequency bands. No examination board's
@@ -83,9 +93,9 @@ official word list is used in them, and none uses an examination trademark as it
 Headwords and both the Chinese and Indonesian glosses are **entirely authored in-house**
 for business register; only the US pronunciations come from CMUdict.
 
-2026-12-24 起 346 个词条都有英文释义，同样自行编写（两人独立撰写，第三人裁定）。
+2026-12-24 起 346 个词条都有英文释义，同样自行编写（两轮独立撰写，第三轮裁定）。
 Since 2026-12-24 all 346 entries also have an English definition, written in-house the same way
-(twice independently, settled by a third person).
+(twice independently, settled in a third pass).
 
 | 用途 | 来源 | 授权 |
 |---|---|---|
@@ -110,12 +120,12 @@ examination trademark.
 
 提取时已排除该来源的助记内容（【词根】【拓展】【词源】【辨析】【形近】）及其音标转写；
 音标与印尼语释义改由开放数据补齐：音标与本站 en-* 词库出自同一脚本（`scripts/ipa.py`，CMUdict），2100 词全部覆盖。
-2026-12-24 起每个词条都有印尼语释义和英文释义：来源里没有的由两人各自独立撰写、第三人裁定；从本站词库借来的英文释义由两人逐条对照本条的中文释义核对，不合义项或太难读的改写。
+2026-12-24 起每个词条都有印尼语释义和英文释义：来源里没有的经两轮独立撰写、第三轮裁定；从本站词库借来的英文释义经两轮逐条对照本条的中文释义核对，不合义项或太难读的改写。
 The source's mnemonics and its own phonetic transcriptions are excluded. Pronunciations come
 from the same script as those of this site's en-* libraries (`scripts/ipa.py`, CMUdict) and cover all
 2100 entries. Since 2026-12-24 every entry has an Indonesian gloss and an English definition: what the
-sources lacked was written twice independently and settled by a third person, and the definitions borrowed
-from this site's en-* libraries were each checked by two readers against the Chinese gloss of the entry and
+sources lacked was written twice independently and settled in a third pass, and the definitions borrowed
+from this site's en-* libraries were each checked twice against the Chinese gloss of the entry and
 rewritten where they gave another sense or were hard to read.
 
 ## 中文与印尼语词库 / Chinese and Indonesian libraries
@@ -139,32 +149,32 @@ not yet in a library (3,415 on 2026-12-14) are written by the same script to
 below; they are unreviewed and not part of the site.
 
 2026-12-07 起另有 738 个高频词条不是生成的：其中 650 个的英文与印尼语直接取自本站主题词汇中
-对齐好的同一个词，88 个（我们、知道、为什么 等生成器未覆盖的基础词）由两人独立撰写、第三人
+对齐好的同一个词，88 个（我们、知道、为什么 等生成器未覆盖的基础词）经两轮独立撰写、第三轮
 校验后收录，释义自行编写，拼音由 pypinyin 按本库惯例生成。
 Since 2026-12-07, 738 high-frequency rows are not generated: 650 take their English and
 Indonesian from the aligned row the in-house topic collection already holds for the same
 word, and 88 basic words the generator never reached (我们, 知道, 为什么 …) were written
-twice independently and kept only where a third reader agreed. Those glosses are our own.
+twice independently and kept only where a third pass agreed. Those glosses are our own.
 
-2026-12-14 起再加 6 个（认为、成为、情况、真的、通过、所有）：两人独立撰写、第三人裁定，再由三人分别从
+2026-12-14 起再加 6 个（认为、成为、情况、真的、通过、所有）：两轮独立撰写、第三轮裁定，再有三轮分别从
 汉语用法、印尼语和卡片提示三个角度反驳核查；释义自行编写。
 Six more were added on 2026-12-14 (认为, 成为, 情况, 真的, 通过, 所有): written twice
-independently, merged by a third reader, then challenged by three more from the side of Chinese
+independently, merged in a third pass, then challenged in three more from the side of Chinese
 usage, of Indonesian and of the card as a cue. Those glosses are our own.
 
-2026-12-24 再加 340 个高频词（就是、这些、一起、继续、内容 等）：按词频列出生成器没有的常用词，每个由两人独立撰写英文、
-印尼语与英文定义，第三人裁定，463 个里留 340 个；随后两位教师通读全部卡片，两位只看释义猜词，第五人处理他们指出的地方。
+2026-12-24 再加 340 个高频词（就是、这些、一起、继续、内容 等）：按词频列出生成器没有的常用词，每个经两轮独立撰写英文、
+印尼语与英文定义，第三轮裁定，463 个里留 340 个；随后两轮以教师的眼光通读全部卡片，两轮只看释义猜词，最后一轮处理指出的地方。
 为了不与新卡共用首位释义，72 处旧释义同时收窄。释义自行编写。
 Another 340 high-frequency words were added on 2026-12-24 (就是, 这些, 一起, 继续, 内容 …): of 463 common words
 the generator never reached, each written twice independently (English, Indonesian and an English
-definition) and settled by a third reader, 340 were kept; two teachers then read every card, two more people
-guessed the words from the meanings alone, and a fifth settled what they flagged. 72 glosses of older
+definition) and settled in a third pass, 340 were kept; two more passes then read every card with a teacher's eye, two
+guessed the words from the meanings alone, and a last one settled what they flagged. 72 glosses of older
 rows were narrowed at the same time so that no two cards lead with the same meaning. Those glosses are our own.
 
-2026-12-24 又复核了 987 张由词网生成的卡片（英文或印尼语生僻、词性不符、缺释义的）：每张由两人独立重写，第三人裁定；
+2026-12-24 又复核了 987 张由词网生成的卡片（英文或印尼语生僻、词性不符、缺释义的）：每张经两轮独立重写，第三轮裁定；
 撤下 3 个词头，补齐全部英文定义，964 张的释义或定义换成自行编写的说法。
 Another 987 generated cards with rare or mismatched glosses, or without a definition, were gone over on
-2026-12-24: two people rewrote each one independently and a third settled it. Three headwords were withdrawn, every
+2026-12-24: each was rewritten twice independently and settled in a third pass. Three headwords were withdrawn, every
 card now has a definition, and on 964 cards the glosses or the definition are our own wording.
 
 | 用途 | 来源 | 授权 |
@@ -178,15 +188,15 @@ card now has a definition, and on 964 cards the glosses or the definition are ou
 `indonesian.json` · `zh-pinyin.json` — 由本项目自行编写与生成。
 Authored and generated in-house.
 
-`indonesian.json` 2026-12-15 按主人 12-14 的规则撤下 334 个词头（三位读者中至少两位独立判定一致）：人名、政党、机构、品牌、地名；重复全写形式的聊天缩写；有标准印尼语形式的英语词。KBBI 收录的印尼语拼写借词与 SIM、KTP 一类日常缩写保留。此文件不由脚本生成，撤下即从文件删除。
+`indonesian.json` 2026-12-15 按主人 12-14 的规则撤下 334 个词头（三轮独立判定中至少两轮一致）：人名、政党、机构、品牌、地名；重复全写形式的聊天缩写；有标准印尼语形式的英语词。KBBI 收录的印尼语拼写借词与 SIM、KTP 一类日常缩写保留。此文件不由脚本生成，撤下即从文件删除。
 On 2026-12-15, 334 headwords left `indonesian.json` under the owner's 2026-12-14 rule (at least two
 of three readers agreed on each): personal names, parties, institutions, brands and place names; chat abbreviations
 that duplicate their full form; English words that have a standard Indonesian form. KBBI loanwords in
 Indonesian spelling and everyday abbreviations such as SIM and KTP stay. No script generates this file,
 so a withdrawn row is simply removed.
 
-`indonesian.json` 2026-12-19 再撤下 35 个词头（两位读者独立一致，或第三读者同意其中一位）：KBBI 写作两个词的连写形式（disini、dimana、kemana、diantara、dirumah 等 15 个）与非标准拼写（jaman、sholat、resiko、coklat、cabe、cemilan、asik、hutang、ijin、sepakbola、apapun 等），它们的标准形式本库已有；聊天语气词 wkwk、hehehe、yak、bray；后缀 nya；侮辱词 kadrun；dalgona、wobo、zafran。ramadhan、sekedar、mie、nafas、merk 的标准形式本库没有，暂留。
-On 2026-12-19, 35 more headwords left `indonesian.json` (two readers agreeing, or a third reader siding
+`indonesian.json` 2026-12-19 再撤下 35 个词头（两轮独立一致，或第三轮同意其中一轮）：KBBI 写作两个词的连写形式（disini、dimana、kemana、diantara、dirumah 等 15 个）与非标准拼写（jaman、sholat、resiko、coklat、cabe、cemilan、asik、hutang、ijin、sepakbola、apapun 等），它们的标准形式本库已有；聊天语气词 wkwk、hehehe、yak、bray；后缀 nya；侮辱词 kadrun；dalgona、wobo、zafran。ramadhan、sekedar、mie、nafas、merk 的标准形式本库没有，暂留。
+On 2026-12-19, 35 more headwords left `indonesian.json` (two passes agreeing, or a third siding
 with one): joined spellings that KBBI writes as two words and non-standard spellings whose standard form
 the list already holds, chat interjections, the suffix nya, the slur kadrun, and dalgona, wobo, zafran.
 ramadhan, sekedar, mie, nafas and merk stay until their standard forms are added.
@@ -198,36 +208,36 @@ renames are recorded in `src/id-renames.json`: no script generates this file, so
 of them and an added headword must not bring an old spelling back. The app's key migration reads it to move
 a learner's progress, favorites and 错词本 entries from `id:ramadhan` and the others to the new headwords.
 
-`indonesian.json` 2026-12-24 起每个词都有英文释义（`entrans`）：两人各自独立写完全部 2,634 个词，第三人逐词裁定，不取自任何词典；
-两人都说太泛或有误的中文释义同时改正（288 个，多为 di- 被动词写成主动、-nya 漏掉“他（她）的”）。撤下 13 个词头：只作人名或专名的词
+`indonesian.json` 2026-12-24 起每个词都有英文释义（`entrans`）：全部 2,634 个词经两轮独立撰写，第三轮逐词裁定，不取自任何词典；
+两轮都说太泛或有误的中文释义同时改正（288 个，多为 di- 被动词写成主动、-nya 漏掉“他（她）的”）。撤下 13 个词头：只作人名或专名的词
 （sri、nanda、damar、puan、metro、mega、fitri），笑声与英语原词（hehe、haha、wow），后缀 kah，拼写变体 kayanya、makannya。六个只写了半截的
 说法改成整个说法，记在 `src/id-renames.json`：gara → gara-gara、cita → cita-cita、alun → alun-alun、bertanggung → bertanggung jawab、
 siapapun → siapa pun、tuanya → orang tua。
-Since 2026-12-24 every word has an English meaning (`entrans`): two people wrote all 2,634 independently and a third
-settled each word; no dictionary was copied. Chinese glosses they found vague or wrong were corrected at the same time
+Since 2026-12-24 every word has an English meaning (`entrans`): all 2,634 were written twice independently and a third
+pass settled each word; no dictionary was copied. Chinese glosses both found vague or wrong were corrected at the same time
 (288, mostly di- passives given as actives and -nya without "his/her"). 13 headwords left the list: names
 (sri, nanda, damar, puan, metro, mega, fitri), laughs and English words (hehe, haha, wow), the suffix kah and the spellings
 kayanya and makannya. Six headwords that were only half of an expression became the whole one, recorded in
 `src/id-renames.json`: gara → gara-gara, cita → cita-cita, alun → alun-alun, bertanggung → bertanggung jawab,
 siapapun → siapa pun, tuanya → orang tua.
 
-`indonesian.json` 2026-12-24 另加 2288 个常用词（di、ke、ya、komputer、mengirim 等）：按 wordfreq 的印尼语词频列出本库没有的词，每个由两人各自独立判断该不该收并写出中文、英文释义，
-第三人裁定，2708 个里留下这些；人名、地名、品牌、缩写和英语词不收，非标准拼写换成标准形式（dibawah → di bawah）。随后两位读者通读全部新卡，另两人只看释义猜词，
-再由一人处理他们指出的地方。新词接在表尾，学习者原来的位置不变。释义自行编写。
+`indonesian.json` 2026-12-24 另加 2288 个常用词（di、ke、ya、komputer、mengirim 等）：按 wordfreq 的印尼语词频列出本库没有的词，每个经两轮独立判断该不该收并写出中文、英文释义，
+第三轮裁定，2708 个里留下这些；人名、地名、品牌、缩写和英语词不收，非标准拼写换成标准形式（dibawah → di bawah）。随后两轮通读全部新卡，另两轮只看释义猜词，
+最后一轮处理指出的地方。新词接在表尾，学习者原来的位置不变。释义自行编写。
 2,288 more everyday words were added on 2026-12-24 (di, ke, ya, komputer, mengirim …): the commonest words of wordfreq's Indonesian
-ranking the list did not have, each judged and glossed in Chinese and English by two people independently and settled by a third, who
+ranking the list did not have, each judged and glossed in Chinese and English twice independently and settled in a third pass, which
 kept these of 2,708. Names, places, brands, abbreviations and English words were left out, and a non-standard spelling gave way to
-the standard one (dibawah → di bawah). Two readers then read every new card, two more people guessed the words from the meanings alone,
-and another settled what they flagged. The new words stand at the end of the list, so no learner's place moves. The glosses are our own.
+the standard one (dibawah → di bawah). Two more passes then read every new card, two guessed the words from the meanings alone,
+and a last one settled what they flagged. The new words stand at the end of the list, so no learner's place moves. The glosses are our own.
 
 `zh-pinyin.json` 的拼音由 [pypinyin](https://github.com/mozillazg/python-pinyin)（MIT）生成，
 难度分级由 wordfreq（Apache-2.0）的中文词频得出。
 
 `words.json`（主题词汇 / Kosakata Tematik / Words by Topic）
 
-前约 2,200 条由本项目自行编写；其后的条目由 `scripts/build-trio-queue.py` 分批生成，并经人工校订。
+前约 2,200 条由本项目自行编写；其后的条目由 `scripts/build-trio-queue.py` 分批生成，并逐条校订。
 The first ~2,200 entries are authored in-house; later entries are generated in batches by
-`scripts/build-trio-queue.py` and reviewed by hand.
+`scripts/build-trio-queue.py` and reviewed one by one.
 
 2026-12-20 按主人 12-14 的决定撤下 p-value、t-test 两词：其中文标准写法（p值、t检验）需要拉丁字母，而 zh 字段只收汉字。生成器只取纯字母词头，不会再产出它们。
 p-value and t-test were withdrawn on 2026-12-20 under the owner's 2026-12-14 decision: their standard

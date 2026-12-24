@@ -119,8 +119,8 @@ self.addEventListener("fetch", (e) => {
     // entry URLs the pages' own buttons use, instead of the last list practised with no word why
     const target = /^\/(?:zh|id|en)\/(?:(readings)|lib\/([^/]+))\/?$/.exec(url.pathname);
     // the topic pages list one learning language each (/zh/ Indonesian words, /id/ and /en/
-    // Chinese), so their redirect names it, as the pages' own button does
-    const extra = !target ? "" : target[1] ? "&view=articles" : target[2] !== "trio" ? `&lib=${encodeURIComponent(target[2])}` : `&learn=${url.pathname.startsWith("/zh/") ? "id" : "zh"}`;
+    // Chinese), so their redirect names it and the topic words, as the pages' own button does
+    const extra = !target ? "" : target[1] ? "&view=articles" : target[2] !== "trio" ? `&lib=${encodeURIComponent(target[2])}` : `&learn=${url.pathname.startsWith("/zh/") ? "id" : "zh"}&lib=trio`;
     // a list is named only when its data is in the cache: ?lib= wins over the saved list, so an
     // uncached one left an offline learner on a load-error banner instead of the list they had
     const toShell = async () => {
@@ -130,7 +130,8 @@ self.addEventListener("fetch", (e) => {
       const channel = /^\/(xhs|ig)\/?$/.exec(url.pathname);
       if (channel) return Response.redirect(new URL(channel[1] === "xhs" ? "./?ui=zh&learn=id&from=xhs" : "./?ui=id&learn=zh&step=pinyin&from=ig", self.location).href, 302);
       if (!(landing || generated)) return undefined;
-      const lib = target && target[2] && target[2] !== "trio" ? target[2] : null;
+      // the topic words live in words.json
+      const lib = target && target[2] ? (target[2] === "trio" ? "words" : target[2]) : null;
       const x = lib && !(await caches.match(`./data/${lib}.json`)) ? "" : extra;
       return Response.redirect(new URL(`./?ui=${url.pathname.slice(1, 3)}${x}`, self.location).href, 302);
     };

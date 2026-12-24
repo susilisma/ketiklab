@@ -10,7 +10,7 @@
          none saved the system's, as App.tsx reads it. In dark the browser bar (theme-color above) takes the
          page's background, #111218, instead of the brand purple -->
     <script>(function(){var d=null;try{d=localStorage.getItem("ketiklab-dark")}catch(e){}try{if(d==="1"||d!=="0"&&matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.classList.add("dark");document.querySelector('meta[name="theme-color"]').setAttribute("content","#111218")}}catch(e){}})()</script>
-    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="KetikLab" />
     <!-- No webfont: fonts.googleapis.com is unreachable from mainland China, and the stylesheet
@@ -66,6 +66,7 @@
         <p lang="zh-CN">KetikLab：免费的打字背单词网站，代码开源。学中文、印尼语或英语，释义用你最熟悉的语言。<a href="/zh/" hreflang="zh-CN" lang="zh-CN" style="display:inline-block;min-width:40px;padding:10px 0;color:var(--purple,#6355e9);font-weight:700">中文 →</a></p>
         <p lang="id">KetikLab: latihan mengetik dan kosakata gratis; kode sumbernya terbuka. Belajar Mandarin, Inggris, atau Indonesia — artinya dalam bahasa yang paling kamu pahami. <a href="/id/" hreflang="id" lang="id" style="display:inline-block;min-width:40px;padding:10px 0;color:var(--purple,#6355e9);font-weight:700">Bahasa Indonesia →</a></p>
         <p lang="en">KetikLab: free typing and vocabulary practice; its code is open source. Learn Chinese, English or Indonesian, with meanings in the language you know best. <a href="/en/" hreflang="en" lang="en" style="display:inline-block;min-width:40px;padding:10px 0;color:var(--purple,#6355e9);font-weight:700">English →</a></p>
+        <noscript><p><b>请开启 JavaScript 再练习 · Aktifkan JavaScript untuk berlatih · Please turn on JavaScript to practice</b></p></noscript>
         <p style="color:var(--muted,#62657a)">正在加载 · Memuat · Loading… · <a href="https://github.com/susilisma/ketiklab" style="display:inline-block;min-width:40px;padding:10px 0;color:var(--purple,#6355e9)">GitHub</a></p>
       </main>
     </div>

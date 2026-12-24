@@ -33,6 +33,7 @@ SITE = "https://ketiklab.com"
 LANGS = ("zh", "id", "en")
 HTML_LANG = {"zh": "zh-CN", "id": "id", "en": "en"}
 OG_LOCALE = {"zh": "zh_CN", "id": "id_ID", "en": "en_US"}
+COLON = {"zh": "：", "id": ": ", "en": ": "}
 ENTRIES_PER_PAGE = 150
 esc = html.escape
 
@@ -219,7 +220,7 @@ def language_page(index_html, lang, lib_rows, n_readings, c):
         f'        <h1 style="font-size:28px;margin:0 0 8px">{esc(T["h1"][lang])} — KetikLab</h1>\n'
         f'        <p lang="{HTML_LANG[lang]}">{esc(fmt("para", lang, **c))}</p>\n'
         f'        <p><a href="/?ui={lang}" style="color:var(--purple,#6355e9);font-weight:700;{TAP}">{esc(T["open"][lang])} →</a></p>\n'
-        f'        <p style="color:var(--muted,#62657a);font-size:14px"><b>{esc(T["libs"][lang])}:</b> {lib_links} · <a href="/{lang}/readings/" style="{TAP}">{esc(T["readings"][lang])} ({n_readings})</a></p>\n'
+        f'        <p style="color:var(--muted,#62657a);font-size:14px"><b>{esc(T["libs"][lang])}{COLON[lang].strip()}</b> {lib_links} · <a href="/{lang}/readings/" style="{TAP}">{esc(T["readings"][lang])} ({n_readings})</a></p>\n'
         f'        <p style="color:var(--muted,#62657a);font-size:14px">' + " · ".join(f'<a href="/{l}/" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}" style="{TAP}">{T["lang_names"][l]}</a>' for l in LANGS) + "</p>\n"
         f"      </main>"
     )
@@ -328,7 +329,10 @@ CSS = (
     "td .tag{display:inline-block;margin-right:4px;padding:0 6px;border-radius:6px;background:var(--tag-bg);color:var(--tag);font-size:12px}td .none{color:var(--muted);font-size:14px}"
     "nav.more{margin-top:34px;color:var(--muted);font-size:14px;line-height:2}nav.more a{color:var(--purple);text-decoration:none;display:inline-block;min-width:40px;padding:6px 6px;margin:0 -6px}"
     "footer{color:var(--muted);font-size:13px;padding:24px;text-align:center}footer a{color:var(--purple);text-decoration:none;display:inline-block;min-width:40px;padding:10px 2px}"
-    "@media(max-width:640px){main{padding:24px 14px 48px}h1{font-size:24px}th,td{padding:8px 10px}}"
+    # on a phone each row becomes a block, the word and its reading on one line and the meaning under them: as a table it
+    # was 560 px wide in a 362 px box, and the meaning, the point of the page, stood off screen
+    "@media(max-width:640px){main{padding:24px 14px 48px}h1{font-size:24px}table{min-width:0}thead{display:none}tr{display:block;padding:9px 12px;border-bottom:1px solid var(--row)}"
+    "td{display:inline;padding:0 8px 0 0;border:0}td.w,td.p{white-space:normal}td:last-child{display:block;padding:0}}"
 )
 
 
@@ -350,7 +354,7 @@ def static_page(lang, title, desc, path, body, alt_path_for, lib_rows, n_reading
     libs_nav = lib_list(lang, lib_rows)
     langs_nav = " · ".join(f'<a href="/{l}/" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}">{T["lang_names"][l]}</a>' for l in LANGS)
     tail = (
-        f'<nav class="more"><b>{esc(T["libs"][lang])}:</b> {libs_nav} · <a href="/{lang}/readings/">{esc(T["readings"][lang])} ({n_readings})</a><br>{langs_nav}</nav>\n</main>\n'
+        f'<nav class="more"><b>{esc(T["libs"][lang])}{COLON[lang].strip()}</b> {libs_nav} · <a href="/{lang}/readings/">{esc(T["readings"][lang])} ({n_readings})</a><br>{langs_nav}</nav>\n</main>\n'
         f'<footer><a href="/{lang}/">KetikLab</a> · <a href="https://github.com/susilisma/ketiklab">GitHub</a></footer>\n</body>\n</html>\n'
     )
     return head + f'<body>\n<header><a href="/{lang}/"><i>KL</i> KetikLab</a></header>\n<main>\n' + body + tail
@@ -397,7 +401,7 @@ def trio_page(lang, words, lib_rows, n_readings, zh_pinyin):
     rows = "\n".join(
         f'<tr><td class="w" lang="id">{esc(w["id"])}</td><td>{esc(w["zh"])}</td></tr>' if lang == "zh" else
         # the practice word is the first sense; the pinyin belongs to it, not to the whole "实现；达到" field
-        f'<tr><td class="w" lang="zh-CN">{esc(first_zh(w))}</td><td class="p" lang="zh-Latn-pinyin">{esc(w.get("pinyin") or zh_pinyin.get(first_zh(w), "").split("|")[0])}</td><td>{esc(w[lang])}</td></tr>'
+        f'<tr><td class="w" lang="zh-CN">{esc(first_zh(w))}</td><td class="p" lang="zh-Latn-pinyin">{esc(zh_pinyin.get(first_zh(w), "").split("|")[0] or w.get("pinyin") or "")}</td><td>{esc(w[lang])}</td></tr>'
         for w in shown)
     body = (
         f"<h1>{esc(name)}</h1>\n<p class=\"lead\">{esc(desc)}</p>\n"
@@ -410,7 +414,7 @@ def trio_page(lang, words, lib_rows, n_readings, zh_pinyin):
         f'<div class="wrap"><table><thead><tr>' + "".join(f"<th>{esc(c)}</th>" for c in cols) + f"</tr></thead>\n<tbody>\n{rows}\n</tbody></table></div>\n"
     )
     path = f"/{lang}/lib/trio/"
-    return path, static_page(lang, title, f"{name}: {desc}", path, body, lambda l: f"/{l}/lib/trio/", lib_rows, n_readings)
+    return path, static_page(lang, title, f"{name}{COLON[lang]}{desc}", path, body, lambda l: f"/{l}/lib/trio/", lib_rows, n_readings)
 
 
 def era_attr(r, page_lang):
