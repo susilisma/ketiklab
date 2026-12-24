@@ -1790,7 +1790,12 @@
   "idtrans": [
    "memungut suara",
    "pemungutan suara"
-  ]
+  ],
+  "trans": [
+   "decide by vote",
+   "vote"
+  ],
+  "def": "settle a question in a meeting by counting votes"
  },
  "主任": {
   "idtrans": [
@@ -5200,13 +5205,14 @@
  },
  "响应": {
   "idtrans": [
-   "menanggapi",
+   "menyambut (seruan, ajakan)",
    "merespons"
   ],
   "trans": [
-   "respond",
+   "respond to (a call, an appeal)",
    "response"
-  ]
+  ],
+  "def": "answer a call or an appeal with words or actions that support it"
  },
  "间谍": {
   "idtrans": [
@@ -6028,14 +6034,15 @@
  },
  "亏损": {
   "idtrans": [
-   "kerugian",
+   "kerugian (usaha)",
    "rugi",
    "defisit"
   ],
   "trans": [
-   "loss",
+   "loss (in business)",
    "deficit"
-  ]
+  ],
+  "def": "the amount by which a business spends more than it earns"
  },
  "余额": {
   "idtrans": [
@@ -6752,14 +6759,15 @@
  },
  "护理": {
   "idtrans": [
-   "merawat",
+   "keperawatan",
    "perawatan",
-   "keperawatan"
+   "merawat"
   ],
   "trans": [
    "nursing",
    "care for"
-  ]
+  ],
+  "def": "the work of looking after people who are sick, hurt, or old"
  },
  "会晤": {
   "idtrans": [
@@ -6929,6 +6937,7 @@
  },
  "解答": {
   "idtrans": [
+   "penyelesaian (soal)",
    "jawaban",
    "menjawab"
   ]
@@ -8589,10 +8598,14 @@
  },
  "临近": {
   "idtrans": [
-   "mendekati",
    "menjelang",
-   "dekat"
-  ]
+   "mendekati"
+  ],
+  "trans": [
+   "draw near",
+   "approach"
+  ],
+  "def": "come close, said mostly of a date or an event"
  },
  "争执": {
   "idtrans": [
@@ -8793,7 +8806,7 @@
  },
  "台词": {
   "idtrans": [
-   "dialog",
+   "dialog (film, drama)",
    "naskah dialog"
   ],
   "def": "the words spoken by an actor in a play or film"
@@ -9020,7 +9033,7 @@
  },
  "取缔": {
   "idtrans": [
-   "melarang",
+   "melarang (organisasi, usaha)",
    "membubarkan"
   ],
   "def": "to ban or outlaw (an organization, an activity)"
@@ -12324,11 +12337,11 @@
  },
  "地理学": {
   "idtrans": [
-   "geografi",
+   "ilmu geografi",
    "ilmu bumi"
   ],
   "trans": [
-   "geography"
+   "geography (as a science)"
   ],
   "def": "the study of the earth's surface, climate, countries and people"
  },
@@ -13410,8 +13423,8 @@
  "联接": {
   "def": "to connect or join together; a connection",
   "trans": [
+   "join together",
    "connect",
-   "join",
    "link"
   ]
  },
@@ -17705,9 +17718,14 @@
  },
  "输送": {
   "idtrans": [
-   "mengangkut",
-   "menyalurkan"
-  ]
+   "menyalurkan",
+   "mengangkut"
+  ],
+  "trans": [
+   "convey (power, goods)",
+   "transfer"
+  ],
+  "def": "carry power, water, goods, or people from one place to another"
  },
  "傻子": {
   "idtrans": [
@@ -18887,7 +18905,7 @@
    "be a bystander"
   ],
   "idtrans": [
-   "menonton",
+   "menonton saja (tanpa ikut campur)",
    "menjadi penonton"
   ]
  },
@@ -21103,8 +21121,8 @@
    "semangat"
   ],
   "trans": [
-   "energy",
-   "vitality"
+   "vitality",
+   "energy"
   ]
  },
  "局部": {
@@ -22499,13 +22517,14 @@
  },
  "具有": {
   "idtrans": [
-   "mempunyai",
+   "mempunyai (sifat, kemampuan)",
    "memiliki"
   ],
   "trans": [
-   "have",
+   "have (a quality, an ability)",
    "possess"
-  ]
+  ],
+  "def": "have a quality, an ability, or a meaning, not a thing one owns"
  },
  "开发": {
   "idtrans": [
@@ -22918,7 +22937,13 @@
    "jiwa",
    "batin",
    "roh"
-  ]
+  ],
+  "trans": [
+   "mind and spirit",
+   "soul",
+   "psyche"
+  ],
+  "def": "the part of a person that thinks and feels, as opposed to the body"
  },
  "大人": {
   "idtrans": [
@@ -23235,7 +23260,11 @@
   "def": "the passing of traits from parents to their children through genes"
  },
  "主意": {
-  "def": "an idea or plan for what to do"
+  "def": "an idea or plan for what to do",
+  "trans": [
+   "idea (for what to do)",
+   "plan"
+  ]
  },
  "公顷": {
   "idtrans": [
@@ -23753,15 +23782,14 @@
  },
  "补充": {
   "trans": [
-   "replenishment",
-   "refilling",
-   "replacement"
+   "add (what is missing)",
+   "supplement"
   ]
  },
  "配合": {
   "trans": [
-   "cooperate",
-   "collaborate"
+   "be cooperative",
+   "work in step with (others)"
   ]
  },
  "黑色": {
@@ -26773,6 +26801,10 @@
   "trans": [
    "economic boom",
    "prosperity"
+  ],
+  "idtrans": [
+   "kemakmuran ekonomi",
+   "kesejahteraan"
   ]
  },
  "构架": {
@@ -27326,8 +27358,8 @@
    "corner"
   ],
   "idtrans": [
-   "sudut",
-   "tikungan"
+   "tikungan",
+   "sudut"
   ]
  },
  "抛物线": {
@@ -28816,8 +28848,8 @@
  },
  "种类": {
   "trans": [
-   "type",
-   "kind"
+   "kind (of thing)",
+   "type"
   ],
   "idtrans": [
    "jenis",
@@ -29396,8 +29428,9 @@
    "aspiration"
   ],
   "idtrans": [
-   "cita-cita",
-   "aspirasi"
+   "ambisi",
+   "aspirasi",
+   "cita-cita"
   ],
   "def": "a big goal that you strongly hope to achieve in life"
  },
@@ -31507,5 +31540,45 @@
  },
  "图书馆": {
   "def": "a building or room where people can read and borrow books"
+ },
+ "海拔": {
+  "idtrans": [
+   "ketinggian (dari permukaan laut)"
+  ]
+ },
+ "林地": {
+  "trans": [
+   "woodland",
+   "timberland"
+  ],
+  "idtrans": [
+   "lahan hutan",
+   "kawasan hutan"
+  ]
+ },
+ "名著": {
+  "trans": [
+   "famous literary work",
+   "classic"
+  ],
+  "idtrans": [
+   "karya sastra ternama",
+   "klasik"
+  ],
+  "def": "a book that people have known and admired for many years"
+ },
+ "回忆": {
+  "trans": [
+   "memory (of past times)",
+   "recollection"
+  ]
+ },
+ "有着": {
+  "trans": [
+   "have (a long history, close ties)"
+  ],
+  "idtrans": [
+   "memiliki (sejarah panjang, hubungan erat)"
+  ]
  }
 }
