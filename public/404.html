@@ -13,13 +13,13 @@
      links use the darker purple, since #7165eb on the page background is 4.1:1. -->
 <script>(function(){var d=null;try{d=localStorage.getItem("ketiklab-dark")}catch(e){}try{if(d==="1"||d!=="0"&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.classList.add("dark")}catch(e){}})()</script>
 <style>
-:root{--bg:#f6f7fb;--surface:#fff;--text:#171822;--muted:#62657a;--line:#e7e8ee;--purple:#7165eb;--link:#5b52c9}
-html.dark{--bg:#111218;--surface:#1b1c24;--text:#f2f2f6;--muted:#9697a4;--line:#2a2c37;--purple:#8a7dff;--link:#8a7dff;color-scheme:dark}
+:root{--bg:#f6f7fb;--surface:#fff;--text:#171822;--muted:#62657a;--line:#e7e8ee;--purple:#7165eb;--fill:#6355e9;--link:#5b52c9}
+html.dark{--bg:#111218;--surface:#1b1c24;--text:#f2f2f6;--muted:#9697a4;--line:#2a2c37;--purple:#8a7dff;--fill:#6d5dff;--link:#8a7dff;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.65 Inter,"PingFang SC","Microsoft YaHei",sans-serif}
 header{padding:12px 24px;border-bottom:1px solid var(--line);background:var(--surface)}
 header a{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:inherit;text-decoration:none;font-weight:800}
-header i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--purple);color:#fff;font:700 13px Inter,sans-serif;font-style:normal}
+header i{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--fill);color:#fff;font:700 13px Inter,sans-serif;font-style:normal}
 main{max-width:640px;margin:0 auto;padding:36px 24px 64px}
 h1{margin:0 0 10px;color:var(--purple);font-size:44px;line-height:1.1}
 section{padding:16px 0 8px;border-top:1px solid var(--line)}

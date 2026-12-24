@@ -2147,8 +2147,18 @@ export default function Home() {
   useEffect(() => {
     if (!chapterFinished || view !== "learn") return;
     const el = document.querySelector<HTMLButtonElement>(".chapter-actions .go");
-    if (el && (!document.activeElement || document.activeElement === document.body)) el.focus();
+    if (el && (!document.activeElement || document.activeElement === document.body)) { el.focus(); el.scrollIntoView({ block: "nearest" }); }
   }, [chapterFinished, view]);
+  // the box of 输入法 in a low window (a phone held sideways, split screen, 200% zoom): the focus scrolled the
+  // idle page to it, focus mode then folded the lines above away, and the word to type ended under the header.
+  // Scrolled once more when that is laid out, it brings the word along (scroll-margin-top in globals.css);
+  // where word and box are both in sight already nothing moves
+  useEffect(() => {
+    const el = input.current;
+    if (!running || !typingFocus || view !== "learn" || !el || !el.classList.contains("ime-input")) return;
+    let frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => el.scrollIntoView({ block: "nearest" })); });
+    return () => cancelAnimationFrame(frame);
+  }, [running, typingFocus, view]);
   // 本章词表 takes the focus to its ✕, as a dialog does, and opens on the current word's row; Escape
   // closes it wherever the focus is. Closing gives the focus back to the ☰ that opened it, not to the
   // typing box: a focused box starts the clock, and nothing resumes until the learner does
@@ -4003,7 +4013,7 @@ export default function Home() {
     [<kbd>ENTER</kbd>, TX("一章练完后：下一章（复习结束时为退出复习）", "Setelah bab selesai: Bab berikutnya (setelah pengulangan: Akhiri pengulangan)", "After a chapter: Next chapter (after a review: Exit review)", uiLang)],
   ];
 
-  return <div className={`app${dark ? " dark" : ""}${running && view === "learn" ? " focused" : ""}`} style={fontScale !== 1 ? { "--font-scale": fontScale } as React.CSSProperties : undefined}>
+  return <div className={`app${dark ? " dark" : ""}${zhLadder ? " no-modes" : ""}${running && view === "learn" ? " focused" : ""}`} style={fontScale !== 1 ? { "--font-scale": fontScale } as React.CSSProperties : undefined}>
     {/* while the language dialog or 本章词表 is open everything behind it is inert: Tab cannot walk out of it and ENTER cannot press a button behind it */}
     <aside className="sidebar" inert={showLangSetup || chapterListOpen}>
       <button className="brand" onClick={() => setView("learn")} aria-label={TX("KetikLab 首页", "Beranda KetikLab", "KetikLab home", uiLang)}><span>KL</span><b>KetikLab</b></button>

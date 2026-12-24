@@ -65,6 +65,7 @@ T = {
         "en": "KetikLab: free typing and vocabulary practice; its code is open source. Learn Chinese, English or Indonesian, with meanings in the language you know best. There are {trio} words by topic (daily, study & policy, business, life in Indonesia), {listed} words in {nen} English word lists (TOEFL among them) and {nfreq} Chinese and Indonesian frequency lists ({total} across the site), and {classics} classic readings. Chinese is practiced on a four-step ladder, “Recognize → Type pinyin → Pick hanzi → IME typing”, with the pinyin printed above the character; spaced repetition, a mistakes book, favorites, a learning calendar and cloud sync. Runs in the browser and installs on your phone.",
     },
     "open": {"zh": "打开练习", "id": "Buka latihan", "en": "Open the trainer"},
+    "noscript": {"zh": "请开启 JavaScript 再练习。", "id": "Aktifkan JavaScript untuk berlatih.", "en": "Please turn on JavaScript to practice."},
     # the share image's alt text, in the page's language (copied from index.html it stayed Chinese on /id/ and /en/)
     "og_alt": {"zh": "KetikLab — 拼音在汉字上方，释义用你选的语言", "id": "KetikLab — pinyin di atas hanzi, arti dalam bahasa pilihanmu", "en": "KetikLab — pinyin above the characters, meanings in the language you choose"},
     "libs": {"zh": "词库", "id": "Daftar Kata", "en": "Word Lists"},
@@ -220,6 +221,7 @@ def language_page(index_html, lang, lib_rows, n_readings, c):
         f'        <h1 style="font-size:28px;margin:0 0 8px">{esc(T["h1"][lang])} — KetikLab</h1>\n'
         f'        <p lang="{HTML_LANG[lang]}">{esc(fmt("para", lang, **c))}</p>\n'
         f'        <p><a href="/?ui={lang}" style="color:var(--purple,#6355e9);font-weight:700;{TAP}">{esc(T["open"][lang])} →</a></p>\n'
+        f'        <noscript><p><b>{esc(T["noscript"][lang])}</b></p></noscript>\n'
         f'        <p style="color:var(--muted,#62657a);font-size:14px"><b>{esc(T["libs"][lang])}{COLON[lang].strip()}</b> {lib_links} · <a href="/{lang}/readings/" style="{TAP}">{esc(T["readings"][lang])} ({n_readings})</a></p>\n'
         f'        <p style="color:var(--muted,#62657a);font-size:14px">' + " · ".join(f'<a href="/{l}/" hreflang="{HTML_LANG[l]}" lang="{HTML_LANG[l]}" style="{TAP}">{T["lang_names"][l]}</a>' for l in LANGS) + "</p>\n"
         f"      </main>"
