@@ -25,6 +25,10 @@ const swVersion = () => ({
     writeFileSync(file, readFileSync(file, "utf8")
       .replace(/const VERSION = "[^"]*"/, `const VERSION = "kl-${stamp}"`)
       .replace(/const ASSETS = \[\]/, `const ASSETS = ${JSON.stringify(Array.from(new Set(assets)))}`));
+    // the bundle these lists were published with (App.tsx, keysOnServer)
+    const entry = /src="\.?\/?(assets\/[^"]+\.js)"/.exec(html)?.[1];
+    if (!entry) throw new Error("dist/index.html names no bundle");
+    writeFileSync(resolve("dist/data/build.json"), JSON.stringify({ entry }));
   },
 });
 

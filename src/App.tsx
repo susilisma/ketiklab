@@ -34,9 +34,10 @@ const DICT_RENAMES: Partial<Record<Lang, Map<string, string>>> = { id: new Map(O
 const dictRename = (lang: Lang, name: string) => DICT_RENAMES[lang]?.get(name);
 // Indonesian list words withdrawn since topic words got keys of their own (2026-10) and spelled like a topic word's
 // English: id:metro was metro, a city, and its row, star or 错词本 entry is not that of kereta bawah tanah (subway).
-// One more is added here whenever such a word leaves the list; the seven that left before (cup, like, make, see,
-// story, time, world) are not on it, since their bare keys are the topic words' own
-const ID_WITHDRAWN = new Set(["metro", "happy", "full", "chat", "live"]);
+// One more is added here whenever such a word leaves the list, unless its bare key is likelier the topic word's own,
+// from before that month: happy (senang) is in the second topic chapter and was in chapter 144 of the list. So happy,
+// chat, full and live are not on it, nor the seven that left before (cup, like, make, see, story, time, world)
+const ID_WITHDRAWN = new Set(["metro"]);
 const isWithdrawn = (lang: string, name: string) => lang === "id" && ID_WITHDRAWN.has(name);
 // the one-time key migration is flagged per device; the flag carries the size of each renames
 // list, so a rename added later sends a flagged device through the pass once more
@@ -1549,8 +1550,11 @@ export default function Home() {
   // list not opened this session was silently left out, so the list disagreed with the
   // button above it. Fetch those dictionaries (as 开始复习 does) and render again.
   const [, setDictTick] = useState(0);
-  // a review being opened (startReview)
-  const startingReview = useRef(false);
+  // the last press of 开始复习 (startReview), void once the learner has left that page
+  const reviewRun = useRef(0);
+  useEffect(() => { if (view !== "mistakes") { reviewRun.current++; setReviewOpening(false); } }, [view]);
+  // the server has a newer build than this tab runs (keysOnServer): 重试 then loads it
+  const oldBuild = useRef(false);
   // a starred row as its list has it now (favItems), one object for as long as neither changes
   const favView = useRef(new WeakMap<PracticeItem, { e?: DictEntry; dict: string; it: PracticeItem }>());
   useEffect(() => {
@@ -4090,32 +4094,40 @@ export default function Home() {
   // the words the server's lists hold now in the languages of these keys, and the topic words: undefined when one of
   // the files could not be read. What is read here serves the reviews from now on; the list on the card stays as
   // it is under the learner's hands
+  // ...and undefined to a tab older than the lists: its rename tables do not know a word renamed since, which then
+  // looks like one withdrawn, and its row was deleted before the new build could move it (see oldBuild)
   async function keysOnServer(keys: string[], wait: number): Promise<Set<string> | undefined> {
     const lgs = new Set(keys.map(k => splitId(k)[0]));
     try {
-      const [listed, topic] = await Promise.all([freshJson<DictInfo[]>("manifest.json", wait), freshJson<Word[]>("words.json", wait)]);
+      const [listed, topic, build] = await Promise.all([freshJson<DictInfo[]>("manifest.json", wait), freshJson<Word[]>("words.json", wait), freshJson<{ entry: string }>("build.json", wait)]);
+      if (!new URL(import.meta.url).pathname.endsWith("/" + build.entry)) { oldBuild.current = true; return undefined; }
       const read = await Promise.all(listed.filter(d => lgs.has(d.lang)).map(d => freshJson<DictEntry[]>(d.file, wait).then((data): [DictInfo, DictEntry[]] => [d, dictRows(d, data)])));
+      // (an empty list is no answer: every due word of its language was given up on it)
+      if (!listed.length || !topic.length || read.some(([, rows]) => !rows.length)) return undefined;
       const have = new Set<string>();
       for (const w of wordRows(topic)) for (const lg of LANGS) for (const name of [TRIO + w.en, w.en, ...(lg === "zh" ? [wordValue(w, lg)] : [])]) if (!isWithdrawn(lg, name)) have.add(`${lg}:${name}`);
       for (const [d, rows] of read) { dictCache.current.set(d.id, rows); for (const e of rows) have.add(`${d.lang}:${e.name}`); }
       return have;
     } catch { return undefined; }
   }
-  // one at a time: a second press while the lists are being read opened the session twice, back at its first word
+  // the newest press opens the session, and only while the learner waits for it here: two presses while the lists were
+  // being read opened it twice, back at its first word, and a late answer opened it over a word being typed elsewhere.
+  // (A guard that held the second press back left the button dead for as long as a stalled download hung)
   async function startReview() {
-    if (startingReview.current) return;
-    startingReview.current = true;
+    const run = ++reviewRun.current;
     // (the lists are at hand as a rule: only a start that takes its time says so)
     const slow = window.setTimeout(() => setReviewOpening(true), 400);
-    try { await openReview(); } finally { window.clearTimeout(slow); startingReview.current = false; if (mounted.current) setReviewOpening(false); }
+    try { await openReview(() => reviewRun.current === run && mounted.current); }
+    finally { window.clearTimeout(slow); if (reviewRun.current === run && mounted.current) setReviewOpening(false); }
   }
-  async function openReview() {
+  async function openReview(wanted: () => boolean) {
     // no IndexedDB (a browser that blocks storage): the 错词本 review needs none of it
     const due = await getDueKeys().catch(() => [] as string[]);
     let keys = due.length ? due : mistakes.slice();
     if (!keys.length) return;
     const report = { unresolved: [] as string[], complete: true };
     let refs = await resolveReviewRefs(keys, report);
+    if (!wanted()) return;
     // a word renamed or removed by a content update has no list to be practised in:
     // its row would count as due forever, so it is retired (only once every
     // dictionary could be checked), and the 错词本 drops it too
@@ -4135,7 +4147,7 @@ export default function Home() {
       const asked = keysOnServer(report.unresolved, refs.length ? 60000 : 10000);
       const have = refs.length ? await Promise.race([asked, new Promise<undefined>(r => window.setTimeout(r, 2500))]) : await asked;
       if (have) { refs = await resolveReviewRefs(keys, report); giveUp(have); }
-      else asked.then(late => { if (!late || !mounted.current) return; giveUp(late); setReviewDueTotal(n => Math.max(0, n - gone.size)); });
+      else if (refs.length) asked.then(late => { if (!late || !mounted.current) return; giveUp(late); setReviewDueTotal(n => Math.max(0, n - gone.size)); });
     }
     if (gone.size) {
       // the retired keys leave the session too, or the banner counted them (2 / 3)
@@ -4150,6 +4162,7 @@ export default function Home() {
       }
       if (!refs.length && due.length && mistakes.length) { keys = mistakes.filter(k => !gone.has(k)); refs = await resolveReviewRefs(keys); }
     }
+    if (!wanted()) return;
     // the total is set after the retirement, or the banner kept printing "4 / 5" for a
     // session of four with the fifth key already retired
     setReviewDueTotal(due.length ? Math.max(0, srs.due - gone.size) : 0);
@@ -4633,7 +4646,7 @@ export default function Home() {
 
       {view === "mistakes" && <Panel title={t.mistakes} eyebrow={EYEBROW.mistakes[uiLang]}>
         <div className="review-summary"><Metric value={srs.due} label={t.due} accent="violet"/><Metric value={numText(srs.mastered, uiLang)} label={t.mastered} accent="mint"/><Metric value={srs.learning} label={t.learning} accent="amber"/></div>
-        {reviewLoadFailed && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX("到期词所在的词库加载失败", "Daftar kata yang memuat kata yang perlu diulang gagal dimuat", "The word list holding the due words failed to load", uiLang)}</span><button onClick={startReview}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
+        {reviewLoadFailed && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX("到期词所在的词库加载失败", "Daftar kata yang memuat kata yang perlu diulang gagal dimuat", "The word list holding the due words failed to load", uiLang)}</span><button onClick={() => { if (oldBuild.current) location.reload(); else startReview(); }}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
         <div className="review-cta"><div><b>{t.reviewHint}</b><small>{srs.total} {uiLang === "zh" ? "个词在复习计划中" : uiLang === "id" ? "kata dalam jadwal" : `${enOne(srs.total, "word", "words")} in your review schedule`}</small></div><button className={(srs.due || mistakes.length) ? "ready" : ""} disabled={!srs.due && !mistakes.length} aria-busy={reviewOpening || undefined} onClick={startReview}>{reviewOpening ? TX("载入中…", "Memuat…", "Loading…", uiLang) : <>{t.startReview}{srs.due ? ` · ${Math.min(srs.due, REVIEW_CAP)}${srs.due > REVIEW_CAP ? ` / ${srs.due}` : ""}` : ""}</>}</button></div>
         {dueEntries.length > 0 && <div className="library-section-title" style={{marginTop:0}}><b>{TX("错词本", "Kata yang salah", "Words you missed", uiLang)}</b><span>{dueEntries.length}</span></div>}
         {/* "nothing due" only when nothing is: due rows whose list is not loaded, or a
