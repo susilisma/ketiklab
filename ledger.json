@@ -10692,7 +10692,7 @@
    "priority": "P2",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。 ｜12-24 13 时 hourly：en-upper 12 行与携带 10 行的 trans 列两读者独立读完，strip、motion、distribute 两人判错、第三读者定值后已改（20d7a56），其余 19 行无误；剩 en-upper KEEP☆ 26（未具名）、zh-upper KEEP☆ 9、日样本 KEEP☆ 10。",
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。 ｜12-24 13 时 hourly：en-upper 12 行与携带 10 行的 trans 列两读者独立读完，strip、motion、distribute 两人判错、第三读者定值后已改（20d7a56），其余 19 行无误；剩 en-upper KEEP☆ 26（未具名）、zh-upper KEEP☆ 9、日样本 KEEP☆ 10。 ｜12-24 15 时 hourly：zh-upper KEEP☆ 9 行与日样本 KEEP☆ 10 行两读者独立读完；城市化/枷锁/不屈不挠 def（40676f2）、retribution id、nun/emerald zh（a0499db）两人判错，措辞分歧由第三读者定，已改；其余无误。剩 en-upper KEEP☆ 26（未具名）。",
    "date": "2026-12-14"
   },
   {
@@ -12050,9 +12050,9 @@
    "fingerprint": "zh-upper-mankou-idtrans",
    "title": "满口 的印尼语行 sepenuh mulut 不自然",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "旧台账 zh-upper-side-issues 剩下的一条",
+   "status": "fixed",
+   "commit": "40676f2",
+   "reason": "旧台账 zh-upper-side-issues 剩下的一条 ｜12-24 15 时：sepenuh mulut → melulu, penuh dengan, tanpa ragu（三读者；penuh dengan 留给 充满 作首项）",
    "date": "2026-12-24"
   }
  ]
