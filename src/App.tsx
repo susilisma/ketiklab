@@ -32,6 +32,12 @@ import idRenamesJson from "./id-renames.json";
 import enDictRenamesJson from "./en-dict-renames.json";
 const DICT_RENAMES: Partial<Record<Lang, Map<string, string>>> = { id: new Map(Object.entries(idRenamesJson)), en: new Map(Object.entries(enDictRenamesJson)) };
 const dictRename = (lang: Lang, name: string) => DICT_RENAMES[lang]?.get(name);
+// Indonesian list words withdrawn since topic words got keys of their own (2026-10) and spelled like a topic word's
+// English: id:metro was metro, a city, and its row, star or 错词本 entry is not that of kereta bawah tanah (subway).
+// One more is added here whenever such a word leaves the list; the seven that left before (cup, like, make, see,
+// story, time, world) are not on it, since their bare keys are the topic words' own
+const ID_WITHDRAWN = new Set(["metro", "happy", "full", "chat", "live"]);
+const isWithdrawn = (lang: string, name: string) => lang === "id" && ID_WITHDRAWN.has(name);
 // the one-time key migration is flagged per device; the flag carries the size of each renames
 // list, so a rename added later sends a flagged device through the pass once more
 // (renameRecords merges, so a second pass over moved keys changes nothing)
@@ -83,7 +89,19 @@ function currentRows<T>(rows: T[], nameOf: (r: T) => string, renamed: (name: str
   const have = new Set(rows.map(nameOf));
   return rows.flatMap(r => { const name = renamed(nameOf(r)); if (!name) return [r]; if (have.has(name)) return []; have.add(name); return [rename(r, name)]; });
 }
-const loadDict = (d: DictInfo) => loadDictFile<DictEntry[]>(d.file).then(data => currentRows(data.filter(e => TYPEABLE[d.lang].test(e.name)), e => e.name, name => dictRename(d.lang, name), (e, name) => ({ ...e, name, was: e.name })));
+// (a renamed row loses the old word's sound: "store" stood beside /ʃɑp/ until the new file was in)
+const dictRows = (d: DictInfo, data: DictEntry[]) => currentRows(data.filter(e => TYPEABLE[d.lang].test(e.name)), e => e.name, name => dictRename(d.lang, name), (e, name) => ({ ...e, name, was: e.name, usphone: undefined }));
+const wordRows = (data: Word[]) => currentRows(data, x => x.en, en => EN_RENAME.get(en), (x, en) => ({ ...x, en, phonetic: undefined }));
+const loadDict = (d: DictInfo) => loadDictFile<DictEntry[]>(d.file).then(data => dictRows(d, data));
+/** A data file as the server has it now: a query passes the worker by (sw.js), whose copy may be from before a
+ *  release, and so may the list a tab has held since yesterday. Asked before anything of the learner's is given up
+ *  because a list does not hold it; no answer in time is no answer. */
+function freshJson<T>(name: string, wait = 10000): Promise<T> {
+  const stop = new AbortController(), timer = window.setTimeout(() => stop.abort(), wait);
+  return fetch(`${DATA}${name}?t=${Date.now()}`, { cache: "no-store", signal: stop.signal })
+    .then((r: Response) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<T>; })
+    .finally(() => window.clearTimeout(timer));
+}
 /** A list's row for a stored headword, which may still be the one from before a rename. */
 const rowOf = (data: DictEntry[] | undefined, lang: Lang, name: string) => {
   const now = dictRename(lang, name);
@@ -242,6 +260,12 @@ let migratingKeys = false;
 // a 错词本 key is "<key>" or "<lang>:<key>": one with another prefix (a hand-edited backup)
 // opened the word as wordValue(w, "fr"), blanked the page and saved learn "fr"
 const validMistakeKey = (k: unknown): k is string => typeof k === "string" && k !== "" && k.length <= KEY_CHARS && (k.indexOf(":") < 0 || isLang(k.slice(0, k.indexOf(":"))));
+// a stored "<lang>:<key>" under its word's current headword, as the rows of a list are shown (currentRows)
+const currentKey = (k: string) => {
+  const i = k.indexOf(":"); if (i < 0 || !isLang(k.slice(0, i))) return k;
+  const lg = k.slice(0, i) as Lang, name = k.slice(i + 1), en = trioEn(name);
+  return `${lg}:${en !== null ? TRIO + (EN_RENAME.get(en) ?? en) : dictRename(lg, name) ?? name}`;
+};
 // 错词本 keys 开始复习 retired because no dictionary resolves them: device-local, read by cloud.ts
 // so a push drops them from the cloud copy too instead of bringing them back; a new miss lifts one
 const RETIRED_KEY = "ketiklab-retired";
@@ -831,6 +855,8 @@ export default function Home() {
   const [reviewDueTotal, setReviewDueTotal] = useState(0);
   // 开始复习 found no word to serve because a dictionary holding due words could not be fetched
   const [reviewLoadFailed, setReviewLoadFailed] = useState(false);
+  // 开始复习 pressed, and the lists it needs still on their way
+  const [reviewOpening, setReviewOpening] = useState(false);
   const [reviewRefs, setReviewRefs] = useState<ReviewRef[]>([]);
   const input = useRef<HTMLInputElement>(null);
   // the window key handler is bound once per view; it reaches the current skipWord through this
@@ -1352,7 +1378,7 @@ export default function Home() {
       // an error object or an empty list where the content should be: reported like a failed
       // fetch, instead of a blank page (words.filter) or a spinner that never ends
       if (!Array.isArray(w) || !w.length) { setDataError(true); return; }
-      setWords(currentRows(w, x => x.en, en => EN_RENAME.get(en), (x, en) => ({ ...x, en })));
+      setWords(wordRows(w));
     }).catch(() => { if (alive) setDataError(true); });
     loadManifest();
     { const sp = initSoundPref(); setSoundProfileState(sp.profile); }
@@ -1518,6 +1544,8 @@ export default function Home() {
   // list not opened this session was silently left out, so the list disagreed with the
   // button above it. Fetch those dictionaries (as 开始复习 does) and render again.
   const [, setDictTick] = useState(0);
+  // a review being opened (startReview)
+  const startingReview = useRef(false);
   // a starred row as its list has it now (favItems), one object for as long as neither changes
   const favView = useRef(new WeakMap<PracticeItem, { e?: DictEntry; dict: string; it: PracticeItem }>());
   useEffect(() => {
@@ -1546,6 +1574,24 @@ export default function Home() {
   // words.length > 0: a ?view=mistakes landing renders this view before words.json arrives, while
   // the effect still returns on !ready; `ready` itself is declared further down (TDZ in a deps array)
   }, [view, mistakes, dicts, words.length > 0]);
+
+  // a word missed before an update has moved to another list, or is in none, when the chapter's card comes up on a
+  // later visit: it is looked up where 练习错词 will look, and one that no list holds leaves the card, which printed
+  // its bare key and counted it on the button
+  useEffect(() => {
+    if (!ready || zhWaiting || !chapterFinished || reviewKeys || !dicts.length) return;
+    const lost = chWrongKeys.filter(k => !lookupKey(k) && !itemInfo(k));
+    if (!lost.length) return;
+    let alive = true;
+    const report = { unresolved: [] as string[], complete: true };
+    resolveReviewRefs(lost, report).then(() => {
+      if (!alive) return;
+      if (report.complete && report.unresolved.length) { const gone = new Set(report.unresolved); setChWrongKeys(ks => ks.filter(k => !gone.has(k))); }
+      setDictTick(n => n + 1);
+    }).catch(() => {});
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [chapterFinished, chWrongKeys, dicts, words.length > 0]);
 
   // language preferences: restore on first load; show the setup modal on first visit and
   // whenever the learning language has no meaning language, chosen or defaulted
@@ -1695,7 +1741,7 @@ export default function Home() {
     const v = positionOf(key);
     if (!v || typeof v !== "object") return "";
     const p = v as { ch?: unknown; pos?: unknown; slip?: unknown };
-    return Number(p.ch) === ch && Number(p.pos) === pos && validMistakeKey(p.slip) ? p.slip : "";
+    return Number(p.ch) === ch && Number(p.pos) === pos && validMistakeKey(p.slip) ? currentKey(p.slip) : "";
   };
   const savedTally = (key: string, ch: number) => {
     const v = positionOf(key);
@@ -1707,7 +1753,9 @@ export default function Home() {
     const el = Math.max(0, Math.floor(Number(p.el)) || 0);
     // a chapter gone through on 认读 comes back with its time alone (the position write keeps it)
     if (!done && !skipped && !el) return null;
-    const wrong = (done || skipped) && Array.isArray(p.wrong) ? Array.from(new Set(p.wrong.filter(validMistakeKey))).slice(0, 20) : [];
+    // (under the current headwords: a word missed before a rename was graded as clean after it, and the finish card
+    // printed the old key)
+    const wrong = (done || skipped) && Array.isArray(p.wrong) ? Array.from(new Set(p.wrong.filter(validMistakeKey).map(currentKey))).slice(0, 20) : [];
     // only a count made today: of a chapter left half-way last night, the words typed then come back today
     const t = (p.tm && typeof p.tm === "object" ? p.tm : {}) as { day?: unknown; n?: unknown };
     const tomorrow = t.day === dayBoundary() ? Math.min(done, Math.max(0, Math.floor(Number(t.n)) || 0)) : 0;
@@ -1720,6 +1768,36 @@ export default function Home() {
       const { id, line, auto } = p as { id?: unknown; line?: unknown; auto?: unknown };
       return typeof id === "string" && id ? { id, line: Math.max(0, Math.floor(Number(line)) || 0), auto: auto === true } : null;
     } catch { return null; }
+  };
+  // the word a place was saved on (its `w`), found again in a list whose rows changed under its number: words
+  // withdrawn before it moved the learner on, past up to 97 words never shown. Null when there is nothing to
+  // follow: the word stands at its number, the list holds it no more, or the place has no word with it yet
+  const placeByWord = (key: string, ch: number, pos: number): { ch: number; pos: number } | null => {
+    const v = positionOf(key) as { ch?: unknown; w?: unknown } | undefined, list = activeItemsRef.current;
+    if (!v || typeof v !== "object" || Number(v.ch) !== ch || !validMistakeKey(v.w)) return null;
+    const id = currentKey(v.w), is = (it?: PracticeItem) => !!it && `${it.lang}:${it.key}` === id;
+    if (is(list[ch * 20 + pos])) return null;
+    const at = list.findIndex(is);
+    return at < 0 ? null : { ch: Math.floor(at / 20), pos: at % 20 };
+  };
+  // ...and a place saved without one gets the word it shows: on the first load after an update the worker still
+  // answers with the lists its number was counted in
+  const nameSavedPlace = (key: string, ch: number, pos: number) => {
+    const it = activeItemsRef.current[ch * 20 + pos], v = positionOf(key) as { ch?: unknown; pos?: unknown; w?: unknown } | undefined;
+    if (!it || !v || typeof v !== "object" || Number(v.ch) !== ch || clampPos(v.pos) !== pos || validMistakeKey(v.w)) return;
+    try { writePosition(readPositions(), key, { ...v, w: `${it.lang}:${it.key}` }); } catch { /* ignore */ }
+  };
+  // the chapter's tally goes with a place that moved: into another chapter it is another twenty words' and starts
+  // afresh, within the chapter it loses the words that left it before the place (a missed one is in the 错词本)
+  const followPlace = (from: { ch: number; pos: number }, to: { ch: number; pos: number }) => {
+    if (to.ch === from.ch) {
+      const left = Math.max(0, from.pos - to.pos), here = new Set(activeItemsRef.current.slice(to.ch * 20, to.ch * 20 + 20).map(it => `${it.lang}:${it.key}`));
+      if (left) setChDone(n => Math.max(0, n - left));
+      setChWrongKeys(ks => ks.every(k => here.has(k)) ? ks : ks.filter(k => here.has(k)));
+      return;
+    }
+    setChapter(to.ch); writeChapter(sourceKey, to.ch);
+    setChDone(0); setChSkipped(0); setChWrongKeys([]); resetTomorrow(); chapterStart.current = secondsRef.current;
   };
   // the restore below sets the index from storage; the write effect after it must not first
   // store the index of the render that preceded the restore (0 on load, 0 after a list change)
@@ -1772,13 +1850,16 @@ export default function Home() {
     else {
       // a list that lost words since the position was saved: its last word, not a wrap-round;
       // a list still on its way (words.json, a dictionary file) is clamped when it arrives
+      // ...and the word the place was saved on goes before its number (placeByWord)
       const inChapter = activeItemsRef.current.slice(ch * 20, ch * 20 + 20).length, pos = savedPosition(posKey, ch);
-      clampAt.current = inChapter ? null : { ch, pos };
-      const at = inChapter ? Math.min(pos, inChapter - 1) : pos;
+      const moved = placeByWord(posKey, ch, pos);
+      clampAt.current = moved || inChapter ? null : { ch, pos };
+      const at = moved ? moved.pos : inChapter ? Math.min(pos, inChapter - 1) : pos;
+      if (moved) followPlace({ ch, pos }, moved); else nameSavedPlace(posKey, ch, pos);
       // the slip saved on that word comes back with it (graded against the word's own id, so a list
       // that changed under the place grades nothing with it); none saved leaves a slip in hand alone,
       // as a rung change keeps it
-      const slip = at === pos ? savedSlip(posKey, ch, pos) : "";
+      const slip = moved || at === pos ? savedSlip(posKey, ch, pos) : "";
       if (slip) { slipOn.current = slip; restoredSlip.current = at !== index ? slip : ""; }
       setIndex(at);
     }
@@ -1811,8 +1892,12 @@ export default function Home() {
       // the words of the chapter that come back tomorrow, with the day that is counted from (savedTally).
       // A row lands after the word was judged and written here, so the count re-runs this effect
       const tm = chapterFinished || endsChapter || !chTomorrow ? undefined : { day: tomorrowDay.current, n: chTomorrow };
-      const cur = m[posKey] as { ch?: unknown; pos?: unknown; done?: unknown; wrong?: unknown; skip?: unknown; slip?: unknown; tm?: unknown } | undefined;
-      if (cur && typeof cur === "object" && cur.ch === chapter && cur.pos === pos && (cur.done ?? 0) === done && (cur.skip ?? 0) === skipped && JSON.stringify(cur.wrong ?? []) === JSON.stringify(wrong) && (cur.slip ?? "") === slip && JSON.stringify(cur.tm) === JSON.stringify(tm)) return;
+      const cur = m[posKey] as { ch?: unknown; pos?: unknown; w?: unknown; done?: unknown; wrong?: unknown; skip?: unknown; slip?: unknown; tm?: unknown } | undefined;
+      // the word at that number goes with it (placeByWord). A place whose list has not arrived, or has and was not
+      // looked at yet (clampAt, settled further down), keeps the word it was saved with
+      const on = activeItemsRef.current[chapter * 20 + pos], stays = !!cur && typeof cur === "object" && cur.ch === chapter && cur.pos === pos;
+      const w = on && !(stays && clampAt.current) ? `${on.lang}:${on.key}` : stays && typeof cur.w === "string" ? cur.w : "";
+      if (cur && typeof cur === "object" && cur.ch === chapter && cur.pos === pos && (cur.w ?? "") === w && (cur.done ?? 0) === done && (cur.skip ?? 0) === skipped && JSON.stringify(cur.wrong ?? []) === JSON.stringify(wrong) && (cur.slip ?? "") === slip && JSON.stringify(cur.tm) === JSON.stringify(tm)) return;
       // another tab (or the installed app beside a browser tab) moved this list to another chapter:
       // neither key is in the storage listener, and this tab's write, under its own chapter, left
       // the stored chapter and position disagreeing — the next visit opened the other tab's chapter
@@ -1822,7 +1907,7 @@ export default function Home() {
       // a chapter gone through on 认读 has its clock and no tally (recognition is no answer): its time
       // is kept with the place too, or a reload half-way lost the time spent before it from the card
       // (the skips beside the words done, only when there are any: the record keeps its shape otherwise)
-      writePosition(m, posKey, done || skipped || pos || slip ? { ch: chapter, pos, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skipped ? { skip: skipped } : {}), ...(slip ? { slip } : {}), ...(tm ? { tm } : {}) } : { ch: chapter, pos });
+      writePosition(m, posKey, done || skipped || pos || slip ? { ch: chapter, pos, ...(w ? { w } : {}), done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skipped ? { skip: skipped } : {}), ...(slip ? { slip } : {}), ...(tm ? { tm } : {}) } : { ch: chapter, pos, ...(w ? { w } : {}) });
     } catch { /* ignore */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [index, posKey, chapterFinished, chapter, judged, chDone, chSkipped, chWrongKeys.length, slipMark, chTomorrow]);
@@ -1847,7 +1932,7 @@ export default function Home() {
       const curPos = cur && typeof cur === "object" ? cur.pos : cur;
       if (curCh === ch && curPos === pos && savedChapter(sourceKey) === ch) return;
       // the tally saved with the place stays with its chapter; a word carried into another one starts it afresh
-      writePosition(m, posKey, cur && typeof cur === "object" && curCh === ch ? { ...cur, ch, pos } : { ch, pos });
+      writePosition(m, posKey, cur && typeof cur === "object" && curCh === ch ? { ...cur, ch, pos, w: was.id } : { ch, pos, w: was.id });
       writeChapter(sourceKey, ch);
     } catch { /* ignore */ }
     // (on a change of the favourites only: the review's start leaves the place as the list saved it)
@@ -1870,9 +1955,22 @@ export default function Home() {
   }, [readingId, readingLine, readingDone, view]);
   // the restored position meets its list only now (words.json, a dictionary file or the
   // favourites arrived after the [sourceKey] effect): past the chapter's end, its last word
+  // ...but the list may be the copy from before a release that made it longer (the worker's, or a tab's since
+  // yesterday): chapter 140 was stored back as 132. So it is read from the server once before the place gives
+  // way, and an answer that does not come leaves the saved place alone, whatever the card shows meanwhile
+  const freshened = useRef(new Map<string, "asked" | "read" | "failed">());
+  const [freshTick, setFreshTick] = useState(0);
   useEffect(() => {
     const at = clampAt.current;
     if (!at || reviewKeys) return;
+    const moved = placeByWord(posKey, at.ch, at.pos);
+    if (moved) {
+      clampAt.current = null;
+      // (the slip restored on that word stays with it past the [index] reset)
+      if (moved.pos !== index) restoredSlip.current = slipOn.current;
+      setIndex(moved.pos); followPlace(at, moved);
+      return;
+    }
     const n = activeItemsRef.current.slice(at.ch * 20, at.ch * 20 + 20).length;
     // the list is here but the saved chapter lies past its end (the favourites shrank elsewhere, the
     // chapter key synced and the position key not): the card shows the last chapter, and a position
@@ -1885,17 +1983,28 @@ export default function Home() {
       // ...and the tally restored for the stale chapter goes with it: carried over, the words done
       // and missed in the chapter that no longer exists were written under the clamped one, and a
       // list of 3 favourites typed cleanly ended with "5 个词 · 1 个错词" and a 练习错词 button
-      if (len) { clampAt.current = null; const last = Math.ceil(len / 20) - 1; setIndex(0); setChapter(last); writeChapter(sourceKey, last); setChDone(0); setChSkipped(0); setChWrongKeys([]); resetTomorrow(); chapterStart.current = secondsRef.current; }
+      if (!len) return;
+      // (the favourites are this device's own: nothing to ask)
+      const file = source === "fav" ? "" : dictInfo ? dictInfo.file : "words.json", asked = freshened.current.get(file);
+      if (file && !asked) {
+        const d = dictInfo, settle = (how: "read" | "failed") => { freshened.current.set(file, how); if (mounted.current) setFreshTick(k => k + 1); };
+        freshened.current.set(file, "asked");
+        (d ? freshJson<DictEntry[]>(file).then(data => { const rows = dictRows(d, data); if (!rows.length) throw new Error("empty list"); dictCache.current.set(d.id, rows); if (mounted.current && sourceRef.current === d.id) setDictWords(rows); })
+          : freshJson<Word[]>(file).then(data => { const rows = wordRows(data); if (!rows.length) throw new Error("empty list"); if (mounted.current) setWords(rows); })).then(() => settle("read"), () => settle("failed"));
+      }
+      if (file && freshened.current.get(file) === "asked") return;
+      clampAt.current = null; const last = Math.ceil(len / 20) - 1; setIndex(0); setChapter(last); if (asked !== "failed") writeChapter(sourceKey, last); setChDone(0); setChSkipped(0); setChWrongKeys([]); resetTomorrow(); chapterStart.current = secondsRef.current;
       return;
     }
     clampAt.current = null;
+    nameSavedPlace(posKey, at.ch, at.pos);
     if (at.pos >= n) setIndex(n - 1);
     // sourceKey too: a list switched to inside the session (a rung pill, 我的收藏, a category tab)
     // whose saved chapter lies past its end and equals the chapter already current changed none
     // of the other deps, so the clamp the [sourceKey] effect left never fired — the run opened
     // at the stale position with the first words never served, and wrote the stale chapter back
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [words, dictWords, favorites, zhMap, chapter, sourceKey]);
+  }, [words, dictWords, favorites, zhMap, chapter, sourceKey, freshTick]);
 
   // before paint, not after: a wrong key that lands between the new word's render and a
   // passive effect was reset away, and the next wrong key on that word wrote a second lapse
@@ -2064,7 +2173,7 @@ export default function Home() {
     // a topic key ("<lang>:trio:<en>") is no dictionary's headword: it needs no dictionary check
     const isTrio = (k: string) => k.slice(k.indexOf(":") + 1).startsWith(TRIO);
     const langs = new Set(Array.from(moves.keys()).filter(k => !isTrio(k)).map(langOf));
-    const taken = new Set<string>();
+    const taken = new Set<string>(Array.from(ID_WITHDRAWN, n => `id:${n}`));
     const unsafe = new Set<string>();
     for (const d of dicts) {
       // a Chinese headword is hanzi and can never be an English topic headword
@@ -2827,7 +2936,7 @@ export default function Home() {
     }
     // written before topic words had their own namespace: the bare English headword, which
     // a dictionary of this language may hold too — that is why the dictionaries went first
-    const legacy = wordByEn.get(key) || (lg === "zh" && ZH_RENAMES[key] ? wordByEn.get(ZH_RENAMES[key]) : undefined);
+    const legacy = isWithdrawn(lg, key) ? undefined : wordByEn.get(key) || (lg === "zh" && ZH_RENAMES[key] ? wordByEn.get(ZH_RENAMES[key]) : undefined);
     // not before the 错词本 effect above has tried this language's dictionaries, one of which may
     // own the key: the finish card falls back to the item in hand (itemInfo) meanwhile
     if (legacy && !dictTried.current.has(lg) && dicts.some(d => d.lang === lg && !dictCache.current.has(d.id))) return undefined;
@@ -3017,7 +3126,8 @@ export default function Home() {
             const skip = chSkipped + (skipped ? 1 : 0);
             // (the count for tomorrow as that effect left it: chTomorrow here is from before this word's row landed)
             const back = savedTally(posKey, chapter)?.tomorrow;
-            writePosition(m, posKey, { ch: chapter, pos: index % 20 + 1, done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skip ? { skip } : {}), ...(back ? { tm: { day: dayBoundary(), n: back } } : {}) });
+            const next = activeItemsRef.current[chapter * 20 + index % 20 + 1];
+            writePosition(m, posKey, { ch: chapter, pos: index % 20 + 1, ...(next ? { w: `${next.lang}:${next.key}` } : {}), done, wrong, el: Math.max(0, secondsRef.current - chapterStart.current), ...(skip ? { skip } : {}), ...(back ? { tm: { day: dayBoundary(), n: back } } : {}) });
           } catch { /* ignore */ }
           return;
         }
@@ -3867,7 +3977,7 @@ export default function Home() {
     for (const d of dicts) { const e = d.lang === lg ? rowOf(dictCache.current.get(d.id), lg, key) : undefined; if (e) { gotoDictWord(d.id, e.name); return; } }
     // a hanzi key of a first sense re-glossed since (zh:直走 for straight) is listed through
     // ZH_RENAMES by lookupKey and served by 开始复习, so 练习 → resolves it the same way
-    const legacy = wordByEn.get(key) || (lg === "zh" && ZH_RENAMES[key] ? wordByEn.get(ZH_RENAMES[key]) : undefined);
+    const legacy = isWithdrawn(lg, key) ? undefined : wordByEn.get(key) || (lg === "zh" && ZH_RENAMES[key] ? wordByEn.get(ZH_RENAMES[key]) : undefined);
     if (legacy) practiceWord(legacy, lg);
   }
   function reviewOne(id: string) {
@@ -3941,7 +4051,7 @@ export default function Home() {
     // the English headword, or the hanzi of a first sense re-glossed since
     for (const k of keys) {
       const [lg, key] = splitId(k);
-      const w = wordByEn.get(key) || (lg === "zh" && ZH_RENAMES[key] ? wordByEn.get(ZH_RENAMES[key]) : undefined);
+      const w = isWithdrawn(lg, key) ? undefined : wordByEn.get(key) || (lg === "zh" && ZH_RENAMES[key] ? wordByEn.get(ZH_RENAMES[key]) : undefined);
       if (w && isLang(lg) && !found.has(k)) found.set(k, { key: k, w, lang: lg });
     }
     if (report) { report.unresolved = keys.filter(k => !found.has(k)); report.complete = complete; }
@@ -3972,7 +4082,29 @@ export default function Home() {
     return keys.map(k => found.get(k)).filter((r): r is ReviewRef => !!r)
       .filter(r => { const id = "w" in r ? `${r.lang}:${TRIO}${wordValue(r.w, r.lang)}` : `${r.d.lang}:${r.e.name}`; if (seen.has(id)) return false; seen.add(id); return true; });
   }
+  // the words the server's lists hold now in the languages of these keys, and the topic words: undefined when one of
+  // the files could not be read. What is read here serves the reviews from now on; the list on the card stays as
+  // it is under the learner's hands
+  async function keysOnServer(keys: string[], wait: number): Promise<Set<string> | undefined> {
+    const lgs = new Set(keys.map(k => splitId(k)[0]));
+    try {
+      const [listed, topic] = await Promise.all([freshJson<DictInfo[]>("manifest.json", wait), freshJson<Word[]>("words.json", wait)]);
+      const read = await Promise.all(listed.filter(d => lgs.has(d.lang)).map(d => freshJson<DictEntry[]>(d.file, wait).then((data): [DictInfo, DictEntry[]] => [d, dictRows(d, data)])));
+      const have = new Set<string>();
+      for (const w of wordRows(topic)) for (const lg of LANGS) for (const name of [TRIO + w.en, w.en, ...(lg === "zh" ? [wordValue(w, lg)] : [])]) if (!isWithdrawn(lg, name)) have.add(`${lg}:${name}`);
+      for (const [d, rows] of read) { dictCache.current.set(d.id, rows); for (const e of rows) have.add(`${d.lang}:${e.name}`); }
+      return have;
+    } catch { return undefined; }
+  }
+  // one at a time: a second press while the lists are being read opened the session twice, back at its first word
   async function startReview() {
+    if (startingReview.current) return;
+    startingReview.current = true;
+    // (the lists are at hand as a rule: only a start that takes its time says so)
+    const slow = window.setTimeout(() => setReviewOpening(true), 400);
+    try { await openReview(); } finally { window.clearTimeout(slow); startingReview.current = false; if (mounted.current) setReviewOpening(false); }
+  }
+  async function openReview() {
     // no IndexedDB (a browser that blocks storage): the 错词本 review needs none of it
     const due = await getDueKeys().catch(() => [] as string[]);
     let keys = due.length ? due : mistakes.slice();
@@ -3982,13 +4114,27 @@ export default function Home() {
     // a word renamed or removed by a content update has no list to be practised in:
     // its row would count as due forever, so it is retired (only once every
     // dictionary could be checked), and the 错词本 drops it too
+    // ...and only once the server's own lists were: the ones in hand may be from before a release, and the words
+    // learned since, in another tab or on another device, were deleted here, from the 错词本 and the account's copy
+    const gone = new Set<string>();
+    const giveUp = (have: Set<string>) => {
+      for (const k of report.unresolved) { const full = splitId(k).join(":"); if (!have.has(full) && !have.has(currentKey(full))) gone.add(k); }
+      if (!gone.size) return;
+      if (due.length) deleteRecords(Array.from(gone)).then(refreshSrs).catch(() => {});
+      setMistakes(m => m.filter(k => !gone.has(k)));
+      retire(Array.from(gone));
+    };
     if (report.complete && report.unresolved.length) {
-      const gone = new Set(report.unresolved);
+      // the words at hand do not wait long for a slow line: the session opens with them, and the answer is acted on
+      // when it comes
+      const asked = keysOnServer(report.unresolved, refs.length ? 60000 : 10000);
+      const have = refs.length ? await Promise.race([asked, new Promise<undefined>(r => window.setTimeout(r, 2500))]) : await asked;
+      if (have) { refs = await resolveReviewRefs(keys, report); giveUp(have); }
+      else asked.then(late => { if (!late || !mounted.current) return; giveUp(late); setReviewDueTotal(n => Math.max(0, n - gone.size)); });
+    }
+    if (gone.size) {
       // the retired keys leave the session too, or the banner counted them (2 / 3)
       keys = keys.filter(k => !gone.has(k));
-      if (due.length) deleteRecords(report.unresolved).then(refreshSrs).catch(() => {});
-      setMistakes(m => m.filter(k => !gone.has(k)));
-      retire(report.unresolved);
       // the session took its REVIEW_CAP keys before the retirement, so a retired key's slot stayed
       // empty (59 of 61 due in a session of 60): the words waiting behind the cap fill it. The
       // retired rows may still be in the store (deleteRecords above is not awaited), so they are
@@ -4001,10 +4147,10 @@ export default function Home() {
     }
     // the total is set after the retirement, or the banner kept printing "4 / 5" for a
     // session of four with the fifth key already retired
-    setReviewDueTotal(due.length ? Math.max(0, srs.due - (report.complete ? report.unresolved.length : 0)) : 0);
+    setReviewDueTotal(due.length ? Math.max(0, srs.due - gone.size) : 0);
     // the due words live in a dictionary that could not be fetched: the button used to do
     // nothing at all, and the empty state kept pointing back at it
-    setReviewLoadFailed(!refs.length && !report.complete);
+    setReviewLoadFailed(!refs.length && (!report.complete || report.unresolved.length > gone.size));
     if (!refs.length) return;
     sourceReq.current++;
     // the due words are not the chapter's: a 默写本章 dictation ends here (练习错词 keeps it, being that chapter's misses)
@@ -4418,7 +4564,7 @@ export default function Home() {
               word's bracketed gloss stays on the chip but is not read or named: the card and 本章词表 read "full",
               not "full (after eating)". A click leaves the focus on the primary button below, so ENTER still
               presses it as its keycap says; Tab reaches each ▶, where SPACE and ENTER play the word */}
-          {chWrongKeys.length > 0 && <div className="finish-wrong">{chWrongKeys.map(k => { const named = lookupKey(k); const info = named && !named.legacy ? named : itemInfo(k) || named; const spoken = !info ? "" : info.lang === "zh" ? info.text : info.text.replace(TRAILING_GLOSS, ""); return <span key={k}><b lang={langAttr(info?.lang)}>{info ? info.text : k}</b><small className={info?.note ? "meaning-missing" : undefined} lang={langAttr(info?.meaningLang)}>{defTag(info?.label)}{info ? info.meaning : ""}</small>{info && <button type="button" className={speakingWord === spoken ? "speaking" : undefined} onMouseDown={e => e.preventDefault()} onClick={() => speak(spoken, LANGUAGE_META[info.lang].voice)} aria-label={TX(`播放发音：${spoken}`, `Putar pelafalan: ${spoken}`, `Play pronunciation: ${spoken}`, uiLang)}>▶</button>}</span>; })}</div>}
+          {chWrongKeys.length > 0 && <div className="finish-wrong">{chWrongKeys.map(k => { const named = lookupKey(k); const info = named && !named.legacy ? named : itemInfo(k) || named; const spoken = !info ? "" : info.lang === "zh" ? info.text : info.text.replace(TRAILING_GLOSS, ""); return <span key={k}><b lang={langAttr(info?.lang)}>{info ? info.text : k.slice(k.lastIndexOf(":") + 1)}</b><small className={info?.note ? "meaning-missing" : undefined} lang={langAttr(info?.meaningLang)}>{defTag(info?.label)}{info ? info.meaning : ""}</small>{info && <button type="button" className={speakingWord === spoken ? "speaking" : undefined} onMouseDown={e => e.preventDefault()} onClick={() => speak(spoken, LANGUAGE_META[info.lang].voice)} aria-label={TX(`播放发音：${spoken}`, `Putar pelafalan: ${spoken}`, `Play pronunciation: ${spoken}`, uiLang)}>▶</button>}</span>; })}</div>}
           <div className="chapter-actions">
             {/* after a review: practise its missed words again or leave it; the chapter buttons belong to a chapter */}
             {!reviewKeys && <button onClick={retryChapter}>{uiLang === "zh" ? "重练本章" : uiLang === "id" ? "Ulangi bab" : "Retry chapter"}</button>}
@@ -4483,7 +4629,7 @@ export default function Home() {
       {view === "mistakes" && <Panel title={t.mistakes} eyebrow={EYEBROW.mistakes[uiLang]}>
         <div className="review-summary"><Metric value={srs.due} label={t.due} accent="violet"/><Metric value={numText(srs.mastered, uiLang)} label={t.mastered} accent="mint"/><Metric value={srs.learning} label={t.learning} accent="amber"/></div>
         {reviewLoadFailed && <div className="review-banner" role="status"><span><span aria-hidden="true">⚠ </span>{TX("到期词所在的词库加载失败", "Daftar kata yang memuat kata yang perlu diulang gagal dimuat", "The word list holding the due words failed to load", uiLang)}</span><button onClick={startReview}>{TX("重试", "Coba lagi", "Retry", uiLang)}</button></div>}
-        <div className="review-cta"><div><b>{t.reviewHint}</b><small>{srs.total} {uiLang === "zh" ? "个词在复习计划中" : uiLang === "id" ? "kata dalam jadwal" : `${enOne(srs.total, "word", "words")} in your review schedule`}</small></div><button className={(srs.due || mistakes.length) ? "ready" : ""} disabled={!srs.due && !mistakes.length} onClick={startReview}>{t.startReview}{srs.due ? ` · ${Math.min(srs.due, REVIEW_CAP)}${srs.due > REVIEW_CAP ? ` / ${srs.due}` : ""}` : ""}</button></div>
+        <div className="review-cta"><div><b>{t.reviewHint}</b><small>{srs.total} {uiLang === "zh" ? "个词在复习计划中" : uiLang === "id" ? "kata dalam jadwal" : `${enOne(srs.total, "word", "words")} in your review schedule`}</small></div><button className={(srs.due || mistakes.length) ? "ready" : ""} disabled={!srs.due && !mistakes.length} aria-busy={reviewOpening || undefined} onClick={startReview}>{reviewOpening ? TX("载入中…", "Memuat…", "Loading…", uiLang) : <>{t.startReview}{srs.due ? ` · ${Math.min(srs.due, REVIEW_CAP)}${srs.due > REVIEW_CAP ? ` / ${srs.due}` : ""}` : ""}</>}</button></div>
         {dueEntries.length > 0 && <div className="library-section-title" style={{marginTop:0}}><b>{TX("错词本", "Kata yang salah", "Words you missed", uiLang)}</b><span>{dueEntries.length}</span></div>}
         {/* "nothing due" only when nothing is: due rows whose list is not loaded, or a
             clean run with no missed word, have no entry here but are still due above */}
