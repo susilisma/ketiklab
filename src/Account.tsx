@@ -635,6 +635,29 @@ export function Account({ uiLang, name, onName }: {
     try {
       const linked = linkedUid();
       if (linked && linked !== uid) { setForeign(true); setLinkOnly(!sessionTyped(uid)); setMsg(""); return; }
+      // an unlinked device under a session from a link: this press is its first link, and it links as a typed
+      // sign-in does (linkThisDevice, merge). Pushed as an ordinary sync, the device's own settings went over the
+      // account's (its default list, the business list a mount had written) and the account's progress never came
+      // onto the device, the opposite of what the same account got from a typed sign-in on the same device
+      if (!linked) {
+        const before = collectLocal();
+        // profile unreadable: the account's name is whatever its row holds, not "" (as chooseLink)
+        const own = profKnown.current ? profName : null;
+        const done = await withinSyncWait(linkThisDevice(uid, "merge", own, () => true, before));
+        if (done === "reloading" || done === "deferred") return;
+        if (!signedInAs(uid)) { setMsg(""); return; }
+        const settled = own || collectLocal()["ketiklab-name"];
+        onName(typeof settled === "string" ? settled : "");
+        if (own === null) setProfName(typeof settled === "string" ? settled : "");
+        setLinkOnly(false);
+        landed();
+        setMsg(done === "uploaded"
+          ? T("这台设备上的学习记录已上传到你的账号。",
+              "Data di perangkat ini sudah diunggah ke akunmu.",
+              "This device's progress has been uploaded to your account.", uiLang)
+          : T("已同步。", "Sudah disinkronkan.", "Synced.", uiLang));
+        return;
+      }
       // the account's own name wins, as it does on a typed sign-in: a session from a
       // link used to rename the account after whoever last used this device (the blob
       // pushed here carries it too, ahead of App's write-back of the name to storage)
