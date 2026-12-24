@@ -12,7 +12,7 @@ const ASSETS = [];
 const CORE = ["./index.html", "./zh/", "./id/", "./en/", "./manifest.webmanifest",
   "./icon-192.png", "./icon-512.png", "./maskable-512.png"];
 // the content the app fetches at start-up: without it an offline shell shows no words.
-// zh-pinyin.json is not here: 78 kB that only Chinese practice reads, and the fetch handler
+// zh-pinyin.json is not here: about 215 kB (2026-12-24) that only Chinese practice reads, and the fetch handler
 // stores it the first time a Chinese learner actually needs it.
 const DATA_CORE = ["./data/words.json", "./data/readings.json", "./data/manifest.json"];
 // The worker's scope covers the whole origin, but only the app's own document may
