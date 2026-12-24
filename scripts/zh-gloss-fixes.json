@@ -3037,7 +3037,10 @@
    "saudara laki-laki",
    "kakak beradik"
   ],
-  "def": "a male with the same parents as someone else"
+  "def": "a male with the same parents as someone else",
+  "trans": [
+   "brother"
+  ]
  },
  "实在": {
   "idtrans": [
@@ -3615,8 +3618,7 @@
   ],
   "trans": [
    "others",
-   "other people",
-   "household"
+   "other people"
   ],
   "def": "other people; someone else"
  },
@@ -20101,15 +20103,13 @@
  "大意": {
   "trans": [
    "general idea",
-   "gist",
-   "careless"
+   "gist"
   ],
   "idtrans": [
    "garis besar",
-   "inti",
-   "ceroboh"
+   "inti"
   ],
-  "def": "the general idea or gist; careless, negligent"
+  "def": "the main point or general meaning of a text or talk"
  },
  "灯泡": {
   "idtrans": [
@@ -20321,11 +20321,10 @@
    "satu pertandingan",
    "satu pertunjukan"
   ],
-  "def": "one occurrence of an event (a match, show, battle, rain)",
+  "def": "one occurrence of an event such as a match, a show or a battle",
   "trans": [
-   "one (match, show, rain)",
-   "a round",
-   "a bout"
+   "one (match, show)",
+   "a round"
   ]
  },
  "破裂": {
@@ -27904,12 +27903,10 @@
  },
  "花费": {
   "trans": [
-   "spend",
-   "expense"
+   "spend"
   ],
   "idtrans": [
-   "menghabiskan",
-   "pengeluaran"
+   "menghabiskan"
   ],
   "def": "use money, time or effort for something"
  },
