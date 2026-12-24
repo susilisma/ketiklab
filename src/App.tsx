@@ -1,4 +1,4 @@
-import { Fragment, Suspense, cloneElement, isValidElement, lazy, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { Fragment, Suspense, cloneElement, isValidElement, lazy, useCallback, useEffect, useId, useLayoutEffect, useMemo, useReducer, useRef, useState } from "react";
 import type { Lang, MeaningLang, Word, WordCategory, ReadingPiece, DictEntry, DictInfo, PracticeItem } from "./types";
 import { recordReview, getStats, getDueKeys, deleteRecords, renameRecords, resetAll, getAllRecords, restoreRecords, REVIEW_CAP, dayBoundary, endOfToday, type SrsStats, type ReviewRecord } from "./srs";
 import { keyClick, errorBeep, successChime, setSoundProfile, initSoundPref, type SoundProfile } from "./sounds";
@@ -419,6 +419,25 @@ const trioGlosses = (w: Word, lg: Lang) => cleanGlosses({ zh: w.zh, id: w.id, en
 // "Bahasa Indonesia · li·a·bi·li·tas") is dropped when the line is shown: a learner who
 // chose the language knows which one it is. The stored form keeps it — favourites carry it
 // and the pinyin readers parse it (pinyinOf).
+// a voice's language code as BCP 47 writes it: some systems join it with "_", list Indonesian as "in" (its code
+// before 1989) or Mandarin as "cmn"
+const voiceCode = (code: string) => code.toLowerCase().replace(/_/g, "-").replace(/^in(?=-|$)/, "id").replace(/^cmn(?=-|$)/, "zh");
+// the voices that can read a locale: the exact one first (the first voice of the bare language could be zh-TW or
+// en-GB on a device that ships both, and Mandarin then came out in a Taiwanese voice and the American headword in a
+// British one), then the language's others. A Hong Kong voice reads Cantonese, so it is none for Mandarin.
+// []: this device cannot read the language. undefined: its list is empty (still loading, or a browser that never fills it)
+const voicesFor = (locale: string): SpeechSynthesisVoice[] | undefined => {
+  if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return [];
+  const all = window.speechSynthesis.getVoices();
+  if (!all.length) return undefined;
+  const wanted = voiceCode(locale), bare = wanted.split("-")[0];
+  const own = all.filter(v => { const code = voiceCode(v.lang); return code.split("-")[0] === bare && !(bare === "zh" && /-(hk|mo|yue)\b/.test(code)); });
+  return [...own.filter(v => voiceCode(v.lang) === wanted), ...own.filter(v => voiceCode(v.lang) !== wanted)];
+};
+// what a voice answers when it cannot read: an online voice whose server is out of reach, one removed since
+const VOICE_FAILED = new Set(["language-unavailable", "voice-unavailable", "synthesis-unavailable", "synthesis-failed", "network"]);
+const failedVoices = new Set<string>();
+
 const LANG_NAME_PREFIX = /^(普通话|Bahasa Indonesia|American English)(?: · |$)/;
 const dropLangName = (s: string) => s.replace(LANG_NAME_PREFIX, "");
 
@@ -957,6 +976,31 @@ export default function Home() {
   // language change, which also resets the chapter but keeps the slip by design.
   const freshListRun = () => { resetChapterRun(); slipOn.current = ""; peeked.current = ""; };
   const [speechBlocked, setSpeechBlocked] = useState(false);
+  // the word could not be read aloud: the device has no voice of its language, or the voice failed. One line says so
+  // under the word until the next one: after every ▶ or CTRL+J, and once a visit when words are read by themselves
+  const [noVoice, setNoVoice] = useState<{ lang: Lang; failed: boolean } | null>(null);
+  const toldNoVoice = useRef(new Set<Lang>());
+  const [, voicesChanged] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    if (!("speechSynthesis" in window)) return;
+    const synth = window.speechSynthesis;
+    // Chrome fills its list only after somebody asked for it: asked for at the first word, that word was still
+    // read by the device's default voice
+    synth.getVoices();
+    const changed = () => { setNoVoice(n => n && !n.failed && voicesFor(LANGUAGE_META[n.lang].voice)?.length === 0 ? n : null); voicesChanged(); };
+    synth.addEventListener?.("voiceschanged", changed);
+    return () => synth.removeEventListener?.("voiceschanged", changed);
+  }, []);
+  // 朗读 in Reading: the same button stops it, and so does leaving the piece or the view — the voice went on under
+  // the next piece, or over the word lists, for as long as the piece takes (two minutes for the longest)
+  const aloudRequest = useRef(0);
+  const stopReading = () => {
+    if (!aloudRequest.current || aloudRequest.current !== speechRequest.current) return;
+    aloudRequest.current = 0; speechRequest.current++; window.speechSynthesis?.cancel(); setSpeakingWord(null);
+  };
+  useEffect(() => () => { stopReading(); setNoVoice(null); }, [view]);
+  // the pieces arrive some seconds after the page, and the first one is chosen then: not a move of the learner's
+  useEffect(() => () => { stopReading(); if (viewRef.current === "articles") setNoVoice(null); }, [readingId]);
   const speechPrimed = useRef(false);
   useEffect(() => {
     // Chrome gates speechSynthesis behind a user activation. IME composition
@@ -1846,7 +1890,7 @@ export default function Home() {
   // forgot the slip already noted on it — the word then finished as a clean pass, the finish card
   // said 0 错 and the accuracy rose while the 错词本 and the SRS held its lapse
   const sameWordMoved = useRef(false);
-  useLayoutEffect(() => { if (sameWordMoved.current) { sameWordMoved.current = false; return; } setWrongCountWord(0); setReveal(false); setMeaningPeek(false); setLoopIx(0); hadWrong.current = false; peeked.current = ""; lapseRecorded.current = false; slipOn.current = restoredSlip.current; restoredSlip.current = ""; window.clearTimeout(imeHintTimer.current); setImeHint(imeCarried.current ? "latin" : false); }, [index]);
+  useLayoutEffect(() => { if (sameWordMoved.current) { sameWordMoved.current = false; return; } setWrongCountWord(0); setReveal(false); setMeaningPeek(false); setLoopIx(0); hadWrong.current = false; peeked.current = ""; lapseRecorded.current = false; slipOn.current = restoredSlip.current; restoredSlip.current = ""; window.clearTimeout(imeHintTimer.current); setImeHint(imeCarried.current ? "latin" : false); setNoVoice(null); }, [index]);
   useEffect(() => { try { localStorage.setItem("ketiklab-days", JSON.stringify(dayCounts)); } catch { /* ignore */ } }, [dayCounts]);
   // the class on <html> gives the body the dark background too (the rubber-band area
   // above and below the app on phones), and index.html sets it before the app mounts; the browser's bar follows
@@ -2669,6 +2713,13 @@ export default function Home() {
     if (dictation === "vowel") return practiceLang === "zh" ? i === 0 && targetWord.length > 1 : !"aeiouAEIOU".includes(targetWord[i]);
     return seededVisible(i);
   }
+  // what a screen reader is told of a word whose letters are (partly) hidden: they are only transparent on the
+  // screen, and the heading read the answer out
+  const wordMasked = targetWord.split("").some((_, i) => !letterVisible(i));
+  const hiddenLetters = (targetWord.match(/\p{L}/gu) || []).length;
+  const hiddenWordName = practiceLang === "zh"
+    ? TX(`隐藏的词，${hiddenLetters} 个字`, `Kata tersembunyi, ${hiddenLetters} karakter`, hiddenLetters === 1 ? "Hidden word, 1 character" : `Hidden word, ${hiddenLetters} characters`, uiLang)
+    : TX(`隐藏的词，${hiddenLetters} 个字母`, `Kata tersembunyi, ${hiddenLetters} huruf`, hiddenLetters === 1 ? "Hidden word, 1 letter" : `Hidden word, ${hiddenLetters} letters`, uiLang);
   // the learner's day runs 04:00 to 04:00, the day the SRS keeps (srs.ts dayBoundary): counted
   // from midnight, a word typed at 00:30 met a new day's goal while 今日待复习 still showed
   // yesterday's words due and the streak's day had already turned
@@ -2836,36 +2887,53 @@ export default function Home() {
   const searchable = dicts.filter(d => allDicts[d.id]);
   const globalCount = catCount.all + searchable.reduce((a, d) => a + d.length, 0);
 
-  function speak(text = targetWord, voiceLang = targetVoice) {
+  // auto: the word is read by itself, not because the learner asked for it
+  function speak(text = targetWord, voiceLang = targetVoice, auto = false) {
     const requestId = ++speechRequest.current;
+    const current = () => speechRequest.current === requestId;
+    const own = voicesFor(voiceLang);
+    const cannot = (failed: boolean) => {
+      const spoken = voiceLang.slice(0, 2) as Lang;
+      setSpeakingWord(null);
+      if (auto && toldNoVoice.current.has(spoken)) return;
+      toldNoVoice.current.add(spoken); setNoVoice({ lang: spoken, failed });
+    };
+    // left to itself the browser reads an Indonesian word with the device's default voice, often a Chinese one,
+    // and nothing said that this was not Indonesian
+    if (own && !own.length) { cannot(false); return; }
+    setNoVoice(null);
     setSpeakingWord(text);
-    window.setTimeout(() => {
-      if (speechRequest.current === requestId) setSpeakingWord(null);
-    }, 1800);
-    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) return;
     const synth = window.speechSynthesis;
-    let started = false;
+    let started = false, over = false;
+    window.setTimeout(() => {
+      // a piece in Reading is still being read after 1.8 s: its end clears the mark
+      if (current() && !(started && synth.speaking)) setSpeakingWord(null);
+    }, 1800);
     const createUtterance = () => {
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = voiceLang;
       utterance.rate = speechRateRef.current;
-      // the voice of the exact locale first (zh-CN, en-US): the first voice of the bare language
-      // could be zh-TW or en-GB on a device that ships both, and Mandarin then came out in a
-      // Taiwanese voice and the American headword in a British one
-      const voices = synth.getVoices();
-      const wanted = voiceLang.toLowerCase().replace("_", "-");
-      const matchingVoice = voices.find(voice => voice.lang.toLowerCase().replace("_", "-") === wanted)
-        || voices.find(voice => voice.lang.toLowerCase().startsWith(wanted.slice(0, 2)));
-      if (matchingVoice) utterance.voice = matchingVoice;
-      utterance.onstart = () => { started = true; setSpeakingWord(text); setSpeechBlocked(false); };
-      utterance.onend = () => { if (speechRequest.current === requestId) setSpeakingWord(null); };
+      const voice = own?.find(v => !failedVoices.has(v.voiceURI)) || own?.[0];
+      if (voice) utterance.voice = voice;
+      utterance.onstart = () => { started = true; setSpeechBlocked(false); if (current()) setSpeakingWord(text); };
+      utterance.onend = () => { over = true; if (current()) setSpeakingWord(null); };
       utterance.onerror = (ev) => {
-        if ((ev as SpeechSynthesisErrorEvent).error === "not-allowed") setSpeechBlocked(true);
-        if (speechRequest.current === requestId) setSpeakingWord(null);
+        const error = (ev as SpeechSynthesisErrorEvent).error;
+        if (error === "not-allowed") setSpeechBlocked(true);
+        if (!current() || over) return;
+        if (VOICE_FAILED.has(error)) {
+          if (voice) failedVoices.add(voice.voiceURI);
+          if (own?.some(v => !failedVoices.has(v.voiceURI))) { play(); return; }
+          // none is left: the next ▶ tries them again
+          own?.forEach(v => failedVoices.delete(v.voiceURI));
+          over = true; cannot(!!own || !/^(language|voice)-/.test(error)); return;
+        }
+        setSpeakingWord(null);
       };
       return utterance;
     };
     const play = () => {
+      if (!current()) return;
       synth.resume();
       synth.speak(createUtterance());
     };
@@ -2876,11 +2944,17 @@ export default function Home() {
       play();
     }
     window.setTimeout(() => {
-      if (!started && !synth.speaking && !synth.pending) {
+      if (!started && !over && !synth.speaking && !synth.pending) {
         play();
       }
     }, 450);
   }
+  const noVoiceText = (spoken: Lang, failed: boolean) => failed
+    ? TX(`${LANG_NAME.zh[spoken]}语音没有播出来，请检查网络`, `Suara bahasa ${LANG_NAME.id[spoken]} gagal diputar. Periksa koneksi internet`, `The ${LANG_NAME.en[spoken]} voice did not play. Check your connection`, uiLang)
+    : TX(`这台设备没有${LANG_NAME.zh[spoken]}语音，读不出来`, `Perangkat ini tidak punya suara bahasa ${LANG_NAME.id[spoken]}`, `This device has no ${LANG_NAME.en[spoken]} voice`, uiLang);
+  const readingText = reading.lines.join(" ");
+  const readingVoice = LANGUAGE_META[reading.lang].voice;
+  const readingAloud = view === "articles" && !!readingText && speakingWord === readingText;
   // qwerty-learner style engine: per-keystroke judgement, wrong letter resets the word
   function bumpToday() {
     setDayCounts(m => ({ ...m, [todayStr(0)]: (m[todayStr(0)] || 0) + 1 }));
@@ -2945,7 +3019,7 @@ export default function Home() {
         autoSpokenWord.current = `${source}:${nx.key}`;
         // a sidebar click in the moment after the last letter moves to another view: the
         // next word is still served there, but it is not read aloud over the library page
-        window.setTimeout(() => { if (viewRef.current === "learn") speak(nx.text, nx.voice || LANGUAGE_META[nx.lang].voice); }, 160);
+        window.setTimeout(() => { if (viewRef.current === "learn") speak(nx.text, nx.voice || LANGUAGE_META[nx.lang].voice, true); }, 160);
       }
       setTimeout(() => { if (!pausedByButton.current && !leftByKey.current) input.current?.focus(); }, 20);
     }
@@ -3121,7 +3195,7 @@ export default function Home() {
     speechRateRef.current = r;
     setSpeechRate(r);
     try { if (r === 0.8) localStorage.removeItem("ketiklab-speech-rate"); else localStorage.setItem("ketiklab-speech-rate", String(r)); } catch { /* ignore */ }
-    speak(targetWord, targetVoice);
+    speak(targetWord, targetVoice, true);
   }
   function pickAutoSpeak(on: boolean) {
     setAutoSpeak(on);
@@ -3327,7 +3401,7 @@ export default function Home() {
       if (!fold(targetWord).toLowerCase().startsWith(text.toLowerCase())) return;
       lit.current = base;
       if (text.length > typed.length) keyClick();
-      if (autoSpeak && text && autoSpokenWord.current !== targetKey && !holdSpeech) { autoSpokenWord.current = targetKey; speak(targetWord, targetVoice); }
+      if (autoSpeak && text && autoSpokenWord.current !== targetKey && !holdSpeech) { autoSpokenWord.current = targetKey; speak(targetWord, targetVoice, true); }
       setTyped(text);
       if (text.length === targetWord.length) { passedAt.current = raw.length; finishWord(); }
       return;
@@ -3408,7 +3482,7 @@ export default function Home() {
     }
     if (autoSpeak && prev.length === 0 && clean.length > 0 && autoSpokenWord.current !== targetKey && !holdSpeech) {
       autoSpokenWord.current = targetKey;
-      speak(targetWord, targetVoice);
+      speak(targetWord, targetVoice, true);
     }
     // the box is uncontrolled (a controlled value is written back during an IME composition,
     // which cancels it without a compositionend): it is made to hold exactly the graded text here,
@@ -3472,7 +3546,7 @@ export default function Home() {
     setReveal(true);
     if (dictation !== "off" && !zhLadder) peeked.current = wordId;
     // held speech: the TAB that shows the pronunciation line also plays it, once per word
-    if (holdSpeech && autoSpokenWord.current !== targetKey) { autoSpokenWord.current = targetKey; speak(targetWord, targetVoice); }
+    if (holdSpeech && autoSpokenWord.current !== targetKey) { autoSpokenWord.current = targetKey; speak(targetWord, targetVoice, true); }
   }
   // a click or a tap into the box, or the TAB that comes back to it (it selects the text), left the caret before or inside
   // the letters already typed: the next letter was graded there, and 网络 typed right as 网, a tap, 络 was filed as a miss.
@@ -4188,7 +4262,7 @@ export default function Home() {
             <p className="zh-annot" lang="zh-Latn" onClick={e => { e.stopPropagation(); speak(); }}>{zhToneText || "—"}</p>}
           {practiceLang === "zh" && rung === "choose" &&
             <h1 className="zh-annot solo" lang="zh-Latn" onClick={e => { e.stopPropagation(); speak(); }}>{zhToneText || "—"}</h1>}
-          {!(practiceLang === "zh" && rung === "choose") && <h1 className={`target-word ${practiceLang === "zh" ? "zh" : practiceLang} ${wrongFlash ? "shake" : ""}`} lang={htmlLang(practiceLang)} style={wordScale < 1 ? { "--word-scale": wordScale } as React.CSSProperties : undefined}>{targetWord.split("").map((letter,i)=><Fragment key={i}><span className={`${typed[i] ? ((practiceLang === "zh" ? typed[i] === letter : typed[i].toLowerCase() === letter.toLowerCase()) ? "letter right" : "letter wrong") : "letter"}${letterVisible(i) ? "" : " masked"}`}>{letter === " " ? "\u00a0" : letter}</span>{/* the space is a no-break space so its span keeps its width at a line end, and
+          {!(practiceLang === "zh" && rung === "choose") && <h1 className={`target-word ${practiceLang === "zh" ? "zh" : practiceLang} ${wrongFlash ? "shake" : ""}`} lang={wordMasked ? undefined : htmlLang(practiceLang)} aria-label={wordMasked ? hiddenWordName : undefined} style={wordScale < 1 ? { "--word-scale": wordScale } as React.CSSProperties : undefined}>{targetWord.split("").map((letter,i)=><Fragment key={i}><span aria-hidden={wordMasked || undefined} className={`${typed[i] ? ((practiceLang === "zh" ? typed[i] === letter : typed[i].toLowerCase() === letter.toLowerCase()) ? "letter right" : "letter wrong") : "letter"}${letterVisible(i) ? "" : " masked"}`}>{letter === " " ? "\u00a0" : letter}</span>{/* the space is a no-break space so its span keeps its width at a line end, and
               the <wbr> after it is the only break opportunity: without one, overflow-wrap:anywhere
               splits a phrase in the middle of a word (pelayan / an) */}{letter === " " && <wbr />}</Fragment>)}</h1>}
           {/* the pronunciation line is in the word's language ("普通话 · nǐ hǎo"); one that ends in the interface-language
@@ -4241,7 +4315,7 @@ export default function Home() {
             onSkip={skipWord}
             onMiss={() => { if (finishing.current) return; if (!hadWrong.current) noteSlip(); setWrongCountWord(n => n + 1); }}
             onPeek={() => { peeked.current = wordId; }}
-            onSpeak={() => speak()}
+            onSpeak={auto => speak(targetWord, targetVoice, auto)}
             autoSpeak={autoSpeak}
             onLeave={() => { leftByKey.current = true; setRunning(false); }}
             onResume={() => { pausedByButton.current = false; leftByKey.current = false; setRunning(true); }}
@@ -4260,8 +4334,18 @@ export default function Home() {
               with the text in one change, which screen readers do not announce */}
           {imeHint === "zh" ? <p className="hint ime-hint" role="status">{TX("请切换到中文输入法再输入", "Beralih dulu ke metode input Mandarin", "Switch to a Chinese input method first", uiLang)}</p> :
           imeHint === "latin" ? <p className="hint ime-hint" role="status">{TX("请先把输入法切到英文 · 刚才的输入不算错", "Ganti dulu ke keyboard huruf Latin · ketikan tadi tidak dihitung salah", "Switch your keyboard to English first · that input didn't count as a mistake", uiLang)}</p> :
+          noVoice?.lang === practiceLang ? <p className="hint ime-hint" role="status">{noVoiceText(noVoice.lang, noVoice.failed)}</p> :
           <p className="hint" role="status">{TX("直接敲键盘", "Langsung ketik", "Just type", uiLang)} <span>·</span> {inputMode === "soft" ? TX("打错按退格改", "salah? tekan Backspace", "Backspace fixes a mistake", uiLang) : TX("打错自动回退", "salah = mundur otomatis", "a mistake rolls back", uiLang)} &nbsp;&nbsp; ENTER <span>·</span> {TX("跳过", "lewati", "skip", uiLang)} &nbsp;&nbsp; {"CTRL+J"} <span>·</span> {TX("重播发音", "ulang suara", "replay", uiLang)}</p>}
           </>}
+          {zhLadder && noVoice?.lang === practiceLang && <p className="hint ime-hint" role="status">{noVoiceText(noVoice.lang, noVoice.failed)}</p>}
+          {/* for a screen reader, once each: a new word with its meaning, and a wrong try (the boxes' names never
+              change, and right and wrong are only colors). Nothing per letter; what the card hides stays hidden */}
+          <p className="sr-only" aria-live="polite" aria-atomic="true">
+            {wrongCountWord > 0 && `${TX("错了", "Salah", "Wrong", uiLang)}${wrongCountWord > 1 ? ` ${wrongCountWord}×` : ""}. `}
+            {zhLadder && rung === "choose" ? <span lang="zh-Latn">{zhToneText}</span> : wordMasked ? hiddenWordName : <span lang={htmlLang(practiceLang)}>{targetWord}</span>}
+            {!meaningHidden && itemMeaningLang !== "none" && itemMeaning && <>{". "}<span lang={itemMeaning.def ? "en" : htmlLang(itemMeaning.lang)}>{itemMeaning.text}</span></>}
+            {loopTimes > 1 && ` (${loopIx + 1}/${loopTimes})`}
+          </p>
           {wrongCountWord >= 3 && !(zhLadder && rung === "pinyin") && <button className="skip-btn" onMouseDown={e => e.preventDefault()} onClick={e => { e.stopPropagation(); skipWord(); }}>{uiLang === "zh" ? "跳过这个词" : uiLang === "id" ? "Lewati kata ini" : "Skip this word"} →</button>}
         </div>
         {/* 选汉字 draws its distractors from the neighbouring words: printing them here gave one away */}
@@ -4428,8 +4512,9 @@ export default function Home() {
           <article className="typing-reader">
             <div className="reader-top">
               <div lang={htmlLang(reading.lang)}><span>{readingLabel(reading.genre, READING_GENRE)} · {readingLabel(reading.era, READING_ERA)}</span><h2>{reading.title}</h2><p>{reading.author}</p></div>
-              <button onClick={() => speak(reading.lines.join(" "), reading.lang === "zh" ? "zh-CN" : reading.lang === "id" ? "id-ID" : "en-US")} aria-label={t.readAll}>▶ <span>{t.read}</span></button>
+              <button onClick={() => { if (readingAloud) stopReading(); else { speak(readingText, readingVoice); aloudRequest.current = speechRequest.current; } }} aria-label={readingAloud ? TX("停止朗读", "Hentikan pembacaan", "Stop reading aloud", uiLang) : t.readAll}>{readingAloud ? "■" : "▶"} <span>{readingAloud ? TX("停止", "Berhenti", "Stop", uiLang) : t.read}</span></button>
             </div>
+            <p className="reader-voice" role="status">{noVoice?.lang === reading.lang && noVoiceText(noVoice.lang, noVoice.failed)}</p>
 
             {!readingDone ? <>
               <div className="passage-preview" lang={htmlLang(reading.lang)}>
@@ -4483,7 +4568,7 @@ export default function Home() {
       </Panel>}
 
       {view === "settings" && <Panel title={t.settings} eyebrow={EYEBROW.settings[uiLang]}>
-        <div className="settings-grid"><Setting title={MODAL_T[uiLang].title} detail={MODAL_T[uiLang].subtitle}>{/* the only setting whose button text names no subject: a screen reader's button list read a bare "Open" */}<button aria-label={`${uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"} · ${MODAL_T[uiLang].title}`} onClick={()=>setShowLangSetup(true)}>{uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"}</button></Setting><Setting title={TX("学习语言", "Bahasa belajar", "Learning language", uiLang)} detail={TX("中文、印尼语或英语", "Mandarin, Indonesia, atau Inggris", "Chinese, Indonesian or English", uiLang)}><select value={settingsLang} onChange={e=>changeLanguage(e.target.value as Lang)}><option value="zh" lang="zh-CN">中文</option><option value="id" lang="id">Bahasa Indonesia</option><option value="en" lang="en">English</option></select></Setting><Setting title={TX("释义语言", "Bahasa arti", "Meaning language", uiLang)} detail={TX(`学${LANG_NAME.zh[settingsLang]}时显示的释义，每种学习语言分别记住`, `Arti saat belajar bahasa ${LANG_NAME.id[settingsLang]}; diingat per bahasa belajar`, `Meanings while learning ${LANG_NAME.en[settingsLang]}; remembered per learning language`, uiLang)}><select value={meaningFor(settingsLang) ?? ""} onChange={e => changeMeaning(e.target.value as MeaningLang, settingsLang)}>{meaningFor(settingsLang) === null && <option value="" disabled>{TX("请选择", "Pilih", "Choose", uiLang)}</option>}{LANG_CARDS.filter(c => c.code !== settingsLang).map(c => <option key={c.code} value={c.code} lang={htmlLang(c.code)}>{c.name}</option>)}<option value="none">{TX("不显示释义", "Tanpa arti", "No meaning", uiLang)}</option></select></Setting><Setting title={TX("附加释义", "Arti tambahan", "Extra meanings", uiLang)} detail={TX("在释义下方另起一行；英文释义只用于英文词", "Baris kecil di bawah arti; definisi Inggris hanya untuk kata bahasa Inggris", "Smaller lines under the meaning; the English definition is for English words", uiLang)}><select value={extraMeanings} onChange={e => setExtraMeanings(e.target.value as ExtraMeanings)}><option value="none">{TX("无", "Tidak ada", "None", uiLang)}</option><option value="def">{TX("英文释义", "Definisi Inggris", "English definition", uiLang)}</option><option value="all">{TX("全部语言", "Semua bahasa", "All languages", uiLang)}</option></select></Setting><Setting title={TX("释义", "Arti", "Meaning", uiLang)} detail={TX("默写和认读时照常显示", "Dikte dan Kenali tetap menampilkannya", "Dictation and Recognize still show it", uiLang)}><select value={meaningVisibility} onChange={e => setMeaningVisibility(e.target.value === "hidden" ? "hidden" : "shown")}><option value="shown">{TX("一直显示", "Selalu tampil", "Always shown", uiLang)}</option><option value="hidden">{TX("隐藏（按住 TAB 或点一下查看）", "Disembunyikan (tahan TAB atau ketuk untuk melihat)", "Hidden (hold TAB or tap to peek)", uiLang)}</option></select></Setting><Setting title={TX("默写时隐藏发音行", "Sembunyikan pelafalan saat dikte", "Hide pronunciation in dictation", uiLang)} detail={TX("只在“全隐藏”时生效，也不自动朗读，按 TAB 或 CTRL+J 再听", "Hanya saat dikte Semua; kata tidak dibacakan sampai TAB atau CTRL+J", "Only under Hide all; the word is not read aloud until TAB or CTRL+J", uiLang)}><select value={hidePron ? "1" : "0"} onChange={e => setHidePron(e.target.value === "1")}><option value="0">{TX("关闭", "Mati", "Off", uiLang)}</option><option value="1">{TX("开启", "Nyala", "On", uiLang)}</option></select></Setting><Setting title={TX("主题", "Tema", "Theme", uiLang)} detail={TX("选择舒适的阅读模式", "Pilih mode yang nyaman", "Choose a comfortable reading mode", uiLang)}><button onClick={() => setSavedDark(!dark)}>{dark ? TX("浅色模式", "Mode terang", "Light mode", uiLang) : TX("深色模式", "Mode gelap", "Dark mode", uiLang)}</button></Setting><Setting title={TX("字号", "Ukuran huruf", "Text size", uiLang)} detail={TX("练习卡上的单词、发音和释义一起放大或缩小", "Kata, lafal, dan arti di kartu latihan ikut membesar atau mengecil", "Scales the word, pronunciation and meaning on the practice card together", uiLang)}><Choice value={fontSize} options={[["s", TX("小", "Kecil", "Small", uiLang)], ["m", TX("标准", "Standar", "Standard", uiLang)], ["l", TX("大", "Besar", "Large", uiLang)]]} onPick={pickFontSize} /></Setting><Setting title={TX("发音", "Pelafalan", "Pronunciation", uiLang)} detail={<><span lang={htmlLang(practiceLang)}>{LANGUAGE_META[practiceLang].label}</span> · {numText(speechRate, uiLang)}×</>}><button onClick={()=>speak(targetWord,targetVoice)}>{TX("测试发音", "Tes suara", "Test sound", uiLang)} ▶</button></Setting><Setting title={TX("语速", "Kecepatan ucapan", "Speech rate", uiLang)} detail={TX("单词和短文朗读的快慢，默认 0.8×", "Seberapa cepat kata dan bacaan dibacakan; bawaan 0,8×", "How fast words and readings are read aloud; default 0.8×", uiLang)}><Choice value={speechRate} options={[[0.6, `${numText(0.6, uiLang)}×`], [0.8, `${numText(0.8, uiLang)}×`], [1, "1×"]]} onPick={pickSpeechRate} /></Setting><Setting title={TX("自动朗读", "Baca otomatis", "Auto-play pronunciation", uiLang)} detail={TX("出词时自动读一遍；关闭后点 ▶ 或按 Ctrl+J 再听", "Kata dibacakan saat muncul; jika mati, tekan ▶ atau Ctrl+J", "Reads each word as it appears; when off, press ▶ or Ctrl+J to hear it", uiLang)}><Choice value={autoSpeak} options={[[true, TX("开启", "Nyala", "On", uiLang)], [false, TX("关闭", "Mati", "Off", uiLang)]]} onPick={pickAutoSpeak} /></Setting><Setting title={uiLang === "zh" ? "键盘音效" : uiLang === "id" ? "Suara ketik" : "Keyboard sound"} detail={TX("柔和 · 清脆 · 打字机 · 仅提示音 · 关", "lembut · renyah · mesin tik · nada petunjuk · mati", "soft · crisp · typewriter · cues only · off", uiLang)}><select value={soundProfile} onChange={e=>pickSound(e.target.value as SoundProfile)}><option value="soft">{TX("柔和", "Lembut", "Soft", uiLang)}</option><option value="crisp">{TX("清脆", "Renyah", "Crisp", uiLang)}</option><option value="typewriter">{TX("打字机", "Mesin tik", "Typewriter", uiLang)}</option><option value="cues">{TX("仅提示音", "Hanya nada petunjuk", "Cues only", uiLang)}</option><option value="off">{TX("关闭", "Mati", "Off", uiLang)}</option></select></Setting><Setting title={uiLang === "zh" ? "每词重复" : uiLang === "id" ? "Ulang tiap kata" : "Repeat each word"} detail={TX("连续打对几遍再进入下一个", "Berapa kali harus diketik benar sebelum lanjut ke kata berikutnya", "How many correct tries before the next word", uiLang)}><select value={loopTimes} onChange={e=>changeLoop(Number(e.target.value))}><option value={1}>1×</option><option value={2}>2×</option><option value={3}>3×</option></select></Setting><Setting className="setting-keys" title={TX("键盘快捷键", "Pintasan keyboard", "Keyboard shortcuts", uiLang)} detail={TX("练习时可以用的按键", "Tombol yang bisa dipakai saat latihan", "Keys you can use while practicing", uiLang)}><dl className="keys">{shortcutRows.map(([keys, what], i) => <div key={i}><dt>{keys}</dt><dd>{what}</dd></div>)}</dl></Setting><Setting title={TX("学习数据", "Data belajar", "Learning data", uiLang)} detail={TX("保存在本浏览器；登录后会同步到账号", "Tersimpan di browser ini; disinkronkan ke akun setelah masuk", "Kept in this browser; synced to your account when signed in", uiLang)}><button onClick={resetProgress}>{TX("重置进度", "Atur ulang progres", "Reset progress", uiLang)}</button></Setting></div>
+        <div className="settings-grid"><Setting title={MODAL_T[uiLang].title} detail={MODAL_T[uiLang].subtitle}>{/* the only setting whose button text names no subject: a screen reader's button list read a bare "Open" */}<button aria-label={`${uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"} · ${MODAL_T[uiLang].title}`} onClick={()=>setShowLangSetup(true)}>{uiLang === "zh" ? "打开设置" : uiLang === "id" ? "Buka" : "Open"}</button></Setting><Setting title={TX("学习语言", "Bahasa belajar", "Learning language", uiLang)} detail={TX("中文、印尼语或英语", "Mandarin, Indonesia, atau Inggris", "Chinese, Indonesian or English", uiLang)}><select value={settingsLang} onChange={e=>changeLanguage(e.target.value as Lang)}><option value="zh" lang="zh-CN">中文</option><option value="id" lang="id">Bahasa Indonesia</option><option value="en" lang="en">English</option></select></Setting><Setting title={TX("释义语言", "Bahasa arti", "Meaning language", uiLang)} detail={TX(`学${LANG_NAME.zh[settingsLang]}时显示的释义，每种学习语言分别记住`, `Arti saat belajar bahasa ${LANG_NAME.id[settingsLang]}; diingat per bahasa belajar`, `Meanings while learning ${LANG_NAME.en[settingsLang]}; remembered per learning language`, uiLang)}><select value={meaningFor(settingsLang) ?? ""} onChange={e => changeMeaning(e.target.value as MeaningLang, settingsLang)}>{meaningFor(settingsLang) === null && <option value="" disabled>{TX("请选择", "Pilih", "Choose", uiLang)}</option>}{LANG_CARDS.filter(c => c.code !== settingsLang).map(c => <option key={c.code} value={c.code} lang={htmlLang(c.code)}>{c.name}</option>)}<option value="none">{TX("不显示释义", "Tanpa arti", "No meaning", uiLang)}</option></select></Setting><Setting title={TX("附加释义", "Arti tambahan", "Extra meanings", uiLang)} detail={TX("在释义下方另起一行；英文释义只用于英文词", "Baris kecil di bawah arti; definisi Inggris hanya untuk kata bahasa Inggris", "Smaller lines under the meaning; the English definition is for English words", uiLang)}><select value={extraMeanings} onChange={e => setExtraMeanings(e.target.value as ExtraMeanings)}><option value="none">{TX("无", "Tidak ada", "None", uiLang)}</option><option value="def">{TX("英文释义", "Definisi Inggris", "English definition", uiLang)}</option><option value="all">{TX("全部语言", "Semua bahasa", "All languages", uiLang)}</option></select></Setting><Setting title={TX("释义", "Arti", "Meaning", uiLang)} detail={TX("默写和认读时照常显示", "Dikte dan Kenali tetap menampilkannya", "Dictation and Recognize still show it", uiLang)}><select value={meaningVisibility} onChange={e => setMeaningVisibility(e.target.value === "hidden" ? "hidden" : "shown")}><option value="shown">{TX("一直显示", "Selalu tampil", "Always shown", uiLang)}</option><option value="hidden">{TX("隐藏（按住 TAB 或点一下查看）", "Disembunyikan (tahan TAB atau ketuk untuk melihat)", "Hidden (hold TAB or tap to peek)", uiLang)}</option></select></Setting><Setting title={TX("默写时隐藏发音行", "Sembunyikan pelafalan saat dikte", "Hide pronunciation in dictation", uiLang)} detail={TX("只在“全隐藏”时生效，也不自动朗读，按 TAB 或 CTRL+J 再听", "Hanya saat dikte Semua; kata tidak dibacakan sampai TAB atau CTRL+J", "Only under Hide all; the word is not read aloud until TAB or CTRL+J", uiLang)}><select value={hidePron ? "1" : "0"} onChange={e => setHidePron(e.target.value === "1")}><option value="0">{TX("关闭", "Mati", "Off", uiLang)}</option><option value="1">{TX("开启", "Nyala", "On", uiLang)}</option></select></Setting><Setting title={TX("主题", "Tema", "Theme", uiLang)} detail={TX("选择舒适的阅读模式", "Pilih mode yang nyaman", "Choose a comfortable reading mode", uiLang)}><button onClick={() => setSavedDark(!dark)}>{dark ? TX("浅色模式", "Mode terang", "Light mode", uiLang) : TX("深色模式", "Mode gelap", "Dark mode", uiLang)}</button></Setting><Setting title={TX("字号", "Ukuran huruf", "Text size", uiLang)} detail={TX("练习卡上的单词、发音和释义一起放大或缩小", "Kata, lafal, dan arti di kartu latihan ikut membesar atau mengecil", "Scales the word, pronunciation and meaning on the practice card together", uiLang)}><Choice value={fontSize} options={[["s", TX("小", "Kecil", "Small", uiLang)], ["m", TX("标准", "Standar", "Standard", uiLang)], ["l", TX("大", "Besar", "Large", uiLang)]]} onPick={pickFontSize} /></Setting><Setting title={TX("发音", "Pelafalan", "Pronunciation", uiLang)} detail={<><span lang={htmlLang(practiceLang)}>{LANGUAGE_META[practiceLang].label}</span> · {numText(speechRate, uiLang)}×<span className="setting-voice" role="status">{noVoice?.lang === practiceLang ? noVoiceText(practiceLang, noVoice.failed) : voicesFor(targetVoice)?.length === 0 ? noVoiceText(practiceLang, false) : ""}</span></>}><button onClick={()=>speak(targetWord,targetVoice)}>{TX("测试发音", "Tes suara", "Test sound", uiLang)} ▶</button></Setting><Setting title={TX("语速", "Kecepatan ucapan", "Speech rate", uiLang)} detail={TX("单词和短文朗读的快慢，默认 0.8×", "Seberapa cepat kata dan bacaan dibacakan; bawaan 0,8×", "How fast words and readings are read aloud; default 0.8×", uiLang)}><Choice value={speechRate} options={[[0.6, `${numText(0.6, uiLang)}×`], [0.8, `${numText(0.8, uiLang)}×`], [1, "1×"]]} onPick={pickSpeechRate} /></Setting><Setting title={TX("自动朗读", "Baca otomatis", "Auto-play pronunciation", uiLang)} detail={TX("出词时自动读一遍；关闭后点 ▶ 或按 Ctrl+J 再听", "Kata dibacakan saat muncul; jika mati, tekan ▶ atau Ctrl+J", "Reads each word as it appears; when off, press ▶ or Ctrl+J to hear it", uiLang)}><Choice value={autoSpeak} options={[[true, TX("开启", "Nyala", "On", uiLang)], [false, TX("关闭", "Mati", "Off", uiLang)]]} onPick={pickAutoSpeak} /></Setting><Setting title={uiLang === "zh" ? "键盘音效" : uiLang === "id" ? "Suara ketik" : "Keyboard sound"} detail={TX("柔和 · 清脆 · 打字机 · 仅提示音 · 关", "lembut · renyah · mesin tik · nada petunjuk · mati", "soft · crisp · typewriter · cues only · off", uiLang)}><select value={soundProfile} onChange={e=>pickSound(e.target.value as SoundProfile)}><option value="soft">{TX("柔和", "Lembut", "Soft", uiLang)}</option><option value="crisp">{TX("清脆", "Renyah", "Crisp", uiLang)}</option><option value="typewriter">{TX("打字机", "Mesin tik", "Typewriter", uiLang)}</option><option value="cues">{TX("仅提示音", "Hanya nada petunjuk", "Cues only", uiLang)}</option><option value="off">{TX("关闭", "Mati", "Off", uiLang)}</option></select></Setting><Setting title={uiLang === "zh" ? "每词重复" : uiLang === "id" ? "Ulang tiap kata" : "Repeat each word"} detail={TX("连续打对几遍再进入下一个", "Berapa kali harus diketik benar sebelum lanjut ke kata berikutnya", "How many correct tries before the next word", uiLang)}><select value={loopTimes} onChange={e=>changeLoop(Number(e.target.value))}><option value={1}>1×</option><option value={2}>2×</option><option value={3}>3×</option></select></Setting><Setting className="setting-keys" title={TX("键盘快捷键", "Pintasan keyboard", "Keyboard shortcuts", uiLang)} detail={TX("练习时可以用的按键", "Tombol yang bisa dipakai saat latihan", "Keys you can use while practicing", uiLang)}><dl className="keys">{shortcutRows.map(([keys, what], i) => <div key={i}><dt>{keys}</dt><dd>{what}</dd></div>)}</dl></Setting><Setting title={TX("学习数据", "Data belajar", "Learning data", uiLang)} detail={TX("保存在本浏览器；登录后会同步到账号", "Tersimpan di browser ini; disinkronkan ke akun setelah masuk", "Kept in this browser; synced to your account when signed in", uiLang)}><button onClick={resetProgress}>{TX("重置进度", "Atur ulang progres", "Reset progress", uiLang)}</button></Setting></div>
       </Panel>}
     </main>
 

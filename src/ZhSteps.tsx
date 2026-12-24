@@ -225,7 +225,7 @@ type Props = {
   onMiss: () => void;
   // TAB showed the answer: the App scores the word as neither right nor wrong
   onPeek?: () => void;
-  onSpeak: () => void;
+  onSpeak: (auto?: boolean) => void;  // auto: read by itself (自动朗读), not asked for
   // 自动朗读 in the settings: off, a pass on 打拼音 or 选汉字 does not read the word aloud (absent: on)
   autoSpeak?: boolean;
   // Escape left the pinyin box on purpose: the App pauses the clock, as it does for its own box
@@ -301,7 +301,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
       // only the chime, so a learner with the sound on heard nothing until the word passed
       if (v.length > typed.length) keyClick();
       setTyped(v);
-      if (v.length === target.length && v.length > 0) { if (composing.current) { passOnCommit.current = true; return; } if (autoSpeak) onSpeak(); end(onPass); }
+      if (v.length === target.length && v.length > 0) { if (composing.current) { passOnCommit.current = true; return; } if (autoSpeak) onSpeak(true); end(onPass); }
     } else {
       errorBeep();
       onMiss();
@@ -437,7 +437,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
     // ...and on a paused card that is all it does: it continues the run and is not graded (选汉字继续)
     if (wasPaused) return;
     setPicked(o);
-    if (o === word) { if (autoSpeak) onSpeak(); onPass(); }
+    if (o === word) { if (autoSpeak) onSpeak(true); onPass(); }
     // the wrong pick's own clear only: a right pick inside the 420 ms lost its green and the
     // guard above reopened, so a further click on the passed card buzzed and flashed red
     else { errorBeep(); onMiss(); setTimeout(() => setPicked(p => (p === o ? null : p)), 420); }
@@ -539,7 +539,7 @@ export function ZhSteps({ step, word, plain, pool, uiLang, active, onPass, onSki
         grade(e.target.value);
       }}
       onCompositionStart={() => { composing.current = true; }}
-      onCompositionEnd={e => { composing.current = false; if (e.currentTarget.value !== typed) e.currentTarget.value = typed; if (passOnCommit.current) { passOnCommit.current = false; if (autoSpeak) onSpeak(); end(onPass); } }}
+      onCompositionEnd={e => { composing.current = false; if (e.currentTarget.value !== typed) e.currentTarget.value = typed; if (passOnCommit.current) { passOnCommit.current = false; if (autoSpeak) onSpeak(true); end(onPass); } }}
       onKeyDown={e => {
         // a key that reaches the box while an IME is composing (isComposing, or the "Process" key
         // with code 229 that Chromium sends in its place) belongs to the IME: a learner who left
