@@ -5324,8 +5324,8 @@
    "title": "词典印尼语行仍含马来语倾向词（KBBI 收录但日常印尼语不同：bilik/cawan/sejuk/kesan/rantau/kilang/petang/kapal terbang/lapangan terbang/askar/syiling/bas/kongsi/laluan 等 15 行；words.json evening=petang）",
    "priority": "P3",
    "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：indonesian.json 撤下人名、党派、机构、品牌、地名词头，与全写重复的聊天缩写，以及有标准印尼语形式的纯英文词；按印尼语拼写的 KBBI 借词保留。词典印尼语行用日常印尼语形式，KBBI 收录但日常不用的马来倾向词照改。撤行同步 manifest 的 length / coverage 与 SOURCES.md。",
+   "commit": "fe47db1",
+   "reason": "12-14 主人授权自定：indonesian.json 撤下人名、党派、机构、品牌、地名词头，与全写重复的聊天缩写，以及有标准印尼语形式的纯英文词；按印尼语拼写的 KBBI 借词保留。词典印尼语行用日常印尼语形式，KBBI 收录但日常不用的马来倾向词照改。撤行同步 manifest 的 length / coverage 与 SOURCES.md。 ｜12-26 03 时 pass：剩余 19 行由两位读者+第三读者读过，fe47db1 改 9 行（evening×2、下午、傍晚、痕迹、制造厂、compartment、imprint、bass）；bilik（booth）、kesan（印象）、sejuk 判为标准印尼语保留。还剩 2 行：en-upper stall 三人无两人同值（gerai ; bilik toilet ; mogok / gerai ; bilik ; mati mesin / gerai ; bilik toilet ; mati mesin），交 FULL；en-academic shilling 两位读者都给 shilling，但与「英语拼写借词不算印尼语」相冲，KBBI 收 syiling，未改，交 FULL 裁定。",
    "date": "2026-12-14"
   },
   {
@@ -5810,8 +5810,8 @@
    "title": "64 行 words.json 次义恰是另一行的首义（immigration 移民 = immigrant …），释义行印出另一张卡的练习词；build-trio-queue.py 对生成行会去掉此类次义",
    "priority": "P3",
    "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "commit": "8627853",
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。 ｜12-26 03 时 pass：现有 83 行，两位读者+第三读者读过，8627853 改 81 行（含 toll 通行费；收费公路 → 通行费）。剩 2 行交 FULL：implication 含义；影响（两位读者都给 含义；后果，但 后果 是 consequence 卡的首义）、pertinent 中肯；恰当；有关（三人无两人同值）。",
    "date": "2026-12-14"
   },
   {
