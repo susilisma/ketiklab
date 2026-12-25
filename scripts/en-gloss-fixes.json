@@ -23077,7 +23077,7 @@
    ],
    "idtrans": [
     "malam",
-    "petang"
+    "sore"
    ],
    "def": "the part of the day between late afternoon and bedtime"
   },
@@ -25205,8 +25205,8 @@
     "贝斯"
    ],
    "idtrans": [
-    "bas",
-    "nada rendah"
+    "nada rendah",
+    "bas"
    ],
    "def": "the lowest range of musical notes; a bass guitar or voice"
   },
@@ -65645,7 +65645,7 @@
     "深远影响"
    ],
    "idtrans": [
-    "bekas tekanan",
+    "bekas",
     "kesan mendalam"
    ],
    "def": "a mark made by pressing something into a surface; a strong, lasting effect"
@@ -82887,8 +82887,7 @@
   "compartment": {
    "idtrans": [
     "kompartemen",
-    "ruang",
-    "bilik"
+    "ruang"
    ],
    "trans": [
     "隔层",

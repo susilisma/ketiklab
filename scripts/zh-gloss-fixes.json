@@ -8799,7 +8799,6 @@
  "傍晚": {
   "idtrans": [
    "senja",
-   "petang",
    "sore"
   ],
   "def": "the time around sunset; dusk, early evening"
@@ -26109,7 +26108,7 @@
   "idtrans": [
    "pabrik manufaktur",
    "pabrik",
-   "kilang"
+   "penggilingan"
   ]
  },
  "剧情": {
@@ -31584,6 +31583,18 @@
   ],
   "idtrans": [
    "memiliki (sejarah panjang, hubungan erat)"
+  ]
+ },
+ "下午": {
+  "idtrans": [
+   "sore",
+   "siang"
+  ]
+ },
+ "痕迹": {
+  "idtrans": [
+   "jejak",
+   "bekas"
   ]
  }
 }
