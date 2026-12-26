@@ -5674,9 +5674,9 @@
    "fingerprint": "deferred-restore-double-link-race-shows-merged",
    "title": "deferred 恢复期间在慢读取内回到面板触发既有的双重 link 竞态，提示「已合并」而非「已恢复」（数据一致，2 次写入）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。",
+   "status": "fixed",
+   "commit": "b19b8b3",
+   "reason": "12-14 主人授权自定：同步类缺陷批准修（取消收藏用墓碑同步、重置进度推到云端、换账号时清掉上一账号的 SRS 等），但要等接上新后端、能用真后端和假 GoTrue 测试时再做。 ｜ 12-27 03 时 pass 修复：第二个 link 遇到本账号刚链接的设备不再当作「链接到别的账号」，提示「已恢复」，设备自己的取消收藏墓碑保留；linkedUid 与 collectLocal 同时读。test-merge.mjs 新增用例（修前失败、修后通过）。",
    "date": "2026-12-14"
   },
   {
@@ -6630,9 +6630,9 @@
    "fingerprint": "words-online-motorbike-taxi-duplicate-rows",
    "title": "words.json #1110 online motorcycle taxi · 网约摩的 与 #1682 online motorbike taxi · 网约摩托 / ojol 是同一概念两行；1682 的 网约摩的 被 1110 占",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "status": "fixed",
+   "commit": "152557e",
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。 ｜ 12-27 核对：早已由 152557e 解决（en-renames: online motorbike taxi → app-based motorcycle taxi；该行现为 ojol · 网约摩托，与 #1108 ojek daring · 网约摩的 各字段不同），无需再改。",
    "date": "2026-12-14"
   },
   {
