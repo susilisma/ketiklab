@@ -490,6 +490,22 @@ await test("合并进这个账号 on a device linked to another account leaves t
   globalThis.__sb = undefined; localStorage.clear();
 });
 
+await test("a second link racing a deferred first link (device already linked to this account) restores, not merges", async () => {
+  const now = Date.now(), DAY = 864e5;
+  const st = (key, at) => ({ ...star("en", key), at });
+  const t = fakeTable({ user_id: "u1", data: { "ketiklab-fav": JSON.stringify([st("pear", now - 30 * DAY)]) } });
+  signedIn(t);
+  localStorage.setItem("ketiklab-sync-uid", "u1"); // the first link linked the device and deferred its restore
+  localStorage.setItem("ketiklab-fav", JSON.stringify([st("kiwi", now - 2 * DAY)]));
+  localStorage.setItem(FAV_OFF_KEY, JSON.stringify({ "en:pear": now - DAY }));
+  sessionStorage.removeItem("ketiklab-sync-note");
+  await cloud.linkThisDevice("u1", "merge", "Y");
+  assert.equal(sessionStorage.getItem("ketiklab-sync-note"), "restored", "the device's first link: restored");
+  assert.deepEqual(JSON.parse(t.row.data["ketiklab-fav"]).map(f => f.key).sort(), ["kiwi"], "the device's own un-star still counts");
+  assert.ok(t.row.data[FAV_OFF_KEY], "and reaches the account");
+  globalThis.__sb = undefined; localStorage.clear(); sessionStorage.clear();
+});
+
 await test("合并进这个账号 on a device set to another learning language keeps that language's word list too", async () => {
   const langs = (learn) => JSON.stringify({ v: 2, ui: "zh", learn, defByLearn: { [learn]: "zh" } });
   const link = async (own, source) => {

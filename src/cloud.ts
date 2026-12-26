@@ -1163,12 +1163,18 @@ export async function linkThisDevice(userId: string, how: "merge" | "replace", p
   profileName ??= typeof cloud["ketiklab-name"] === "string" ? cloud["ketiklab-name"].slice(0, NAME_CHARS) : "";
   // through the same decision as in pushProgress: a device whose own key migration is still
   // fetching a dictionary would otherwise upload the old shape beside the cloud's new one
+  // read beside `raw`, not after the normaliser's await: another tab's link landing meanwhile made the two disagree
+  const linkedTo = linkedUid();
   const raw = collectLocal();
   const local = { ...await normalized(raw) };
-  // only an unlinked device, or one linked to another account, comes here: it joins with the account's
+  // only an unlinked device, one linked to another account, or (the race below) one this link's twin just linked comes here: it joins with the account's
   // reset epoch (adoptEpoch), its own being another account's or none
   adoptEpoch(local, cloud);
-  const wasLinked = linkedUid() !== null;
+  // linked to this same account: a second link of the panel, started when the learner came back during the
+  // first one's slow read, after the first had linked the device and deferred its restore. That device holds
+  // its own progress still (the deferred restore never ran), so it is merged as unlinked: "merged" was
+  // reported instead of "restored", and its own un-star tombstones were dropped as another account's
+  const wasLinked = linkedTo !== null && linkedTo !== userId;
   // ...and the un-star tombstones are lineage too: the ones a device linked to another account holds are that
   // account's removals, and merged in they deleted this account's own stars (one starred here a month ago and
   // un-starred there yesterday) and travelled on to every one of its devices. The device takes the account's.
