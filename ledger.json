@@ -7314,9 +7314,9 @@
    "fingerprint": "words-merge-retail-selling-price-into-retail-price",
    "title": "#969 retail selling price 与 #2087 retail price 现已同为 零售价，建议删 #969 留 #2087（删行丢 zh:trio:<en> 键）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "status": "fixed",
+   "commit": "090ff3a",
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。 ｜ 12-29 hourly：删 retail selling price 行，en-renames 加 retail selling price → retail price，zh-renames 零售售价 改指 retail price；种子实测三语言 SRS、错词本、收藏全部迁移，英语两行按 renameRecords 合并。",
    "date": "2026-12-14"
   },
   {
@@ -8989,9 +8989,9 @@
    "fingerprint": "words-grandma-grandmother-full-duplicate",
    "title": "#1000 grandmother 与 #3763 grandma 两个练习字段皆相同（id nenek、首义 奶奶）：11-03 改 zh、11-05 改 id 各自有意，但合起来成为 11-18 裁定拒绝的「整行重复」；英语学习者见两张同释义卡（zh / id 学习者 practisedOnce 只练一次）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。",
+   "status": "fixed",
+   "commit": "7f2bedc",
+   "reason": "12-14 主人授权自定：批准给主题词（en / id 键）加改名表，由现有键迁移执行，用种子数据实测后上线；之后再改词头、合并重复行，旧键上的进度、收藏和错词迁到新键。 ｜ 12-29 hourly：五位读者都让 grandmother 领 祖母、grandma 留 奶奶；后两位在「次义不得是别卡首义」规则下独立给出同值：grandmother 祖母；外祖母，grandma 奶奶；外婆。nenek 两行都保留。奶奶 → grandmother 进 zh-renames，种子实测与旧构建一致。",
    "date": "2026-12-14"
   },
   {
