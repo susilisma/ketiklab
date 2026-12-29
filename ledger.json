@@ -5847,7 +5847,7 @@
    "priority": "P3",
    "status": "deferred",
    "commit": "",
-   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。",
+   "reason": "12-14 主人授权自定：属于缺陷，批准修。维护任务按优先级、在能验证的前提下修，不必再问主人。 ｜12-30 03 时 pass：读代码，剩下的竞态是计时器 setIndex 之后、重新渲染之前到达的 storage 事件（ref 仍指旧渲染的 favListChanged）；本 pass 不能稳定复现，留给 FULL。",
    "date": "2026-12-14"
   },
   {
@@ -6162,9 +6162,9 @@
    "fingerprint": "words-lagged-variable-loanword-lag",
    "title": "#840 lagged variable · variabel tertunda 两位读者一致 variabel lag，但 lag 非 KBBI 词（英语借词）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "status": "fixed",
+   "commit": "af715d9",
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。 ｜12-30 03 时 pass：现值其实是 variabel lag；两位独立读者同值改为 variabel kelambanan（KBBI 词，印尼计量经济学教材用法），idSyllables 用脚本重生成。",
    "date": "2026-12-14"
   },
   {
@@ -8863,9 +8863,9 @@
    "fingerprint": "pinyin-fixes-dead-key-weizhi",
    "title": "scripts/pinyin-fixes.json 死键：位置、买卖、做得过分（次义）+ 无薪假（12-11 新）",
    "priority": "P3",
-   "status": "deferred",
+   "status": "fixed",
    "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。 ｜12-30 03 时 pass：标题四个键现在都有数据行在用（位置 为 zh-core 词头），check-pinyin 0 问题，无需改动，关闭。",
    "date": "2026-12-14"
   },
   {
