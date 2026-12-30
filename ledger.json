@@ -1840,9 +1840,9 @@
    "fingerprint": "indonesian-json-uppercase-and-latin-glosses",
    "title": "indonesian.json 大写词头与含拉丁字母的释义",
    "priority": "P3",
-   "status": "deferred",
+   "status": "fixed",
    "commit": "",
-   "reason": "12-14 主人授权自定：indonesian.json 撤下人名、党派、机构、品牌、地名词头，与全写重复的聊天缩写，以及有标准印尼语形式的纯英文词；按印尼语拼写的 KBBI 借词保留。词典印尼语行用日常印尼语形式，KBBI 收录但日常不用的马来倾向词照改。撤行同步 manifest 的 length / coverage 与 SOURCES.md。",
+   "reason": "12-14 主人授权自定：indonesian.json 撤下人名、党派、机构、品牌、地名词头，与全写重复的聊天缩写，以及有标准印尼语形式的纯英文词；按印尼语拼写的 KBBI 借词保留。词典印尼语行用日常印尼语形式，KBBI 收录但日常不用的马来倾向词照改。撤行同步 manifest 的 length / coverage 与 SOURCES.md。 ｜12-31 03 时 pass：indonesian.json 现 4,909 行，大写词头 0、trans 里含拉丁字母 0，已无可改，关闭。",
    "date": "2026-12-14"
   },
   {
@@ -3208,9 +3208,9 @@
    "fingerprint": "idsyllables-monosyllables-and-loanwords",
    "title": "18 个单音节印尼词（jam, film, golf, flu…）与 4 个存疑外来词（jangkauan, sains, steik, migrain）仍无 idSyllables",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "status": "fixed",
+   "commit": "e145f1e",
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。 ｜12-31 03 时 pass：18 个单音节词按规则本来就不给音节提示（syllables() 对单音节返回 \"\"），无需改。jangkauan、sains 已有 jang·kau·an、sa·ins。规则把外来 x 的 ks 拆开（ek·spor、ek·spe·ri·men、tek·stil），ekspor、migrain 无提示：两位读者同值 eks·por、eks·pe·ri·men、eks·ter·nal、eks·trak·si、eks·ten·si、eks·pe·di·si、teks·til、ber·teks·tur，migrain 两人分歧、第三人定 mig·rain，steik 两人都认单音节。改规则并按规则重生成 11 行，入 main（e145f1e）。",
    "date": "2026-12-14"
   },
   {
