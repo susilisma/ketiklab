@@ -128,13 +128,13 @@ K_STEM = re.compile(r"^(?:ke|per|pe)(?:b|n|l)aikan$")
 # and the -i of memercayai or menyukai is a suffix after a stem in -a, a syllable of its own (the
 # stems are written as they stand after me-, which swallows a first p, t, k or s)
 I_SUFFIX = re.compile(r"(?:ercaya|suka|nyuka|luka|cinta|jumpa|[kg]uasa|punya|warna|[tn]anda|nama|biaya)i$")
-# roots KBBI prints with the diphthong whole (sau·da·ra, ba·gai·ma·na, ma·lai·kat, au·dit ...)
+# roots KBBI prints with the diphthong whole (sau·da·ra, ba·gai·ma·na, ma·lai·kat, mig·rain, au·dit ...)
 ROOT_DIPHTHONGS = {"audi": "au", "auto": "au", "saudara": "au", "daulat": "au", "kausa": "au", "klausa": "au",
                    "klausul": "au", "fauna": "au", "trauma": "au", "bagaimana": "ai", "malaikat": "ai",
-                   "gairah": "ai", "kontainer": "ai", "neuro": "eu", "leukemia": "eu", "pneumo": "eu"}
+                   "gairah": "ai", "migrain": "ai", "kontainer": "ai", "neuro": "eu", "leukemia": "eu", "pneumo": "eu"}
 
 # English words Indonesian took over unread: the rule made four syllables of headphone
-ENGLISH = {"headphone": "head·phone", "grounded": "ground·ed", "theory": "the·o·ry", "regulatory": "reg·u·la·to·ry", "vape": ""}
+ENGLISH = {"headphone": "head·phone", "grounded": "ground·ed", "theory": "the·o·ry", "regulatory": "reg·u·la·to·ry", "vape": "", "steik": ""}
 
 def _diphthongs(w):
     """Index of the first letter of every diphthong inside the word (the one that ends it is FINAL_DIPHTHONGS')."""
@@ -186,7 +186,9 @@ def _syllabify(word):
             # in a cluster of three or more the cut moves right until the onset is possible
             # (trans·fer, ront·gen, om·buds·man, eks·klu·sif). Two-consonant clusters keep
             # the old cut (an·tre, kon·trak, ang·klung).
-            m = 1
+            # ks is the x of the source word and stays whole before a consonant (KBBI eks·por,
+            # eks·pe·ri·men, eks·trak·si, teks·til), even where the rest could open a syllable
+            m = 2 if cons > 2 and units[k + 1] == "k" and units[k + 2] == "s" else 1
             while cons > 2 and m < cons - 1 and "".join(units[k + 1 + m:j]) not in ONSETS:
                 m += 1
             cuts.add(k + 1 + m)
