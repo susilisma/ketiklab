@@ -1831,9 +1831,9 @@
    "fingerprint": "gloss-candidates-unsure-0921",
    "title": "校验者不确定或双方不一致的释义：jury、entrenched（不改）、subsidized lpg（gas melon 口语）、casualty、nan、liwet、soto、oknum、jengkol；昨日 invulnerable/obvious/beloved/x-ray 与 因子/算子 仍待主人",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "status": "fixed",
+   "commit": "c26d29b, a264fd5, 04f0216",
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。 ｜2027-01-01 03 时 pass：21 行（各表里的这些词头）两位读者逐字段读，分歧交第三位。改 5 处：words.json x-ray 伦琴射线；放射线 → 伦琴射线；透视，invulnerable 不可战胜；无懈可击的 → 刀枪不入；无懈可击，subsidized lpg 补贴煤气 → 补贴液化气（c26d29b）；en-plus beloved 心爱/爱人 → 心爱/心爱的人，钉子同步（a264fd5）；indonesian nan → 之/而，entrans 同序（04f0216）。jury、entrenched、casualty、obvious、oknum、soto、liwet、jengkol、因子、算子 三方都判正确，保留。",
    "date": "2026-12-14"
   },
   {
@@ -6990,9 +6990,9 @@
    "fingerprint": "id-adjective-de-style-inconsistent",
    "title": "A1/A2 形容词行一部分用「…的」（军事的、医疗的…），与 2018–2041 的无 的 风格不一致",
    "priority": "P3",
-   "status": "deferred",
+   "status": "fixed",
    "commit": "",
-   "reason": "12-14 主人授权自定：形容词的中文首义不带尾随「的」（笔直、开朗、干旱、军事、医疗）；去掉会改变意思的才保留。维护任务按此统一。",
+   "reason": "12-14 主人授权自定：形容词的中文首义不带尾随「的」（笔直、开朗、干旱、军事、医疗）；去掉会改变意思的才保留。维护任务按此统一。 ｜2027-01-01 03 时 pass：words.json 3,874 行里首义以「的」结尾的只剩 摩的、网约摩的（名词，正确）；军事、医疗、笔直、开朗、干旱、偷偷摸摸 的首义都已无尾随 的（次义里的「…的」不在此规则内）。已无可改，关闭。",
    "date": "2026-12-14"
   },
   {
@@ -10762,9 +10762,9 @@
    "fingerprint": "zh-adjective-de-suffix-house-rule",
    "title": "words.json 形容词 zh 首义带 的（笔直的、开朗的、干旱的、偷偷摸摸的 等）：A2 判为多余（裸词已是形容词），A1 判 OK；首义改动 = 进度键迁移",
    "priority": "P3",
-   "status": "deferred",
+   "status": "fixed",
    "commit": "",
-   "reason": "12-14 主人授权自定：形容词的中文首义不带尾随「的」（笔直、开朗、干旱、军事、医疗）；去掉会改变意思的才保留。维护任务按此统一。",
+   "reason": "12-14 主人授权自定：形容词的中文首义不带尾随「的」（笔直、开朗、干旱、军事、医疗）；去掉会改变意思的才保留。维护任务按此统一。 ｜2027-01-01 03 时 pass：同上，words.json 形容词首义已全部去掉尾随 的（只剩名词 摩的），无需改，关闭。",
    "date": "2026-12-14"
   },
   {
