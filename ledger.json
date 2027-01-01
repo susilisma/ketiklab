@@ -2146,9 +2146,9 @@
    "fingerprint": "gloss-candidates-unsure-0923",
    "title": "校验者不同意或不确定：nasty、interlude（保留）、regulatory capture penangkapan regulator、appeasement 首义顺序、marmot en/id 不对应、wan/wobo/zafran/sejauh",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "status": "fixed",
+   "commit": "b23b6b1, c56de6e, 3334997, 50bdf66",
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。 ｜2027-01-02 03 时 pass：7 行两读一裁（wan、wobo、zafran 已不在词库）。改 nasty（en-plus trans、words id/zh）、appeasement（zh 绥靖 领先、id politik peredaan）、regulatory capture（id penyanderaan regulator）、土拨鼠 idtrans 去掉 marmot（印尼语指豚鼠）、sejauh（远达，entrans 三义同序）。interlude 保留。",
    "date": "2026-12-14"
   },
   {
@@ -2479,9 +2479,9 @@
    "fingerprint": "gloss-candidates-unsure-0924",
    "title": "校验者不同意或不确定：street level bureaucracy、flat tire、berinisial、dirinya/keluarganya（保留）；headphones id、en-core wild（不确定）",
    "priority": "P3",
-   "status": "deferred",
-   "commit": "",
-   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。",
+   "status": "fixed",
+   "commit": "8ed6c24, c4cd6de",
+   "reason": "12-14 主人授权自定：两位独立读者给出同一替换即改，不再等主人点头；分歧交第三读者，与任一方一致即定；唯一性不挡正确释义；印尼语取 KBBI 标准形，英语拼写借词不算。维护任务照此处理本项。 ｜2027-01-02 03 时 pass：7 行两读一裁。改 headphones id fon kepala、dirinya trans 第二义 他/她、berinisial 只留 姓名缩写为、keluarganya entrans 补 relatives。wild、flat tire、street level bureaucracy 判正确保留。",
    "date": "2026-12-14"
   },
   {
